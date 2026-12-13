@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spec M-Agent v0.3 — lenguaje M + modelo de ejecución LUMEN · LUMEN Protocol</title>
+<style>
+:root{--bg:#0a0a0f;--panel:#0e0e15;--card:#111118;--line:#1e1e2a;--tx:#f3f4f6;
+--tx2:#d1d5db;--dim:#9ca3af;--faint:#6b7280;--cyan:#22d3ee;--amber:#fbbf24}
+*{box-sizing:border-box}
+html{scrollbar-color:#2b2b3b var(--bg);scrollbar-width:thin}
+body{margin:0;background:var(--bg);color:var(--tx2);
+ font:15px/1.65 Inter,system-ui,-apple-system,sans-serif}
+a{color:var(--cyan);text-decoration:none}
+a:hover{text-decoration:underline}
+code{font:13px ui-monospace,Consolas,monospace;background:#16161f;padding:1px 5px;
+ border-radius:4px;color:#e5e7eb}
+pre{background:#08080c;border:1px solid var(--line);border-radius:10px;padding:14px;
+ overflow-x:auto;font:13px/1.5 ui-monospace,Consolas,monospace}
+pre code{background:none;padding:0}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14px}
+th,td{border-bottom:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{color:var(--dim);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+.top{position:sticky;top:0;z-index:20;background:#0a0a0fee;backdrop-filter:blur(8px);
+ border-bottom:1px solid var(--line);padding:10px 18px;display:flex;gap:16px;
+ align-items:center;flex-wrap:wrap}
+.brand{font-weight:600;color:var(--tx);letter-spacing:-.01em}
+.brand span{color:var(--cyan)}
+.buscar{flex:1;min-width:220px;max-width:420px}
+.buscar input{width:100%;background:#12121a;border:1px solid var(--line);border-radius:8px;
+ padding:8px 11px;color:var(--tx);font:13px inherit;outline:none}
+.buscar input:focus{border-color:var(--cyan)}
+#res{position:absolute;margin-top:4px;background:#12121a;border:1px solid var(--line);
+ border-radius:8px;max-height:60vh;overflow:auto;width:min(520px,90vw);display:none;z-index:30}
+#res a{display:block;padding:8px 11px;border-bottom:1px solid #1a1a24;color:var(--tx2);font-size:13px}
+#res a:hover{background:#1a1a26;text-decoration:none}
+#res .sec{color:var(--faint);font-size:11px}
+.wrap{display:grid;grid-template-columns:280px minmax(0,1fr);gap:0;align-items:start}
+nav.arbol{position:sticky;top:52px;max-height:calc(100vh - 52px);overflow-y:auto;
+ padding:16px 12px 40px;border-right:1px solid var(--line);font-size:13.5px}
+nav.arbol details{margin:2px 0}
+nav.arbol summary{cursor:pointer;padding:5px 8px;border-radius:6px;color:var(--tx);
+ font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.07em;list-style:none}
+nav.arbol summary::-webkit-details-marker{display:none}
+nav.arbol summary:hover{background:#14141d}
+nav.arbol a{display:block;padding:4px 8px 4px 14px;border-radius:6px;color:var(--dim);
+ white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+nav.arbol a:hover{background:#14141d;color:var(--tx);text-decoration:none}
+nav.arbol a.act{background:#22d3ee14;color:var(--cyan)}
+main{padding:26px 30px 80px;max-width:900px;min-width:0}
+h1{font-size:1.85rem;line-height:1.2;margin:.2em 0 .7em;color:var(--tx);letter-spacing:-.02em}
+h2{font-size:1.28rem;margin:1.7em 0 .5em;color:var(--tx);border-top:1px solid var(--line);
+ padding-top:1.1em}
+h3{font-size:1.05rem;margin:1.3em 0 .4em;color:var(--tx)}
+h4{font-size:.95rem;margin:1.1em 0 .3em;color:var(--dim);text-transform:uppercase;
+ letter-spacing:.06em}
+blockquote{margin:1em 0;padding:.6em 1em;border-left:3px solid var(--cyan);color:var(--dim);
+ background:#0e0e16}
+hr{border:none;border-top:1px solid var(--line);margin:2em 0}
+.migas{font-size:12.5px;color:var(--faint);margin-bottom:6px}
+.migas a{color:var(--dim)}
+.aviso{background:#fbbf2410;border:1px solid #fbbf2440;color:var(--amber);
+ border-radius:8px;padding:10px 13px;font-size:13.5px;margin:0 0 20px}
+.pie{margin-top:60px;padding-top:16px;border-top:1px solid var(--line);color:var(--faint);
+ font-size:12.5px;display:flex;gap:14px;flex-wrap:wrap}
+.idioma{font-size:12px;color:var(--dim);border:1px solid var(--line);border-radius:6px;
+ padding:3px 8px}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}
+ nav.arbol{position:static;max-height:none;border-right:none;border-bottom:1px solid var(--line)}
+ main{padding:20px 16px 60px}}
+</style></head><body>
+<header class="top">
+  <a class="brand" href="/">LUMEN <span>PROTOCOL</span></a>
+  <div class="buscar"><input id="q" placeholder="Buscar en 128 documentos… ( / )" autocomplete="off"><div id="res"></div></div>
+  
+</header>
+<div class="wrap">
+  <nav class="arbol"><details><summary>General <span style='color:#4b5563'>(3)</span></summary><a class="" href="/index.html">LUMEN documentation</a><a class="" href="/index_es.html">Documentación de LUMEN</a><a class="" href="/translations.html">Translation status</a></details><details><summary>ADR <span style='color:#4b5563'>(10)</span></summary><a class="" href="/adr/adr-001-lumen-tasks-proyeccion.html">ADR-001 — lumentasks como proyección separada de tasks</a><a class="" href="/adr/adr-002-perfil-de-nodo.html">ADR-002 — Perfil de nodo: un binario, varias filas</a><a class="" href="/adr/adr-003-identidad-de-flota.html">ADR-003 — Identidad de flota y prueba de bitácora</a><a class="" href="/adr/adr-004-descubrimiento.html">ADR-004 — Descubrimiento de nodos: un protocolo, firmado y con capacidades</a><a class="" href="/adr/adr-005-salto-de-nat.html">ADR-005 — Saltar el NAT entre nodos</a><a class="" href="/adr/adr-006-faro-foro.html">ADR-006 — El faro como foro de nodos</a><a class="" href="/adr/adr-008-rutas-dinamicas.html">ADR-008 — Rutas dinámicas: un endpoint es una fila</a><a class="" href="/adr/adr-009-interfaz-del-nodo.html">ADR-009 — La interfaz del nodo: un árbol de nodos sobre WASM</a><a class="" href="/adr/index.html">Architecture decisions</a><a class="" href="/adr/readme_es.html">Decisiones de arquitectura</a></details><details open><summary>Architecture <span style='color:#4b5563'>(23)</span></summary><a class="" href="/architecture/agent_use_cases.html">A2A use cases: agents that share Namespaces across nodes</a><a class="" href="/architecture/arquitectura-capas-politica-autoridad.html">Arquitectura revisada — capas reales, política única, autoridad de escritura</a><a class="" href="/architecture/arquitectura-sitios.html">Arquitectura de sitios — las tres capas</a><a class="" href="/architecture/casos_uso_agentes.html">Casos de uso A2A: agentes que comparten Namespaces entre nodos</a><a class="" href="/architecture/cognitive_os.html">LUMEN Cognitive OS — Arquitectura Completa</a><a class="" href="/architecture/cognitive_os_en.html">LUMEN Cognitive OS — Complete Architecture</a><a class="" href="/architecture/device-gpu-mvm.html">DEVICE gpu: — cómputo en GPU desde M-Light</a><a class="" href="/architecture/extensibilidad-mvm.html">EXTENSIBILIDAD — MVM (Lumen M-Light) — Acceso a Internet (F1)</a><a class="" href="/architecture/map-full-diagnostico.html">El &quot;control de flujo&quot; no era control de flujo: era MDBMAPFULL</a><a class="" href="/architecture/pdb-first-architecture.html">PDB-First Persistence Architecture</a><a class="" href="/architecture/pdb_primer.html">PDB — Process Database (MUMPS-style Hierarchical Key-Value Store) — not the Protein Data Bank</a><a class="" href="/architecture/plan_evolucion.html">Plan de evolución: PDB + M-Light + MVM</a><a class="" href="/architecture/plan_evolucion_en.html">Evolution plan: PDB + M-Light + MVM</a><a class="" href="/architecture/propuesta-mvm-host-agentico.html">Propuesta — la MVM como host agéntico (familia del stack)</a><a class="" href="/architecture/rag-embeddings.html">RAG en M-Light: de TF-IDF a búsqueda vectorial</a><a class="" href="/architecture/rag-embeddings_en.html">RAG in M-Light: from TF-IDF to vector search</a><a class="" href="/architecture/rag-mvm-nativa.html">MVM nativa: el motor M-Light en Linux</a><a class="" href="/architecture/rag-mvm-nativa_en.html">Native MVM: the M-Light engine on Linux</a><a class="" href="/architecture/index.html">Architecture</a><a class="" href="/architecture/readme_es.html">Arquitectura</a><a class="" href="/architecture/roadmap_mlight.html">ROADMAP_MLIGHT</a><a class="" href="/architecture/roadmap_mlight_en.html">ROADMAP_MLIGHT_EN</a><a class="act" href="/architecture/spec-m-agent.html">Spec M-Agent v0.3 — lenguaje M + modelo de ejecución LUMEN</a></details><details><summary>History <span style='color:#4b5563'>(6)</span></summary><a class="" href="/history/ajustes.html">Ajustes al plan de evolución PDB + M-Light + MVM</a><a class="" href="/history/doc-map-2026-06-20.html">LUMEN Documentation Map</a><a class="" href="/history/estado-sesion-nov23.html">Estado de la sesión 22-23 nov 2026</a><a class="" href="/history/historial.html">Historial de retiradas de docs/</a><a class="" href="/history/index.html">History</a><a class="" href="/history/readme_es.html">Histórico</a></details><details><summary>Operations <span style='color:#4b5563'>(23)</span></summary><a class="" href="/operations/bug-contar-serie.html">El bug de contarserie / leerserie — cerrado de raíz</a><a class="" href="/operations/bug-func-yield-return.html">RESUELTO — una $$FUNC que cede perdía su valor de retorno</a><a class="" href="/operations/build-i686-so-verificado.html">Compilación .SO verificada (2026-10-01) - paso a paso</a><a class="" href="/operations/build-wasm.html">Build de WASM</a><a class="" href="/operations/coste-verificacion-medido.html">Coste real de verificar — el cuello de un ledger</a><a class="" href="/operations/coste-verificacion-nas-vs-pc.html">Coste de verificar — PC frente a NAS (ARMv7)</a><a class="" href="/operations/ddp-durabilidad-configurable.html">Durabilidad configurable — sync / nosync / lote</a><a class="" href="/operations/ddp-durabilidad-medida-nas.html">Durabilidad unificada — medida real en la NAS</a><a class="" href="/operations/ddp-sync-vs-nosync-nas-pc.html">Sync vs nosync — NAS frente a PC, medido</a><a class="" href="/operations/guia_vm_api.html">🚀 GUÍA: MVM Web Engine + DDP Server (vmapi.py)</a><a class="" href="/operations/guia_vm_api_en.html">🚀 GUIDE: MVM Web Engine + DDP Server (vmapi.py)</a><a class="" href="/operations/lumen-ws-dashboard.html">LUMEN WebSocket Transport — Dashboard Protocol Extension</a><a class="" href="/operations/lumen_thinking_usage.html">Lumen Thinking Tools — Usage Guide</a><a class="" href="/operations/mapsize-en-el-perfil.html">MAPSIZE en el perfil — una sola fuente de verdad</a><a class="" href="/operations/mapsize-por-ambito.html">MAPSIZE — por qué un número fijo no sirve</a><a class="" href="/operations/nas-lote-y-quic-medido.html">Lote y QUIC medidos en la NAS</a><a class="" href="/operations/procedimiento-nodo-asus.html">PROCEDIMIENTO — conectar el Asus como nodo a cadences.app</a><a class="" href="/operations/pump-estado.html">pumpestado() — cierra la ambigüedad también en el ciclo completo</a><a class="" href="/operations/quic-servidor-paralelo.html">Servidor QUIC paralelo — de 10 a 40 barcos</a><a class="" href="/operations/ram-hub-medida.html">RAM del hub — medida, y la conclusión no era la esperada</a><a class="" href="/operations/index.html">Operations</a><a class="" href="/operations/readme_es.html">Operaciones</a><a class="" href="/operations/verificacion-por-lotes-nas.html">Verificación por lotes en la NAS — y por qué los sellos la hacen innecesaria</a></details><details><summary>Protocol <span style='color:#4b5563'>(31)</span></summary><a class="" href="/protocol/cableado-reconvergencia.html">Cableado — las cuatro piezas ahora se llaman</a><a class="" href="/protocol/cierre-reconvergencia.html">Cierre de la reconvergencia — y el bug que apareció al cerrarla</a><a class="" href="/protocol/consulta-zalo-lisa-transporte.html">Consulta a Zalo y Lisa — formato canónico y transporte entre nodos</a><a class="" href="/protocol/cota-de-epoch.html">Cota de epoch — lo que la custodia sola no puede parar</a><a class="" href="/protocol/ddp-barco-codigo-real.html">Replicación de hechos — perfil de barco en código real</a><a class="" href="/protocol/ddp-configurable-perfiles.html">DDP configurable — perfiles y banco de escenarios</a><a class="" href="/protocol/ddp-epoch-custodia.html">Cadena de custodia del epoch</a><a class="" href="/protocol/ddp-flota-e2e.html">DDP de punta a punta — verificación de flota</a><a class="" href="/protocol/ddp-indice.html">DDP de hechos — índice</a><a class="" href="/protocol/ddp-indice_en.html">DDP of facts — index</a><a class="" href="/protocol/ddp-lumen-spec.html">DDP de LUMEN — especificación</a><a class="" href="/protocol/ddp-quic-e2e.html">DDP sobre QUIC real — verificado</a><a class="" href="/protocol/ddp-split-brain-diseno.html">Split-brain — diseño</a><a class="" href="/protocol/ddp_llm_access.html">DDP API — Routines + Data Access for LLMs</a><a class="" href="/protocol/device-mcp-run.html">$DEVICE(&quot;mcp:run&quot;) — ejecutar una rutina en otro nodo, con prueba</a><a class="" href="/protocol/devices-catalogo.html">Catálogo de devices del motor</a><a class="" href="/protocol/digest-recalculable.html">Digest recalculable — detectar que dos réplicas materializaron distinto</a><a class="" href="/protocol/flota-en-recepcion.html">Verificación de flota en la recepción del hub</a><a class="" href="/protocol/flota-replicando.html">Flota replicando — barcos que escriben y convergen en un hub</a><a class="" href="/protocol/hecho-de-conflicto.html">Hecho de conflicto — de detección en memoria a evidencia persistente</a><a class="" href="/protocol/ledger.html">The LUMEN ledger — facts that can be proven</a><a class="" href="/protocol/lumen-universal-protocol-strategy.html">LUMEN Universal Protocol Strategy</a><a class="" href="/protocol/merkle-prueba-inclusion.html">Prueba de inclusión (Merkle) — demostrar un hecho sin entregar el registro</a><a class="" href="/protocol/nodo-real-flota-e2e.html">El nodo real verifica flota de punta a punta</a><a class="" href="/protocol/particion-diagnostico.html">Partición y reconvergencia: estado real</a><a class="" href="/protocol/propuesta-transporte-entre-nodos.html">Propuesta — transporte entre nodos LUMEN (no HTTP pelado)</a><a class="" href="/protocol/index.html">Protocol &amp; ledger</a><a class="" href="/protocol/readme_es.html">Protocolo y ledger</a><a class="" href="/protocol/reconvergencia-diseno.html">Reconvergencia del split-brain — diseño</a><a class="" href="/protocol/revision-cadena-decisiones.html">Revisión de la cadena de decisiones — Poli, Astrid, Smith y Zalo</a><a class="" href="/protocol/tipado-de-hechos.html">Tipado de hechos — la pieza que hace real la reconvergencia</a></details><details><summary>Research <span style='color:#4b5563'>(22)</span></summary><a class="" href="/research/benchmarks.html">LUMEN — Performance Benchmarks</a><a class="" href="/research/brief-web-oss.html">Brief — Rediseño de lumen.cadences.app como sitio oficial OSS de lumen-protocol</a><a class="" href="/research/ddp-escenarios-estudio.html">Escenarios DDP — estudio</a><a class="" href="/research/ddp-escenarios-papers.html">DDP para los escenarios de los papers — qué hay, qué falta</a><a class="" href="/research/ddp-prototipos-a-vs-b.html">Prototipos A vs B — resultado con las manos</a><a class="" href="/research/democratizacion-lumen-home-radio.html">LUMEN para la democratización de la IA</a><a class="" href="/research/diseno-p0-2-telemetria.html">P0-2 — Telemetría por tool: diseño y plan</a><a class="" href="/research/enterprise-stress-test-2026-06-20-ref.html">Enterprise Stress Test Results — Token-Efficient Tools (June 20, 2026)</a><a class="" href="/research/enterprise-stress-testing-2026-06-20.html">Enterprise Stress Testing — LUMEN MCP Servers</a><a class="" href="/research/estado-real-por-afirmacion.html">Estado real por afirmación — LUMEN</a><a class="" href="/research/estado-real-por-afirmacion_en.html">Real status by claim — LUMEN</a><a class="" href="/research/estudio-kanban-compartido-nodos.html">Estudio — Kanban compartido entre nodos LUMEN y Hermes (punto único de verdad)</a><a class="" href="/research/estudio-lumen-puente-saas-nodos.html">Estudio — LUMEN como puente entre SaaS organizacional y nodos autónomos</a><a class="" href="/research/p0-1-vs-estudio-juego.html">P0-1 visto desde el estudio del juego — y un hallazgo que lo amplía</a><a class="" href="/research/p0-2-resultado.html">P0-2 — Resultado: telemetría por tool</a><a class="" href="/research/poll-sin-ambiguedad.html">poll() sin ambigüedad — Vacio | Cerrado</a><a class="" href="/research/propuesta-p0-1-perfiles-catalogo.html">P0-1 — Perfiles de catálogo: propuesta basada en el código real</a><a class="" href="/research/index.html">Research &amp; benchmarks</a><a class="" href="/research/readme_es.html">Investigación y benchmarks</a><a class="" href="/research/simulacion-flota-20-nodos.html">Simulación de flota — 20 nodos reales</a><a class="" href="/research/token-efficient-tools-2026-06-20.html">Token-Efficient Tools — LUMEN Cognitive OS</a><a class="" href="/research/validacion-puente-saas-nodos.html">Validación con Zalo y Poli — LUMEN como puente SaaS ↔ nodos</a></details><details><summary>Papers <span style='color:#4b5563'>(3)</span></summary><a class="" href="/research/papers/paper-curacion-distribuida-llm-free.html">Curación distribuida de modelos LLM gratuitos: arquitectura y evaluación empírica de un tejido de inferencia d</a><a class="" href="/research/papers/index.html">Papers</a><a class="" href="/research/papers/readme_es.html">Papers</a></details><details><summary>Security <span style='color:#4b5563'>(7)</span></summary><a class="" href="/security/ed25519-en-arm-diagnostico.html">Por qué Ed25519 es 45× más lento en la NAS — y qué implica para Raspberry</a><a class="" href="/security/flota-con-defensas.html">La flota con las defensas conectadas — y probadas</a><a class="" href="/security/post-quantum.html">Post-quantum cryptography in LUMEN</a><a class="" href="/security/index.html">Security</a><a class="" href="/security/readme_es.html">Seguridad</a><a class="" href="/security/tls-ml-dsa.html">TLS con certificado ML-DSA — spike y estado</a><a class="" href="/security/tls-ml-dsa_en.html">TLS with ML-DSA certificate — spike and status</a></details></nav>
+  <main>
+    <div class="migas"><a href="/">Documentación</a> / architecture</div>
+    
+    <h1 id="spec-m-agent-v03-lenguaje-m-modelo-de-ejecucion-lumen">Spec M-Agent v0.3 — lenguaje M + modelo de ejecución LUMEN</h1>
+<blockquote>
+<p>Documento normativo del subset M soportado, la semántica de los globals,
+el modelo de jobs (MVM) y el contrato de acceso a datos.</p>
+<p>Fecha: 2026-07-15 · Estado: <strong>v0.3</strong> (Fases 0-6 del PLAN_EVOLUCION)
+Fuente de verdad: este documento + la suite de conformidad (§9).
+Cualquier motor (Python hoy, Rust mañana) DEBE pasar la suite sin leer
+la implementación de referencia.</p>
+</blockquote>
+<p><strong>Convenciones</strong>: DEBE/NO DEBE = obligatorio para conformidad.
+PUEDE = opcional. <em>Rationale</em> = por qué, no vinculante.</p>
+<hr />
+<h2 id="1-capas-y-contrato">1. Capas y contrato</h2>
+<pre><code>Agente (LLM / humano / job M)
+   │  tools MCP (pdb_set, pdb_get, m_eval, mvm_spawn...)
+   ▼
+pdb_tools.py  ──── único dueño de las conexiones (pdb_connect)
+   │
+   ├── M-Light  (Python o Rust; compilador + stack-VM)
+   ├── MVM      (jobs, mailboxes, gas, ^SCHEDULE)
+   ▼
+PDB (_globals en SQLite WAL)  ──── DDP replica ^namespaces entre nodos
+</code></pre>
+<ul>
+<li>Los consumidores DEBEN acceder al PDB vía tools o <code>pdb_connect()</code>
+  (pdb_tools) / <code>_pdb.py</code> (thinking). <code>sqlite3.connect</code> directo está
+  prohibido — lo vigila <code>tests_contract.py</code>.</li>
+<li>Ruta de BD: env <code>PDB_PATH</code> &gt; env <code>PDB_DB</code> &gt; <code>mcp-servers/pdb/lumen-pdb.db</code>.</li>
+<li>SQLite DEBE operar en <code>journal_mode=WAL</code>, <code>synchronous=NORMAL</code>.</li>
+</ul>
+<p><em>Rationale</em>: un punto de entrada = cambiar el motor es cambiar un sitio.</p>
+<h2 id="2-modelo-de-datos-globals">2. Modelo de datos: globals</h2>
+<p>Un global es un árbol ordenado sin esquema:</p>
+<pre><code>^NS(sub1, sub2, ..., subN) = valor
+</code></pre>
+<ul>
+<li><strong>Namespace</strong> (<code>NS</code>): string; por convención MAYÚSCULAS o CamelCase (§7).
+  En el almacén va SIN el <code>^</code> (columna <code>ns</code>).</li>
+<li><strong>Subscripts</strong>: strings o números, hasta cualquier profundidad.</li>
+<li><strong>Valor</strong>: cualquier JSON (string, número, objeto, lista). Se almacena
+  como <code>json.dumps(valor, ensure_ascii=False)</code>; al leer se intenta
+  <code>json.loads</code> con fallback a string crudo. <code>None</code> = sin valor.</li>
+</ul>
+<h3 id="21-codificacion-de-subscripts-encode_subkey-normativa">2.1 Codificación de subscripts (encode_subkey) — NORMATIVA</h3>
+<p>Cada subscript se codifica como <code>[type_byte][data][0xFF]</code>:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Formato</th>
+<th>Colación</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>numérico</td>
+<td><code>0x01</code> + 8 bytes IEEE 754 double <em>sortable</em> + <code>0xFF</code></td>
+<td>antes que strings</td>
+</tr>
+<tr>
+<td>string</td>
+<td><code>0x02</code> + UTF-8 + <code>0xFF</code></td>
+<td>orden de bytes UTF-8</td>
+</tr>
+<tr>
+<td>string vacío <code>""</code></td>
+<td><code>0x02 0xFF</code></td>
+<td>primero entre strings</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>La concatenación de subscripts codificados DEBE ordenar igual que el
+  orden M canónico: <strong>números primero (valor numérico), después strings
+  (orden de bytes)</strong>.</li>
+<li>"Sortable double": se transforma el IEEE 754 para que la comparación de
+  bytes coincida con la numérica (flip de signo).</li>
+<li>Toda implementación DEBE producir estos bytes exactos (tests golden).</li>
+</ul>
+<p><em>Rationale</em>: $ORDER es un range-scan del B-tree. Esta codificación es la
+pieza más portable del proyecto — portarla mal rompe la interoperabilidad
+de BD entre motores.</p>
+<h2 id="3-operaciones-nucleo">3. Operaciones núcleo</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Op</th>
+<th>Semántica</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SET ^NS(s...)=v</code></td>
+<td>Upsert del nodo. Dispara triggers ON SET e ^IDX.</td>
+</tr>
+<tr>
+<td><code>$GET(^NS(s...))</code></td>
+<td>Valor del nodo, o <code>""</code>/default si no existe. Nunca error.</td>
+</tr>
+<tr>
+<td><code>$DATA(^NS(s...))</code></td>
+<td><code>0</code> no existe · <code>1</code> valor sin hijos · <code>10</code> hijos sin valor · <code>11</code> ambos.</td>
+</tr>
+<tr>
+<td><code>$ORDER(^NS(s...,x))</code></td>
+<td>Siguiente subscript del último nivel tras <code>x</code> en colación §2.1. <code>x=""</code> → primero. Devuelve <code>""</code> al agotar. <code>direction=-1</code> → anterior (con <code>""</code> → último).</td>
+</tr>
+<tr>
+<td><code>KILL ^NS(s...)</code></td>
+<td>Borra el nodo Y todo su subárbol. Dispara ON KILL.</td>
+</tr>
+<tr>
+<td><code>$INCREMENT(^NS(s...))</code></td>
+<td>Incremento atómico (+1 o delta). Devuelve el nuevo valor.</td>
+</tr>
+<tr>
+<td><code>MERGE ^A(s)=^B(t)</code></td>
+<td>Copia el subárbol completo de ^B(t) bajo ^A(s).</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Los niveles intermedios NO existen implícitamente: <code>SET ^A(1,2)=x</code> da
+  <code>$DATA(^A(1))=10</code>, no crea nodo ^A(1).</li>
+<li><code>$ORDER</code> con menos de 1 subscript es error.</li>
+</ul>
+<h2 id="4-lock">4. LOCK</h2>
+<pre><code>LOCK ^NS(s...)[:timeout]    → adquirir (comando M: LOCK/L)
+UNLOCK ^NS(s...)[,...]      → liberar; sin args libera todos los del proceso
+LOCK                        → sin argumento libera todos (M estándar)
+</code></pre>
+<ul>
+<li>Multi-proceso: el lock vive en SQLite (<code>_lock_table</code>), no en memoria.</li>
+<li><code>owner = pid_threadid</code> para llamadas por tools; los jobs MVM usan
+  <code>owner = mvm_&lt;$J&gt;</code>. La reentrada del mismo owner adquiere (contador).</li>
+<li><strong>Comando M (v0.3, stack-VM Rust)</strong>: sin timeout el LOCK bloquea
+  <em>cooperativamente</em> — la VM hace un intento no bloqueante y, si falla,
+  cede el slice y el job queda <code>BLOCKED</code>; el scheduler reintenta la misma
+  instrucción en ticks posteriores. Nunca se bloquea el scheduler.</li>
+<li>Con <code>:timeout</code> (segundos; <code>0</code> = un intento) el resultado queda en
+  <code>$TEST</code> y la ejecución continúa — el llamante DEBE comprobarlo.
+  Vía tools, el timeout devuelve <code>{"locked": false, "error": "timeout"}</code>.</li>
+<li>Un job que muere (<code>DEAD</code>) libera automáticamente todos sus locks.</li>
+<li>No hay detección de deadlock en v0.3: la prevención es responsabilidad
+  del llamante (adquirir siempre en el mismo orden). <em>(spec v2: detección)</em></li>
+</ul>
+<h2 id="5-lenguaje-m-agent-subset-m">5. Lenguaje M-Agent (subset M)</h2>
+<h3 id="51-comandos">5.1 Comandos</h3>
+<p><code>SET/S</code> (múltiple con coma) · <code>KILL/K</code> (local y global) · <code>NEW/N</code> ·
+<code>IF/ELSE</code> (con bloques <code>{}</code>) · <code>FOR/F</code> (<code>F i=a:b:c</code>, infinito con <code>F</code>) ·
+<code>QUIT/Q</code> (con postcondicional <code>Q:cond</code>) · <code>GOTO/G label</code> ·
+<code>DO/D label|^RUTINA</code> (call stack, args <code>$1..$n</code>) · <code>WRITE/W</code>
+(<code>!</code>, <code>?n</code>, <code>*n</code>, texto) · <code>READ/R prompt:var</code> · <code>OPEN/USE/CLOSE</code> ·
+<code>LOCK/L</code> / <code>UNLOCK</code> (v0.3, semántica en §4) · <code>HALT</code> · comentario <code>;</code></p>
+<h3 id="52-funciones-intrinsecas">5.2 Funciones intrínsecas</h3>
+<p><code>$GET/$G</code> · <code>$DATA/$D</code> · <code>$ORDER/$O</code> · <code>$PIECE/$P</code> · <code>$EXTRACT/$E</code> ·
+<code>$SELECT/$S</code> · <code>$LENGTH/$L</code> · <code>$FIND/$F</code> · <code>$TRANSLATE/$TR</code> ·
+<code>$ASCII/$A</code> (posición 1-based; fuera de rango → -1) ·
+<code>$CHAR/$C</code> (código inválido → <code>?</code>, paridad con la referencia) ·
+<code>$FNUMBER/$FN</code> (v0.3; códigos <code>,</code> <code>+</code> <code>-</code> <code>T</code> <code>P</code>, redondeo mitad-lejos-de-cero) ·
+<code>$VIEW</code> (emulación de memoria MSM; ver <code>pdb/references/zfuncs-runtime-dispatch.md</code>)</p>
+<h3 id="53-variables-de-sistema">5.3 Variables de sistema</h3>
+<p><code>$J</code> (pid del job) · <code>$IO</code> (dispositivo actual) · <code>$ECODE</code>/<code>$ZERROR</code>
+(error trap nativo en la stack-VM) · <code>$TLEVEL</code> (nivel de transacción) ·
+<code>$HOROLOG/$H</code> (v0.3; <code>días,segundos</code> desde 1840-12-31 <strong>en UTC</strong> —
+determinismo entre motores y nodos) · <code>$TEST/$T</code> (v0.3; resultado del
+último LOCK con timeout, serializado en el estado del job)</p>
+<h3 id="54-semantica-de-evaluacion">5.4 Semántica de evaluación</h3>
+<ul>
+<li><strong>Aritmética estrictamente izquierda-a-derecha, sin precedencia</strong>
+  (es M: <code>2+3*4 = 20</code>). Operadores: <code>+ - * / \ #</code> (<code>\</code> división entera,
+  <code>#</code> módulo).</li>
+<li><code>+expr</code> fuerza cast numérico; variable indefinida vale <code>0</code> en aritmética.</li>
+<li>Literales hex <code>#FF</code> = 255.</li>
+<li>Strings: comillas dobles; <code>""</code> dentro de string = comilla escapada.</li>
+</ul>
+<h3 id="55-extensiones-v02">5.5 Extensiones v0.2</h3>
+<ul>
+<li><strong>Indirection <code>@</code></strong>: <code>@expr</code> y <code>@(expr)</code> evalúan <code>expr</code> y usan el string
+  resultante como nombre de variable local o referencia global completa.
+  Es válido en lectura, <code>SET</code> y <code>KILL</code>. Un destino vacío produce
+  <code>MINDIRECT</code>; no se ejecuta texto arbitrario como código.</li>
+<li><strong><code>TSTART</code> / <code>TCOMMIT</code> / <code>TROLLBACK</code></strong>: transacciones multi-clave,
+  anidables. Commit o rollback sin <code>TSTART</code> activo produce <code>MTRANSACTION</code>.
+  Un error revierte todos los niveles abiertos.</li>
+<li>Una sección transaccional es atómica también para el scheduler: NO cede
+  por <code>gas_limit</code> entre <code>TSTART</code> y commit/rollback. <code>gas_budget</code> sí se aplica
+  y evita una transacción infinita.</li>
+<li><strong>Las rutinas externas (<code>D ^RUTINA</code>) son igualmente atómicas respecto al
+  scheduler</strong> (v0.3): no ceden por <code>gas_limit</code> a mitad — una rutina
+  reiniciada a mitad repetiría efectos. <code>gas_budget</code> sí las corta. Un
+  <code>READ</code>/<code>LOCK</code> bloqueante dentro de una rutina externa reinicia la rutina
+  al reintentar: mantenerlos en el código top-level del job.</li>
+</ul>
+<p>Continúan fuera del subset: <code>$QUERY</code>, <code>$NAME</code>, <code>XECUTE</code> y patrones <code>?</code>.</p>
+<p><em>Rationale</em>: lo que no está aquí NO se promete. Un LLM entrenado con esta
+spec no debe generar sintaxis fuera del subset.</p>
+<h2 id="6-modelo-de-ejecucion-mvm">6. Modelo de ejecución: MVM</h2>
+<p>Un <strong>job</strong> es un proceso M cooperativo persistido en PDB:</p>
+<ul>
+<li><code>$J</code>: entero secuencial. Estado en <code>^PROCESSES($J)</code> + <code>^STATE($J,...)</code>.</li>
+<li><strong>Estados</strong>: <code>READY → RUNNING → WAITING|BLOCKED → READY → ... → DEAD</code>,
+  más <code>HALTED</code> (pausa externa) e <code>HIBERNATE</code> (despierta vía <code>^SCHEDULE</code>).
+  <code>BLOCKED</code> = LOCK sin adquirir: el scheduler reintenta la misma
+  instrucción en cada tick; al morir el job se liberan sus locks.</li>
+<li><strong>Gas</strong>: <code>gas_limit</code> = instrucciones por tick (default 1000);
+  <code>gas_budget</code> = presupuesto de vida (0 = ilimitado). Agotar el budget →
+  error <code>GAS_EXHAUSTED</code> y el proceso muere.</li>
+<li>Los frames de <code>FOR</code>, el instruction pointer, call stack, scopes locales,
+  variables, pila y contadores de gas forman parte del estado serializado.
+  Reanudar NO repite iteraciones ya ejecutadas.</li>
+<li><strong>Dispositivos</strong> (<code>$IO</code>): 0 consola · 99 <strong>mailbox IPC entre jobs</strong> ·
+  HTTP · webhook (servidor efímero) · log · dashboard · PDB device.</li>
+<li><strong>Mailbox</strong>: <code>mvm_mailbox_send/read</code>; el job en <code>WAITING</code> despierta al
+  recibir. <strong>Outbox</strong>: mensajes job→agente con ack.</li>
+<li><strong>Durabilidad</strong>: <code>mvm_state_export/import/save/restore</code> — un job puede
+  serializarse, viajar por DDP y reanudarse en otro nodo. El gas viaja
+  con el estado.</li>
+<li>El scheduler es cooperativo: <code>mvm_tick</code> ejecuta un slice de cada READY.
+  Nada DEBE asumir preemption.</li>
+</ul>
+<p><em>Rationale</em>: "durable execution" (Temporal/DBOS) desde el diseño: el
+proceso ES datos en ^STATE, no un proceso de OS.</p>
+<h2 id="7-convencion-de-namespaces">7. Convención de namespaces</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Namespace</th>
+<th>Uso</th>
+<th>Dueño</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>^System</code></td>
+<td>pulse, decisions, identidad, gobernanza (ver <code>pdb-sync/SYSTEM_SCHEMA.md</code>)</td>
+<td>Lisa escribe, todos leen</td>
+</tr>
+<tr>
+<td><code>^STATE</code></td>
+<td>estado de jobs MVM + thinking server</td>
+<td>MVM/thinking</td>
+</tr>
+<tr>
+<td><code>^PROCESSES</code></td>
+<td>tabla de procesos MVM</td>
+<td>MVM</td>
+</tr>
+<tr>
+<td><code>^SCHEDULE</code></td>
+<td>despertares HIBERNATE/cron</td>
+<td>MVM</td>
+</tr>
+<tr>
+<td><code>^ROUTINE</code></td>
+<td>rutinas M + bytecode cache (SHA256)</td>
+<td>M-Light</td>
+</tr>
+<tr>
+<td><code>^CHANGES</code></td>
+<td>journal DDP v2: <code>("seq")</code> contador, <code>("journal",seq)</code> entries, <code>("cursor",name)</code> consumidores</td>
+<td>pdb_journal</td>
+</tr>
+<tr>
+<td><code>^IDX</code></td>
+<td>auto-índices</td>
+<td>pdb_tools</td>
+</tr>
+<tr>
+<td><code>^SUBSCRIPTIONS</code></td>
+<td>suscripciones persistentes</td>
+<td>pdb_tools</td>
+</tr>
+<tr>
+<td><code>^CONTEXT</code></td>
+<td>memoria de trabajo cognitiva (con GC)</td>
+<td>agentes</td>
+</tr>
+<tr>
+<td><code>MAP_CFG</code> / <code>PART_CFG</code></td>
+<td>mapeo ns→fichero / particionado</td>
+<td>pdb_tools</td>
+</tr>
+<tr>
+<td><code>^TEST</code>, <code>^STRESS</code></td>
+<td>libres para tests — pueden borrarse</td>
+<td>tests</td>
+</tr>
+<tr>
+<td><code>^Zalo</code>, <code>^Hermes</code>...</td>
+<td>namespace propio por agente</td>
+<td>cada agente</td>
+</tr>
+</tbody>
+</table></div>
+<p>Regla: un subsistema NO DEBE escribir en namespace ajeno sin pasar por
+su dueño (hasta que existan macaroons por namespace — Fase 3).</p>
+<h2 id="8-contrato-de-acceso-resumen-ejecutable">8. Contrato de acceso (resumen ejecutable)</h2>
+<ol>
+<li>Operaciones de datos → tools <code>pdb_*</code> (aplican triggers, índices, journal).</li>
+<li>SQL crudo justificado (bulk, migraciones, lecturas raw) →
+   <code>pdb_connect()</code> / <code>pdb_connect(readonly=True)</code>. Nunca <code>sqlite3.connect</code>.</li>
+<li>Rutas → <code>_paths.py</code> (pdb-sync) / <code>_pdb.py</code> (thinking). Cero absolutas.</li>
+<li>El guard es <code>tests_contract.py</code>; su allowlist solo puede encoger.</li>
+</ol>
+<h3 id="81-autorizacion-por-namespace-macaroons-fase-3">8.1 Autorización por namespace: macaroons (Fase 3)</h3>
+<p>Tokens de capacidad atenuables, port 1:1 de <code>rust/src/macaroon.rs</code>
+(<code>pdb/pdb_macaroon.py</code>) — <strong>compatibilidad byte a byte verificada con
+test golden cruzado</strong> (<code>rust/tests/macaroon_golden.rs</code>).</p>
+<ul>
+<li><strong>Cadena</strong>: <code>sig = HMAC-SHA256(root_key, id)</code>; cada caveat encadena
+  <code>sig = HMAC-SHA256(sig, caveat)</code>. Atenuar NO requiere la root key;
+  solo estrecha permisos.</li>
+<li><strong>Caveats PDB</strong>: <code>ns_prefix = X</code> (el ns accedido DEBE empezar por X;
+  varios = intersección) · <code>op = read|write</code> · <code>expiry &lt; ISO8601</code>
+  (auto-verificado) · <code>tool = nombre</code>. Caveat desconocido → rechazo
+  (fail-closed).</li>
+<li><strong>Root key</strong>: env <code>PDB_MACAROON_KEY</code> (hex 64) &gt; <code>~/.hermes/pdb-macaroon.key</code>
+  (auto-generada, 0600).</li>
+<li><strong>Enforcement</strong>: bridge PDB (<code>PDB_MACAROON_REQUIRED=1</code>, token en
+  <code>args["_macaroon"]</code> o env <code>PDB_MACAROON</code>; tools de lectura en
+  <code>READ_TOOLS</code>, el resto es write fail-closed) y DDP (env <code>DDP_MACAROON</code>:
+  header <code>X-DDP-Macaroon</code> hacia el edge + gate local en SyncEngine —
+  pull/apply=write, push=read).</li>
+<li><strong>CLI</strong>: <code>pdb_macaroon.py keygen|mint|inspect|verify</code>.</li>
+</ul>
+<p><em>Rationale</em>: multi-agente externo con permisos por subárbol sin
+coordinar con el emisor — un agente puede delegar a otro un token más
+estrecho que el suyo.</p>
+<h2 id="9-suite-de-conformidad">9. Suite de conformidad</h2>
+<p>Runner: <code>implementations/python/pdb-sync/run_conformance.py</code>.
+Un motor es conforme si pasa todas las categorías <strong>offline</strong>:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Categoría</th>
+<th>Tests</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>lenguaje</td>
+<td>tests_stackvm, tests_compiler, tests_compiler_full, tests_bytecode_vm, tests_funcs, tests_for, tests_m_light_errors</td>
+</tr>
+<tr>
+<td>imperativos</td>
+<td>tests_imp01_write, tests_imp02_arith, tests_imp03_global, tests_imp04_do, tests_imp05_for_order</td>
+</tr>
+<tr>
+<td>globals</td>
+<td>tests_type, tests_contains, tests_d6, tests_bij</td>
+</tr>
+<tr>
+<td>rutinas</td>
+<td>tests_routines, tests_mrepl</td>
+</tr>
+<tr>
+<td>journal</td>
+<td>tests_journal, tests_journal_integration, tests_journal_daemon</td>
+</tr>
+<tr>
+<td>mvm</td>
+<td>tests_msajob, tests_msasys, tests_mvm_rust (Tokio/live SQLite), tests_mvm_differential</td>
+</tr>
+<tr>
+<td>contrato</td>
+<td>tests_contract</td>
+</tr>
+<tr>
+<td>M-Light Rust</td>
+<td>tests_rust_mlight (golden compartido, FFI, gas, SQLite)</td>
+</tr>
+<tr>
+<td>integridad</td>
+<td>tests_integrity, tests_watchdog</td>
+</tr>
+</tbody>
+</table></div>
+<p>Categorías <strong>online</strong> (necesitan edge/red, no bloquean conformidad):
+ddp (tests_ddp_client, tests_sync_engine), consola (tests_console*,
+tests_logon — necesitan puertos).</p>
+<h3 id="fixture-de-conformidad">Fixture de conformidad</h3>
+<p>Los tests legacy asumían la BD viva del equipo. El runner siembra un
+fixture mínimo si <code>^System</code> está vacío (claves agents..startup, config
+sin valor propio, 12 rutinas ZFIXnn en ^ROUTINE) — la suite es
+autocontenida en una BD nueva. En la BD del equipo el fixture no escribe.</p>
+<h3 id="baseline-de-la-implementacion-de-referencia-2026-07-15">Baseline de la implementación de referencia (2026-07-15)</h3>
+<p><strong>✅ 519/519 — baseline cerrado a 0</strong>. Incluye <code>storage</code> redb (38),
+<code>seguridad</code> macaroons (31) y <code>mlight_rust</code> (21), además del baseline Python.
+La persistencia canónica usada por conformidad continúa siendo SQLite.</p>
+<p>Bugs de motor encontrados y arreglados al cerrar el baseline (regla de
+la spec: test incorrecto → se arregla el test; motor incorrecto → se
+arregla el motor; nunca se ignora en silencio):</p>
+<ol>
+<li><strong><code>tool_data</code> daba falso positivo de hijos</strong>: con el nodo ausente,
+   <code>$DATA</code> devolvía 10 si existía CUALQUIER clave posterior del
+   namespace (query <code>subkey &gt; key+0x00</code> sin cota de prefijo). Ahora
+   usa prefix-check del siguiente subkey, como el branch con valor.</li>
+<li><strong>Bytecode cache indexaba instrucciones como string</strong>: <code>$ORDER</code>
+   devolvía "10" antes que "2" → bytecode reordenado en rutinas de
+   ≥11 instrucciones. Ahora índice numérico + sort defensivo.</li>
+<li><strong>El cache no persistía <code>labels</code></strong>: <code>D label</code>/<code>GOTO</code> fallaban al
+   ejecutar desde cache (solo funcionaba recién compilado).</li>
+<li><strong><code>StackVM.__init__</code> no creaba <code>call_stack</code>/<code>labels</code></strong>: ejecutar
+   bytecode sin pasar por <code>compile()</code> lanzaba AttributeError (M99).</li>
+<li><strong><code>JournalDaemon.stop()</code> tardaba hasta <code>interval</code> segundos</strong>:
+   <code>sleep</code> en el loop → <code>Event.wait</code> interrumpible.</li>
+<li><code>tests_imp04_do.py</code> usaba <code>f</code> sin definir en print/exit — nunca
+   había reportado resultado.</li>
+</ol>
+<p>Tests hechos autocontenidos: <code>tests_msajob</code> (siembra sus pulses),
+<code>tests_bij</code> (limpia sus tx previas); fixture de rutinas con
+<code>^ROUTINE("INDEX")</code> para <code>tests_integrity</code>.</p>
+<h2 id="10-versionado-de-la-spec">10. Versionado de la spec</h2>
+<ul>
+<li>v0.1 (2026-07-14): estado actual congelado. Cambios de semántica → PR
+  que toque spec + tests a la vez. Incluye journal DDP v2 (seq monótono</li>
+<li>cursores, Fase 2).</li>
+<li>v0.1 addendum (2026-07-14): macaroons por namespace (§8.1, Fase 3).</li>
+<li>v0.2 (2026-07-15): <code>@</code>, TSTART/TCOMMIT/TROLLBACK y contrato de estado/gas
+  serializable; implementación Rust + golden compartido (§5.5, Fase 5).</li>
+<li>v0.3 (2026-07-15): comando <code>LOCK/UNLOCK</code> en la stack-VM Rust (bloqueo
+  cooperativo, estado <code>BLOCKED</code>, <code>$TEST</code>, liberación al morir, owner
+  <code>mvm_&lt;$J&gt;</code> sobre <code>_lock_table</code>); <code>$ASCII/$A</code> y <code>$CHAR/$C</code> (paridad con
+  la referencia Python); <code>$FNUMBER/$FN</code> (ambos motores) y <code>$HOROLOG/$H</code>
+  en UTC (stack-VM Rust); <code>RedbHost</code> — el trait Host de la VM directamente
+  sobre el crate lumen-pdb (redb), con TSTART anidado por undo-log: la VM
+  Rust corre standalone sin el puente Python.</li>
+<li>v0.3 addendum (2026-09-18, informativo): fixes de septiembre en la
+  implementación Rust — <code>D ^RUTINA</code> corre inline (<code>inline_frames</code>) y
+  <strong>reanuda los yields</strong> (los <code>$DEVICE</code> dentro de rutinas devuelven respuesta,
+  p. ej. LLM); <code>D ^RUTINA</code> ≡ <code>D PRIMERLABEL^RUTINA</code> (etiquetas locales
+  resuelven); <code>$L(x,d)</code> = piezas, <code>$P</code> fuera de rango = <code>""</code>, <code>$E(x,i)</code> = hasta
+  el final (suite <code>%CONF</code> 37/37).
+  <strong>Comportamiento del parser a tener en cuenta</strong>: <code>Q</code> dentro de un bloque dot
+  corta el bucle <code>F</code> completo — el único <code>Q</code> de corte válido es el de la propia
+  línea <code>F</code> (<code>F ... Q:cond</code>). La cadena <code>I a I b D</code> ante bloque se <strong>normaliza a
+  AND con short-circuit</strong> en el compilador (<code>I a, b D</code>; corregido 2026-09-18 —
+  los workarounds con flags siguen funcionando igual).</li>
+<li>v0.4 (previsto): changefeed de suscripciones, detección de deadlock y
+  verificación de macaroons en el edge worker.</li>
+</ul>
+    <div class="pie"><a href="https://github.com/GonzaloMonzonC/lumen-protocol">Repositorio</a> · <a href="https://lumen-mvm.cadences.app">lumen-mvm</a> · <a href="https://lumen-wasm.cadences.app">lumen-wasm</a> · <a href="https://github.com/GonzaloMonzonC/lumen-protocol/blob/main/architecture/spec-m-agent.md">Editar esta página</a></div>
+  </main>
+</div>
+<script>
+const inp=document.getElementById('q'),res=document.getElementById('res');
+let idx=[];
+fetch('/search.json').then(r=>r.json()).then(d=>{idx=d});
+inp.addEventListener('input',()=>{
+  const q=inp.value.trim().toLowerCase();
+  if(q.length<2){res.style.display='none';return}
+  const hits=idx.filter(x=>(x.t+' '+x.s+' '+x.h).toLowerCase().includes(q)).slice(0,20);
+  res.innerHTML=hits.length?hits.map(x=>`<a href="${x.u}"><span class="sec">${x.s}</span><br>${x.t}</a>`).join(''):'<a>nada</a>';
+  res.style.display='block';
+});
+document.addEventListener('click',e=>{if(!e.target.closest('.buscar'))res.style.display='none'});
+document.addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement!==inp){e.preventDefault();inp.focus()}});
+</script>
+</body></html>

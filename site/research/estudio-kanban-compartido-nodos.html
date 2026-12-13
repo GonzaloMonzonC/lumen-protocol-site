@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Estudio — Kanban compartido entre nodos LUMEN y Hermes (punto único de verdad) · LUMEN Protocol</title>
+<style>
+:root{--bg:#0a0a0f;--panel:#0e0e15;--card:#111118;--line:#1e1e2a;--tx:#f3f4f6;
+--tx2:#d1d5db;--dim:#9ca3af;--faint:#6b7280;--cyan:#22d3ee;--amber:#fbbf24}
+*{box-sizing:border-box}
+html{scrollbar-color:#2b2b3b var(--bg);scrollbar-width:thin}
+body{margin:0;background:var(--bg);color:var(--tx2);
+ font:15px/1.65 Inter,system-ui,-apple-system,sans-serif}
+a{color:var(--cyan);text-decoration:none}
+a:hover{text-decoration:underline}
+code{font:13px ui-monospace,Consolas,monospace;background:#16161f;padding:1px 5px;
+ border-radius:4px;color:#e5e7eb}
+pre{background:#08080c;border:1px solid var(--line);border-radius:10px;padding:14px;
+ overflow-x:auto;font:13px/1.5 ui-monospace,Consolas,monospace}
+pre code{background:none;padding:0}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14px}
+th,td{border-bottom:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{color:var(--dim);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+.top{position:sticky;top:0;z-index:20;background:#0a0a0fee;backdrop-filter:blur(8px);
+ border-bottom:1px solid var(--line);padding:10px 18px;display:flex;gap:16px;
+ align-items:center;flex-wrap:wrap}
+.brand{font-weight:600;color:var(--tx);letter-spacing:-.01em}
+.brand span{color:var(--cyan)}
+.buscar{flex:1;min-width:220px;max-width:420px}
+.buscar input{width:100%;background:#12121a;border:1px solid var(--line);border-radius:8px;
+ padding:8px 11px;color:var(--tx);font:13px inherit;outline:none}
+.buscar input:focus{border-color:var(--cyan)}
+#res{position:absolute;margin-top:4px;background:#12121a;border:1px solid var(--line);
+ border-radius:8px;max-height:60vh;overflow:auto;width:min(520px,90vw);display:none;z-index:30}
+#res a{display:block;padding:8px 11px;border-bottom:1px solid #1a1a24;color:var(--tx2);font-size:13px}
+#res a:hover{background:#1a1a26;text-decoration:none}
+#res .sec{color:var(--faint);font-size:11px}
+.wrap{display:grid;grid-template-columns:280px minmax(0,1fr);gap:0;align-items:start}
+nav.arbol{position:sticky;top:52px;max-height:calc(100vh - 52px);overflow-y:auto;
+ padding:16px 12px 40px;border-right:1px solid var(--line);font-size:13.5px}
+nav.arbol details{margin:2px 0}
+nav.arbol summary{cursor:pointer;padding:5px 8px;border-radius:6px;color:var(--tx);
+ font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.07em;list-style:none}
+nav.arbol summary::-webkit-details-marker{display:none}
+nav.arbol summary:hover{background:#14141d}
+nav.arbol a{display:block;padding:4px 8px 4px 14px;border-radius:6px;color:var(--dim);
+ white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+nav.arbol a:hover{background:#14141d;color:var(--tx);text-decoration:none}
+nav.arbol a.act{background:#22d3ee14;color:var(--cyan)}
+main{padding:26px 30px 80px;max-width:900px;min-width:0}
+h1{font-size:1.85rem;line-height:1.2;margin:.2em 0 .7em;color:var(--tx);letter-spacing:-.02em}
+h2{font-size:1.28rem;margin:1.7em 0 .5em;color:var(--tx);border-top:1px solid var(--line);
+ padding-top:1.1em}
+h3{font-size:1.05rem;margin:1.3em 0 .4em;color:var(--tx)}
+h4{font-size:.95rem;margin:1.1em 0 .3em;color:var(--dim);text-transform:uppercase;
+ letter-spacing:.06em}
+blockquote{margin:1em 0;padding:.6em 1em;border-left:3px solid var(--cyan);color:var(--dim);
+ background:#0e0e16}
+hr{border:none;border-top:1px solid var(--line);margin:2em 0}
+.migas{font-size:12.5px;color:var(--faint);margin-bottom:6px}
+.migas a{color:var(--dim)}
+.aviso{background:#fbbf2410;border:1px solid #fbbf2440;color:var(--amber);
+ border-radius:8px;padding:10px 13px;font-size:13.5px;margin:0 0 20px}
+.pie{margin-top:60px;padding-top:16px;border-top:1px solid var(--line);color:var(--faint);
+ font-size:12.5px;display:flex;gap:14px;flex-wrap:wrap}
+.idioma{font-size:12px;color:var(--dim);border:1px solid var(--line);border-radius:6px;
+ padding:3px 8px}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}
+ nav.arbol{position:static;max-height:none;border-right:none;border-bottom:1px solid var(--line)}
+ main{padding:20px 16px 60px}}
+</style></head><body>
+<header class="top">
+  <a class="brand" href="/">LUMEN <span>PROTOCOL</span></a>
+  <div class="buscar"><input id="q" placeholder="Buscar en 128 documentos… ( / )" autocomplete="off"><div id="res"></div></div>
+  
+</header>
+<div class="wrap">
+  <nav class="arbol"><details><summary>General <span style='color:#4b5563'>(3)</span></summary><a class="" href="/index.html">LUMEN documentation</a><a class="" href="/index_es.html">Documentación de LUMEN</a><a class="" href="/translations.html">Translation status</a></details><details><summary>ADR <span style='color:#4b5563'>(10)</span></summary><a class="" href="/adr/adr-001-lumen-tasks-proyeccion.html">ADR-001 — lumentasks como proyección separada de tasks</a><a class="" href="/adr/adr-002-perfil-de-nodo.html">ADR-002 — Perfil de nodo: un binario, varias filas</a><a class="" href="/adr/adr-003-identidad-de-flota.html">ADR-003 — Identidad de flota y prueba de bitácora</a><a class="" href="/adr/adr-004-descubrimiento.html">ADR-004 — Descubrimiento de nodos: un protocolo, firmado y con capacidades</a><a class="" href="/adr/adr-005-salto-de-nat.html">ADR-005 — Saltar el NAT entre nodos</a><a class="" href="/adr/adr-006-faro-foro.html">ADR-006 — El faro como foro de nodos</a><a class="" href="/adr/adr-008-rutas-dinamicas.html">ADR-008 — Rutas dinámicas: un endpoint es una fila</a><a class="" href="/adr/adr-009-interfaz-del-nodo.html">ADR-009 — La interfaz del nodo: un árbol de nodos sobre WASM</a><a class="" href="/adr/index.html">Architecture decisions</a><a class="" href="/adr/readme_es.html">Decisiones de arquitectura</a></details><details><summary>Architecture <span style='color:#4b5563'>(23)</span></summary><a class="" href="/architecture/agent_use_cases.html">A2A use cases: agents that share Namespaces across nodes</a><a class="" href="/architecture/arquitectura-capas-politica-autoridad.html">Arquitectura revisada — capas reales, política única, autoridad de escritura</a><a class="" href="/architecture/arquitectura-sitios.html">Arquitectura de sitios — las tres capas</a><a class="" href="/architecture/casos_uso_agentes.html">Casos de uso A2A: agentes que comparten Namespaces entre nodos</a><a class="" href="/architecture/cognitive_os.html">LUMEN Cognitive OS — Arquitectura Completa</a><a class="" href="/architecture/cognitive_os_en.html">LUMEN Cognitive OS — Complete Architecture</a><a class="" href="/architecture/device-gpu-mvm.html">DEVICE gpu: — cómputo en GPU desde M-Light</a><a class="" href="/architecture/extensibilidad-mvm.html">EXTENSIBILIDAD — MVM (Lumen M-Light) — Acceso a Internet (F1)</a><a class="" href="/architecture/map-full-diagnostico.html">El &quot;control de flujo&quot; no era control de flujo: era MDBMAPFULL</a><a class="" href="/architecture/pdb-first-architecture.html">PDB-First Persistence Architecture</a><a class="" href="/architecture/pdb_primer.html">PDB — Process Database (MUMPS-style Hierarchical Key-Value Store) — not the Protein Data Bank</a><a class="" href="/architecture/plan_evolucion.html">Plan de evolución: PDB + M-Light + MVM</a><a class="" href="/architecture/plan_evolucion_en.html">Evolution plan: PDB + M-Light + MVM</a><a class="" href="/architecture/propuesta-mvm-host-agentico.html">Propuesta — la MVM como host agéntico (familia del stack)</a><a class="" href="/architecture/rag-embeddings.html">RAG en M-Light: de TF-IDF a búsqueda vectorial</a><a class="" href="/architecture/rag-embeddings_en.html">RAG in M-Light: from TF-IDF to vector search</a><a class="" href="/architecture/rag-mvm-nativa.html">MVM nativa: el motor M-Light en Linux</a><a class="" href="/architecture/rag-mvm-nativa_en.html">Native MVM: the M-Light engine on Linux</a><a class="" href="/architecture/index.html">Architecture</a><a class="" href="/architecture/readme_es.html">Arquitectura</a><a class="" href="/architecture/roadmap_mlight.html">ROADMAP_MLIGHT</a><a class="" href="/architecture/roadmap_mlight_en.html">ROADMAP_MLIGHT_EN</a><a class="" href="/architecture/spec-m-agent.html">Spec M-Agent v0.3 — lenguaje M + modelo de ejecución LUMEN</a></details><details><summary>History <span style='color:#4b5563'>(6)</span></summary><a class="" href="/history/ajustes.html">Ajustes al plan de evolución PDB + M-Light + MVM</a><a class="" href="/history/doc-map-2026-06-20.html">LUMEN Documentation Map</a><a class="" href="/history/estado-sesion-nov23.html">Estado de la sesión 22-23 nov 2026</a><a class="" href="/history/historial.html">Historial de retiradas de docs/</a><a class="" href="/history/index.html">History</a><a class="" href="/history/readme_es.html">Histórico</a></details><details><summary>Operations <span style='color:#4b5563'>(23)</span></summary><a class="" href="/operations/bug-contar-serie.html">El bug de contarserie / leerserie — cerrado de raíz</a><a class="" href="/operations/bug-func-yield-return.html">RESUELTO — una $$FUNC que cede perdía su valor de retorno</a><a class="" href="/operations/build-i686-so-verificado.html">Compilación .SO verificada (2026-10-01) - paso a paso</a><a class="" href="/operations/build-wasm.html">Build de WASM</a><a class="" href="/operations/coste-verificacion-medido.html">Coste real de verificar — el cuello de un ledger</a><a class="" href="/operations/coste-verificacion-nas-vs-pc.html">Coste de verificar — PC frente a NAS (ARMv7)</a><a class="" href="/operations/ddp-durabilidad-configurable.html">Durabilidad configurable — sync / nosync / lote</a><a class="" href="/operations/ddp-durabilidad-medida-nas.html">Durabilidad unificada — medida real en la NAS</a><a class="" href="/operations/ddp-sync-vs-nosync-nas-pc.html">Sync vs nosync — NAS frente a PC, medido</a><a class="" href="/operations/guia_vm_api.html">🚀 GUÍA: MVM Web Engine + DDP Server (vmapi.py)</a><a class="" href="/operations/guia_vm_api_en.html">🚀 GUIDE: MVM Web Engine + DDP Server (vmapi.py)</a><a class="" href="/operations/lumen-ws-dashboard.html">LUMEN WebSocket Transport — Dashboard Protocol Extension</a><a class="" href="/operations/lumen_thinking_usage.html">Lumen Thinking Tools — Usage Guide</a><a class="" href="/operations/mapsize-en-el-perfil.html">MAPSIZE en el perfil — una sola fuente de verdad</a><a class="" href="/operations/mapsize-por-ambito.html">MAPSIZE — por qué un número fijo no sirve</a><a class="" href="/operations/nas-lote-y-quic-medido.html">Lote y QUIC medidos en la NAS</a><a class="" href="/operations/procedimiento-nodo-asus.html">PROCEDIMIENTO — conectar el Asus como nodo a cadences.app</a><a class="" href="/operations/pump-estado.html">pumpestado() — cierra la ambigüedad también en el ciclo completo</a><a class="" href="/operations/quic-servidor-paralelo.html">Servidor QUIC paralelo — de 10 a 40 barcos</a><a class="" href="/operations/ram-hub-medida.html">RAM del hub — medida, y la conclusión no era la esperada</a><a class="" href="/operations/index.html">Operations</a><a class="" href="/operations/readme_es.html">Operaciones</a><a class="" href="/operations/verificacion-por-lotes-nas.html">Verificación por lotes en la NAS — y por qué los sellos la hacen innecesaria</a></details><details><summary>Protocol <span style='color:#4b5563'>(31)</span></summary><a class="" href="/protocol/cableado-reconvergencia.html">Cableado — las cuatro piezas ahora se llaman</a><a class="" href="/protocol/cierre-reconvergencia.html">Cierre de la reconvergencia — y el bug que apareció al cerrarla</a><a class="" href="/protocol/consulta-zalo-lisa-transporte.html">Consulta a Zalo y Lisa — formato canónico y transporte entre nodos</a><a class="" href="/protocol/cota-de-epoch.html">Cota de epoch — lo que la custodia sola no puede parar</a><a class="" href="/protocol/ddp-barco-codigo-real.html">Replicación de hechos — perfil de barco en código real</a><a class="" href="/protocol/ddp-configurable-perfiles.html">DDP configurable — perfiles y banco de escenarios</a><a class="" href="/protocol/ddp-epoch-custodia.html">Cadena de custodia del epoch</a><a class="" href="/protocol/ddp-flota-e2e.html">DDP de punta a punta — verificación de flota</a><a class="" href="/protocol/ddp-indice.html">DDP de hechos — índice</a><a class="" href="/protocol/ddp-indice_en.html">DDP of facts — index</a><a class="" href="/protocol/ddp-lumen-spec.html">DDP de LUMEN — especificación</a><a class="" href="/protocol/ddp-quic-e2e.html">DDP sobre QUIC real — verificado</a><a class="" href="/protocol/ddp-split-brain-diseno.html">Split-brain — diseño</a><a class="" href="/protocol/ddp_llm_access.html">DDP API — Routines + Data Access for LLMs</a><a class="" href="/protocol/device-mcp-run.html">$DEVICE(&quot;mcp:run&quot;) — ejecutar una rutina en otro nodo, con prueba</a><a class="" href="/protocol/devices-catalogo.html">Catálogo de devices del motor</a><a class="" href="/protocol/digest-recalculable.html">Digest recalculable — detectar que dos réplicas materializaron distinto</a><a class="" href="/protocol/flota-en-recepcion.html">Verificación de flota en la recepción del hub</a><a class="" href="/protocol/flota-replicando.html">Flota replicando — barcos que escriben y convergen en un hub</a><a class="" href="/protocol/hecho-de-conflicto.html">Hecho de conflicto — de detección en memoria a evidencia persistente</a><a class="" href="/protocol/ledger.html">The LUMEN ledger — facts that can be proven</a><a class="" href="/protocol/lumen-universal-protocol-strategy.html">LUMEN Universal Protocol Strategy</a><a class="" href="/protocol/merkle-prueba-inclusion.html">Prueba de inclusión (Merkle) — demostrar un hecho sin entregar el registro</a><a class="" href="/protocol/nodo-real-flota-e2e.html">El nodo real verifica flota de punta a punta</a><a class="" href="/protocol/particion-diagnostico.html">Partición y reconvergencia: estado real</a><a class="" href="/protocol/propuesta-transporte-entre-nodos.html">Propuesta — transporte entre nodos LUMEN (no HTTP pelado)</a><a class="" href="/protocol/index.html">Protocol &amp; ledger</a><a class="" href="/protocol/readme_es.html">Protocolo y ledger</a><a class="" href="/protocol/reconvergencia-diseno.html">Reconvergencia del split-brain — diseño</a><a class="" href="/protocol/revision-cadena-decisiones.html">Revisión de la cadena de decisiones — Poli, Astrid, Smith y Zalo</a><a class="" href="/protocol/tipado-de-hechos.html">Tipado de hechos — la pieza que hace real la reconvergencia</a></details><details open><summary>Research <span style='color:#4b5563'>(22)</span></summary><a class="" href="/research/benchmarks.html">LUMEN — Performance Benchmarks</a><a class="" href="/research/brief-web-oss.html">Brief — Rediseño de lumen.cadences.app como sitio oficial OSS de lumen-protocol</a><a class="" href="/research/ddp-escenarios-estudio.html">Escenarios DDP — estudio</a><a class="" href="/research/ddp-escenarios-papers.html">DDP para los escenarios de los papers — qué hay, qué falta</a><a class="" href="/research/ddp-prototipos-a-vs-b.html">Prototipos A vs B — resultado con las manos</a><a class="" href="/research/democratizacion-lumen-home-radio.html">LUMEN para la democratización de la IA</a><a class="" href="/research/diseno-p0-2-telemetria.html">P0-2 — Telemetría por tool: diseño y plan</a><a class="" href="/research/enterprise-stress-test-2026-06-20-ref.html">Enterprise Stress Test Results — Token-Efficient Tools (June 20, 2026)</a><a class="" href="/research/enterprise-stress-testing-2026-06-20.html">Enterprise Stress Testing — LUMEN MCP Servers</a><a class="" href="/research/estado-real-por-afirmacion.html">Estado real por afirmación — LUMEN</a><a class="" href="/research/estado-real-por-afirmacion_en.html">Real status by claim — LUMEN</a><a class="act" href="/research/estudio-kanban-compartido-nodos.html">Estudio — Kanban compartido entre nodos LUMEN y Hermes (punto único de verdad)</a><a class="" href="/research/estudio-lumen-puente-saas-nodos.html">Estudio — LUMEN como puente entre SaaS organizacional y nodos autónomos</a><a class="" href="/research/p0-1-vs-estudio-juego.html">P0-1 visto desde el estudio del juego — y un hallazgo que lo amplía</a><a class="" href="/research/p0-2-resultado.html">P0-2 — Resultado: telemetría por tool</a><a class="" href="/research/poll-sin-ambiguedad.html">poll() sin ambigüedad — Vacio | Cerrado</a><a class="" href="/research/propuesta-p0-1-perfiles-catalogo.html">P0-1 — Perfiles de catálogo: propuesta basada en el código real</a><a class="" href="/research/index.html">Research &amp; benchmarks</a><a class="" href="/research/readme_es.html">Investigación y benchmarks</a><a class="" href="/research/simulacion-flota-20-nodos.html">Simulación de flota — 20 nodos reales</a><a class="" href="/research/token-efficient-tools-2026-06-20.html">Token-Efficient Tools — LUMEN Cognitive OS</a><a class="" href="/research/validacion-puente-saas-nodos.html">Validación con Zalo y Poli — LUMEN como puente SaaS ↔ nodos</a></details><details><summary>Papers <span style='color:#4b5563'>(3)</span></summary><a class="" href="/research/papers/paper-curacion-distribuida-llm-free.html">Curación distribuida de modelos LLM gratuitos: arquitectura y evaluación empírica de un tejido de inferencia d</a><a class="" href="/research/papers/index.html">Papers</a><a class="" href="/research/papers/readme_es.html">Papers</a></details><details><summary>Security <span style='color:#4b5563'>(7)</span></summary><a class="" href="/security/ed25519-en-arm-diagnostico.html">Por qué Ed25519 es 45× más lento en la NAS — y qué implica para Raspberry</a><a class="" href="/security/flota-con-defensas.html">La flota con las defensas conectadas — y probadas</a><a class="" href="/security/post-quantum.html">Post-quantum cryptography in LUMEN</a><a class="" href="/security/index.html">Security</a><a class="" href="/security/readme_es.html">Seguridad</a><a class="" href="/security/tls-ml-dsa.html">TLS con certificado ML-DSA — spike y estado</a><a class="" href="/security/tls-ml-dsa_en.html">TLS with ML-DSA certificate — spike and status</a></details></nav>
+  <main>
+    <div class="migas"><a href="/">Documentación</a> / research</div>
+    
+    <h1 id="estudio-kanban-compartido-entre-nodos-lumen-y-hermes-punto-unico-de-verdad">Estudio — Kanban compartido entre nodos LUMEN y Hermes (punto único de verdad)</h1>
+<p><strong>Fecha:</strong> 2026-10-19 · <strong>Estado:</strong> estudio previo, sin código
+<strong>Idea de Gonzalo:</strong> <em>"conectar sesiones LUMEN con el kanban/tareas/proyectos de cadences.app para que hubiera
+un punto final compartido entre nodos LUMEN y nodos Hermes vía MCP"</em></p>
+<hr />
+<h2 id="el-hallazgo-que-ordena-el-problema-ya-hay-tres-kanbans">El hallazgo que ordena el problema: <strong>ya hay TRES kanbans</strong></h2>
+<p>Antes de diseñar nada, el inventario real:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Kanban</th>
+<th>Dónde vive</th>
+<th>Quién lo escribe</th>
+<th>Filas hoy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A</strong></td>
+<td><strong>PDB <code>^KANBAN</code></strong></td>
+<td><code>~/pdb-data/lumen-pdb.db</code> (SQLite local)</td>
+<td>MCP thinking (<code>task_*</code>), Poli, agentes M</td>
+<td><strong>4.330</strong></td>
+</tr>
+<tr>
+<td><strong>B</strong></td>
+<td><strong><code>tasks</code> (D1 ProjectOS)</strong></td>
+<td>Cloudflare D1 <code>projectos-db</code></td>
+<td>cadences.app (UI), API</td>
+<td>? (producción)</td>
+</tr>
+<tr>
+<td><strong>C</strong></td>
+<td><strong><code>synapse_tasks</code> (D1)</strong></td>
+<td>mismo D1, <code>0097_synapse_studio.sql</code></td>
+<td>Synapse Studio</td>
+<td>?</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Y no se hablan entre sí.</strong> El de Hermes/Poli es A; el de la web es B. Son <strong>dos verdades distintas del mismo
+concepto</strong>, cada una con su esquema.</p>
+<h3 id="por-que-esto-importa-mas-que-el-transporte">Por qué esto importa más que el transporte</h3>
+<p>La pregunta natural sería <em>"¿cómo conecto A con B por MCP?"</em>. Pero el problema real es anterior:</p>
+<blockquote>
+<p><strong><code>^KANBAN</code> y <code>tasks</code> no comparten ni identificadores ni semántica de estado.</strong></p>
+</blockquote>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th></th>
+<th><code>^KANBAN</code> (PDB)</th>
+<th><code>tasks</code> (D1)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ID</td>
+<td><code>task_257</code> (secuencial, regenerable)</td>
+<td><code>id TEXT PRIMARY KEY</code> (uuid)</td>
+</tr>
+<tr>
+<td>Estado</td>
+<td>columnas kanban: <code>backlog/in progress/review/done</code></td>
+<td><code>pending/in_progress/completed/cancelled/blocked</code></td>
+</tr>
+<tr>
+<td>Proyecto</td>
+<td><code>niche_id</code> (14 nichos, algunos "Test")</td>
+<td><code>projectId</code> + <code>customerId</code></td>
+</tr>
+<tr>
+<td>Prioridad</td>
+<td><code>critical/high/medium/low</code></td>
+<td><code>0/1/2/3</code> numérico</td>
+</tr>
+<tr>
+<td>Jerarquía</td>
+<td>plana + nichos</td>
+<td>tareas + sub-tareas (<code>checklist</code> JSON)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Mapear esto a posteriori es imposible sin pérdida.</strong> Si se sincronizan sin un identificador común, cada
+sync crea duplicados — y ya hemos visto lo que pasa con eso (<code>task_230</code> infló el kanban de 709 a 232 por
+escrituras fallidas).</p>
+<hr />
+<h2 id="las-tres-arquitecturas-posibles">Las tres arquitecturas posibles</h2>
+<h3 id="opcion-a-hub-and-spoke-cadencesapp-como-verdad-unica-recomendada">Opción A — Hub-and-spoke: <strong>cadences.app como verdad única</strong> (recomendada)</h3>
+<pre><code>   Hermes (PC)  ──┐
+   Hermes (Asus)──┤
+   Poli          ─┼── MCP ──►  cadences.app /api/kanban  ──►  D1 (verdad única)
+   Zalo          ─┤                    │
+   Agentes M     ─┘                    └──►  UI web
+</code></pre>
+<p><strong>Cómo:</strong> un <strong>servidor MCP</strong> (<code>lumen-kanban-mcp</code>) que expone las operaciones del kanban y habla con la API de
+cadences.app. Todos los nodos usan <em>ese</em> MCP. La PDB local deja de tener <code>^KANBAN</code> propio: pasa a ser <strong>caché
+de lectura</strong> o desaparece.</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>✅ A favor</th>
+<th>❌ En contra</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Un solo punto de verdad</strong> — es literalmente lo que pides</td>
+<td>Requiere red; offline no funciona</td>
+</tr>
+<tr>
+<td>La UI web es un cliente más, no un caso especial</td>
+<td>Latencia (~100-300 ms por op)</td>
+</tr>
+<tr>
+<td>Sin conflictos: D1 serializa</td>
+<td>Hay que migrar los 4.330 registros de <code>^KANBAN</code></td>
+</tr>
+<tr>
+<td>Los agentes M lo usan por <code>mcp:call</code> (ya existe)</td>
+<td>cadences.app pasa a ser dependencia crítica</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="opcion-b-pdb-como-verdad-unica-la-web-como-cliente">Opción B — PDB como verdad única, la web como cliente</h3>
+<pre><code>   cadences.app UI ──► pdb-edge ──► D1 edge ──► DDP ──► PDB local
+   Hermes/Poli ──────► PDB local (directo, 0,14 ms)
+</code></pre>
+<p><strong>Cómo:</strong> ya existe DDP (<code>^COLAB</code>, pdb-edge). El kanban vive en PDB y la web lee vía edge.</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>✅ A favor</th>
+<th>❌ En contra</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Los agentes leen a <strong>0,14 ms</strong> (local)</td>
+<td>La web depende de que un nodo esté online</td>
+</tr>
+<tr>
+<td>Funciona offline en el nodo</td>
+<td>DDP es unidireccional en la práctica (<code>^COLAB</code> lo dice)</td>
+</tr>
+<tr>
+<td>Coherente con "PDB first"</td>
+<td>Conflictos si dos nodos editan sin conexión</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="opcion-c-federacion-con-lww-y-ids-canonicos">Opción C — Federación con LWW y IDs canónicos</h3>
+<pre><code>   Hermes PC ──┐
+               ├── cada nodo su PDB ── DDP bidireccional ── merge LWW
+   Hermes Asus─┘
+</code></pre>
+<p><strong>Cómo:</strong> cada nodo mantiene su kanban; DDP sincroniza con <em>last-write-wins</em> y un ID global (<code>uuid</code> + <code>node_id</code>).</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>✅ A favor</th>
+<th>❌ En contra</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Robusto sin red; escala a N nodos</td>
+<td><strong>El más caro</strong> y el más difícil de depurar</td>
+</tr>
+<tr>
+<td>No hay punto único de fallo</td>
+<td>LWW pierde ediciones concurrentes silenciosamente</td>
+</tr>
+<tr>
+<td></td>
+<td>Ya está el bug DDP de "pierde datos en silencio" (<code>task_221</code>)</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="recomendacion-a-pero-por-fases">Recomendación: <strong>A, pero por fases</strong></h2>
+<h3 id="fase-0-el-identificador-comun-sin-esto-nada-funciona">Fase 0 — El identificador común (sin esto, nada funciona)</h3>
+<p><strong>Añadir <code>uid</code> (UUID v4) a <code>^KANBAN</code> y a <code>tasks</code>.</strong> Un <code>uid</code> no cambia con el sync, no se regenera y no depende
+del nodo.</p>
+<pre><code class="language-python"># en la creación, ambos lados
+task[&quot;uid&quot;] = str(uuid.uuid4())   # inmutable, viaja en el sync
+task[&quot;id&quot;]  = &quot;task_257&quot;          # local, no viaja
+</code></pre>
+<p>Emparejamiento: <code>^UID_MAP(uid) -&gt; {node, local_id}</code>. Es la pieza que evita los duplicados.</p>
+<p><strong>Coste:</strong> bajo. <strong>Sin esto, A, B y C fallan todas.</strong></p>
+<h3 id="fase-1-mcp-de-kanban-el-conector-que-pides">Fase 1 — MCP de kanban (el conector que pides)</h3>
+<p>Un servidor MCP nuevo, <code>lumen-kanban</code>, con las <strong>7 tools de <code>task_*</code></strong> que ya existen, pero <strong>respaldado por
+cadences.app</strong>:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Implementación</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>task_list</code></td>
+<td><code>GET /api/kanban/tasks</code></td>
+</tr>
+<tr>
+<td><code>task_create</code></td>
+<td><code>POST /api/kanban/tasks</code> (con <code>uid</code>)</td>
+</tr>
+<tr>
+<td><code>task_move</code></td>
+<td><code>PATCH /api/kanban/tasks/:uid</code> (cambio de columna)</td>
+</tr>
+<tr>
+<td><code>task_search</code></td>
+<td><code>GET /api/kanban/tasks?q=</code></td>
+</tr>
+<tr>
+<td><code>task_delete</code></td>
+<td><code>DELETE /api/kanban/tasks/:uid</code></td>
+</tr>
+<tr>
+<td><code>task_link</code> / <code>task_link_url</code></td>
+<td>igual, por <code>uid</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Y aquí está la conexión con lo que ya hicimos:</strong> la MVM ya tiene <code>mcp:call</code> y <code>^TOOLS</code> acepta
+<code>kind = "mcp:server/tool"</code>. <strong>Un agente M podría usar el kanban compartido sin escribir una línea de Rust.</strong>
+Solo registraría <code>^SYS("MCP","kanban",url,"http")</code> y pondría las entradas en <code>^TOOLS</code>.</p>
+<h3 id="fase-2-migracion-de-los-4330-registros">Fase 2 — Migración de los 4.330 registros</h3>
+<p>Con <code>uid</code> asignado, volcar <code>^KANBAN</code> → D1. <strong>Una vez</strong>, con dry-run y verificación de conteo.</p>
+<h3 id="fase-3-la-pdb-local-como-cache">Fase 3 — La PDB local como caché</h3>
+<p><code>^KANBAN</code> deja de ser la verdad. Se llena desde la API (con TTL corto) para lecturas rápidas. Si el nodo está
+offline: <strong>lee la caché, no escribe</strong> (modo degradado explícito, no silencioso).</p>
+<hr />
+<h2 id="lo-que-hay-que-decidir-antes-de-empezar">Lo que hay que decidir antes de empezar</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Decisión</th>
+<th>Opciones</th>
+<th>Mi recomendación</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>¿Dónde está la verdad?</strong></td>
+<td>A (cadences.app) / B (PDB) / C (federado)</td>
+<td><strong>A</strong> — es lo que pediste y evita conflictos</td>
+</tr>
+<tr>
+<td><strong>¿Migrar los 4.330 registros?</strong></td>
+<td>Volcado único con <code>uid</code></td>
+<td><strong>Sí, Fase 2</strong></td>
+</tr>
+<tr>
+<td><strong>¿Los 14 nichos → qué?</strong></td>
+<td><code>projectId</code> en D1</td>
+<td>Necesita mapeo; <strong>9 nichos son "Test"</strong> que conviene borrar antes</td>
+</tr>
+<tr>
+<td><strong>¿Offline?</strong></td>
+<td>Caché solo-lectura / sin soporte</td>
+<td><strong>Caché solo-lectura</strong> (degradación explícita)</td>
+</tr>
+<tr>
+<td><strong>¿Autenticación?</strong></td>
+<td>API key + HMAC (como el resto)</td>
+<td><strong>HMAC</strong> (<code>X-DDP-HMAC</code>), ya probado</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="riesgos">Riesgos</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Riesgo</th>
+<th>Mitigación</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Migrar 4.330 filas con duplicados</strong></td>
+<td>Fase 0 (<code>uid</code>) <strong>antes</strong> de cualquier volcado; dry-run y verificación de conteo</td>
+</tr>
+<tr>
+<td><strong>Latencia en cada op</strong> (~100-300 ms)</td>
+<td>Caché local de lectura; escrituras asíncronas en el agente</td>
+</tr>
+<tr>
+<td><strong>cadences.app cae → agentes sin kanban</strong></td>
+<td>Caché solo-lectura; degradación explícita</td>
+</tr>
+<tr>
+<td><strong>Dos escrituras simultáneas del mismo <code>uid</code></strong></td>
+<td>D1 serializa; con <code>uid</code> es un <code>PATCH</code>, no un insert</td>
+</tr>
+<tr>
+<td><strong>Se pierde el trabajo local offline</strong></td>
+<td>Modo solo-lectura: <strong>no se escribe</strong>, se avisa</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="lo-que-no-propongo">Lo que NO propongo</h2>
+<ul>
+<li><strong>No</strong> federar (C) ahora: el bug de DDP que pierde datos (<code>task_221</code>) sigue abierto. Sincronizar dos kanban
+  sobre un transporte que pierde datos en silencio es garantizar corrupción.</li>
+<li><strong>No</strong> sincronizar <code>^KANBAN</code> ↔ <code>tasks</code> directamente: sin <code>uid</code> común, es una fábrica de duplicados.</li>
+<li><strong>No</strong> empezar por el MCP: sin <code>uid</code> y sin decidir la verdad, el MCP solo hace más rápido lo incorrecto.</li>
+</ul>
+<hr />
+<h2 id="primer-paso-concreto-y-barato">Primer paso concreto (y barato)</h2>
+<p><strong>Fase 0: añadir <code>uid</code> a <code>^KANBAN</code>.</strong> Es un paso, no toca la web, no toca el transporte y <strong>desbloquea las tres
+arquitecturas</strong>. Se puede hacer hoy y verificar con un test de idempotencia.</p>
+<p>Todo lo demás depende de eso.</p>
+    <div class="pie"><a href="https://github.com/GonzaloMonzonC/lumen-protocol">Repositorio</a> · <a href="https://lumen-mvm.cadences.app">lumen-mvm</a> · <a href="https://lumen-wasm.cadences.app">lumen-wasm</a> · <a href="https://github.com/GonzaloMonzonC/lumen-protocol/blob/main/research/ESTUDIO-kanban-compartido-nodos.md">Editar esta página</a></div>
+  </main>
+</div>
+<script>
+const inp=document.getElementById('q'),res=document.getElementById('res');
+let idx=[];
+fetch('/search.json').then(r=>r.json()).then(d=>{idx=d});
+inp.addEventListener('input',()=>{
+  const q=inp.value.trim().toLowerCase();
+  if(q.length<2){res.style.display='none';return}
+  const hits=idx.filter(x=>(x.t+' '+x.s+' '+x.h).toLowerCase().includes(q)).slice(0,20);
+  res.innerHTML=hits.length?hits.map(x=>`<a href="${x.u}"><span class="sec">${x.s}</span><br>${x.t}</a>`).join(''):'<a>nada</a>';
+  res.style.display='block';
+});
+document.addEventListener('click',e=>{if(!e.target.closest('.buscar'))res.style.display='none'});
+document.addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement!==inp){e.preventDefault();inp.focus()}});
+</script>
+</body></html>

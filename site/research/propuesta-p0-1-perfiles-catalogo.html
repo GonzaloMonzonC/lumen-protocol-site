@@ -1,0 +1,603 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>P0-1 — Perfiles de catálogo: propuesta basada en el código real · LUMEN Protocol</title>
+<style>
+:root{--bg:#0a0a0f;--panel:#0e0e15;--card:#111118;--line:#1e1e2a;--tx:#f3f4f6;
+--tx2:#d1d5db;--dim:#9ca3af;--faint:#6b7280;--cyan:#22d3ee;--amber:#fbbf24}
+*{box-sizing:border-box}
+html{scrollbar-color:#2b2b3b var(--bg);scrollbar-width:thin}
+body{margin:0;background:var(--bg);color:var(--tx2);
+ font:15px/1.65 Inter,system-ui,-apple-system,sans-serif}
+a{color:var(--cyan);text-decoration:none}
+a:hover{text-decoration:underline}
+code{font:13px ui-monospace,Consolas,monospace;background:#16161f;padding:1px 5px;
+ border-radius:4px;color:#e5e7eb}
+pre{background:#08080c;border:1px solid var(--line);border-radius:10px;padding:14px;
+ overflow-x:auto;font:13px/1.5 ui-monospace,Consolas,monospace}
+pre code{background:none;padding:0}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14px}
+th,td{border-bottom:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{color:var(--dim);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+.top{position:sticky;top:0;z-index:20;background:#0a0a0fee;backdrop-filter:blur(8px);
+ border-bottom:1px solid var(--line);padding:10px 18px;display:flex;gap:16px;
+ align-items:center;flex-wrap:wrap}
+.brand{font-weight:600;color:var(--tx);letter-spacing:-.01em}
+.brand span{color:var(--cyan)}
+.buscar{flex:1;min-width:220px;max-width:420px}
+.buscar input{width:100%;background:#12121a;border:1px solid var(--line);border-radius:8px;
+ padding:8px 11px;color:var(--tx);font:13px inherit;outline:none}
+.buscar input:focus{border-color:var(--cyan)}
+#res{position:absolute;margin-top:4px;background:#12121a;border:1px solid var(--line);
+ border-radius:8px;max-height:60vh;overflow:auto;width:min(520px,90vw);display:none;z-index:30}
+#res a{display:block;padding:8px 11px;border-bottom:1px solid #1a1a24;color:var(--tx2);font-size:13px}
+#res a:hover{background:#1a1a26;text-decoration:none}
+#res .sec{color:var(--faint);font-size:11px}
+.wrap{display:grid;grid-template-columns:280px minmax(0,1fr);gap:0;align-items:start}
+nav.arbol{position:sticky;top:52px;max-height:calc(100vh - 52px);overflow-y:auto;
+ padding:16px 12px 40px;border-right:1px solid var(--line);font-size:13.5px}
+nav.arbol details{margin:2px 0}
+nav.arbol summary{cursor:pointer;padding:5px 8px;border-radius:6px;color:var(--tx);
+ font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.07em;list-style:none}
+nav.arbol summary::-webkit-details-marker{display:none}
+nav.arbol summary:hover{background:#14141d}
+nav.arbol a{display:block;padding:4px 8px 4px 14px;border-radius:6px;color:var(--dim);
+ white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+nav.arbol a:hover{background:#14141d;color:var(--tx);text-decoration:none}
+nav.arbol a.act{background:#22d3ee14;color:var(--cyan)}
+main{padding:26px 30px 80px;max-width:900px;min-width:0}
+h1{font-size:1.85rem;line-height:1.2;margin:.2em 0 .7em;color:var(--tx);letter-spacing:-.02em}
+h2{font-size:1.28rem;margin:1.7em 0 .5em;color:var(--tx);border-top:1px solid var(--line);
+ padding-top:1.1em}
+h3{font-size:1.05rem;margin:1.3em 0 .4em;color:var(--tx)}
+h4{font-size:.95rem;margin:1.1em 0 .3em;color:var(--dim);text-transform:uppercase;
+ letter-spacing:.06em}
+blockquote{margin:1em 0;padding:.6em 1em;border-left:3px solid var(--cyan);color:var(--dim);
+ background:#0e0e16}
+hr{border:none;border-top:1px solid var(--line);margin:2em 0}
+.migas{font-size:12.5px;color:var(--faint);margin-bottom:6px}
+.migas a{color:var(--dim)}
+.aviso{background:#fbbf2410;border:1px solid #fbbf2440;color:var(--amber);
+ border-radius:8px;padding:10px 13px;font-size:13.5px;margin:0 0 20px}
+.pie{margin-top:60px;padding-top:16px;border-top:1px solid var(--line);color:var(--faint);
+ font-size:12.5px;display:flex;gap:14px;flex-wrap:wrap}
+.idioma{font-size:12px;color:var(--dim);border:1px solid var(--line);border-radius:6px;
+ padding:3px 8px}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}
+ nav.arbol{position:static;max-height:none;border-right:none;border-bottom:1px solid var(--line)}
+ main{padding:20px 16px 60px}}
+</style></head><body>
+<header class="top">
+  <a class="brand" href="/">LUMEN <span>PROTOCOL</span></a>
+  <div class="buscar"><input id="q" placeholder="Buscar en 128 documentos… ( / )" autocomplete="off"><div id="res"></div></div>
+  
+</header>
+<div class="wrap">
+  <nav class="arbol"><details><summary>General <span style='color:#4b5563'>(3)</span></summary><a class="" href="/index.html">LUMEN documentation</a><a class="" href="/index_es.html">Documentación de LUMEN</a><a class="" href="/translations.html">Translation status</a></details><details><summary>ADR <span style='color:#4b5563'>(10)</span></summary><a class="" href="/adr/adr-001-lumen-tasks-proyeccion.html">ADR-001 — lumentasks como proyección separada de tasks</a><a class="" href="/adr/adr-002-perfil-de-nodo.html">ADR-002 — Perfil de nodo: un binario, varias filas</a><a class="" href="/adr/adr-003-identidad-de-flota.html">ADR-003 — Identidad de flota y prueba de bitácora</a><a class="" href="/adr/adr-004-descubrimiento.html">ADR-004 — Descubrimiento de nodos: un protocolo, firmado y con capacidades</a><a class="" href="/adr/adr-005-salto-de-nat.html">ADR-005 — Saltar el NAT entre nodos</a><a class="" href="/adr/adr-006-faro-foro.html">ADR-006 — El faro como foro de nodos</a><a class="" href="/adr/adr-008-rutas-dinamicas.html">ADR-008 — Rutas dinámicas: un endpoint es una fila</a><a class="" href="/adr/adr-009-interfaz-del-nodo.html">ADR-009 — La interfaz del nodo: un árbol de nodos sobre WASM</a><a class="" href="/adr/index.html">Architecture decisions</a><a class="" href="/adr/readme_es.html">Decisiones de arquitectura</a></details><details><summary>Architecture <span style='color:#4b5563'>(23)</span></summary><a class="" href="/architecture/agent_use_cases.html">A2A use cases: agents that share Namespaces across nodes</a><a class="" href="/architecture/arquitectura-capas-politica-autoridad.html">Arquitectura revisada — capas reales, política única, autoridad de escritura</a><a class="" href="/architecture/arquitectura-sitios.html">Arquitectura de sitios — las tres capas</a><a class="" href="/architecture/casos_uso_agentes.html">Casos de uso A2A: agentes que comparten Namespaces entre nodos</a><a class="" href="/architecture/cognitive_os.html">LUMEN Cognitive OS — Arquitectura Completa</a><a class="" href="/architecture/cognitive_os_en.html">LUMEN Cognitive OS — Complete Architecture</a><a class="" href="/architecture/device-gpu-mvm.html">DEVICE gpu: — cómputo en GPU desde M-Light</a><a class="" href="/architecture/extensibilidad-mvm.html">EXTENSIBILIDAD — MVM (Lumen M-Light) — Acceso a Internet (F1)</a><a class="" href="/architecture/map-full-diagnostico.html">El &quot;control de flujo&quot; no era control de flujo: era MDBMAPFULL</a><a class="" href="/architecture/pdb-first-architecture.html">PDB-First Persistence Architecture</a><a class="" href="/architecture/pdb_primer.html">PDB — Process Database (MUMPS-style Hierarchical Key-Value Store) — not the Protein Data Bank</a><a class="" href="/architecture/plan_evolucion.html">Plan de evolución: PDB + M-Light + MVM</a><a class="" href="/architecture/plan_evolucion_en.html">Evolution plan: PDB + M-Light + MVM</a><a class="" href="/architecture/propuesta-mvm-host-agentico.html">Propuesta — la MVM como host agéntico (familia del stack)</a><a class="" href="/architecture/rag-embeddings.html">RAG en M-Light: de TF-IDF a búsqueda vectorial</a><a class="" href="/architecture/rag-embeddings_en.html">RAG in M-Light: from TF-IDF to vector search</a><a class="" href="/architecture/rag-mvm-nativa.html">MVM nativa: el motor M-Light en Linux</a><a class="" href="/architecture/rag-mvm-nativa_en.html">Native MVM: the M-Light engine on Linux</a><a class="" href="/architecture/index.html">Architecture</a><a class="" href="/architecture/readme_es.html">Arquitectura</a><a class="" href="/architecture/roadmap_mlight.html">ROADMAP_MLIGHT</a><a class="" href="/architecture/roadmap_mlight_en.html">ROADMAP_MLIGHT_EN</a><a class="" href="/architecture/spec-m-agent.html">Spec M-Agent v0.3 — lenguaje M + modelo de ejecución LUMEN</a></details><details><summary>History <span style='color:#4b5563'>(6)</span></summary><a class="" href="/history/ajustes.html">Ajustes al plan de evolución PDB + M-Light + MVM</a><a class="" href="/history/doc-map-2026-06-20.html">LUMEN Documentation Map</a><a class="" href="/history/estado-sesion-nov23.html">Estado de la sesión 22-23 nov 2026</a><a class="" href="/history/historial.html">Historial de retiradas de docs/</a><a class="" href="/history/index.html">History</a><a class="" href="/history/readme_es.html">Histórico</a></details><details><summary>Operations <span style='color:#4b5563'>(23)</span></summary><a class="" href="/operations/bug-contar-serie.html">El bug de contarserie / leerserie — cerrado de raíz</a><a class="" href="/operations/bug-func-yield-return.html">RESUELTO — una $$FUNC que cede perdía su valor de retorno</a><a class="" href="/operations/build-i686-so-verificado.html">Compilación .SO verificada (2026-10-01) - paso a paso</a><a class="" href="/operations/build-wasm.html">Build de WASM</a><a class="" href="/operations/coste-verificacion-medido.html">Coste real de verificar — el cuello de un ledger</a><a class="" href="/operations/coste-verificacion-nas-vs-pc.html">Coste de verificar — PC frente a NAS (ARMv7)</a><a class="" href="/operations/ddp-durabilidad-configurable.html">Durabilidad configurable — sync / nosync / lote</a><a class="" href="/operations/ddp-durabilidad-medida-nas.html">Durabilidad unificada — medida real en la NAS</a><a class="" href="/operations/ddp-sync-vs-nosync-nas-pc.html">Sync vs nosync — NAS frente a PC, medido</a><a class="" href="/operations/guia_vm_api.html">🚀 GUÍA: MVM Web Engine + DDP Server (vmapi.py)</a><a class="" href="/operations/guia_vm_api_en.html">🚀 GUIDE: MVM Web Engine + DDP Server (vmapi.py)</a><a class="" href="/operations/lumen-ws-dashboard.html">LUMEN WebSocket Transport — Dashboard Protocol Extension</a><a class="" href="/operations/lumen_thinking_usage.html">Lumen Thinking Tools — Usage Guide</a><a class="" href="/operations/mapsize-en-el-perfil.html">MAPSIZE en el perfil — una sola fuente de verdad</a><a class="" href="/operations/mapsize-por-ambito.html">MAPSIZE — por qué un número fijo no sirve</a><a class="" href="/operations/nas-lote-y-quic-medido.html">Lote y QUIC medidos en la NAS</a><a class="" href="/operations/procedimiento-nodo-asus.html">PROCEDIMIENTO — conectar el Asus como nodo a cadences.app</a><a class="" href="/operations/pump-estado.html">pumpestado() — cierra la ambigüedad también en el ciclo completo</a><a class="" href="/operations/quic-servidor-paralelo.html">Servidor QUIC paralelo — de 10 a 40 barcos</a><a class="" href="/operations/ram-hub-medida.html">RAM del hub — medida, y la conclusión no era la esperada</a><a class="" href="/operations/index.html">Operations</a><a class="" href="/operations/readme_es.html">Operaciones</a><a class="" href="/operations/verificacion-por-lotes-nas.html">Verificación por lotes en la NAS — y por qué los sellos la hacen innecesaria</a></details><details><summary>Protocol <span style='color:#4b5563'>(31)</span></summary><a class="" href="/protocol/cableado-reconvergencia.html">Cableado — las cuatro piezas ahora se llaman</a><a class="" href="/protocol/cierre-reconvergencia.html">Cierre de la reconvergencia — y el bug que apareció al cerrarla</a><a class="" href="/protocol/consulta-zalo-lisa-transporte.html">Consulta a Zalo y Lisa — formato canónico y transporte entre nodos</a><a class="" href="/protocol/cota-de-epoch.html">Cota de epoch — lo que la custodia sola no puede parar</a><a class="" href="/protocol/ddp-barco-codigo-real.html">Replicación de hechos — perfil de barco en código real</a><a class="" href="/protocol/ddp-configurable-perfiles.html">DDP configurable — perfiles y banco de escenarios</a><a class="" href="/protocol/ddp-epoch-custodia.html">Cadena de custodia del epoch</a><a class="" href="/protocol/ddp-flota-e2e.html">DDP de punta a punta — verificación de flota</a><a class="" href="/protocol/ddp-indice.html">DDP de hechos — índice</a><a class="" href="/protocol/ddp-indice_en.html">DDP of facts — index</a><a class="" href="/protocol/ddp-lumen-spec.html">DDP de LUMEN — especificación</a><a class="" href="/protocol/ddp-quic-e2e.html">DDP sobre QUIC real — verificado</a><a class="" href="/protocol/ddp-split-brain-diseno.html">Split-brain — diseño</a><a class="" href="/protocol/ddp_llm_access.html">DDP API — Routines + Data Access for LLMs</a><a class="" href="/protocol/device-mcp-run.html">$DEVICE(&quot;mcp:run&quot;) — ejecutar una rutina en otro nodo, con prueba</a><a class="" href="/protocol/devices-catalogo.html">Catálogo de devices del motor</a><a class="" href="/protocol/digest-recalculable.html">Digest recalculable — detectar que dos réplicas materializaron distinto</a><a class="" href="/protocol/flota-en-recepcion.html">Verificación de flota en la recepción del hub</a><a class="" href="/protocol/flota-replicando.html">Flota replicando — barcos que escriben y convergen en un hub</a><a class="" href="/protocol/hecho-de-conflicto.html">Hecho de conflicto — de detección en memoria a evidencia persistente</a><a class="" href="/protocol/ledger.html">The LUMEN ledger — facts that can be proven</a><a class="" href="/protocol/lumen-universal-protocol-strategy.html">LUMEN Universal Protocol Strategy</a><a class="" href="/protocol/merkle-prueba-inclusion.html">Prueba de inclusión (Merkle) — demostrar un hecho sin entregar el registro</a><a class="" href="/protocol/nodo-real-flota-e2e.html">El nodo real verifica flota de punta a punta</a><a class="" href="/protocol/particion-diagnostico.html">Partición y reconvergencia: estado real</a><a class="" href="/protocol/propuesta-transporte-entre-nodos.html">Propuesta — transporte entre nodos LUMEN (no HTTP pelado)</a><a class="" href="/protocol/index.html">Protocol &amp; ledger</a><a class="" href="/protocol/readme_es.html">Protocolo y ledger</a><a class="" href="/protocol/reconvergencia-diseno.html">Reconvergencia del split-brain — diseño</a><a class="" href="/protocol/revision-cadena-decisiones.html">Revisión de la cadena de decisiones — Poli, Astrid, Smith y Zalo</a><a class="" href="/protocol/tipado-de-hechos.html">Tipado de hechos — la pieza que hace real la reconvergencia</a></details><details open><summary>Research <span style='color:#4b5563'>(22)</span></summary><a class="" href="/research/benchmarks.html">LUMEN — Performance Benchmarks</a><a class="" href="/research/brief-web-oss.html">Brief — Rediseño de lumen.cadences.app como sitio oficial OSS de lumen-protocol</a><a class="" href="/research/ddp-escenarios-estudio.html">Escenarios DDP — estudio</a><a class="" href="/research/ddp-escenarios-papers.html">DDP para los escenarios de los papers — qué hay, qué falta</a><a class="" href="/research/ddp-prototipos-a-vs-b.html">Prototipos A vs B — resultado con las manos</a><a class="" href="/research/democratizacion-lumen-home-radio.html">LUMEN para la democratización de la IA</a><a class="" href="/research/diseno-p0-2-telemetria.html">P0-2 — Telemetría por tool: diseño y plan</a><a class="" href="/research/enterprise-stress-test-2026-06-20-ref.html">Enterprise Stress Test Results — Token-Efficient Tools (June 20, 2026)</a><a class="" href="/research/enterprise-stress-testing-2026-06-20.html">Enterprise Stress Testing — LUMEN MCP Servers</a><a class="" href="/research/estado-real-por-afirmacion.html">Estado real por afirmación — LUMEN</a><a class="" href="/research/estado-real-por-afirmacion_en.html">Real status by claim — LUMEN</a><a class="" href="/research/estudio-kanban-compartido-nodos.html">Estudio — Kanban compartido entre nodos LUMEN y Hermes (punto único de verdad)</a><a class="" href="/research/estudio-lumen-puente-saas-nodos.html">Estudio — LUMEN como puente entre SaaS organizacional y nodos autónomos</a><a class="" href="/research/p0-1-vs-estudio-juego.html">P0-1 visto desde el estudio del juego — y un hallazgo que lo amplía</a><a class="" href="/research/p0-2-resultado.html">P0-2 — Resultado: telemetría por tool</a><a class="" href="/research/poll-sin-ambiguedad.html">poll() sin ambigüedad — Vacio | Cerrado</a><a class="act" href="/research/propuesta-p0-1-perfiles-catalogo.html">P0-1 — Perfiles de catálogo: propuesta basada en el código real</a><a class="" href="/research/index.html">Research &amp; benchmarks</a><a class="" href="/research/readme_es.html">Investigación y benchmarks</a><a class="" href="/research/simulacion-flota-20-nodos.html">Simulación de flota — 20 nodos reales</a><a class="" href="/research/token-efficient-tools-2026-06-20.html">Token-Efficient Tools — LUMEN Cognitive OS</a><a class="" href="/research/validacion-puente-saas-nodos.html">Validación con Zalo y Poli — LUMEN como puente SaaS ↔ nodos</a></details><details><summary>Papers <span style='color:#4b5563'>(3)</span></summary><a class="" href="/research/papers/paper-curacion-distribuida-llm-free.html">Curación distribuida de modelos LLM gratuitos: arquitectura y evaluación empírica de un tejido de inferencia d</a><a class="" href="/research/papers/index.html">Papers</a><a class="" href="/research/papers/readme_es.html">Papers</a></details><details><summary>Security <span style='color:#4b5563'>(7)</span></summary><a class="" href="/security/ed25519-en-arm-diagnostico.html">Por qué Ed25519 es 45× más lento en la NAS — y qué implica para Raspberry</a><a class="" href="/security/flota-con-defensas.html">La flota con las defensas conectadas — y probadas</a><a class="" href="/security/post-quantum.html">Post-quantum cryptography in LUMEN</a><a class="" href="/security/index.html">Security</a><a class="" href="/security/readme_es.html">Seguridad</a><a class="" href="/security/tls-ml-dsa.html">TLS con certificado ML-DSA — spike y estado</a><a class="" href="/security/tls-ml-dsa_en.html">TLS with ML-DSA certificate — spike and status</a></details></nav>
+  <main>
+    <div class="migas"><a href="/">Documentación</a> / research</div>
+    
+    <h1 id="p0-1-perfiles-de-catalogo-propuesta-basada-en-el-codigo-real">P0-1 — Perfiles de catálogo: propuesta basada en el código real</h1>
+<p><strong>Fecha:</strong> 2026-10-19 · <strong>Repo:</strong> <code>lumen-protocol</code> @ <code>4eae8b09</code>
+<strong>Estado:</strong> propuesta para decidir. <strong>No hay código escrito todavía.</strong></p>
+<hr />
+<h2 id="hallazgo-previo-que-cambia-el-trabajo">Hallazgo previo que cambia el trabajo</h2>
+<blockquote>
+<p><strong>P0-1 ya está implementado — en el servidor <code>pdb</code>, y solo ahí.</strong>
+El estudio decía «0 ocurrencias de <code>LUMEN_MCP_PROFILE</code>» y era cierto, pero por la razón equivocada:
+la variable se llama <strong><code>LUMEN_PDB_PROFILE</code></strong> y el concepto se llama <strong>«perfil»</strong>, no <code>PROFILE</code>.</p>
+</blockquote>
+<p>Lo que existe hoy en <code>pdb/pdb_tools.py</code>:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Pieza</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PROFILE_AGENT = "agente"</code> / <code>PROFILE_ADMIN = "admin"</code></td>
+<td>dos perfiles</td>
+</tr>
+<tr>
+<td><code>tools_for_profile(profile)</code></td>
+<td>filtra el catálogo</td>
+</tr>
+<tr>
+<td><code>resolve_profile(argv)</code></td>
+<td><code>--profile X</code> gana sobre <code>LUMEN_PDB_PROFILE</code>; <strong>un typo cae a <code>agente</code> con aviso</strong></td>
+</tr>
+<tr>
+<td><code>_synthetic_schema()</code></td>
+<td>genera <code>inputSchema</code> mínimo para handlers sin schema (admin)</td>
+</tr>
+<tr>
+<td><code>_EXPOSED_NAMES</code> en <code>server.py</code></td>
+<td>al llamar una tool no expuesta: <em>«existe pero no está en el perfil 'agente'»</em> en vez de «Unknown tool»</td>
+</tr>
+<tr>
+<td><code>test_pdb_catalog_allowlist.py</code></td>
+<td><strong>tests propios del allowlist</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Esto no hay que inventarlo: hay que replicarlo.</strong> El patrón está probado y tiene tests. Copiarlo a
+<code>thinking</code> es trasladar 60 líneas, no diseñar un sistema.</p>
+<hr />
+<h2 id="el-mapa-real-donde-se-sirve-toolslist">El mapa real: dónde se sirve <code>tools/list</code></h2>
+<p>Cinco sitios en el código. <strong>Pero en esta máquina solo uno está activo</strong> (verificado 2026-10-19):</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Server</th>
+<th>Fichero</th>
+<th>Línea</th>
+<th>Estado del filtro</th>
+<th>¿Activo aquí?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>pdb</strong></td>
+<td><code>pdb/server.py</code></td>
+<td>32</td>
+<td>✅ <strong>ya filtra</strong> (<code>EXPOSED</code>)</td>
+<td>✅ sí</td>
+</tr>
+<tr>
+<td><strong>thinking</strong></td>
+<td><code>thinking/server.py</code></td>
+<td>4237</td>
+<td>❌ <code>TOOLS</code> completo — <strong>82 tools, el 74 % del coste</strong></td>
+<td>✅ <strong>sí (stdio)</strong></td>
+</tr>
+<tr>
+<td><strong>filesystem</strong></td>
+<td><code>filesystem/server.py</code></td>
+<td>59</td>
+<td>❌ <code>shared_tools.TOOLS</code> (13)</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>web</strong></td>
+<td><code>web/server.py</code></td>
+<td>581</td>
+<td>❌ <code>TOOLS</code> (2)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>shm (nativo)</td>
+<td><code>shm_native_server.py</code></td>
+<td>207</td>
+<td>❌ sirve sin filtro</td>
+<td>❌ <strong>NO</strong></td>
+</tr>
+<tr>
+<td>shm (bridge)</td>
+<td><code>shm_bridge_plugin.py</code></td>
+<td>174</td>
+<td>❌ <code>tools/list</code> reenviado tal cual</td>
+<td>❌ <strong>NO</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="correccion-2026-10-19-tras-medir-en-vivo">⚠️ CORRECCIÓN (2026-10-19, tras medir en vivo)</h3>
+<p><strong>Este documento afirmaba antes:</strong> <em>"en este PC los tools llegan por el plugin SHM; filtrar solo <code>server.py</code>
+no cambia nada"</em>. <strong>Es FALSO.</strong> Verificado con <code>psutil</code> sobre los procesos vivos:</p>
+<pre><code>8040  19:44:48  .../mcp-servers/thinking/server.py     ← el que sirve las tools
+3520  19:44:48  .../mcp-servers/thinking/server.py     ← hijo del anterior
+</code></pre>
+<ul>
+<li><strong>Todos los procesos thinking corren <code>server.py</code></strong>, ninguno <code>server_shm.py</code>.</li>
+<li>El plugin (<code>lumen-shm-bridge</code>) <strong>declara</strong> <code>_THINKING_SHM = .../thinking/server_shm.py</code>, pero el proceso
+  resultante es <code>server.py</code>: <strong>el intento de SHM cae a stdio</strong>.</li>
+<li>Consecuencia práctica: <strong>en esta máquina SHM no está activo para thinking.</strong> Las tools llegan por stdio.</li>
+</ul>
+<p><strong>Qué implica para P0-1:</strong></p>
+<ol>
+<li><strong>El paso crítico es <code>thinking/server.py</code></strong> (línea 4237), no los SHM. Eso <strong>simplifica</strong> el trabajo.</li>
+<li>Los SHM siguen habiendo que tocarlos <strong>para otras máquinas</strong> donde sí arranquen — pero <strong>no bloquean aquí</strong>.</li>
+<li>La misma corrección aplica a <code>shm_bridge_plugin.py</code>: es código a mantener, no la vía activa.</li>
+</ol>
+<p><strong>Lección de método:</strong> di por hecho que el plugin SHM estaba activo porque estaba instalado. Instalado ≠
+en el camino. Se comprueba con <code>psutil</code> sobre los procesos vivos, no leyendo la config.</p>
+<hr />
+<h2 id="correccion-a-la-tesis-del-estudio-medida-no-opinada">Corrección a la tesis del estudio (medida, no opinada)</h2>
+<p>El <code>02</code> y el <code>04</code> concluyen: <em>"filesystem y web duplican nativas, veredicto: eliminar del contexto del agente"</em>.</p>
+<p><strong>Medido en esta máquina, eso es falso.</strong></p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th></th>
+<th>LUMEN filesystem</th>
+<th>Hermes nativo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>read_file</code> p50</td>
+<td><strong>0,31 ms</strong></td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>search_files</code> p50</td>
+<td><strong>0,28 ms</strong></td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>disk_usage</code>, <code>file_info</code>, <code>find_duplicates</code>, <code>stream_read</code></td>
+<td><strong>existen</strong></td>
+<td><strong>no existen</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Y <code>lumen_web</code>:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th></th>
+<th>LUMEN web</th>
+<th>Hermes nativo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>web_search</code></td>
+<td>cadena <strong>DDG (sin clave) → Tavily</strong></td>
+<td>proveedor gestionado</td>
+</tr>
+<tr>
+<td>Coste marginal</td>
+<td><strong>0 en el camino DDG</strong></td>
+<td>por llamada</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Los dos argumentos del estudio caen:</strong></p>
+<ol>
+<li><em>"Duplican con menos capacidades"</em> → filesystem aporta <strong>4 tools que no tenemos</strong> y es <strong>más rápido</strong>
+   (0,31 ms). No es un duplicado: es una vía distinta.</li>
+<li><em>"No aportan nada al agente"</em> → los usó el agente <strong>del Asus</strong>, en una instalación limpia.
+   <strong>Corrección (2026-10-19):</strong> dije que <em>"en esta máquina <code>read_file</code>/<code>web_search</code> nativos ya son LUMEN vía
+   SHM, y el estudio se contradice"</em>. <strong>Eso era falso</strong> — verificado que SHM no está activo aquí y las tools
+   llegan por stdio. El estudio <strong>no se contradice</strong>; simplemente midió otra instalación. Lo que sí sigue en
+   pie es el punto 1: filesystem aporta 4 tools que Hermes no tiene y es más rápido.</li>
+</ol>
+<blockquote>
+<p><strong>Conclusión:</strong> <code>filesystem</code> y <code>web</code> <strong>se quedan en el perfil <code>agent</code></strong>. Lo que sobra no es el servidor,
+son <strong>las 13 tools de filesystem que solapan</strong> parcialmente — y eso es otra conversación (P2).</p>
+</blockquote>
+<hr />
+<h2 id="donde-esta-el-ahorro-de-verdad-thinking">Dónde está el ahorro de verdad: <code>thinking</code></h2>
+<p>Del catálogo de 14.138 tokens, thinking son <strong>10.513 (74,3 %)</strong>. Desglose por familia:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>familia</th>
+<th>n</th>
+<th>tokens~</th>
+<th>¿uso real?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>thought_*</code></td>
+<td>7</td>
+<td>1.042</td>
+<td>❌</td>
+</tr>
+<tr>
+<td><code>model_*</code></td>
+<td>6</td>
+<td>916</td>
+<td>❌</td>
+</tr>
+<tr>
+<td><code>pdb_*</code> (namespaces)</td>
+<td>10</td>
+<td>787</td>
+<td>❌ duplican <code>pdb_get/set</code></td>
+</tr>
+<tr>
+<td><code>pattern_*</code></td>
+<td>4</td>
+<td>777</td>
+<td>❌</td>
+</tr>
+<tr>
+<td><code>task_*</code></td>
+<td>7</td>
+<td>739</td>
+<td>⚠️ kanban</td>
+</tr>
+<tr>
+<td><code>objective_*</code></td>
+<td>7</td>
+<td>636</td>
+<td>❌</td>
+</tr>
+<tr>
+<td><code>work_*</code></td>
+<td>4</td>
+<td>628</td>
+<td>✅ <strong>sí</strong></td>
+</tr>
+<tr>
+<td><code>wiki_*</code></td>
+<td>5</td>
+<td>542</td>
+<td>❌</td>
+</tr>
+<tr>
+<td><code>sequential_thinking</code></td>
+<td>1</td>
+<td>522</td>
+<td>❌</td>
+</tr>
+<tr>
+<td><code>agent_*</code></td>
+<td>2</td>
+<td>293</td>
+<td>✅ <strong>sí</strong> (promocionar)</td>
+</tr>
+<tr>
+<td><code>assume</code></td>
+<td>1</td>
+<td>232</td>
+<td>✅ <strong>sí</strong></td>
+</tr>
+<tr>
+<td><code>decision_log</code></td>
+<td>2</td>
+<td>391</td>
+<td>✅ <strong>sí</strong></td>
+</tr>
+<tr>
+<td>resto (context, state, session, check, checklist, search, niche…)</td>
+<td>24</td>
+<td>~2.100</td>
+<td>mixto</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="propuesta-concreta">Propuesta concreta</h2>
+<h3 id="perfil-agent-lista-blanca-verificada">Perfil <code>agent</code> — lista blanca verificada</h3>
+<p><strong>Regla: se incluye lo que (a) el estudio midió que se usa, o (b) aporta algo que no tenemos por otra vía.</strong></p>
+<h4 id="en-thinking-17-tools-2531-tokens-medido-no-estimado">En <code>thinking</code> — 17 tools · 2.531 tokens <em>(medido, no estimado)</em></h4>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>tool</th>
+<th>por qué entra</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>agent_message</code></td>
+<td><strong>primitiva más útil y menos visible</strong> (el estudio la promociona)</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>agent_inbox</code></td>
+<td>ídem</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>assume</code></td>
+<td>dejar constancia</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>decision_log</code></td>
+<td>dejar constancia</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>work_start</code></td>
+<td>abrir trabajo</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>work_done</code></td>
+<td>cerrar trabajo</td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>work_log</code></td>
+<td>ver trabajo</td>
+</tr>
+<tr>
+<td>8</td>
+<td><code>state_snapshot</code></td>
+<td>diagnóstico</td>
+</tr>
+<tr>
+<td>9</td>
+<td><code>session_init</code></td>
+<td>arranque de sesión (contrato LUMEN)</td>
+</tr>
+<tr>
+<td>10</td>
+<td><code>checklist</code></td>
+<td>tareas del turno</td>
+</tr>
+<tr>
+<td>11-17</td>
+<td><code>task_list</code>, <code>task_create</code>, <code>task_move</code>, <code>task_search</code>, <code>task_delete</code>, <code>task_link</code>, <code>task_link_url</code></td>
+<td><strong>kanban: familia completa</strong> (7, uso diario)</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>Las 4 <code>pdb_*</code> (get/has/set/vec_search) NO están aquí</strong>: viven en el servidor <code>pdb</code>, que ya las tiene
+expuestas con su propio perfil. Ponerlas en el whitelist de thinking es un error — no existen en su <code>TOOLS</code>.</p>
+</blockquote>
+<p><strong>72 de los 89 handlers de thinking quedan fuera del catálogo de agente</strong>, todos invocables por nombre.</p>
+<h4 id="en-filesystem-y-web-se-dejan-completos">En <code>filesystem</code> y <code>web</code> — se dejan COMPLETOS</h4>
+<p>13 + 2 tools. <strong>No son un duplicado: son otra vía.</strong> <code>read_file</code> 0,31 ms, <code>search_files</code> 0,28 ms, y 4 tools
+que Hermes no tiene (<code>disk_usage</code>, <code>file_info</code>, <code>find_duplicates</code>, <code>stream_read</code>). <code>web_search</code> es cadena
+<strong>DDG sin clave → Tavily</strong>: coste marginal 0 en el camino DDG.</p>
+<h3 id="decision-tomada-task_-dentro-2026-10-19">Decisión tomada: <code>task_*</code> DENTRO (2026-10-19)</h3>
+<p><code>task_*</code> son <strong>7 tools / 739 tokens</strong>. Se quedan en el perfil <code>agent</code>. Razón: con <strong>256 tareas y 14 nichos en
+uso real</strong>, el kanban no es una tool de usar «algún día» — es trabajo diario. 739 tokens (~5 % del catálogo)
+frente a tener que ir a buscar la tool cada vez que aparece una tarea no compensa el ahorro.</p>
+<p><strong>Se incluye la familia completa, no a medias.</strong> Media familia rompe el flujo: creas la tarea y no la puedes
+mover. Las 7 o ninguna.</p>
+<h3 id="el-resto-va-a-operator">El resto va a <code>operator</code></h3>
+<p><code>thought_*</code>, <code>model_*</code>, <code>pattern_*</code>, <code>objective_*</code>, <code>wiki_*</code>, <code>niche_*</code>, <code>task_*</code>, <code>context_*</code>,
+<code>file_*</code>, <code>pdb_ns_*</code>, <code>sequential_thinking</code>, <code>thought_to_plan</code>… — <strong>siguen existiendo e invocables por
+nombre</strong>, solo dejan de cargarse en el prompt.</p>
+<h3 id="ahorro-estimado-cifras-verificadas-contra-el-codigo">Ahorro estimado <em>(cifras verificadas contra el código)</em></h3>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th></th>
+<th>hoy</th>
+<th>propuesta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>thinking</strong></td>
+<td>82 tools · 10.513 tok</td>
+<td><strong>17 tools · 2.531 tok</strong></td>
+</tr>
+<tr>
+<td>filesystem</td>
+<td>13 · 1.904</td>
+<td><strong>13 · 1.904</strong> (se quedan)</td>
+</tr>
+<tr>
+<td>web</td>
+<td>2 · 333</td>
+<td><strong>2 · 333</strong></td>
+</tr>
+<tr>
+<td>pdb</td>
+<td>20 · 1.388</td>
+<td>20 · 1.388</td>
+</tr>
+<tr>
+<td><strong>TOTAL</strong></td>
+<td><strong>117 · 14.138</strong></td>
+<td><strong>52 · ~6.156</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>−7.982 tokens por turno (−56 %)</strong>, sin perder ninguna capacidad: los 72 handlers de thinking que salen del
+catálogo siguen existiendo e invocables por nombre.</p>
+<hr />
+<h2 id="plan-de-ejecucion-5-pasos-cada-uno-verificable">Plan de ejecución (5 pasos, cada uno verificable)</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>paso</th>
+<th>verificación</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Extraer <code>tools_for_profile</code> + <code>resolve_profile</code> de <code>pdb_tools.py</code> a un módulo compartido</td>
+<td>los tests de pdb siguen verdes</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Aplicarlo en <code>thinking/server.py</code> con lista blanca de 17</strong></td>
+<td><code>censo_stdio.py</code> → thinking ≤ 17 tools</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Aplicarlo también en <code>shm_native_server.py</code> / <code>shm_bridge_plugin.py</code> <strong>para las máquinas donde SHM sí arranca</strong></td>
+<td>el escaneo de tools baja también ahí</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Añadir <code>test_thinking_catalog_allowlist.py</code> copiando el de pdb</td>
+<td>test verde</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>LUMEN_MCP_PROFILE</code> (genérico) con fallback a <code>LUMEN_PDB_PROFILE</code></td>
+<td>typo → cae a <code>agent</code> con aviso</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Corrección (2026-10-19):</strong> este documento decía <em>"el paso 3 es el único que cambia algo en esta máquina"</em>.
+<strong>Falso.</strong> Verificado con <code>psutil</code>: en este PC <strong>todos</strong> los procesos thinking corren <code>server.py</code> (stdio);
+SHM no está activo. <strong>El paso que cambia algo aquí es el 2.</strong> El 3 sigue siendo necesario para portabilidad,
+no como desbloqueo local.</p>
+<hr />
+<h2 id="lo-que-no-propongo">Lo que NO propongo</h2>
+<ul>
+<li><strong>No</strong> filtrar <code>filesystem</code> ni <code>web</code>: aportan y son más rápidos. Decisión medida, no opinión.</li>
+<li><strong>No</strong> borrar handlers: se poda el <strong>catálogo</strong>, no el servidor.</li>
+<li><strong>No</strong> tocar <code>work_start</code> (P0-4) en la misma tanda: una entrada = un defecto.</li>
+<li><strong>No</strong> cambiar nombres: rompe el contrato de los clientes.</li>
+</ul>
+<hr />
+<h2 id="decision-cerrada-2026-10-19">Decisión cerrada (2026-10-19)</h2>
+<p><strong>Perfil <code>agent</code> = 52 tools · ~6.156 tokens · −7.982 tokens por turno (−56 %).</strong></p>
+<ul>
+<li><strong>thinking</strong>: 82 → <strong>17 tools</strong> (2.531 tok). Verificado contra <code>TOOLS</code> real: <code>task_update</code> no existe
+  (es <code>task_link</code>), y las 4 <code>pdb_*</code> NO están en thinking — viven en el servidor <code>pdb</code>.</li>
+<li><strong>filesystem (13) y web (2) completos</strong> dentro: aportan y son más rápidos (0,31 ms / DDG sin clave).</li>
+<li><strong><code>task_*</code> dentro</strong>: uso diario, 256 tareas vivas. Familia completa, no a medias.</li>
+<li>El resto, a <code>operator</code>, <strong>sin borrar nada</strong>: 72 handlers siguen invocables por nombre.</li>
+</ul>
+<p><strong>Siguiente paso:</strong> ejecutar el plan de 5 pasos, empezando por el <strong>2</strong> (<code>thinking/server.py</code>) — es el que
+cambia algo en esta máquina, porque las tools llegan por stdio (verificado 2026-10-19). El 3 (SHM) es
+portabilidad para otras máquinas, no un desbloqueo local.</p>
+<hr />
+<h2 id="erratas-corregidas-en-este-documento-2026-10-19">Erratas corregidas en este documento (2026-10-19)</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Afirmaba</th>
+<th>Realidad medida</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"en este PC los tools llegan por el plugin SHM"</td>
+<td><strong>Falso.</strong> Todos los procesos thinking corren <code>server.py</code> (stdio). El plugin declara <code>server_shm.py</code> pero cae a stdio</td>
+</tr>
+<tr>
+<td>"filtrar solo <code>server.py</code> no cambia nada"</td>
+<td><strong>Falso.</strong> Es exactamente lo que cambia algo</td>
+</tr>
+<tr>
+<td>"el paso 3 (SHM) es el único que cambia algo aquí"</td>
+<td><strong>Falso.</strong> El paso 2 es el que cambia algo aquí</td>
+</tr>
+<tr>
+<td>"el estudio se contradice: critica la duplicación mientras corre sobre ella"</td>
+<td><strong>Falso.</strong> El estudio midió otra instalación; no se contradice. El argumento de las 4 tools únicas sigue en pie</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Causa de las cuatro:</strong> di por hecho que el plugin SHM estaba en el camino porque estaba <strong>instalado</strong>.
+Instalado ≠ activo. Se comprueba con <code>psutil</code> sobre procesos vivos, no leyendo config.</p>
+    <div class="pie"><a href="https://github.com/GonzaloMonzonC/lumen-protocol">Repositorio</a> · <a href="https://lumen-mvm.cadences.app">lumen-mvm</a> · <a href="https://lumen-wasm.cadences.app">lumen-wasm</a> · <a href="https://github.com/GonzaloMonzonC/lumen-protocol/blob/main/research/PROPUESTA-P0-1-perfiles-catalogo.md">Editar esta página</a></div>
+  </main>
+</div>
+<script>
+const inp=document.getElementById('q'),res=document.getElementById('res');
+let idx=[];
+fetch('/search.json').then(r=>r.json()).then(d=>{idx=d});
+inp.addEventListener('input',()=>{
+  const q=inp.value.trim().toLowerCase();
+  if(q.length<2){res.style.display='none';return}
+  const hits=idx.filter(x=>(x.t+' '+x.s+' '+x.h).toLowerCase().includes(q)).slice(0,20);
+  res.innerHTML=hits.length?hits.map(x=>`<a href="${x.u}"><span class="sec">${x.s}</span><br>${x.t}</a>`).join(''):'<a>nada</a>';
+  res.style.display='block';
+});
+document.addEventListener('click',e=>{if(!e.target.closest('.buscar'))res.style.display='none'});
+document.addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement!==inp){e.preventDefault();inp.focus()}});
+</script>
+</body></html>

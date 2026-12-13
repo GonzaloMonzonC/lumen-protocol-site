@@ -1,0 +1,566 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>🚀 GUÍA: MVM Web Engine + DDP Server (vmapi.py) · LUMEN Protocol</title>
+<style>
+:root{--bg:#0a0a0f;--panel:#0e0e15;--card:#111118;--line:#1e1e2a;--tx:#f3f4f6;
+--tx2:#d1d5db;--dim:#9ca3af;--faint:#6b7280;--cyan:#22d3ee;--amber:#fbbf24}
+*{box-sizing:border-box}
+html{scrollbar-color:#2b2b3b var(--bg);scrollbar-width:thin}
+body{margin:0;background:var(--bg);color:var(--tx2);
+ font:15px/1.65 Inter,system-ui,-apple-system,sans-serif}
+a{color:var(--cyan);text-decoration:none}
+a:hover{text-decoration:underline}
+code{font:13px ui-monospace,Consolas,monospace;background:#16161f;padding:1px 5px;
+ border-radius:4px;color:#e5e7eb}
+pre{background:#08080c;border:1px solid var(--line);border-radius:10px;padding:14px;
+ overflow-x:auto;font:13px/1.5 ui-monospace,Consolas,monospace}
+pre code{background:none;padding:0}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14px}
+th,td{border-bottom:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{color:var(--dim);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+.top{position:sticky;top:0;z-index:20;background:#0a0a0fee;backdrop-filter:blur(8px);
+ border-bottom:1px solid var(--line);padding:10px 18px;display:flex;gap:16px;
+ align-items:center;flex-wrap:wrap}
+.brand{font-weight:600;color:var(--tx);letter-spacing:-.01em}
+.brand span{color:var(--cyan)}
+.buscar{flex:1;min-width:220px;max-width:420px}
+.buscar input{width:100%;background:#12121a;border:1px solid var(--line);border-radius:8px;
+ padding:8px 11px;color:var(--tx);font:13px inherit;outline:none}
+.buscar input:focus{border-color:var(--cyan)}
+#res{position:absolute;margin-top:4px;background:#12121a;border:1px solid var(--line);
+ border-radius:8px;max-height:60vh;overflow:auto;width:min(520px,90vw);display:none;z-index:30}
+#res a{display:block;padding:8px 11px;border-bottom:1px solid #1a1a24;color:var(--tx2);font-size:13px}
+#res a:hover{background:#1a1a26;text-decoration:none}
+#res .sec{color:var(--faint);font-size:11px}
+.wrap{display:grid;grid-template-columns:280px minmax(0,1fr);gap:0;align-items:start}
+nav.arbol{position:sticky;top:52px;max-height:calc(100vh - 52px);overflow-y:auto;
+ padding:16px 12px 40px;border-right:1px solid var(--line);font-size:13.5px}
+nav.arbol details{margin:2px 0}
+nav.arbol summary{cursor:pointer;padding:5px 8px;border-radius:6px;color:var(--tx);
+ font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.07em;list-style:none}
+nav.arbol summary::-webkit-details-marker{display:none}
+nav.arbol summary:hover{background:#14141d}
+nav.arbol a{display:block;padding:4px 8px 4px 14px;border-radius:6px;color:var(--dim);
+ white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+nav.arbol a:hover{background:#14141d;color:var(--tx);text-decoration:none}
+nav.arbol a.act{background:#22d3ee14;color:var(--cyan)}
+main{padding:26px 30px 80px;max-width:900px;min-width:0}
+h1{font-size:1.85rem;line-height:1.2;margin:.2em 0 .7em;color:var(--tx);letter-spacing:-.02em}
+h2{font-size:1.28rem;margin:1.7em 0 .5em;color:var(--tx);border-top:1px solid var(--line);
+ padding-top:1.1em}
+h3{font-size:1.05rem;margin:1.3em 0 .4em;color:var(--tx)}
+h4{font-size:.95rem;margin:1.1em 0 .3em;color:var(--dim);text-transform:uppercase;
+ letter-spacing:.06em}
+blockquote{margin:1em 0;padding:.6em 1em;border-left:3px solid var(--cyan);color:var(--dim);
+ background:#0e0e16}
+hr{border:none;border-top:1px solid var(--line);margin:2em 0}
+.migas{font-size:12.5px;color:var(--faint);margin-bottom:6px}
+.migas a{color:var(--dim)}
+.aviso{background:#fbbf2410;border:1px solid #fbbf2440;color:var(--amber);
+ border-radius:8px;padding:10px 13px;font-size:13.5px;margin:0 0 20px}
+.pie{margin-top:60px;padding-top:16px;border-top:1px solid var(--line);color:var(--faint);
+ font-size:12.5px;display:flex;gap:14px;flex-wrap:wrap}
+.idioma{font-size:12px;color:var(--dim);border:1px solid var(--line);border-radius:6px;
+ padding:3px 8px}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}
+ nav.arbol{position:static;max-height:none;border-right:none;border-bottom:1px solid var(--line)}
+ main{padding:20px 16px 60px}}
+</style></head><body>
+<header class="top">
+  <a class="brand" href="/">LUMEN <span>PROTOCOL</span></a>
+  <div class="buscar"><input id="q" placeholder="Buscar en 128 documentos… ( / )" autocomplete="off"><div id="res"></div></div>
+  <a class="idioma" href="/operations/guia_vm_api_en.html">EN</a>
+</header>
+<div class="wrap">
+  <nav class="arbol"><details><summary>General <span style='color:#4b5563'>(3)</span></summary><a class="" href="/index.html">LUMEN documentation</a><a class="" href="/index_es.html">Documentación de LUMEN</a><a class="" href="/translations.html">Translation status</a></details><details><summary>ADR <span style='color:#4b5563'>(10)</span></summary><a class="" href="/adr/adr-001-lumen-tasks-proyeccion.html">ADR-001 — lumentasks como proyección separada de tasks</a><a class="" href="/adr/adr-002-perfil-de-nodo.html">ADR-002 — Perfil de nodo: un binario, varias filas</a><a class="" href="/adr/adr-003-identidad-de-flota.html">ADR-003 — Identidad de flota y prueba de bitácora</a><a class="" href="/adr/adr-004-descubrimiento.html">ADR-004 — Descubrimiento de nodos: un protocolo, firmado y con capacidades</a><a class="" href="/adr/adr-005-salto-de-nat.html">ADR-005 — Saltar el NAT entre nodos</a><a class="" href="/adr/adr-006-faro-foro.html">ADR-006 — El faro como foro de nodos</a><a class="" href="/adr/adr-008-rutas-dinamicas.html">ADR-008 — Rutas dinámicas: un endpoint es una fila</a><a class="" href="/adr/adr-009-interfaz-del-nodo.html">ADR-009 — La interfaz del nodo: un árbol de nodos sobre WASM</a><a class="" href="/adr/index.html">Architecture decisions</a><a class="" href="/adr/readme_es.html">Decisiones de arquitectura</a></details><details><summary>Architecture <span style='color:#4b5563'>(23)</span></summary><a class="" href="/architecture/agent_use_cases.html">A2A use cases: agents that share Namespaces across nodes</a><a class="" href="/architecture/arquitectura-capas-politica-autoridad.html">Arquitectura revisada — capas reales, política única, autoridad de escritura</a><a class="" href="/architecture/arquitectura-sitios.html">Arquitectura de sitios — las tres capas</a><a class="" href="/architecture/casos_uso_agentes.html">Casos de uso A2A: agentes que comparten Namespaces entre nodos</a><a class="" href="/architecture/cognitive_os.html">LUMEN Cognitive OS — Arquitectura Completa</a><a class="" href="/architecture/cognitive_os_en.html">LUMEN Cognitive OS — Complete Architecture</a><a class="" href="/architecture/device-gpu-mvm.html">DEVICE gpu: — cómputo en GPU desde M-Light</a><a class="" href="/architecture/extensibilidad-mvm.html">EXTENSIBILIDAD — MVM (Lumen M-Light) — Acceso a Internet (F1)</a><a class="" href="/architecture/map-full-diagnostico.html">El &quot;control de flujo&quot; no era control de flujo: era MDBMAPFULL</a><a class="" href="/architecture/pdb-first-architecture.html">PDB-First Persistence Architecture</a><a class="" href="/architecture/pdb_primer.html">PDB — Process Database (MUMPS-style Hierarchical Key-Value Store) — not the Protein Data Bank</a><a class="" href="/architecture/plan_evolucion.html">Plan de evolución: PDB + M-Light + MVM</a><a class="" href="/architecture/plan_evolucion_en.html">Evolution plan: PDB + M-Light + MVM</a><a class="" href="/architecture/propuesta-mvm-host-agentico.html">Propuesta — la MVM como host agéntico (familia del stack)</a><a class="" href="/architecture/rag-embeddings.html">RAG en M-Light: de TF-IDF a búsqueda vectorial</a><a class="" href="/architecture/rag-embeddings_en.html">RAG in M-Light: from TF-IDF to vector search</a><a class="" href="/architecture/rag-mvm-nativa.html">MVM nativa: el motor M-Light en Linux</a><a class="" href="/architecture/rag-mvm-nativa_en.html">Native MVM: the M-Light engine on Linux</a><a class="" href="/architecture/index.html">Architecture</a><a class="" href="/architecture/readme_es.html">Arquitectura</a><a class="" href="/architecture/roadmap_mlight.html">ROADMAP_MLIGHT</a><a class="" href="/architecture/roadmap_mlight_en.html">ROADMAP_MLIGHT_EN</a><a class="" href="/architecture/spec-m-agent.html">Spec M-Agent v0.3 — lenguaje M + modelo de ejecución LUMEN</a></details><details><summary>History <span style='color:#4b5563'>(6)</span></summary><a class="" href="/history/ajustes.html">Ajustes al plan de evolución PDB + M-Light + MVM</a><a class="" href="/history/doc-map-2026-06-20.html">LUMEN Documentation Map</a><a class="" href="/history/estado-sesion-nov23.html">Estado de la sesión 22-23 nov 2026</a><a class="" href="/history/historial.html">Historial de retiradas de docs/</a><a class="" href="/history/index.html">History</a><a class="" href="/history/readme_es.html">Histórico</a></details><details open><summary>Operations <span style='color:#4b5563'>(23)</span></summary><a class="" href="/operations/bug-contar-serie.html">El bug de contarserie / leerserie — cerrado de raíz</a><a class="" href="/operations/bug-func-yield-return.html">RESUELTO — una $$FUNC que cede perdía su valor de retorno</a><a class="" href="/operations/build-i686-so-verificado.html">Compilación .SO verificada (2026-10-01) - paso a paso</a><a class="" href="/operations/build-wasm.html">Build de WASM</a><a class="" href="/operations/coste-verificacion-medido.html">Coste real de verificar — el cuello de un ledger</a><a class="" href="/operations/coste-verificacion-nas-vs-pc.html">Coste de verificar — PC frente a NAS (ARMv7)</a><a class="" href="/operations/ddp-durabilidad-configurable.html">Durabilidad configurable — sync / nosync / lote</a><a class="" href="/operations/ddp-durabilidad-medida-nas.html">Durabilidad unificada — medida real en la NAS</a><a class="" href="/operations/ddp-sync-vs-nosync-nas-pc.html">Sync vs nosync — NAS frente a PC, medido</a><a class="act" href="/operations/guia_vm_api.html">🚀 GUÍA: MVM Web Engine + DDP Server (vmapi.py)</a><a class="" href="/operations/guia_vm_api_en.html">🚀 GUIDE: MVM Web Engine + DDP Server (vmapi.py)</a><a class="" href="/operations/lumen-ws-dashboard.html">LUMEN WebSocket Transport — Dashboard Protocol Extension</a><a class="" href="/operations/lumen_thinking_usage.html">Lumen Thinking Tools — Usage Guide</a><a class="" href="/operations/mapsize-en-el-perfil.html">MAPSIZE en el perfil — una sola fuente de verdad</a><a class="" href="/operations/mapsize-por-ambito.html">MAPSIZE — por qué un número fijo no sirve</a><a class="" href="/operations/nas-lote-y-quic-medido.html">Lote y QUIC medidos en la NAS</a><a class="" href="/operations/procedimiento-nodo-asus.html">PROCEDIMIENTO — conectar el Asus como nodo a cadences.app</a><a class="" href="/operations/pump-estado.html">pumpestado() — cierra la ambigüedad también en el ciclo completo</a><a class="" href="/operations/quic-servidor-paralelo.html">Servidor QUIC paralelo — de 10 a 40 barcos</a><a class="" href="/operations/ram-hub-medida.html">RAM del hub — medida, y la conclusión no era la esperada</a><a class="" href="/operations/index.html">Operations</a><a class="" href="/operations/readme_es.html">Operaciones</a><a class="" href="/operations/verificacion-por-lotes-nas.html">Verificación por lotes en la NAS — y por qué los sellos la hacen innecesaria</a></details><details><summary>Protocol <span style='color:#4b5563'>(31)</span></summary><a class="" href="/protocol/cableado-reconvergencia.html">Cableado — las cuatro piezas ahora se llaman</a><a class="" href="/protocol/cierre-reconvergencia.html">Cierre de la reconvergencia — y el bug que apareció al cerrarla</a><a class="" href="/protocol/consulta-zalo-lisa-transporte.html">Consulta a Zalo y Lisa — formato canónico y transporte entre nodos</a><a class="" href="/protocol/cota-de-epoch.html">Cota de epoch — lo que la custodia sola no puede parar</a><a class="" href="/protocol/ddp-barco-codigo-real.html">Replicación de hechos — perfil de barco en código real</a><a class="" href="/protocol/ddp-configurable-perfiles.html">DDP configurable — perfiles y banco de escenarios</a><a class="" href="/protocol/ddp-epoch-custodia.html">Cadena de custodia del epoch</a><a class="" href="/protocol/ddp-flota-e2e.html">DDP de punta a punta — verificación de flota</a><a class="" href="/protocol/ddp-indice.html">DDP de hechos — índice</a><a class="" href="/protocol/ddp-indice_en.html">DDP of facts — index</a><a class="" href="/protocol/ddp-lumen-spec.html">DDP de LUMEN — especificación</a><a class="" href="/protocol/ddp-quic-e2e.html">DDP sobre QUIC real — verificado</a><a class="" href="/protocol/ddp-split-brain-diseno.html">Split-brain — diseño</a><a class="" href="/protocol/ddp_llm_access.html">DDP API — Routines + Data Access for LLMs</a><a class="" href="/protocol/device-mcp-run.html">$DEVICE(&quot;mcp:run&quot;) — ejecutar una rutina en otro nodo, con prueba</a><a class="" href="/protocol/devices-catalogo.html">Catálogo de devices del motor</a><a class="" href="/protocol/digest-recalculable.html">Digest recalculable — detectar que dos réplicas materializaron distinto</a><a class="" href="/protocol/flota-en-recepcion.html">Verificación de flota en la recepción del hub</a><a class="" href="/protocol/flota-replicando.html">Flota replicando — barcos que escriben y convergen en un hub</a><a class="" href="/protocol/hecho-de-conflicto.html">Hecho de conflicto — de detección en memoria a evidencia persistente</a><a class="" href="/protocol/ledger.html">The LUMEN ledger — facts that can be proven</a><a class="" href="/protocol/lumen-universal-protocol-strategy.html">LUMEN Universal Protocol Strategy</a><a class="" href="/protocol/merkle-prueba-inclusion.html">Prueba de inclusión (Merkle) — demostrar un hecho sin entregar el registro</a><a class="" href="/protocol/nodo-real-flota-e2e.html">El nodo real verifica flota de punta a punta</a><a class="" href="/protocol/particion-diagnostico.html">Partición y reconvergencia: estado real</a><a class="" href="/protocol/propuesta-transporte-entre-nodos.html">Propuesta — transporte entre nodos LUMEN (no HTTP pelado)</a><a class="" href="/protocol/index.html">Protocol &amp; ledger</a><a class="" href="/protocol/readme_es.html">Protocolo y ledger</a><a class="" href="/protocol/reconvergencia-diseno.html">Reconvergencia del split-brain — diseño</a><a class="" href="/protocol/revision-cadena-decisiones.html">Revisión de la cadena de decisiones — Poli, Astrid, Smith y Zalo</a><a class="" href="/protocol/tipado-de-hechos.html">Tipado de hechos — la pieza que hace real la reconvergencia</a></details><details><summary>Research <span style='color:#4b5563'>(22)</span></summary><a class="" href="/research/benchmarks.html">LUMEN — Performance Benchmarks</a><a class="" href="/research/brief-web-oss.html">Brief — Rediseño de lumen.cadences.app como sitio oficial OSS de lumen-protocol</a><a class="" href="/research/ddp-escenarios-estudio.html">Escenarios DDP — estudio</a><a class="" href="/research/ddp-escenarios-papers.html">DDP para los escenarios de los papers — qué hay, qué falta</a><a class="" href="/research/ddp-prototipos-a-vs-b.html">Prototipos A vs B — resultado con las manos</a><a class="" href="/research/democratizacion-lumen-home-radio.html">LUMEN para la democratización de la IA</a><a class="" href="/research/diseno-p0-2-telemetria.html">P0-2 — Telemetría por tool: diseño y plan</a><a class="" href="/research/enterprise-stress-test-2026-06-20-ref.html">Enterprise Stress Test Results — Token-Efficient Tools (June 20, 2026)</a><a class="" href="/research/enterprise-stress-testing-2026-06-20.html">Enterprise Stress Testing — LUMEN MCP Servers</a><a class="" href="/research/estado-real-por-afirmacion.html">Estado real por afirmación — LUMEN</a><a class="" href="/research/estado-real-por-afirmacion_en.html">Real status by claim — LUMEN</a><a class="" href="/research/estudio-kanban-compartido-nodos.html">Estudio — Kanban compartido entre nodos LUMEN y Hermes (punto único de verdad)</a><a class="" href="/research/estudio-lumen-puente-saas-nodos.html">Estudio — LUMEN como puente entre SaaS organizacional y nodos autónomos</a><a class="" href="/research/p0-1-vs-estudio-juego.html">P0-1 visto desde el estudio del juego — y un hallazgo que lo amplía</a><a class="" href="/research/p0-2-resultado.html">P0-2 — Resultado: telemetría por tool</a><a class="" href="/research/poll-sin-ambiguedad.html">poll() sin ambigüedad — Vacio | Cerrado</a><a class="" href="/research/propuesta-p0-1-perfiles-catalogo.html">P0-1 — Perfiles de catálogo: propuesta basada en el código real</a><a class="" href="/research/index.html">Research &amp; benchmarks</a><a class="" href="/research/readme_es.html">Investigación y benchmarks</a><a class="" href="/research/simulacion-flota-20-nodos.html">Simulación de flota — 20 nodos reales</a><a class="" href="/research/token-efficient-tools-2026-06-20.html">Token-Efficient Tools — LUMEN Cognitive OS</a><a class="" href="/research/validacion-puente-saas-nodos.html">Validación con Zalo y Poli — LUMEN como puente SaaS ↔ nodos</a></details><details><summary>Papers <span style='color:#4b5563'>(3)</span></summary><a class="" href="/research/papers/paper-curacion-distribuida-llm-free.html">Curación distribuida de modelos LLM gratuitos: arquitectura y evaluación empírica de un tejido de inferencia d</a><a class="" href="/research/papers/index.html">Papers</a><a class="" href="/research/papers/readme_es.html">Papers</a></details><details><summary>Security <span style='color:#4b5563'>(7)</span></summary><a class="" href="/security/ed25519-en-arm-diagnostico.html">Por qué Ed25519 es 45× más lento en la NAS — y qué implica para Raspberry</a><a class="" href="/security/flota-con-defensas.html">La flota con las defensas conectadas — y probadas</a><a class="" href="/security/post-quantum.html">Post-quantum cryptography in LUMEN</a><a class="" href="/security/index.html">Security</a><a class="" href="/security/readme_es.html">Seguridad</a><a class="" href="/security/tls-ml-dsa.html">TLS con certificado ML-DSA — spike y estado</a><a class="" href="/security/tls-ml-dsa_en.html">TLS with ML-DSA certificate — spike and status</a></details></nav>
+  <main>
+    <div class="migas"><a href="/">Documentación</a> / operations</div>
+    
+    <h1 id="guia-mvm-web-engine-ddp-server-vm_apipy">🚀 GUÍA: MVM Web Engine + DDP Server (<code>vm_api.py</code>)</h1>
+<blockquote>
+<p><strong>Estado</strong>: ✅ Vigente (2026-08-18) · Verificado en Windows 11 (git-bash), Python 3.11
+<strong>Rol</strong>: servidor HTTP local del ecosistema LUMEN — ejecuta código M en el MVM Rust, sirve el DDP (sync de namespaces) y expone rutas web/quantum/agent.
+<strong>Puerto</strong>: <code>8081</code> por defecto (Poli usa <code>8082</code>; vm_api no entra en conflicto).</p>
+</blockquote>
+<hr />
+<h2 id="1-que-es">1. Qué es</h2>
+<p><code>implementations/python/pdb-sync/vm_api.py</code> es el <strong>"MVM Web Engine + DDP Server"</strong>: un <code>HTTPServer</code> (stdlib, single-threaded) que orquesta:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Capa</th>
+<th>Pieza</th>
+<th>Rol</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HTTP / orquestación</td>
+<td><code>vm_api.py</code> (Python)</td>
+<td>endpoints REST, auth HMAC, audit, registro de rutinas</td>
+</tr>
+<tr>
+<td>Motor M</td>
+<td><code>lumen_mlight.dll</code> (Rust, crate <code>implementations/rust/lumen-m-light</code>)</td>
+<td>compila y ejecuta M (17μs compile, 6.4× más rápido que el evaluador Python)</td>
+</tr>
+<tr>
+<td>Persistencia</td>
+<td>SQLite PDB canónico (<code>_paths.DB_PATH</code>)</td>
+<td>el VM escribe <strong>directo</strong> en SQLite vía modo <code>sqlite_path</code></td>
+</tr>
+<tr>
+<td>Fallback</td>
+<td><code>m_routines.py</code> / <code>m_light.py</code> (Python)</td>
+<td>si el DLL no está disponible, degrada a StackVM Python</td>
+</tr>
+</tbody>
+</table></div>
+<p>El arranque registra la rutina <code>SALUDO^%WEB</code> y activa el <strong>audit de escrituras</strong> (<code>^AUDIT</code>): todo <code>S ^NS(...)=v</code> ejecutado por el engine queda registrado EN M (ver §7).</p>
+<hr />
+<h2 id="2-requisitos-previos">2. Requisitos previos</h2>
+<h3 id="21-venv-paquete-lumen">2.1 venv + paquete LUMEN</h3>
+<pre><code class="language-bash">python -m venv .venv
+.venv/Scripts/pip install -e implementations/python     # Windows
+.venv/bin/pip install -e implementations/python         # macOS/Linux
+</code></pre>
+<h3 id="22-la-dll-del-mvm-rust-critico-no-la-saltes">2.2 ⚠️ La DLL del MVM Rust (crítico — no la saltes)</h3>
+<p><code>vm_api.py</code> importa <code>lumen_mlight</code> (binding ctypes a la DLL). <strong>Si la DLL no existe, el primer arranque lanza un <code>cargo build --release</code> bloqueante de ~4 minutos</strong> que en una terminal background parece un cuelgue (no hay output hasta que termina). Compílala explícitamente la primera vez:</p>
+<pre><code class="language-bash">cd implementations/rust/lumen-m-light
+cargo build --release --features minreq        # ~4 min la primera vez
+# resultado: target/release/lumen_mlight.dll (Windows) / .so (Linux) / .dylib (macOS)
+</code></pre>
+<ul>
+<li>El binding Python comprueba mtimes: si <code>Cargo.toml</code>/<code>src/*.rs</code> son más nuevos que la DLL, <strong>vuelve a compilar</strong> en el siguiente uso. Tras tocar Rust, recompila a mano.</li>
+<li>Override para apuntar a otra DLL (útil para dev): <code>export LUMEN_MLIGHT_LIB=/ruta/lumen_mlight.dll</code></li>
+<li>Sin cargo o sin la DLL, el sistema <strong>no crashea</strong>: <code>available()</code> devuelve <code>False</code> y vm_api degrada al StackVM Python (más lento, misma API).</li>
+</ul>
+<hr />
+<h2 id="3-arranque">3. Arranque</h2>
+<pre><code class="language-bash"># desde la raíz del repo
+.venv/Scripts/python.exe implementations/python/pdb-sync/vm_api.py [puerto]   # Windows
+.venv/bin/python implementations/python/pdb-sync/vm_api.py [puerto]           # macOS/Linux
+</code></pre>
+<p>Sin argumento usa <code>8081</code>. Verificación rápida:</p>
+<pre><code class="language-bash">curl http://localhost:8081/ddp/health        # → {&quot;ok&quot;: true, &quot;ddp&quot;: &quot;local&quot;, &quot;hmac&quot;: false}
+curl http://localhost:8081/web/saludo        # → HTML del MVM Web Engine
+</code></pre>
+<p>Los <code>SyntaxWarning: invalid escape sequence '\$'</code> al arrancar son <strong>preexistentes</strong> (docstrings con <code>\$O</code>, <code>\$G</code>, <code>\$D</code>) — inofensivos.</p>
+<hr />
+<h2 id="4-endpoints">4. Endpoints</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Método</th>
+<th>Ruta</th>
+<th>Función</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GET</td>
+<td><code>/ddp/health</code></td>
+<td>estado DDP + modo HMAC</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/ddp/pull?ns=X</code></td>
+<td>sync pull de un namespace</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/ddp/push</code></td>
+<td>sync push (escribe en BD + audit)</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/ddp/allocate</code></td>
+<td>alta de tarea con contador atómico</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/ddp/bitacora</code></td>
+<td>bitácora DDP</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/vm/execute</code></td>
+<td><strong>ejecutar código M</strong> (ver §5)</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/vm/register</code></td>
+<td>registrar rutina M</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/web/register</code></td>
+<td>registrar ruta web</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/web/&lt;name&gt;</code></td>
+<td>servir rutina web registrada (<code>SALUDO^%WEB</code> de demo)</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/quantum/run</code></td>
+<td>runner quantum</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/ddp/salon/write</code></td>
+<td>escribir <code>.md</code> en el Salón (dashboard + HMAC opcional)</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/ddp/agent/chat</code></td>
+<td>chat A2A vía dispatcher de agentes</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="5-contrato-vmexecute">5. Contrato <code>/vm/execute</code></h2>
+<p><strong>Request</strong> (JSON):</p>
+<pre><code class="language-json">{ &quot;script&quot;: &quot;S ^KANBAN(\&quot;t1\&quot;)=$1 W \&quot;ok\&quot;&quot;, &quot;args&quot;: [&quot;valor&quot;] }
+</code></pre>
+<p><strong>Flujo interno</strong>:
+1. <code>script</code> se intenta primero como <strong>rutina nombrada</strong> (<code>RoutineExecutor.exec</code> / <code>RustExecutor.exec</code>).
+2. Si el error contiene <code>not found</code> → <strong>fallback inline</strong> (<code>exec_code</code>): el script se ejecuta como código M directo.
+3. Backend: <strong>Rust MVM si <code>available()</code></strong> (DLL), si no StackVM Python — transparente para el caller.
+4. Con backend Rust, las escrituras (<code>S</code>, <code>K</code>) van <strong>directo a SQLite</strong> (<code>sqlite_path=_paths.DB_PATH</code>) — persisten de verdad.</p>
+<p><strong>Response</strong>:</p>
+<pre><code class="language-json">{ &quot;ok&quot;: true, &quot;result&quot;: &quot;valor&quot;, &quot;vars&quot;: {}, &quot;error&quot;: null, &quot;exec_ms&quot;: 39.9, &quot;script&quot;: &quot;...&quot; }
+</code></pre>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ok</code></td>
+<td><code>true</code> si no hay error (⚠️ antes del fix era <code>false</code> siempre con backend Rust — ver §9)</td>
+</tr>
+<tr>
+<td><code>result</code></td>
+<td>último valor del stack del VM (p.ej. lo que deja un <code>S x=...</code> o <code>QUIT</code>)</td>
+</tr>
+<tr>
+<td><code>error</code></td>
+<td>mensaje de error del engine o <code>null</code> (⚠️ no se incluía antes del fix — fallos opacos)</td>
+</tr>
+<tr>
+<td><code>exec_ms</code></td>
+<td>tiempo total del handler</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Args</strong>: <code>args</code> → <code>$1..$n</code> + <code>$ZARGS</code> en el VM (tanto en rutinas como en inline; ⚠️ inline no los pasaba antes del fix).</p>
+<p><strong>Ejemplos verificados</strong> (Windows, git-bash — escapar comillas con <code>\"</code>):</p>
+<pre><code class="language-bash"># inline simple
+curl -s -X POST localhost:8081/vm/execute -H &quot;Content-Type: application/json&quot; \
+  -d '{&quot;script&quot;: &quot;W \&quot;hola desde MVM!\&quot;&quot;}'
+
+# con args
+curl -s -X POST localhost:8081/vm/execute -H &quot;Content-Type: application/json&quot; \
+  -d '{&quot;script&quot;: &quot;S ^PRUEBA(2)=$1 S ^PRUEBA(3)=$2&quot;, &quot;args&quot;: [&quot;tom&quot;, &quot;smith&quot;]}'
+
+# rutina registrada (la demo del arranque)
+curl -s -X POST localhost:8081/vm/execute -H &quot;Content-Type: application/json&quot; \
+  -d '{&quot;script&quot;: &quot;SALUDO^%WEB&quot;}'
+
+# kill de namespace (limpia la prueba anterior)
+curl -s -X POST localhost:8081/vm/execute -H &quot;Content-Type: application/json&quot; \
+  -d '{&quot;script&quot;: &quot;K ^PRUEBA&quot;}'
+</code></pre>
+<hr />
+<h2 id="6-auth-hmac-opcional">6. Auth HMAC (opcional)</h2>
+<ul>
+<li><code>DDP_HMAC_KEY</code> no configurada → <strong>modo local</strong>: <code>/ddp/health</code> reporta <code>"hmac": false</code> y las peticiones pasan sin firma.</li>
+<li>Configurada → el server exige <code>X-DDP-HMAC</code> (SHA256 del body/query según endpoint) en push/pull/raw. Fallo → <code>403 {"error": "HMAC auth failed"}</code>.</li>
+</ul>
+<pre><code class="language-bash">export DDP_HMAC_KEY=mi-secreto-compartido
+</code></pre>
+<blockquote>
+<p>⚠️ El <strong>sync diario al worker edge falla con 401</strong> mientras el secreto local no coincida con el del worker Cloudflare.</p>
+</blockquote>
+<hr />
+<h2 id="7-audit-de-escrituras-audit">7. Audit de escrituras (<code>^AUDIT</code>)</h2>
+<p>En el arranque, <code>_install_engine_audit()</code> monkeypatchea <code>lumen_mlight.execute_sqlite</code> con <code>_audit_engine_write</code>, que <strong>encadena el código M del registro</strong>: cada <code>S ^NS(...)=v</code> (NS ∉ {AUDIT, WEIGHTS, CHANGES, CORDON}) ejecuta además</p>
+<pre><code>S ^AUDIT(&quot;&lt;NS&gt;&quot;,&quot;&lt;ts-UTC&gt;&quot;)=$INCREMENT(^AUDIT(&quot;&lt;NS&gt;&quot;,&quot;&lt;ts-UTC&gt;&quot;))
+</code></pre>
+<p>en el MISMO engine. El registro vive en M, no en Python. Ver: <code>GET /ddp/...</code> de audit (<code>_audit_trail</code>) y el log <code>[VM] AUDIT-ERR: ...</code> si algo falla (no rompe el flujo).</p>
+<hr />
+<h2 id="8-bd-canonica-y-_pathspy">8. BD canónica y <code>_paths.py</code></h2>
+<p>Toda ruta del ecosistema resuelve desde <code>implementations/python/pdb-sync/_paths.py</code> (cero hardcode):</p>
+<pre><code>PDB_PATH (env) &gt; PDB_DB (env) &gt; &lt;repo&gt;/implementations/mcp-servers/pdb/lumen-pdb.db
+</code></pre>
+<ul>
+<li>La BD se crea sola en el primer uso; está gitignored (<code>*.db</code>).</li>
+<li><code>m_rust_executor</code> y todos los helpers usan <code>_paths.DB_PATH</code> — no tocar rutas absolutas en el código.</li>
+<li>La BD "memoria" vive <strong>dentro del repo</strong>: un <code>git clean</code>/re-clone la pierde. Para que sobreviva, exporta <code>PDB_PATH</code> a otra ubicación (p.ej. <code>~/pdb-data/lumen-pdb.db</code>).</li>
+</ul>
+<hr />
+<h2 id="9-troubleshooting">9. Troubleshooting</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Síntoma</th>
+<th>Causa</th>
+<th>Solución</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Arranque "colgado" sin banner (background)</td>
+<td><code>cargo build</code> bloqueante porque falta la DLL</td>
+<td>Compilar a mano (§2.2) y esperar a que termine</td>
+</tr>
+<tr>
+<td><code>/vm/execute</code> devuelve <code>ok:false</code> con <code>error:null</code></td>
+<td>Bug previo al fix (check de presencia de clave)</td>
+<td><code>git pull</code> — arreglado en el repo</td>
+</tr>
+<tr>
+<td><code>undefined variable: $1</code> en inline</td>
+<td>Bug previo al fix (exec_code ignoraba args)</td>
+<td><code>git pull</code> — arreglado en el repo</td>
+</tr>
+<tr>
+<td>Escrituras <code>^S</code> no persisten</td>
+<td>Bug previo al fix (sin <code>sqlite_path</code>)</td>
+<td><code>git pull</code> — arreglado en el repo</td>
+</tr>
+<tr>
+<td><code>_audit_engine_write() got an unexpected keyword argument 'source'</code></td>
+<td>Bug previo al fix (firma estrecha del wrapper)</td>
+<td><code>git pull</code> — arreglado en el repo</td>
+</tr>
+<tr>
+<td><code>401 HMAC auth failed</code> en sync edge</td>
+<td>Falta/desajuste de <code>DDP_HMAC_KEY</code> con el worker</td>
+<td>Configurar el secreto compartido (§6)</td>
+</tr>
+<tr>
+<td><code>SyntaxWarning: invalid escape sequence '\$'</code></td>
+<td>Docstrings preexistentes</td>
+<td>Inofensivo — no tocar</td>
+</tr>
+<tr>
+<td><code>{ok:false, error:"..."}</code> en <code>/vm/execute</code></td>
+<td>Error real del engine M (gas, sintaxis, var indefinida)</td>
+<td>Leer el campo <code>error</code> de la respuesta</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="10-historial-de-fixes-relevantes">10. Historial de fixes relevantes</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Commit</th>
+<th>Qué arregló</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(2026-09-14)</td>
+<td><code>_collect</code>/<code>_push</code> <strong>SQL-directos</strong> en <code>vm_api</code> (sin MVM por nodo) + <code>ThreadingHTTPServer</code> + <code>_WRITE_LOCK</code> — pulls ~850× más rápidos</td>
+</tr>
+<tr>
+<td>(2026-08-18)</td>
+<td><code>/vm/execute</code> con backend Rust: <code>ok</code> siempre false, error oculto, args ignorados en inline, escrituras sin persistencia, wrapper de audit incompatible con <code>execute_sqlite(source=...)</code>, <code>variables</code> descartado en el modo directo de <code>execute_sqlite</code></td>
+</tr>
+<tr>
+<td>(2026-08-17)</td>
+<td>Eliminadas todas las rutas hardcodeadas <code>C:\Users\&lt;usuario&gt;\...</code> del ecosistema → <code>_paths.py</code> canónico</td>
+</tr>
+<tr>
+<td></td>
+<td>Sync Angi→KANBAN muerto en silencio (<code>_LenteConn</code> rompía <code>row_factory</code>)</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="11-agentes-con-llm-dentro-del-mvm-devicellmcall-smith">11. Agentes con LLM dentro del MVM (<code>$DEVICE("llm:call", ...)</code> / Smith)</h2>
+<p><strong>El MVM tiene LLM nativo.</strong> Solo necesita la key en el entorno del proceso:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Provider</th>
+<th>Env var</th>
+<th>Endpoint</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>deepseek</code> (default)</td>
+<td><code>DEEPSEEK_API_KEY</code></td>
+<td><code>api.deepseek.com/v1/chat/completions</code></td>
+</tr>
+<tr>
+<td><code>openrouter</code></td>
+<td><code>OPENROUTER_API_KEY</code></td>
+<td><code>openrouter.ai/api/v1/chat/completions</code></td>
+</tr>
+<tr>
+<td><code>lingyi</code>/<code>zai</code>/<code>yi</code>/<code>01ai</code></td>
+<td><code>LINGYI_API_KEY</code></td>
+<td><code>api.lingyiwanwu.com</code></td>
+</tr>
+<tr>
+<td><code>anthropic</code></td>
+<td><code>ANTHROPIC_AUTH_TOKEN</code></td>
+<td><code>api.z.ai/api/anthropic</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Contrato M</strong> (verificado 2026-08-18 con deepseek-v4-flash):</p>
+<pre><code class="language-m">; llamada síncrona — el VM hace fork + yield + resume automáticamente
+S r=$DEVICE(&quot;llm:call&quot;, prompt, system, provider, model)
+; defaults: provider=&quot;deepseek&quot;, model=&quot;deepseek-v4-flash&quot;
+
+; fork explícito (async) → id, luego await:
+S id=$DEVICE(&quot;llm:fork&quot;, prompt, system, &quot;deepseek&quot;, &quot;deepseek-v4-flash&quot;)
+S resp=$DEVICE(&quot;llm:await&quot;, id)
+
+; encadenar: llm:chain(parent_id, prompt, system, provider, model)
+; esperar varios: llm:all(&quot;id1,id2&quot;)   ·  cancelar: llm:cancel(id)
+</code></pre>
+<p><strong>Smith — orquestación multi-agente</strong> (fork por dominio + síntesis):</p>
+<pre><code class="language-m">S r=$DEVICE(&quot;smith:orchestrate&quot;, &quot;mensaje&quot;, &quot;fisica,poesia&quot;)
+</code></pre>
+<p>Cada dominio es un fork con identidad propia configurable en la PDB:
+<code>^PERSONALITY("&lt;dominio&gt;","identity"|"provider"|"model")</code> — si no se define,
+<code>identity</code> por defecto es "Eres un asesor experto en <dominio>..." y
+provider/model = deepseek / deepseek-v4-flash. El resultado final es una
+<strong>síntesis</strong> de todas las respuestas (verificado: 2 forks + síntesis en ~19s).</p>
+<p><strong>Ejemplos curl verificados</strong> (con <code>DEEPSEEK_API_KEY</code> en el entorno del server):</p>
+<pre><code class="language-bash">curl -s -X POST localhost:8081/vm/execute -H &quot;Content-Type: application/json&quot; \
+  -d '{&quot;script&quot;: &quot;S r=$DEVICE(\&quot;llm:call\&quot;,\&quot;Presentate en 1 frase\&quot;,\&quot;Eres un agente LUMEN\&quot;) W r&quot;}'
+
+curl -s -X POST localhost:8081/vm/execute -H &quot;Content-Type: application/json&quot; \
+  -d '{&quot;script&quot;: &quot;S r=$DEVICE(\&quot;smith:orchestrate\&quot;,\&quot;Que es la entropia?\&quot;,\&quot;fisica,poesia\&quot;) W r&quot;}'
+</code></pre>
+<h3 id="pitfalls-descubiertos-en-la-practica-windows">⚠️ Pitfalls descubiertos en la práctica (Windows)</h3>
+<ol>
+<li><strong>Procesos background no heredan <code>export</code></strong>: al lanzar vm_api en background
+   (nohup/&amp;/gestor de procesos), el shell hijo no ve los <code>export</code> de la sesión →
+   <code>401 Authentication Fails (auth header format should be Bearer sk-...)</code>.
+   Pasar la key <strong>literal en el comando</strong>: <code>DEEPSEEK_API_KEY=sk-... python vm_api.py</code>.</li>
+<li><strong>DLL bloqueada en Windows</strong>: si el server está corriendo, <code>cargo build</code> falla
+   con <code>Acceso denegado (os error 5)</code> porque <code>lumen_mlight.dll</code> está cargada.
+   Parar el server → recompilar → relanzar.</li>
+<li><strong>DLL obsoleta tras commits de Rust</strong>: <code>ensure_built()</code> compara mtimes de
+   <code>src/*.rs</code> contra la DLL; si el repo se actualizó, el backend degrada
+   <strong>silenciosamente</strong> a StackVM Python y <code>$DEVICE</code> devuelve <code>[UNKNOWN $DEVICE]</code>.
+   Síntoma clásico: <code>ok:true</code> pero <code>[UNKNOWN $DEVICE]</code>. Solución: recompilar.</li>
+<li><strong>Modelos reasoning</strong> (<code>deepseek-v4-flash</code>): agotan el presupuesto en
+   <code>reasoning_content</code> y dejan <code>content</code> vacío — el MVM ya hace fallback
+   automático (<code>reasoning_content</code> + <code>max_tokens</code> 8192). Para respuestas
+   directas sin razonamiento, pasar <code>"deepseek-chat"</code> como modelo.</li>
+<li><strong>Capturar el resultado</strong>: <code>W $DEVICE(...)</code> escribe al stream de salida;
+   usar <code>S r=$DEVICE(...)</code> para que el valor quede en el stack y aparezca en
+   <code>result</code> de la API.</li>
+<li><strong>UTF-8 en Windows/git-bash</strong>: <code>curl -d '{"script": ..., "args": ["¿...?"]}'</code>
+   con acentos o <code>¿</code> manda el body en la codepage de la consola y el server
+   falla con <code>'utf-8' codec can't decode byte 0xbf ... invalid start byte</code>
+   (el <code>¿</code> es 0xC2 0xBF). Solución: escribir el JSON a un archivo UTF-8 y usar
+   <code>curl --data-binary @archivo.json</code>.</li>
+</ol>
+<h3 id="ejemplo-completo-crear-tu-primer-agente-shuttle">Ejemplo completo: crear tu primer agente (SHUTTLE)</h3>
+<p>El repo incluye <code>implementations/python/pdb-sync/seed_agente_shuttle.py</code> — un
+agente experto en electrónica antigua de transbordadores espaciales
+(multidisciplinar: aviónica del Shuttle, AGC del Apolo, TMR/PASS-BFS,
+MIL-STD-1553, historia de MUMPS y su aplicación a sistemas actuales):</p>
+<pre><code class="language-bash"># 1. sembrar identidad (^PERSONALITY) + rutina (^ROUTINE) en la PDB canónica
+.venv/Scripts/python.exe implementations/python/pdb-sync/seed_agente_shuttle.py
+
+# 2. invocarlo (server con DEEPSEEK_API_KEY en el entorno)
+curl -s -X POST localhost:8081/vm/execute -H &quot;Content-Type: application/json&quot; \
+  --data-binary @pregunta.json        # {&quot;script&quot;: &quot;SHUTTLE&quot;, &quot;args&quot;: [&quot;¿...?&quot;]}
+
+# 3. o vía Smith con su dominio (misma identidad)
+#    {&quot;script&quot;: &quot;S r=$DEVICE(\&quot;smith:orchestrate\&quot;,\&quot;¿...?\&quot;,\&quot;shuttle\&quot;) W r&quot;}
+</code></pre>
+<p><strong>Patrón para crear tu propio agente</strong>: escribe en la PDB
+<code>^PERSONALITY("&lt;dominio&gt;","identity"|"provider"|"model")</code> y una rutina M en
+<code>^ROUTINE("NOMBRE",&lt;línea&gt;)</code> cuya <strong>primera línea sea la etiqueta de entrada</strong>
+(<code>NOMBRE ; comentario</code> — el VM Rust devuelve <code>unknown label</code> si falta) y que
+llame al LLM con la pregunta como <code>$1</code>:</p>
+<pre><code class="language-m">NOMBRE ; comentario
+S ident=$G(^PERSONALITY(&quot;&lt;dominio&gt;&quot;,&quot;identity&quot;))
+S prov=$G(^PERSONALITY(&quot;&lt;dominio&gt;&quot;,&quot;provider&quot;))
+S mod=$G(^PERSONALITY(&quot;&lt;dominio&gt;&quot;,&quot;model&quot;))
+S r=$DEVICE(&quot;llm:call&quot;,$1,ident,prov,mod)
+</code></pre>
+<p>La identidad se edita re-ejecutando el seed (INSERT OR REPLACE); la rutina la
+lee desde <code>^PERSONALITY</code> en cada llamada — no hay que recompilar nada.</p>
+<h3 id="parto-autonomo-nacer-agente-que-crea-agentes">Parto autónomo: NACER (agente que crea agentes)</h3>
+<p><code>implementations/python/pdb-sync/seed_agente_shuttle.py</code> también siembra <strong>NACER</strong> — el progenitor. Con la
+identidad del padre (<code>^NACER("padre")</code>, default <code>shuttle</code>) como system prompt,
+el LLM elige nombre+dominio del hijo, diseña su identidad y la escribe en la
+PDB (^PERSONALITY + ^ROUTINE + linaje). El parto va en <strong>dos invocaciones</strong>
+(una sola <code>llm:call</code> por invocación — ver pitfalls):</p>
+<pre><code class="language-bash"># 1) concebir: el LLM elige NOMBRE||DOMINIO
+curl -s -X POST localhost:8081/vm/execute -H &quot;Content-Type: application/json&quot; \
+  --data-binary @parto1.json       # {&quot;script&quot;: &quot;NACER&quot;, &quot;args&quot;: [&quot;diseno&quot;]}
+# → CONCEBIDO APOLLO (dominio: ...) — ahora invoca NACER('identidad')
+
+# 2) nacer: diseña la identidad y escribe al hijo
+curl -s -X POST localhost:8081/vm/execute -H &quot;Content-Type: application/json&quot; \
+  --data-binary @parto2.json       # {&quot;script&quot;: &quot;NACER&quot;, &quot;args&quot;: [&quot;identidad&quot;]}
+# → NACIDO APOLLO (dominio: ...) — linaje: 1
+</code></pre>
+<p>El hijo recién nacido se invoca como rutina (<code>{"script": "NOMBRE", "args": [...]}</code>)
+o vía Smith (<code>smith:orchestrate</code> con su dominio). Verificado en vivo 2026-08-18:
+SHUTTLE engendró a <strong>APOLLO-CORE</strong> (experto en ingeniería de software crítico
+de la era Apolo/Shuttle + MUMPS) y este respondió por su cuenta.</p>
+<h3 id="pitfalls-del-parto-verificados-en-la-practica">⚠️ Pitfalls del parto (verificados en la práctica)</h3>
+<ol start="7">
+<li><strong><code>I cond I cond</code> encadenados</strong>: el runtime del MVM no los parseaba
+   (<code>undefined variable: "x" I $F(...)</code>) — <strong>arreglado en el repo</strong> (vm.rs
+   <code>split_if</code> reconoce <code>I</code>/<code>IF</code>/<code>F</code>/<code>FOR</code>/<code>X</code>/<code>XECUTE</code> como límite de cuerpo).
+   Recompilar la DLL para recoger el fix.</li>
+<li><strong>Una rutina con &gt;1 <code>$DEVICE("llm:call")</code> secuencial + yield</strong> → el resume
+   <strong>re-ejecuta la rutina desde el principio</strong> (los efectos son casi
+   idempotentes pero contadores/registros se ensucian). Regla: <strong>una llamada
+   LLM por invocación de rutina</strong> — dividir el flujo en fases (como NACER).</li>
+<li><strong>GOTO/DO a etiquetas interiores</strong> (<code>G DIS</code>) → <code>unknown label DIS</code>: el
+   dispatch de fases con <code>I cond G label</code> no funciona; usar postcondicionales
+   encadenados (arreglados en 7) o rutinas separadas.</li>
+<li><strong>Nombres de rutina con <code>_</code></strong> → <code>unknown label</code>: identificadores M válidos
+    son solo letras, dígitos y <code>%</code>.</li>
+<li><strong>Modelos lentos en fases largas</strong>: deepseek-v4-flash con system prompts
+    largos puede exceder el cap de yield (120s→240s en <code>lumen_mlight.py</code>).
+    Para pasos de orquestación usar <code>deepseek-chat</code> explícito:
+    <code>$DEVICE("llm:call",prompt,sys,"deepseek","deepseek-chat")</code>.</li>
+</ol>
+<hr />
+<h2 id="ver-tambien">Ver también</h2>
+<ul>
+<li><a href="/architecture/extensibilidad-mvm.html"><code>EXTENSIBILIDAD-MVM.md</code></a> — device HTTP del MVM (F1) y fases F2/F3</li>
+<li><a href="/index.html"><code>INDEX.md</code></a> — mapa de documentación</li>
+</ul>
+    <div class="pie"><a href="https://github.com/GonzaloMonzonC/lumen-protocol">Repositorio</a> · <a href="https://lumen-mvm.cadences.app">lumen-mvm</a> · <a href="https://lumen-wasm.cadences.app">lumen-wasm</a> · <a href="https://github.com/GonzaloMonzonC/lumen-protocol/blob/main/operations/GUIA_VM_API.md">Editar esta página</a></div>
+  </main>
+</div>
+<script>
+const inp=document.getElementById('q'),res=document.getElementById('res');
+let idx=[];
+fetch('/search.json').then(r=>r.json()).then(d=>{idx=d});
+inp.addEventListener('input',()=>{
+  const q=inp.value.trim().toLowerCase();
+  if(q.length<2){res.style.display='none';return}
+  const hits=idx.filter(x=>(x.t+' '+x.s+' '+x.h).toLowerCase().includes(q)).slice(0,20);
+  res.innerHTML=hits.length?hits.map(x=>`<a href="${x.u}"><span class="sec">${x.s}</span><br>${x.t}</a>`).join(''):'<a>nada</a>';
+  res.style.display='block';
+});
+document.addEventListener('click',e=>{if(!e.target.closest('.buscar'))res.style.display='none'});
+document.addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement!==inp){e.preventDefault();inp.focus()}});
+</script>
+</body></html>

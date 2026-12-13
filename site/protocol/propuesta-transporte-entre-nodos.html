@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Propuesta — transporte entre nodos LUMEN (no HTTP pelado) · LUMEN Protocol</title>
+<style>
+:root{--bg:#0a0a0f;--panel:#0e0e15;--card:#111118;--line:#1e1e2a;--tx:#f3f4f6;
+--tx2:#d1d5db;--dim:#9ca3af;--faint:#6b7280;--cyan:#22d3ee;--amber:#fbbf24}
+*{box-sizing:border-box}
+html{scrollbar-color:#2b2b3b var(--bg);scrollbar-width:thin}
+body{margin:0;background:var(--bg);color:var(--tx2);
+ font:15px/1.65 Inter,system-ui,-apple-system,sans-serif}
+a{color:var(--cyan);text-decoration:none}
+a:hover{text-decoration:underline}
+code{font:13px ui-monospace,Consolas,monospace;background:#16161f;padding:1px 5px;
+ border-radius:4px;color:#e5e7eb}
+pre{background:#08080c;border:1px solid var(--line);border-radius:10px;padding:14px;
+ overflow-x:auto;font:13px/1.5 ui-monospace,Consolas,monospace}
+pre code{background:none;padding:0}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14px}
+th,td{border-bottom:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{color:var(--dim);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+.top{position:sticky;top:0;z-index:20;background:#0a0a0fee;backdrop-filter:blur(8px);
+ border-bottom:1px solid var(--line);padding:10px 18px;display:flex;gap:16px;
+ align-items:center;flex-wrap:wrap}
+.brand{font-weight:600;color:var(--tx);letter-spacing:-.01em}
+.brand span{color:var(--cyan)}
+.buscar{flex:1;min-width:220px;max-width:420px}
+.buscar input{width:100%;background:#12121a;border:1px solid var(--line);border-radius:8px;
+ padding:8px 11px;color:var(--tx);font:13px inherit;outline:none}
+.buscar input:focus{border-color:var(--cyan)}
+#res{position:absolute;margin-top:4px;background:#12121a;border:1px solid var(--line);
+ border-radius:8px;max-height:60vh;overflow:auto;width:min(520px,90vw);display:none;z-index:30}
+#res a{display:block;padding:8px 11px;border-bottom:1px solid #1a1a24;color:var(--tx2);font-size:13px}
+#res a:hover{background:#1a1a26;text-decoration:none}
+#res .sec{color:var(--faint);font-size:11px}
+.wrap{display:grid;grid-template-columns:280px minmax(0,1fr);gap:0;align-items:start}
+nav.arbol{position:sticky;top:52px;max-height:calc(100vh - 52px);overflow-y:auto;
+ padding:16px 12px 40px;border-right:1px solid var(--line);font-size:13.5px}
+nav.arbol details{margin:2px 0}
+nav.arbol summary{cursor:pointer;padding:5px 8px;border-radius:6px;color:var(--tx);
+ font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.07em;list-style:none}
+nav.arbol summary::-webkit-details-marker{display:none}
+nav.arbol summary:hover{background:#14141d}
+nav.arbol a{display:block;padding:4px 8px 4px 14px;border-radius:6px;color:var(--dim);
+ white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+nav.arbol a:hover{background:#14141d;color:var(--tx);text-decoration:none}
+nav.arbol a.act{background:#22d3ee14;color:var(--cyan)}
+main{padding:26px 30px 80px;max-width:900px;min-width:0}
+h1{font-size:1.85rem;line-height:1.2;margin:.2em 0 .7em;color:var(--tx);letter-spacing:-.02em}
+h2{font-size:1.28rem;margin:1.7em 0 .5em;color:var(--tx);border-top:1px solid var(--line);
+ padding-top:1.1em}
+h3{font-size:1.05rem;margin:1.3em 0 .4em;color:var(--tx)}
+h4{font-size:.95rem;margin:1.1em 0 .3em;color:var(--dim);text-transform:uppercase;
+ letter-spacing:.06em}
+blockquote{margin:1em 0;padding:.6em 1em;border-left:3px solid var(--cyan);color:var(--dim);
+ background:#0e0e16}
+hr{border:none;border-top:1px solid var(--line);margin:2em 0}
+.migas{font-size:12.5px;color:var(--faint);margin-bottom:6px}
+.migas a{color:var(--dim)}
+.aviso{background:#fbbf2410;border:1px solid #fbbf2440;color:var(--amber);
+ border-radius:8px;padding:10px 13px;font-size:13.5px;margin:0 0 20px}
+.pie{margin-top:60px;padding-top:16px;border-top:1px solid var(--line);color:var(--faint);
+ font-size:12.5px;display:flex;gap:14px;flex-wrap:wrap}
+.idioma{font-size:12px;color:var(--dim);border:1px solid var(--line);border-radius:6px;
+ padding:3px 8px}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}
+ nav.arbol{position:static;max-height:none;border-right:none;border-bottom:1px solid var(--line)}
+ main{padding:20px 16px 60px}}
+</style></head><body>
+<header class="top">
+  <a class="brand" href="/">LUMEN <span>PROTOCOL</span></a>
+  <div class="buscar"><input id="q" placeholder="Buscar en 128 documentos… ( / )" autocomplete="off"><div id="res"></div></div>
+  
+</header>
+<div class="wrap">
+  <nav class="arbol"><details><summary>General <span style='color:#4b5563'>(3)</span></summary><a class="" href="/index.html">LUMEN documentation</a><a class="" href="/index_es.html">Documentación de LUMEN</a><a class="" href="/translations.html">Translation status</a></details><details><summary>ADR <span style='color:#4b5563'>(10)</span></summary><a class="" href="/adr/adr-001-lumen-tasks-proyeccion.html">ADR-001 — lumentasks como proyección separada de tasks</a><a class="" href="/adr/adr-002-perfil-de-nodo.html">ADR-002 — Perfil de nodo: un binario, varias filas</a><a class="" href="/adr/adr-003-identidad-de-flota.html">ADR-003 — Identidad de flota y prueba de bitácora</a><a class="" href="/adr/adr-004-descubrimiento.html">ADR-004 — Descubrimiento de nodos: un protocolo, firmado y con capacidades</a><a class="" href="/adr/adr-005-salto-de-nat.html">ADR-005 — Saltar el NAT entre nodos</a><a class="" href="/adr/adr-006-faro-foro.html">ADR-006 — El faro como foro de nodos</a><a class="" href="/adr/adr-008-rutas-dinamicas.html">ADR-008 — Rutas dinámicas: un endpoint es una fila</a><a class="" href="/adr/adr-009-interfaz-del-nodo.html">ADR-009 — La interfaz del nodo: un árbol de nodos sobre WASM</a><a class="" href="/adr/index.html">Architecture decisions</a><a class="" href="/adr/readme_es.html">Decisiones de arquitectura</a></details><details><summary>Architecture <span style='color:#4b5563'>(23)</span></summary><a class="" href="/architecture/agent_use_cases.html">A2A use cases: agents that share Namespaces across nodes</a><a class="" href="/architecture/arquitectura-capas-politica-autoridad.html">Arquitectura revisada — capas reales, política única, autoridad de escritura</a><a class="" href="/architecture/arquitectura-sitios.html">Arquitectura de sitios — las tres capas</a><a class="" href="/architecture/casos_uso_agentes.html">Casos de uso A2A: agentes que comparten Namespaces entre nodos</a><a class="" href="/architecture/cognitive_os.html">LUMEN Cognitive OS — Arquitectura Completa</a><a class="" href="/architecture/cognitive_os_en.html">LUMEN Cognitive OS — Complete Architecture</a><a class="" href="/architecture/device-gpu-mvm.html">DEVICE gpu: — cómputo en GPU desde M-Light</a><a class="" href="/architecture/extensibilidad-mvm.html">EXTENSIBILIDAD — MVM (Lumen M-Light) — Acceso a Internet (F1)</a><a class="" href="/architecture/map-full-diagnostico.html">El &quot;control de flujo&quot; no era control de flujo: era MDBMAPFULL</a><a class="" href="/architecture/pdb-first-architecture.html">PDB-First Persistence Architecture</a><a class="" href="/architecture/pdb_primer.html">PDB — Process Database (MUMPS-style Hierarchical Key-Value Store) — not the Protein Data Bank</a><a class="" href="/architecture/plan_evolucion.html">Plan de evolución: PDB + M-Light + MVM</a><a class="" href="/architecture/plan_evolucion_en.html">Evolution plan: PDB + M-Light + MVM</a><a class="" href="/architecture/propuesta-mvm-host-agentico.html">Propuesta — la MVM como host agéntico (familia del stack)</a><a class="" href="/architecture/rag-embeddings.html">RAG en M-Light: de TF-IDF a búsqueda vectorial</a><a class="" href="/architecture/rag-embeddings_en.html">RAG in M-Light: from TF-IDF to vector search</a><a class="" href="/architecture/rag-mvm-nativa.html">MVM nativa: el motor M-Light en Linux</a><a class="" href="/architecture/rag-mvm-nativa_en.html">Native MVM: the M-Light engine on Linux</a><a class="" href="/architecture/index.html">Architecture</a><a class="" href="/architecture/readme_es.html">Arquitectura</a><a class="" href="/architecture/roadmap_mlight.html">ROADMAP_MLIGHT</a><a class="" href="/architecture/roadmap_mlight_en.html">ROADMAP_MLIGHT_EN</a><a class="" href="/architecture/spec-m-agent.html">Spec M-Agent v0.3 — lenguaje M + modelo de ejecución LUMEN</a></details><details><summary>History <span style='color:#4b5563'>(6)</span></summary><a class="" href="/history/ajustes.html">Ajustes al plan de evolución PDB + M-Light + MVM</a><a class="" href="/history/doc-map-2026-06-20.html">LUMEN Documentation Map</a><a class="" href="/history/estado-sesion-nov23.html">Estado de la sesión 22-23 nov 2026</a><a class="" href="/history/historial.html">Historial de retiradas de docs/</a><a class="" href="/history/index.html">History</a><a class="" href="/history/readme_es.html">Histórico</a></details><details><summary>Operations <span style='color:#4b5563'>(23)</span></summary><a class="" href="/operations/bug-contar-serie.html">El bug de contarserie / leerserie — cerrado de raíz</a><a class="" href="/operations/bug-func-yield-return.html">RESUELTO — una $$FUNC que cede perdía su valor de retorno</a><a class="" href="/operations/build-i686-so-verificado.html">Compilación .SO verificada (2026-10-01) - paso a paso</a><a class="" href="/operations/build-wasm.html">Build de WASM</a><a class="" href="/operations/coste-verificacion-medido.html">Coste real de verificar — el cuello de un ledger</a><a class="" href="/operations/coste-verificacion-nas-vs-pc.html">Coste de verificar — PC frente a NAS (ARMv7)</a><a class="" href="/operations/ddp-durabilidad-configurable.html">Durabilidad configurable — sync / nosync / lote</a><a class="" href="/operations/ddp-durabilidad-medida-nas.html">Durabilidad unificada — medida real en la NAS</a><a class="" href="/operations/ddp-sync-vs-nosync-nas-pc.html">Sync vs nosync — NAS frente a PC, medido</a><a class="" href="/operations/guia_vm_api.html">🚀 GUÍA: MVM Web Engine + DDP Server (vmapi.py)</a><a class="" href="/operations/guia_vm_api_en.html">🚀 GUIDE: MVM Web Engine + DDP Server (vmapi.py)</a><a class="" href="/operations/lumen-ws-dashboard.html">LUMEN WebSocket Transport — Dashboard Protocol Extension</a><a class="" href="/operations/lumen_thinking_usage.html">Lumen Thinking Tools — Usage Guide</a><a class="" href="/operations/mapsize-en-el-perfil.html">MAPSIZE en el perfil — una sola fuente de verdad</a><a class="" href="/operations/mapsize-por-ambito.html">MAPSIZE — por qué un número fijo no sirve</a><a class="" href="/operations/nas-lote-y-quic-medido.html">Lote y QUIC medidos en la NAS</a><a class="" href="/operations/procedimiento-nodo-asus.html">PROCEDIMIENTO — conectar el Asus como nodo a cadences.app</a><a class="" href="/operations/pump-estado.html">pumpestado() — cierra la ambigüedad también en el ciclo completo</a><a class="" href="/operations/quic-servidor-paralelo.html">Servidor QUIC paralelo — de 10 a 40 barcos</a><a class="" href="/operations/ram-hub-medida.html">RAM del hub — medida, y la conclusión no era la esperada</a><a class="" href="/operations/index.html">Operations</a><a class="" href="/operations/readme_es.html">Operaciones</a><a class="" href="/operations/verificacion-por-lotes-nas.html">Verificación por lotes en la NAS — y por qué los sellos la hacen innecesaria</a></details><details open><summary>Protocol <span style='color:#4b5563'>(31)</span></summary><a class="" href="/protocol/cableado-reconvergencia.html">Cableado — las cuatro piezas ahora se llaman</a><a class="" href="/protocol/cierre-reconvergencia.html">Cierre de la reconvergencia — y el bug que apareció al cerrarla</a><a class="" href="/protocol/consulta-zalo-lisa-transporte.html">Consulta a Zalo y Lisa — formato canónico y transporte entre nodos</a><a class="" href="/protocol/cota-de-epoch.html">Cota de epoch — lo que la custodia sola no puede parar</a><a class="" href="/protocol/ddp-barco-codigo-real.html">Replicación de hechos — perfil de barco en código real</a><a class="" href="/protocol/ddp-configurable-perfiles.html">DDP configurable — perfiles y banco de escenarios</a><a class="" href="/protocol/ddp-epoch-custodia.html">Cadena de custodia del epoch</a><a class="" href="/protocol/ddp-flota-e2e.html">DDP de punta a punta — verificación de flota</a><a class="" href="/protocol/ddp-indice.html">DDP de hechos — índice</a><a class="" href="/protocol/ddp-indice_en.html">DDP of facts — index</a><a class="" href="/protocol/ddp-lumen-spec.html">DDP de LUMEN — especificación</a><a class="" href="/protocol/ddp-quic-e2e.html">DDP sobre QUIC real — verificado</a><a class="" href="/protocol/ddp-split-brain-diseno.html">Split-brain — diseño</a><a class="" href="/protocol/ddp_llm_access.html">DDP API — Routines + Data Access for LLMs</a><a class="" href="/protocol/device-mcp-run.html">$DEVICE(&quot;mcp:run&quot;) — ejecutar una rutina en otro nodo, con prueba</a><a class="" href="/protocol/devices-catalogo.html">Catálogo de devices del motor</a><a class="" href="/protocol/digest-recalculable.html">Digest recalculable — detectar que dos réplicas materializaron distinto</a><a class="" href="/protocol/flota-en-recepcion.html">Verificación de flota en la recepción del hub</a><a class="" href="/protocol/flota-replicando.html">Flota replicando — barcos que escriben y convergen en un hub</a><a class="" href="/protocol/hecho-de-conflicto.html">Hecho de conflicto — de detección en memoria a evidencia persistente</a><a class="" href="/protocol/ledger.html">The LUMEN ledger — facts that can be proven</a><a class="" href="/protocol/lumen-universal-protocol-strategy.html">LUMEN Universal Protocol Strategy</a><a class="" href="/protocol/merkle-prueba-inclusion.html">Prueba de inclusión (Merkle) — demostrar un hecho sin entregar el registro</a><a class="" href="/protocol/nodo-real-flota-e2e.html">El nodo real verifica flota de punta a punta</a><a class="" href="/protocol/particion-diagnostico.html">Partición y reconvergencia: estado real</a><a class="act" href="/protocol/propuesta-transporte-entre-nodos.html">Propuesta — transporte entre nodos LUMEN (no HTTP pelado)</a><a class="" href="/protocol/index.html">Protocol &amp; ledger</a><a class="" href="/protocol/readme_es.html">Protocolo y ledger</a><a class="" href="/protocol/reconvergencia-diseno.html">Reconvergencia del split-brain — diseño</a><a class="" href="/protocol/revision-cadena-decisiones.html">Revisión de la cadena de decisiones — Poli, Astrid, Smith y Zalo</a><a class="" href="/protocol/tipado-de-hechos.html">Tipado de hechos — la pieza que hace real la reconvergencia</a></details><details><summary>Research <span style='color:#4b5563'>(22)</span></summary><a class="" href="/research/benchmarks.html">LUMEN — Performance Benchmarks</a><a class="" href="/research/brief-web-oss.html">Brief — Rediseño de lumen.cadences.app como sitio oficial OSS de lumen-protocol</a><a class="" href="/research/ddp-escenarios-estudio.html">Escenarios DDP — estudio</a><a class="" href="/research/ddp-escenarios-papers.html">DDP para los escenarios de los papers — qué hay, qué falta</a><a class="" href="/research/ddp-prototipos-a-vs-b.html">Prototipos A vs B — resultado con las manos</a><a class="" href="/research/democratizacion-lumen-home-radio.html">LUMEN para la democratización de la IA</a><a class="" href="/research/diseno-p0-2-telemetria.html">P0-2 — Telemetría por tool: diseño y plan</a><a class="" href="/research/enterprise-stress-test-2026-06-20-ref.html">Enterprise Stress Test Results — Token-Efficient Tools (June 20, 2026)</a><a class="" href="/research/enterprise-stress-testing-2026-06-20.html">Enterprise Stress Testing — LUMEN MCP Servers</a><a class="" href="/research/estado-real-por-afirmacion.html">Estado real por afirmación — LUMEN</a><a class="" href="/research/estado-real-por-afirmacion_en.html">Real status by claim — LUMEN</a><a class="" href="/research/estudio-kanban-compartido-nodos.html">Estudio — Kanban compartido entre nodos LUMEN y Hermes (punto único de verdad)</a><a class="" href="/research/estudio-lumen-puente-saas-nodos.html">Estudio — LUMEN como puente entre SaaS organizacional y nodos autónomos</a><a class="" href="/research/p0-1-vs-estudio-juego.html">P0-1 visto desde el estudio del juego — y un hallazgo que lo amplía</a><a class="" href="/research/p0-2-resultado.html">P0-2 — Resultado: telemetría por tool</a><a class="" href="/research/poll-sin-ambiguedad.html">poll() sin ambigüedad — Vacio | Cerrado</a><a class="" href="/research/propuesta-p0-1-perfiles-catalogo.html">P0-1 — Perfiles de catálogo: propuesta basada en el código real</a><a class="" href="/research/index.html">Research &amp; benchmarks</a><a class="" href="/research/readme_es.html">Investigación y benchmarks</a><a class="" href="/research/simulacion-flota-20-nodos.html">Simulación de flota — 20 nodos reales</a><a class="" href="/research/token-efficient-tools-2026-06-20.html">Token-Efficient Tools — LUMEN Cognitive OS</a><a class="" href="/research/validacion-puente-saas-nodos.html">Validación con Zalo y Poli — LUMEN como puente SaaS ↔ nodos</a></details><details><summary>Papers <span style='color:#4b5563'>(3)</span></summary><a class="" href="/research/papers/paper-curacion-distribuida-llm-free.html">Curación distribuida de modelos LLM gratuitos: arquitectura y evaluación empírica de un tejido de inferencia d</a><a class="" href="/research/papers/index.html">Papers</a><a class="" href="/research/papers/readme_es.html">Papers</a></details><details><summary>Security <span style='color:#4b5563'>(7)</span></summary><a class="" href="/security/ed25519-en-arm-diagnostico.html">Por qué Ed25519 es 45× más lento en la NAS — y qué implica para Raspberry</a><a class="" href="/security/flota-con-defensas.html">La flota con las defensas conectadas — y probadas</a><a class="" href="/security/post-quantum.html">Post-quantum cryptography in LUMEN</a><a class="" href="/security/index.html">Security</a><a class="" href="/security/readme_es.html">Seguridad</a><a class="" href="/security/tls-ml-dsa.html">TLS con certificado ML-DSA — spike y estado</a><a class="" href="/security/tls-ml-dsa_en.html">TLS with ML-DSA certificate — spike and status</a></details></nav>
+  <main>
+    <div class="migas"><a href="/">Documentación</a> / protocol</div>
+    
+    <h1 id="propuesta-transporte-entre-nodos-lumen-no-http-pelado">Propuesta — transporte entre nodos LUMEN (no HTTP pelado)</h1>
+<p><strong>Fecha:</strong> 2026-10-19 · <strong>Repo:</strong> <code>lumen-protocol</code> @ <code>d0245c85</code>
+<strong>Estado:</strong> propuesta para decidir. Nada implementado.
+<strong>Sustituye</strong> la idea anterior de "endpoint HTTP JSON-RPC" — era la solución perezosa.</p>
+<hr />
+<h2 id="tu-pregunta-respondida">Tu pregunta, respondida</h2>
+<blockquote>
+<p><em>"Me gustaría un método de comunicación entre nodos más eficiente binario — creo que ya aplicamos LUMEN
+protocol sobre el HTTP, ¿no?"</em></p>
+</blockquote>
+<p><strong>Sí. Y hay más de lo que recuerdas: el protocolo LUMEN binario ya está implementado en Rust y en Python.</strong>
+Pero está mal aprovechado, y ese es el problema real.</p>
+<hr />
+<h2 id="inventario-verificado-que-hay-de-verdad">Inventario verificado: qué hay de verdad</h2>
+<h3 id="el-protocolo-real-implementationsrustsrc">El protocolo real (<code>implementations/rust/src/</code>)</h3>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>módulo</th>
+<th>qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong><code>frame.rs</code></strong></td>
+<td>frame LUMEN: <code>[LEN:Hyb128][TYPE:1B][FLAGS:1B][PAYLOAD]</code> — <strong>overhead 3-7 bytes</strong></td>
+</tr>
+<tr>
+<td><strong><code>compress.rs</code></strong></td>
+<td>compresión con <strong>diccionario estático</strong> (JSON → binario compacto, roundtrip sin pérdida)</td>
+</tr>
+<tr>
+<td><strong><code>hyb128.rs</code></strong></td>
+<td>longitud variable: ≤63 → 1 byte</td>
+</tr>
+<tr>
+<td><strong><code>transport.rs</code></strong></td>
+<td>transporte LTA sobre streams</td>
+</tr>
+<tr>
+<td><strong><code>quic.rs</code></strong></td>
+<td><strong>QUIC (RFC 9000)</strong>: TLS 1.3 obligatorio, 0-RTT, migración de IP, multiplexado</td>
+</tr>
+<tr>
+<td><strong><code>mux.rs</code></strong></td>
+<td>multiplexación de streams</td>
+</tr>
+<tr>
+<td><strong><code>datagram.rs</code></strong></td>
+<td>datagramas</td>
+</tr>
+<tr>
+<td><strong><code>shm.rs</code></strong></td>
+<td>SHM zero-copy entre procesos (mismo host)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Tipos de frame</strong>: <code>REQUEST(0x01)</code>, <code>RESPONSE(0x02)</code>, <code>NOTIFY(0x03)</code>, <code>STREAM_DATA(0x04)</code>,
+<code>SCHEMA_PATCH(0x05)</code>, <code>STREAM_INIT(0x06)</code>, <code>DICT_SYNC(0x07)</code>.</p>
+<h3 id="implementaciones-en-python-verificadas">Implementaciones en Python (verificadas)</h3>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>fichero</th>
+<th>qué implementa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>implementations/mcp-servers/lumen_server.py</code></td>
+<td><strong>el frame Rust completo</strong>: <code>_hyb128_encode</code> + <code>_build_lumen_frame</code> + <code>compress_value</code></td>
+</tr>
+<tr>
+<td><code>implementations/python/src/lumen/shm.py</code></td>
+<td>SHM con magic <code>"LUME"</code></td>
+</tr>
+<tr>
+<td><code>implementations/mcp-servers/thinking/lumen_transport.py</code></td>
+<td>WebSocket + otro framing (<code>LUM\x01</code>+zlib, el del dashboard)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="el-problema-tres-formatos-distintos-conviviendo">El problema: <strong>tres formatos distintos</strong> conviviendo</h3>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>formato</th>
+<th>dónde</th>
+<th>magic</th>
+<th>compresión</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>LUMEN frame canónico</strong></td>
+<td><code>frame.rs</code> + <code>lumen_server.py</code></td>
+<td><strong>ninguno</strong> (LEN:Hyb128 primero)</td>
+<td>diccionario estático</td>
+</tr>
+<tr>
+<td><strong>SHM</strong></td>
+<td><code>shm.rs</code> + <code>shm.py</code></td>
+<td><code>0x4C554D45</code> "LUME"</td>
+<td>ninguna (zero-copy)</td>
+</tr>
+<tr>
+<td><strong>Dashboard WS</strong></td>
+<td><code>lumen_transport.py</code></td>
+<td><code>"LUM\x01"</code></td>
+<td><strong>zlib</strong></td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>Tres linajes incompatibles entre sí.</strong> El de <code>lumen_transport.py</code> lo dice su propio doc:
+<em>"passthrough for legacy JSON"</em> — es el que se quedó atrás.</p>
+<p><code>docs/protocol/lumen-universal-protocol-strategy.md</code> describe el formato como <em>"LUM\x01 + u32 length + zlib"</em>,
+que es <strong>el del dashboard, no el canónico</strong>. La documentación estratégica está describiendo el linaje
+secundario.</p>
+</blockquote>
+<hr />
+<h2 id="la-propuesta-lumen-sobre-quic-no-sobre-http">La propuesta: <strong>LUMEN sobre QUIC, no sobre HTTP</strong></h2>
+<h3 id="por-que-quic-y-no-http">Por qué QUIC y no HTTP</h3>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th></th>
+<th>HTTP/1.1 o /2 con LUMEN encima</th>
+<th><strong>QUIC (ya implementado)</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ya existe en Rust</td>
+<td>❌</td>
+<td>✅ <code>quic.rs</code></td>
+</tr>
+<tr>
+<td>Multiplexado sin head-of-line</td>
+<td>❌ (1.1) / ⚠️ (2)</td>
+<td>✅ nativo</td>
+</tr>
+<tr>
+<td>TLS 1.3 obligatorio</td>
+<td>⚠️ opcional</td>
+<td>✅ <strong>forzado</strong></td>
+</tr>
+<tr>
+<td>0-RTT (reconexión sin handshake)</td>
+<td>❌</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Cambio de IP sin cortar (móvil/WiFi)</td>
+<td>❌</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Streams bidireccionales por stream</td>
+<td>❌</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Overhead de frame</td>
+<td>HTTP headers (~200-800 B)</td>
+<td><strong>3-7 B</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>HTTP + LUMEN encima es lo peor de los dos mundos</strong>: pagas cabeceras HTTP de texto para luego comprimir el
+cuerpo. Si ya tienes <code>quic.rs</code> con TLS y multiplexado, HTTP solo añade una capa.</p>
+<h3 id="el-modelo-de-transporte-por-tipo-de-enlace">El modelo de transporte por tipo de enlace</h3>
+<pre><code>┌─────────────────────────────────────────────────────────────┐
+│ MISMO HOST (Hermes ↔ thinking/pdb)                          │
+│   SHM zero-copy · 3407 calls/s @ 0,29 ms · 0 copias         │  ✅ YA EXISTE
+├─────────────────────────────────────────────────────────────┤
+│ LAN / nodo ↔ nodo (MVM en casa, NAS, taller)                │
+│   QUIC + LUMEN frame · TLS 1.3 · 3-7 B overhead             │  ✅ quic.rs
+├─────────────────────────────────────────────────────────────┤
+│ INTERNET / NAT hostil / CF Worker                           │
+│   HTTP/2 o WebSocket + LUMEN frame (fallback)               │  ⚠️ parcial
+└─────────────────────────────────────────────────────────────┘
+</code></pre>
+<p><strong>HTTP no desaparece: queda como <em>fallback</em> donde QUIC no pasa</strong> (proxies corporativos, CF Workers, redes que
+bloquean UDP). Pero <strong>no es la vía principal entre nodos LUMEN</strong>.</p>
+<h3 id="y-aqui-esta-la-clave-para-lo-que-preguntabas-del-sistema-operativo">Y aquí está la clave para lo que preguntabas del sistema operativo</h3>
+<blockquote>
+<p><em>"tendremos nodos lumen corriendo sobre windows o linux o mac, con nuestras versiones de lumen-os"</em></p>
+</blockquote>
+<p>Ese es <strong>el argumento decisivo a favor de QUIC + binario</strong>:</p>
+<ul>
+<li><strong>HTTP obliga a un stack de servidor</strong> distinto en cada SO (IIS/Kestrel, nginx, launchd…). Más superficie,
+  más diferencias.</li>
+<li><strong>QUIC corre sobre UDP del sistema</strong>, y <code>quic.rs</code> es <strong>el mismo código Rust</strong> en las tres plataformas.</li>
+<li><code>lumen-os</code> en ARM32 (neferu), x86 (taller), Windows y macOS → <strong>un solo binario de protocolo</strong>, no cuatro
+  servidores web que configurar.</li>
+<li>El frame de <strong>3-7 bytes</strong> frente a ~200-800 de cabeceras HTTP importa en ARMv7 a 100 Mbps y en LoRa.</li>
+</ul>
+<p><strong>Un protocolo, un binario, tres sistemas operativos.</strong> Eso es lo que HTTP no te da.</p>
+<hr />
+<h2 id="que-habria-que-hacer-con-lo-que-ya-existe">Qué habría que hacer (con lo que ya existe)</h2>
+<h3 id="fase-0-decidir-el-formato-canonico-hoy-sin-codigo">Fase 0 — decidir el formato canónico (hoy, sin código)</h3>
+<p><strong>Tres linajes, uno debe ganar.</strong> Propongo: <strong><code>frame.rs</code> (LEN:Hyb128 + diccionario)</strong>.</p>
+<p>Motivo: está en Rust (la MVM), tiene Python equivalente (<code>lumen_server.py</code>), overhead mínimo, y
+<code>DICT_SYNC</code>/<code>SCHEMA_PATCH</code> ya previstos. El de <code>lumen_transport.py</code> (zlib + <code>LUM\x01</code>) es el que hay que
+migrar, porque su propio código lo llama "legacy".</p>
+<p><strong>Acción:</strong> corregir <code>docs/protocol/lumen-universal-protocol-strategy.md</code>, que hoy documenta el linaje secundario.</p>
+<h3 id="fase-1-puente-mcp-sobre-lumen-quic">Fase 1 — puente MCP sobre LUMEN-QUIC</h3>
+<p>Reemplaza mi propuesta anterior (endpoint HTTP):</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>pieza</th>
+<th>qué</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pdb</code>/<code>thinking</code> exponen MCP por <strong>LUMEN frame sobre QUIC</strong></td>
+<td>reusar <code>lumen_server.py</code> (ya tiene el frame) + <code>quic.rs</code></td>
+</tr>
+<tr>
+<td>La MVM usa <code>$DEVICE("mcp:call")</code> <strong>por QUIC</strong> en vez de <code>mcp_http_request</code></td>
+<td>añadir rama <code>type="quic"</code> en el registro <code>^SYS("MCP",…)</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>El registro <code>^SYS("MCP",server,"type")</code> <strong>ya acepta un tipo</strong> (<code>"http"</code> por defecto). La extensión es natural:
+<code>type = "quic"</code> o <code>"lumen"</code>.</p>
+<h3 id="fase-2-fallback-http">Fase 2 — fallback HTTP</h3>
+<p>Donde QUIC no pase (CF Workers, proxies), <strong>mismo frame LUMEN sobre HTTP/2</strong>. El frame es agnóstico al
+transporte: eso ya lo permite el diseño.</p>
+<hr />
+<h2 id="lo-que-esto-cambia-de-la-propuesta-anterior">Lo que esto cambia de la propuesta anterior</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Antes (mi propuesta)</th>
+<th>Ahora</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"endpoint HTTP JSON-RPC en pdb/thinking"</td>
+<td><strong>LUMEN frame sobre QUIC</strong>; HTTP solo fallback</td>
+</tr>
+<tr>
+<td>"media hora de configuración"</td>
+<td>sigue siendo el cuello de botella, pero ahora <strong>aprovecha <code>quic.rs</code></strong></td>
+</tr>
+<tr>
+<td>JSON en el cable</td>
+<td><strong>binario con diccionario y zlib/dict</strong></td>
+</tr>
+<tr>
+<td>4 servidores web que mantener</td>
+<td><strong>1 binario Rust</strong> en las 3 plataformas</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="medicion-real-esta-maquina-2026-10-19">Medición real (esta máquina, 2026-10-19)</h2>
+<p>Con el código del repo, frame canónico + <code>compress_value</code> (diccionario):</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>payload</th>
+<th>JSON</th>
+<th><strong>HTTP+JSON</strong></th>
+<th><strong>LUMEN</strong></th>
+<th>ahorro vs HTTP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 llamada <code>pdb_get</code> (123 B)</td>
+<td>123 B</td>
+<td><strong>244 B</strong></td>
+<td><strong>61 B</strong></td>
+<td><strong>−75 %</strong></td>
+</tr>
+<tr>
+<td>5 items (570 B)</td>
+<td>570 B</td>
+<td><strong>667 B</strong></td>
+<td><strong>392 B</strong></td>
+<td><strong>−41 %</strong></td>
+</tr>
+<tr>
+<td>50 items (5,3 KB)</td>
+<td>5.330 B</td>
+<td><strong>5.428 B</strong></td>
+<td><strong>3.717 B</strong></td>
+<td><strong>−32 %</strong></td>
+</tr>
+<tr>
+<td>500 items (53 KB)</td>
+<td>53.830 B</td>
+<td><strong>53.929 B</strong></td>
+<td><strong>37.858 B</strong></td>
+<td><strong>−30 %</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Dos hallazgos:</strong></p>
+<ol>
+<li><strong>El overhead del frame LUMEN es 4 bytes</strong> (confirmado: <code>Hyb128(4) + type + flags</code>). Las cabeceras HTTP son
+   <strong>121 bytes</strong>. En llamadas pequeñas —que son la mayoría— el frame ahorra <strong>el 75 %</strong>.</li>
+<li><strong>La compresión rinde 30-50 %</strong>, y <strong>más en payloads pequeños</strong> (donde el diccionario estático brilla)
+   que en grandes (donde JSON ya repite y el diccionario no gana tanto).</li>
+</ol>
+<blockquote>
+<p><strong>Conclusión medida:</strong> LUMEN sobre QUIC no es una optimización teórica. En el caso dominante (llamada de
+tool pequeña) es <strong>4 × más pequeño</strong> que HTTP+JSON.</p>
+</blockquote>
+<hr />
+<h2 id="riesgos-reales-no-adornados">Riesgos reales (no adornados)</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>riesgo</th>
+<th>por qué importa</th>
+<th>mitigación</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong><code>quic.rs</code> avisa de que el cliente NO verifica certificados</strong></td>
+<td>su propio doc: <em>"suitable ONLY for local development"</em></td>
+<td>exige <code>rustls::ClientConfig</code> antes de producción entre nodos</td>
+</tr>
+<tr>
+<td>UDP bloqueado en redes corporativas/hoteles</td>
+<td>QUIC no pasa</td>
+<td>fallback HTTP/2 obligatorio desde el día 1</td>
+</tr>
+<tr>
+<td>Tres linajes → si no se decide, se consolidan cuatro</td>
+<td>ya pasó una vez</td>
+<td>Fase 0 <strong>antes</strong> de escribir nada</td>
+</tr>
+<tr>
+<td><code>lumen_session_contract</code> y otros skills documentan el estado actual</td>
+<td>pueden quedar obsoletos</td>
+<td>actualizar tras Fase 0</td>
+</tr>
+<tr>
+<td>El formato canónico no tiene magic → no hay versionado</td>
+<td>un peer viejo no se detecta</td>
+<td>proponer <code>PROBE</code>/<code>PROBE_ACK</code> (ya existe <code>_build_probe_response</code>)</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="decision-que-necesito">Decisión que necesito</h2>
+<ol>
+<li><strong>¿<code>frame.rs</code> es el formato canónico?</strong> Mi recomendación sí. Si dices que sí, hay que migrar
+   <code>lumen_transport.py</code> y corregir el doc de estrategia.</li>
+<li><strong>¿QUIC como transporte principal entre nodos</strong> y HTTP solo como fallback? Es lo que el código ya soporta.</li>
+<li><strong>¿La MVM habla MCP por QUIC</strong> (<code>^SYS("MCP",…,"type")="quic"</code>) o seguimos con expectativa HTTP?</li>
+<li><strong>La medición ya está hecha</strong> (tabla arriba). Lo que falta es tu decisión sobre el formato canónico.</li>
+</ol>
+<p><strong>Nada de este documento está implementado.</strong> La Fase 0 no requiere escribir código, solo decidir.</p>
+    <div class="pie"><a href="https://github.com/GonzaloMonzonC/lumen-protocol">Repositorio</a> · <a href="https://lumen-mvm.cadences.app">lumen-mvm</a> · <a href="https://lumen-wasm.cadences.app">lumen-wasm</a> · <a href="https://github.com/GonzaloMonzonC/lumen-protocol/blob/main/protocol/PROPUESTA-transporte-entre-nodos.md">Editar esta página</a></div>
+  </main>
+</div>
+<script>
+const inp=document.getElementById('q'),res=document.getElementById('res');
+let idx=[];
+fetch('/search.json').then(r=>r.json()).then(d=>{idx=d});
+inp.addEventListener('input',()=>{
+  const q=inp.value.trim().toLowerCase();
+  if(q.length<2){res.style.display='none';return}
+  const hits=idx.filter(x=>(x.t+' '+x.s+' '+x.h).toLowerCase().includes(q)).slice(0,20);
+  res.innerHTML=hits.length?hits.map(x=>`<a href="${x.u}"><span class="sec">${x.s}</span><br>${x.t}</a>`).join(''):'<a>nada</a>';
+  res.style.display='block';
+});
+document.addEventListener('click',e=>{if(!e.target.closest('.buscar'))res.style.display='none'});
+document.addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement!==inp){e.preventDefault();inp.focus()}});
+</script>
+</body></html>

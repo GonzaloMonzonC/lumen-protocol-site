@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RAG en M-Light: de TF-IDF a búsqueda vectorial · LUMEN Protocol</title>
+<style>
+:root{--bg:#0a0a0f;--panel:#0e0e15;--card:#111118;--line:#1e1e2a;--tx:#f3f4f6;
+--tx2:#d1d5db;--dim:#9ca3af;--faint:#6b7280;--cyan:#22d3ee;--amber:#fbbf24}
+*{box-sizing:border-box}
+html{scrollbar-color:#2b2b3b var(--bg);scrollbar-width:thin}
+body{margin:0;background:var(--bg);color:var(--tx2);
+ font:15px/1.65 Inter,system-ui,-apple-system,sans-serif}
+a{color:var(--cyan);text-decoration:none}
+a:hover{text-decoration:underline}
+code{font:13px ui-monospace,Consolas,monospace;background:#16161f;padding:1px 5px;
+ border-radius:4px;color:#e5e7eb}
+pre{background:#08080c;border:1px solid var(--line);border-radius:10px;padding:14px;
+ overflow-x:auto;font:13px/1.5 ui-monospace,Consolas,monospace}
+pre code{background:none;padding:0}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14px}
+th,td{border-bottom:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{color:var(--dim);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+.top{position:sticky;top:0;z-index:20;background:#0a0a0fee;backdrop-filter:blur(8px);
+ border-bottom:1px solid var(--line);padding:10px 18px;display:flex;gap:16px;
+ align-items:center;flex-wrap:wrap}
+.brand{font-weight:600;color:var(--tx);letter-spacing:-.01em}
+.brand span{color:var(--cyan)}
+.buscar{flex:1;min-width:220px;max-width:420px}
+.buscar input{width:100%;background:#12121a;border:1px solid var(--line);border-radius:8px;
+ padding:8px 11px;color:var(--tx);font:13px inherit;outline:none}
+.buscar input:focus{border-color:var(--cyan)}
+#res{position:absolute;margin-top:4px;background:#12121a;border:1px solid var(--line);
+ border-radius:8px;max-height:60vh;overflow:auto;width:min(520px,90vw);display:none;z-index:30}
+#res a{display:block;padding:8px 11px;border-bottom:1px solid #1a1a24;color:var(--tx2);font-size:13px}
+#res a:hover{background:#1a1a26;text-decoration:none}
+#res .sec{color:var(--faint);font-size:11px}
+.wrap{display:grid;grid-template-columns:280px minmax(0,1fr);gap:0;align-items:start}
+nav.arbol{position:sticky;top:52px;max-height:calc(100vh - 52px);overflow-y:auto;
+ padding:16px 12px 40px;border-right:1px solid var(--line);font-size:13.5px}
+nav.arbol details{margin:2px 0}
+nav.arbol summary{cursor:pointer;padding:5px 8px;border-radius:6px;color:var(--tx);
+ font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.07em;list-style:none}
+nav.arbol summary::-webkit-details-marker{display:none}
+nav.arbol summary:hover{background:#14141d}
+nav.arbol a{display:block;padding:4px 8px 4px 14px;border-radius:6px;color:var(--dim);
+ white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+nav.arbol a:hover{background:#14141d;color:var(--tx);text-decoration:none}
+nav.arbol a.act{background:#22d3ee14;color:var(--cyan)}
+main{padding:26px 30px 80px;max-width:900px;min-width:0}
+h1{font-size:1.85rem;line-height:1.2;margin:.2em 0 .7em;color:var(--tx);letter-spacing:-.02em}
+h2{font-size:1.28rem;margin:1.7em 0 .5em;color:var(--tx);border-top:1px solid var(--line);
+ padding-top:1.1em}
+h3{font-size:1.05rem;margin:1.3em 0 .4em;color:var(--tx)}
+h4{font-size:.95rem;margin:1.1em 0 .3em;color:var(--dim);text-transform:uppercase;
+ letter-spacing:.06em}
+blockquote{margin:1em 0;padding:.6em 1em;border-left:3px solid var(--cyan);color:var(--dim);
+ background:#0e0e16}
+hr{border:none;border-top:1px solid var(--line);margin:2em 0}
+.migas{font-size:12.5px;color:var(--faint);margin-bottom:6px}
+.migas a{color:var(--dim)}
+.aviso{background:#fbbf2410;border:1px solid #fbbf2440;color:var(--amber);
+ border-radius:8px;padding:10px 13px;font-size:13.5px;margin:0 0 20px}
+.pie{margin-top:60px;padding-top:16px;border-top:1px solid var(--line);color:var(--faint);
+ font-size:12.5px;display:flex;gap:14px;flex-wrap:wrap}
+.idioma{font-size:12px;color:var(--dim);border:1px solid var(--line);border-radius:6px;
+ padding:3px 8px}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}
+ nav.arbol{position:static;max-height:none;border-right:none;border-bottom:1px solid var(--line)}
+ main{padding:20px 16px 60px}}
+</style></head><body>
+<header class="top">
+  <a class="brand" href="/">LUMEN <span>PROTOCOL</span></a>
+  <div class="buscar"><input id="q" placeholder="Buscar en 128 documentos… ( / )" autocomplete="off"><div id="res"></div></div>
+  <a class="idioma" href="/architecture/rag-embeddings_en.html">EN</a>
+</header>
+<div class="wrap">
+  <nav class="arbol"><details><summary>General <span style='color:#4b5563'>(3)</span></summary><a class="" href="/index.html">LUMEN documentation</a><a class="" href="/index_es.html">Documentación de LUMEN</a><a class="" href="/translations.html">Translation status</a></details><details><summary>ADR <span style='color:#4b5563'>(10)</span></summary><a class="" href="/adr/adr-001-lumen-tasks-proyeccion.html">ADR-001 — lumentasks como proyección separada de tasks</a><a class="" href="/adr/adr-002-perfil-de-nodo.html">ADR-002 — Perfil de nodo: un binario, varias filas</a><a class="" href="/adr/adr-003-identidad-de-flota.html">ADR-003 — Identidad de flota y prueba de bitácora</a><a class="" href="/adr/adr-004-descubrimiento.html">ADR-004 — Descubrimiento de nodos: un protocolo, firmado y con capacidades</a><a class="" href="/adr/adr-005-salto-de-nat.html">ADR-005 — Saltar el NAT entre nodos</a><a class="" href="/adr/adr-006-faro-foro.html">ADR-006 — El faro como foro de nodos</a><a class="" href="/adr/adr-008-rutas-dinamicas.html">ADR-008 — Rutas dinámicas: un endpoint es una fila</a><a class="" href="/adr/adr-009-interfaz-del-nodo.html">ADR-009 — La interfaz del nodo: un árbol de nodos sobre WASM</a><a class="" href="/adr/index.html">Architecture decisions</a><a class="" href="/adr/readme_es.html">Decisiones de arquitectura</a></details><details open><summary>Architecture <span style='color:#4b5563'>(23)</span></summary><a class="" href="/architecture/agent_use_cases.html">A2A use cases: agents that share Namespaces across nodes</a><a class="" href="/architecture/arquitectura-capas-politica-autoridad.html">Arquitectura revisada — capas reales, política única, autoridad de escritura</a><a class="" href="/architecture/arquitectura-sitios.html">Arquitectura de sitios — las tres capas</a><a class="" href="/architecture/casos_uso_agentes.html">Casos de uso A2A: agentes que comparten Namespaces entre nodos</a><a class="" href="/architecture/cognitive_os.html">LUMEN Cognitive OS — Arquitectura Completa</a><a class="" href="/architecture/cognitive_os_en.html">LUMEN Cognitive OS — Complete Architecture</a><a class="" href="/architecture/device-gpu-mvm.html">DEVICE gpu: — cómputo en GPU desde M-Light</a><a class="" href="/architecture/extensibilidad-mvm.html">EXTENSIBILIDAD — MVM (Lumen M-Light) — Acceso a Internet (F1)</a><a class="" href="/architecture/map-full-diagnostico.html">El &quot;control de flujo&quot; no era control de flujo: era MDBMAPFULL</a><a class="" href="/architecture/pdb-first-architecture.html">PDB-First Persistence Architecture</a><a class="" href="/architecture/pdb_primer.html">PDB — Process Database (MUMPS-style Hierarchical Key-Value Store) — not the Protein Data Bank</a><a class="" href="/architecture/plan_evolucion.html">Plan de evolución: PDB + M-Light + MVM</a><a class="" href="/architecture/plan_evolucion_en.html">Evolution plan: PDB + M-Light + MVM</a><a class="" href="/architecture/propuesta-mvm-host-agentico.html">Propuesta — la MVM como host agéntico (familia del stack)</a><a class="act" href="/architecture/rag-embeddings.html">RAG en M-Light: de TF-IDF a búsqueda vectorial</a><a class="" href="/architecture/rag-embeddings_en.html">RAG in M-Light: from TF-IDF to vector search</a><a class="" href="/architecture/rag-mvm-nativa.html">MVM nativa: el motor M-Light en Linux</a><a class="" href="/architecture/rag-mvm-nativa_en.html">Native MVM: the M-Light engine on Linux</a><a class="" href="/architecture/index.html">Architecture</a><a class="" href="/architecture/readme_es.html">Arquitectura</a><a class="" href="/architecture/roadmap_mlight.html">ROADMAP_MLIGHT</a><a class="" href="/architecture/roadmap_mlight_en.html">ROADMAP_MLIGHT_EN</a><a class="" href="/architecture/spec-m-agent.html">Spec M-Agent v0.3 — lenguaje M + modelo de ejecución LUMEN</a></details><details><summary>History <span style='color:#4b5563'>(6)</span></summary><a class="" href="/history/ajustes.html">Ajustes al plan de evolución PDB + M-Light + MVM</a><a class="" href="/history/doc-map-2026-06-20.html">LUMEN Documentation Map</a><a class="" href="/history/estado-sesion-nov23.html">Estado de la sesión 22-23 nov 2026</a><a class="" href="/history/historial.html">Historial de retiradas de docs/</a><a class="" href="/history/index.html">History</a><a class="" href="/history/readme_es.html">Histórico</a></details><details><summary>Operations <span style='color:#4b5563'>(23)</span></summary><a class="" href="/operations/bug-contar-serie.html">El bug de contarserie / leerserie — cerrado de raíz</a><a class="" href="/operations/bug-func-yield-return.html">RESUELTO — una $$FUNC que cede perdía su valor de retorno</a><a class="" href="/operations/build-i686-so-verificado.html">Compilación .SO verificada (2026-10-01) - paso a paso</a><a class="" href="/operations/build-wasm.html">Build de WASM</a><a class="" href="/operations/coste-verificacion-medido.html">Coste real de verificar — el cuello de un ledger</a><a class="" href="/operations/coste-verificacion-nas-vs-pc.html">Coste de verificar — PC frente a NAS (ARMv7)</a><a class="" href="/operations/ddp-durabilidad-configurable.html">Durabilidad configurable — sync / nosync / lote</a><a class="" href="/operations/ddp-durabilidad-medida-nas.html">Durabilidad unificada — medida real en la NAS</a><a class="" href="/operations/ddp-sync-vs-nosync-nas-pc.html">Sync vs nosync — NAS frente a PC, medido</a><a class="" href="/operations/guia_vm_api.html">🚀 GUÍA: MVM Web Engine + DDP Server (vmapi.py)</a><a class="" href="/operations/guia_vm_api_en.html">🚀 GUIDE: MVM Web Engine + DDP Server (vmapi.py)</a><a class="" href="/operations/lumen-ws-dashboard.html">LUMEN WebSocket Transport — Dashboard Protocol Extension</a><a class="" href="/operations/lumen_thinking_usage.html">Lumen Thinking Tools — Usage Guide</a><a class="" href="/operations/mapsize-en-el-perfil.html">MAPSIZE en el perfil — una sola fuente de verdad</a><a class="" href="/operations/mapsize-por-ambito.html">MAPSIZE — por qué un número fijo no sirve</a><a class="" href="/operations/nas-lote-y-quic-medido.html">Lote y QUIC medidos en la NAS</a><a class="" href="/operations/procedimiento-nodo-asus.html">PROCEDIMIENTO — conectar el Asus como nodo a cadences.app</a><a class="" href="/operations/pump-estado.html">pumpestado() — cierra la ambigüedad también en el ciclo completo</a><a class="" href="/operations/quic-servidor-paralelo.html">Servidor QUIC paralelo — de 10 a 40 barcos</a><a class="" href="/operations/ram-hub-medida.html">RAM del hub — medida, y la conclusión no era la esperada</a><a class="" href="/operations/index.html">Operations</a><a class="" href="/operations/readme_es.html">Operaciones</a><a class="" href="/operations/verificacion-por-lotes-nas.html">Verificación por lotes en la NAS — y por qué los sellos la hacen innecesaria</a></details><details><summary>Protocol <span style='color:#4b5563'>(31)</span></summary><a class="" href="/protocol/cableado-reconvergencia.html">Cableado — las cuatro piezas ahora se llaman</a><a class="" href="/protocol/cierre-reconvergencia.html">Cierre de la reconvergencia — y el bug que apareció al cerrarla</a><a class="" href="/protocol/consulta-zalo-lisa-transporte.html">Consulta a Zalo y Lisa — formato canónico y transporte entre nodos</a><a class="" href="/protocol/cota-de-epoch.html">Cota de epoch — lo que la custodia sola no puede parar</a><a class="" href="/protocol/ddp-barco-codigo-real.html">Replicación de hechos — perfil de barco en código real</a><a class="" href="/protocol/ddp-configurable-perfiles.html">DDP configurable — perfiles y banco de escenarios</a><a class="" href="/protocol/ddp-epoch-custodia.html">Cadena de custodia del epoch</a><a class="" href="/protocol/ddp-flota-e2e.html">DDP de punta a punta — verificación de flota</a><a class="" href="/protocol/ddp-indice.html">DDP de hechos — índice</a><a class="" href="/protocol/ddp-indice_en.html">DDP of facts — index</a><a class="" href="/protocol/ddp-lumen-spec.html">DDP de LUMEN — especificación</a><a class="" href="/protocol/ddp-quic-e2e.html">DDP sobre QUIC real — verificado</a><a class="" href="/protocol/ddp-split-brain-diseno.html">Split-brain — diseño</a><a class="" href="/protocol/ddp_llm_access.html">DDP API — Routines + Data Access for LLMs</a><a class="" href="/protocol/device-mcp-run.html">$DEVICE(&quot;mcp:run&quot;) — ejecutar una rutina en otro nodo, con prueba</a><a class="" href="/protocol/devices-catalogo.html">Catálogo de devices del motor</a><a class="" href="/protocol/digest-recalculable.html">Digest recalculable — detectar que dos réplicas materializaron distinto</a><a class="" href="/protocol/flota-en-recepcion.html">Verificación de flota en la recepción del hub</a><a class="" href="/protocol/flota-replicando.html">Flota replicando — barcos que escriben y convergen en un hub</a><a class="" href="/protocol/hecho-de-conflicto.html">Hecho de conflicto — de detección en memoria a evidencia persistente</a><a class="" href="/protocol/ledger.html">The LUMEN ledger — facts that can be proven</a><a class="" href="/protocol/lumen-universal-protocol-strategy.html">LUMEN Universal Protocol Strategy</a><a class="" href="/protocol/merkle-prueba-inclusion.html">Prueba de inclusión (Merkle) — demostrar un hecho sin entregar el registro</a><a class="" href="/protocol/nodo-real-flota-e2e.html">El nodo real verifica flota de punta a punta</a><a class="" href="/protocol/particion-diagnostico.html">Partición y reconvergencia: estado real</a><a class="" href="/protocol/propuesta-transporte-entre-nodos.html">Propuesta — transporte entre nodos LUMEN (no HTTP pelado)</a><a class="" href="/protocol/index.html">Protocol &amp; ledger</a><a class="" href="/protocol/readme_es.html">Protocolo y ledger</a><a class="" href="/protocol/reconvergencia-diseno.html">Reconvergencia del split-brain — diseño</a><a class="" href="/protocol/revision-cadena-decisiones.html">Revisión de la cadena de decisiones — Poli, Astrid, Smith y Zalo</a><a class="" href="/protocol/tipado-de-hechos.html">Tipado de hechos — la pieza que hace real la reconvergencia</a></details><details><summary>Research <span style='color:#4b5563'>(22)</span></summary><a class="" href="/research/benchmarks.html">LUMEN — Performance Benchmarks</a><a class="" href="/research/brief-web-oss.html">Brief — Rediseño de lumen.cadences.app como sitio oficial OSS de lumen-protocol</a><a class="" href="/research/ddp-escenarios-estudio.html">Escenarios DDP — estudio</a><a class="" href="/research/ddp-escenarios-papers.html">DDP para los escenarios de los papers — qué hay, qué falta</a><a class="" href="/research/ddp-prototipos-a-vs-b.html">Prototipos A vs B — resultado con las manos</a><a class="" href="/research/democratizacion-lumen-home-radio.html">LUMEN para la democratización de la IA</a><a class="" href="/research/diseno-p0-2-telemetria.html">P0-2 — Telemetría por tool: diseño y plan</a><a class="" href="/research/enterprise-stress-test-2026-06-20-ref.html">Enterprise Stress Test Results — Token-Efficient Tools (June 20, 2026)</a><a class="" href="/research/enterprise-stress-testing-2026-06-20.html">Enterprise Stress Testing — LUMEN MCP Servers</a><a class="" href="/research/estado-real-por-afirmacion.html">Estado real por afirmación — LUMEN</a><a class="" href="/research/estado-real-por-afirmacion_en.html">Real status by claim — LUMEN</a><a class="" href="/research/estudio-kanban-compartido-nodos.html">Estudio — Kanban compartido entre nodos LUMEN y Hermes (punto único de verdad)</a><a class="" href="/research/estudio-lumen-puente-saas-nodos.html">Estudio — LUMEN como puente entre SaaS organizacional y nodos autónomos</a><a class="" href="/research/p0-1-vs-estudio-juego.html">P0-1 visto desde el estudio del juego — y un hallazgo que lo amplía</a><a class="" href="/research/p0-2-resultado.html">P0-2 — Resultado: telemetría por tool</a><a class="" href="/research/poll-sin-ambiguedad.html">poll() sin ambigüedad — Vacio | Cerrado</a><a class="" href="/research/propuesta-p0-1-perfiles-catalogo.html">P0-1 — Perfiles de catálogo: propuesta basada en el código real</a><a class="" href="/research/index.html">Research &amp; benchmarks</a><a class="" href="/research/readme_es.html">Investigación y benchmarks</a><a class="" href="/research/simulacion-flota-20-nodos.html">Simulación de flota — 20 nodos reales</a><a class="" href="/research/token-efficient-tools-2026-06-20.html">Token-Efficient Tools — LUMEN Cognitive OS</a><a class="" href="/research/validacion-puente-saas-nodos.html">Validación con Zalo y Poli — LUMEN como puente SaaS ↔ nodos</a></details><details><summary>Papers <span style='color:#4b5563'>(3)</span></summary><a class="" href="/research/papers/paper-curacion-distribuida-llm-free.html">Curación distribuida de modelos LLM gratuitos: arquitectura y evaluación empírica de un tejido de inferencia d</a><a class="" href="/research/papers/index.html">Papers</a><a class="" href="/research/papers/readme_es.html">Papers</a></details><details><summary>Security <span style='color:#4b5563'>(7)</span></summary><a class="" href="/security/ed25519-en-arm-diagnostico.html">Por qué Ed25519 es 45× más lento en la NAS — y qué implica para Raspberry</a><a class="" href="/security/flota-con-defensas.html">La flota con las defensas conectadas — y probadas</a><a class="" href="/security/post-quantum.html">Post-quantum cryptography in LUMEN</a><a class="" href="/security/index.html">Security</a><a class="" href="/security/readme_es.html">Seguridad</a><a class="" href="/security/tls-ml-dsa.html">TLS con certificado ML-DSA — spike y estado</a><a class="" href="/security/tls-ml-dsa_en.html">TLS with ML-DSA certificate — spike and status</a></details></nav>
+  <main>
+    <div class="migas"><a href="/">Documentación</a> / architecture</div>
+    
+    <h1 id="rag-en-m-light-de-tf-idf-a-busqueda-vectorial">RAG en M-Light: de TF-IDF a búsqueda vectorial</h1>
+<blockquote>
+<p>Estado: implementado y verificado el 21-nov-2026. Commit <code>287c1edf</code>.
+Devuelve resultados medidos, no estimaciones.</p>
+</blockquote>
+<h2 id="que-habia-y-que-falta">Qué había y qué falta</h2>
+<p>La M-Light traía <code>$DEVICE("rag:query")</code>, un TF-IDF léxico sobre el global
+<code>^RAG("doc",id,"texto")</code>. Funciona bien cuando la pregunta usa <strong>las mismas
+palabras</strong> que el documento. Falla cuando no.</p>
+<p>El caso que lo destapó, real, del Manual de Mesas Electorales:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Pregunta del ciudadano</th>
+<th>Lo que dice el manual</th>
+<th>Qué devolvía TF-IDF</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>«¿Puedo votar con el <strong>DNI caducado</strong>?»</td>
+<td>«Se aceptará la presentación de estos documentos <strong>aunque estén caducados</strong>»</td>
+<td>un formulario de inscripción, score 0,12</td>
+</tr>
+</tbody>
+</table></div>
+<p>Cero palabras en común entre «DNI caducado» y «documento de identidad en vigor»,
+salvo «caduc-». TF-IDF cuenta palabras iguales, no significados.</p>
+<p><strong><code>rag:embed</code> añade búsqueda por significado sin meter un modelo en el motor.</strong></p>
+<h2 id="la-decision-de-diseno-los-vectores-son-datos-no-codigo">La decisión de diseño: los vectores son DATOS, no código</h2>
+<p>El motor corre en WASM y en nodos de 32 bits. Un modelo de embeddings ocupa
+120-470 MB y no cabe — ni en el intérprete ni en la memoria de esos nodos.</p>
+<p>Por eso los vectores <strong>se calculan fuera</strong> y se cargan en la misma global que
+los textos:</p>
+<pre><code>^RAG(&quot;doc&quot;,id,&quot;texto&quot;)        el trozo (como siempre)
+^RAG(&quot;doc&quot;,id,&quot;vec&quot;)          el vector, coma-separado, normalizado L2
+^RAG(&quot;qvec&quot;,sha1(pregunta))   el vector de la pregunta, precargado por quien llama
+</code></pre>
+<p>El motor solo hace <strong>producto escalar</strong>. Como los dos vectores están
+normalizados L2, el producto escalar <strong>es</strong> el coseno. Un motor de 1,2 MB hace
+búsqueda semántica con 384 dimensiones.</p>
+<p>Esto mantiene tres propiedades que importan:</p>
+<ol>
+<li><strong>El motor sigue siendo autónomo</strong>: no depende de Python, ni de red, ni de GPU.</li>
+<li><strong>Determinista</strong>: mismos datos, mismo resultado, siempre.</li>
+<li><strong>Portable</strong>: cabe donde ya cabía. Nodos de 32 bits incluidos.</li>
+</ol>
+<h2 id="api">API</h2>
+<pre><code class="language-m">; búsqueda vectorial. La pregunta llega por sha1 porque el motor no puede
+; calcular embeddings: quien llama vectoriza, guarda en ^RAG(&quot;qvec&quot;,hash) y
+; pide la búsqueda por ese hash.
+$DEVICE(&quot;rag:embed&quot;,&quot;&lt;sha1&gt;&quot;,[ns=&quot;RAG&quot;],[k=4],[filtro])
+
+; cuántos vectores hay y de qué dimensión
+$DEVICE(&quot;rag:embed:stats&quot;,[ns=&quot;RAG&quot;])   → &quot;vecs=341;dim=384&quot;
+</code></pre>
+<p><strong>El filtro funciona igual que en <code>rag:query</code></strong>: prefijos de id separados por
+<code>|</code>. Eso permite tener dos corpus en el mismo motor sin que se contaminen:</p>
+<pre><code class="language-m">$DEVICE(&quot;rag:embed&quot;,&quot;abc123&quot;,&quot;RAG&quot;,4,&quot;mesa-&quot;)      ; solo el manual de mesas
+$DEVICE(&quot;rag:embed&quot;,&quot;abc123&quot;,&quot;RAG&quot;,4,&quot;altcamp-&quot;)   ; solo datos municipales
+</code></pre>
+<h3 id="ejemplo-completo">Ejemplo completo</h3>
+<pre><code class="language-m">; 1. cargar (una vez)
+S ^RAG(&quot;doc&quot;,&quot;mesa-080&quot;,&quot;texto&quot;)=&quot;Se aceptará la presentación de estos documentos aunque estén caducados&quot;
+S ^RAG(&quot;doc&quot;,&quot;mesa-080&quot;,&quot;vec&quot;)=&quot;0.027,-0.011,0.094,...&quot;
+S ^RAG(&quot;qvec&quot;,&quot;a1b2c3&quot;)=&quot;0.033,-0.008,0.101,...&quot;
+
+; 2. consultar
+W $DEVICE(&quot;rag:embed&quot;,&quot;a1b2c3&quot;,&quot;RAG&quot;,3,&quot;mesa-&quot;)
+; → — [mesa-080] (s=0.812) Se aceptará la presentación de estos documentos…
+</code></pre>
+<h2 id="lo-que-se-midio">Lo que se midió</h2>
+<h3 id="1-el-troceado-pesa-mas-que-el-modelo">1. El troceado pesa más que el modelo</h3>
+<p>Antes de tocar vectores se midió el troceado. Un estudio del 2026 sobre 36
+estrategias en 6 dominios encontró que <strong>el agrupado por párrafo es lo que
+mejor funciona en texto legal</strong>, y que trocear por caracteres da una precisión
+@1 de solo 2-3 %.</p>
+<p>Trocear por <strong>proposición</strong> (una regla = un trozo, ~200 caracteres) subió el
+acierto de TF-IDF <strong>del 20 % al 44 %</strong> — sin cambiar el motor ni el modelo.</p>
+<h3 id="2-separacion-dentro-fuera-de-dominio">2. Separación dentro / fuera de dominio</h3>
+<p>25 preguntas legítimas, 15 fuera de dominio («¿cómo se hace una paella?»).
+Lo que importa no es acertar, es <strong>poder abstenerse</strong>: en un dominio con
+consecuencias legales, responder mal es peor que decir «no lo sé».</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Recuperador</th>
+<th>Ratio dentro/fuera</th>
+<th>Umbral</th>
+<th>Cubre</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TF-IDF solo</td>
+<td>1,45×</td>
+<td>0,551</td>
+<td>14/25</td>
+</tr>
+<tr>
+<td>Embeddings solos</td>
+<td>2,06×</td>
+<td>0,408</td>
+<td>21/25</td>
+</tr>
+<tr>
+<td><strong>Híbrido (RRF)</strong></td>
+<td><strong>2,17×</strong></td>
+<td><strong>0,400</strong></td>
+<td><strong>23/25</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>TF-IDF nunca alcanza el 1,5× de separación. Los vectores sí. <strong>Las dos piezas
+son necesarias</strong>: el troceado es el problema principal, los embeddings son los
+que permiten distinguir «paella» de «papeleta».</p>
+<h3 id="3-la-asimetria-de-vectorizacion-empeora-el-resultado">3. La asimetría de vectorización empeora el resultado</h3>
+<p>Primera versión: los documentos se vectorizaban con un prefijo
+(<code>"Identificación de votantes · página 9. texto"</code>) y la pregunta se vectorizaba
+cruda. Medido:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th></th>
+<th>Acierto top-3</th>
+<th>Margen top1-top2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Con prefijo de sección</td>
+<td>66 %</td>
+<td>0,034</td>
+</tr>
+<tr>
+<td><strong>Solo texto</strong></td>
+<td><strong>75 %</strong></td>
+<td><strong>0,044</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>El prefijo <strong>metía ruido</strong> en el vector en vez de dar contexto. Se quitó.</p>
+<h3 id="4-la-ventana-de-vecinos">4. La ventana de vecinos</h3>
+<p>Un tema se parte en varios trozos contiguos y el ganador suele ser el <strong>vecino</strong>
+del bueno. Devolver el ganador y sus contiguos:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Ventana</th>
+<th>Acierto top-1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Solo top-1</td>
+<td>52 %</td>
+</tr>
+<tr>
+<td>+1 vecino</td>
+<td>60 %</td>
+</tr>
+<tr>
+<td>+2 vecinos</td>
+<td>64 %</td>
+</tr>
+</tbody>
+</table></div>
+<p>Gratis: no toca modelo ni motor.</p>
+<h2 id="resultado-final-con-el-manual-real">Resultado final, con el manual real</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Pregunta</th>
+<th>Score</th>
+<th>Trozo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>¿Se abre el sobre del voto por correo?</td>
+<td><strong>0,832</strong></td>
+<td>«Voto por correo. Acto seguido…» p11</td>
+</tr>
+<tr>
+<td>¿Qué es un voto nulo?</td>
+<td><strong>0,734</strong></td>
+<td>«Son VOTOS NULOS:…» p13</td>
+</tr>
+<tr>
+<td>¿Quién me ayuda si no sé leer?</td>
+<td><strong>0,526</strong></td>
+<td>«Si una persona no sabe leer…» p10</td>
+</tr>
+<tr>
+<td>¿Cuánto se cobra?</td>
+<td><strong>0,400</strong></td>
+<td>«Dieta de 75 €» p4</td>
+</tr>
+<tr>
+<td>¿Quién ganó el mundial?</td>
+<td>0,332</td>
+<td><strong>se abstiene</strong></td>
+</tr>
+<tr>
+<td>¿Cómo se hace una paella?</td>
+<td>0,397</td>
+<td><strong>se abstiene</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="como-se-usa-desde-fuera-del-motor">Cómo se usa desde fuera del motor</h2>
+<p>El motor no sabe calcular embeddings, así que el reparto es:</p>
+<pre><code>navegador → portero (Worker)      token secreto, rate limit, caché
+          → proxy               vectoriza la pregunta si no llega qvec
+          → servicio de vectores  fastembed + MiniLM multilingüe (384 dims)
+          → M-Light             $DEVICE(&quot;rag:embed&quot;) → coseno → párrafo
+</code></pre>
+<ul>
+<li><strong>El navegador solo manda texto.</strong> No descarga ningún modelo.</li>
+<li><strong>El vectorizador es un servicio aparte</strong> (fastembed + onnxruntime, ~120 MB):
+  meterlo en el motor o en el proxy engordaría una imagen que no lo necesita.</li>
+<li><strong>El motor recibe el vector en <code>^RAG("qvec",hash)</code></strong> y trabaja con el coseno.</li>
+</ul>
+<p>En una MVM <strong>nativa</strong> (Linux) el vectorizador puede vivir en el mismo proceso,
+y entonces el servicio aparte desaparece. Ver <code>docs/architecture/RAG-MVM-NATIVA.md</code>.</p>
+<h2 id="diferencias-entre-la-api-wasm-y-la-api-c">Diferencias entre la API WASM y la API C</h2>
+<p>Al portar la búsqueda a una MVM nativa aparecieron dos diferencias que cuestan
+horas si no se saben:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th></th>
+<th>WASM (<code>pkg/lumen_mlight.js</code>)</th>
+<th>Nativa (<code>liblumen_mlight.so</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Llamada</td>
+<td><code>m_compile(src)</code> → <code>m_execute_raw(compiled, globals_json)</code></td>
+<td><code>lm_compile_json(src)</code> → <code>lm_execute_json(request_json)</code></td>
+</tr>
+<tr>
+<td><strong>Salida del <code>W</code></strong></td>
+<td><code>{"output": "..."}</code> en la raíz</td>
+<td><strong><code>{"state": {"output": "..."}}</code></strong></td>
+</tr>
+<tr>
+<td>Globals</td>
+<td>se pasan y se recogen igual</td>
+<td>igual</td>
+</tr>
+<tr>
+<td>Estado</td>
+<td>sin estado: hay que pasar los globals en cada llamada</td>
+<td>igual</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Las dos son sin estado.</strong> Los globals cargados en una llamada <strong>no existen</strong>
+en la siguiente; hay que pasarlos en cada petición y quedarse con los que
+devuelve. Se midió: <code>stats</code> devolvía <code>vecs=0</code> hasta que se pasaron los globals.</p>
+<h2 id="como-se-calculan-los-vectores">Cómo se calculan los vectores</h2>
+<pre><code class="language-python">from fastembed import TextEmbedding
+import numpy as np
+
+model = TextEmbedding(&quot;sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2&quot;)
+V = np.array(list(model.embed(textos)))
+V = V / np.linalg.norm(V, axis=1, keepdims=True)      # L2 → coseno por producto escalar
+# guardar cada fila como &quot;0.027,-0.011,0.094,...&quot; en ^RAG(&quot;doc&quot;,id,&quot;vec&quot;)
+</code></pre>
+<p><strong>Modelo elegido</strong>: <code>paraphrase-multilingual-MiniLM-L12-v2</code> (384 dims, 220 MB,
+CPU). Alternativas evaluadas:</p>
+<ul>
+<li><code>intfloat/multilingual-e5-small</code> — no está soportado por <code>fastembed</code> 0.8; la
+  que sí está es <code>e5-large</code>, de 2,24 GB, desproporcionada para 341 trozos.</li>
+<li><code>all-MiniLM-L6-v2</code> — <strong>no usar</strong>: solo inglés.</li>
+</ul>
+<h2 id="lo-que-no-hace">Lo que no hace</h2>
+<ul>
+<li><strong>No genera texto.</strong> Devuelve el párrafo literal. Generar una respuesta con
+  un LLM exige además un validador que compruebe que la cita es substring real
+  del documento; sin eso, el modelo parafrasea y altera plazos y cifras.</li>
+<li><strong>No filtra por umbral en el motor.</strong> El motor devuelve los k mejores con su
+  score; el umbral lo aplica quien llama, porque depende del corpus.</li>
+</ul>
+<hr />
+<h1 id="como-montar-un-rag-sobre-un-manual-las-tres-decisiones-que-importan">Cómo montar un RAG sobre un manual: las tres decisiones que importan</h1>
+<p>Guía práctica, con las cifras medidas sobre el Manual de Mesas Electorales
+(37 páginas, 235 trozos, 49 preguntas de evaluación). Si vas a montar un RAG
+sobre un documento normativo, estas son las tres palancas y el orden en que
+mueven el resultado.</p>
+<h2 id="1-el-troceado-pesa-mas-que-el-modelo_1">1. El troceado pesa más que el modelo</h2>
+<p>Antes de elegir modelo, trocea bien. Sobre el mismo motor y el mismo
+recuperador, cambiar solo el troceado movió el acierto top-1 del <strong>20 % al
+44 %</strong>.</p>
+<p>Lo que funciona:</p>
+<ul>
+<li><strong>Una unidad de sentido = un trozo.</strong> Una regla, un requisito, un paso. Si el
+  texto trae una lista («solicitarán cualquiera de estos documentos: DNI,
+  pasaporte, carné»), la lista va <strong>entera</strong> con su frase introductoria. Cortar
+  una lista por la mitad produce trozos que empiezan a media idea y ningún
+  vector sabe de qué hablan.</li>
+<li><strong>150-400 caracteres por trozo.</strong> Suficiente contexto para que el vector
+  capture el tema, corto para que no lo diluya.</li>
+<li><strong>Trozos con nombre.</strong> Anteponer al texto un campo <code>tema</code> escrito con las
+  palabras que usaría quien pregunta —no con el título del documento— mejora
+  el emparejamiento. El índice no dice «Identificación de votantes»; dice
+  «DNI caducado fotocopia carné conducir pasaporte». Es el puente entre el
+  vocabulario del que pregunta y el del que redactó la norma.</li>
+<li><strong>Descartar portada, índice y formularios.</strong> Repiten todo el vocabulario y
+  ganan siempre en cualquier búsqueda léxica.</li>
+</ul>
+<p>Un LLM ayuda a trocear y a poner esos temas: es rápido, barato y respeta los
+límites de las ideas mejor que una regla. <strong>Con una condición</strong>: cada trozo
+devuelto se verifica como <strong>substring literal</strong> del original. Si parafrasea, se
+descarta. Sin esa puerta, entra texto inventado en el corpus de un documento
+oficial.</p>
+<h2 id="2-el-modelo-se-elige-por-idioma-y-por-tarea-no-por-tamano">2. El modelo se elige por idioma y por tarea, no por tamaño</h2>
+<p>Sobre el mismo corpus y el mismo troceado, medido con 49 preguntas:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Modelo</th>
+<th>Dims</th>
+<th>Tamaño</th>
+<th>Acierto top-3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Genérico multilingüe pequeño</td>
+<td>384</td>
+<td>220 MB</td>
+<td>70 %</td>
+</tr>
+<tr>
+<td>Genérico inglés grande</td>
+<td>1024</td>
+<td>640 MB</td>
+<td>70 %</td>
+</tr>
+<tr>
+<td><strong>Especializado en español</strong></td>
+<td><strong>768</strong></td>
+<td><strong>640 MB</strong></td>
+<td><strong>85 %</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Cuatro veces más dimensiones no aportó nada</strong> (el de 1024 dims empató con el
+de 384). El que ganó fue el <strong>especializado en el idioma del documento</strong>.</p>
+<p>Regla: si el corpus está en español, el modelo de embeddings también. El tamaño
+importa menos de lo que sugiere el marketing; el idioma y el entrenamiento para
+recuperación, mucho más.</p>
+<h2 id="3-calibra-el-umbral-con-un-set-etiquetado">3. Calibra el umbral con un set etiquetado</h2>
+<p>Sin umbral, el sistema responde a todo. Con umbral mal puesto, responde mal o
+se calla de más. El umbral <strong>no se elige a ojo</strong>: se calibra.</p>
+<p><strong>El método:</strong></p>
+<ol>
+<li>Escribe <strong>34 preguntas legítimas</strong> y <strong>15 fuera de dominio</strong>. Las de fuera no
+   son absurdas: son preguntas que alguien haría por error (otra
+   administración, otro trámite, otra materia).</li>
+<li>Anota a mano, para cada legítima, un fragmento que <strong>debe</strong> aparecer en el
+   trozo ganador. Se cuenta como acierto solo si aparece.</li>
+<li>Barre el umbral y, para cada valor, cuenta: cuántas preguntas legítimas
+   responde, y <strong>cuántas de fuera responde también</strong> (falsos positivos).</li>
+<li>Elige por <strong>utilidad</strong>, no por F1: <code>aciertos − 5 × falsos_positivos</code>.</li>
+</ol>
+<p><strong>Por qué el 5.</strong> Un falso negativo molesta. Un falso positivo en un dominio
+normativo se <strong>ejecuta</strong>: alguien actúa según una respuesta equivocada. Pesa
+más.</p>
+<p><strong>Curva típica</strong> (mismo sistema, distintos umbrales):</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Umbral</th>
+<th>Responde</th>
+<th>Acierta de las que responde</th>
+<th>Falsos+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>bajo</td>
+<td>34/34</td>
+<td>91 %</td>
+<td>4</td>
+</tr>
+<tr>
+<td>medio</td>
+<td>31/34</td>
+<td>90 %</td>
+<td>2</td>
+</tr>
+<tr>
+<td>alto</td>
+<td>20/34</td>
+<td>95 %</td>
+<td>1</td>
+</tr>
+<tr>
+<td>muy alto</td>
+<td>18/34</td>
+<td>94 %</td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div>
+<p>No hay un ganador único: <strong>hay una elección de producto</strong>. Cobertura o
+precisión. Se decide sabiendo el coste de cada lado.</p>
+<h2 id="lo-que-no-compensa">Lo que no compensa</h2>
+<p>Dos técnicas razonables que, medidas sobre este corpus, no mejoraron el
+resultado. Se apuntan para no repetir el camino:</p>
+<p><strong>Filtrar por sección antes de buscar.</strong> La idea es buena: si la pregunta es
+sobre identificación, no debería ganar un párrafo sobre escrutinio. En la
+práctica <strong>baja la utilidad</strong> (de 21 a 17), porque el clasificador de sección
+falla justo en las preguntas ambiguas — y cuando falla, <strong>excluye la respuesta
+correcta</strong>. Buscar en todo el corpus y dejar que el ranking decida da mejor
+resultado.</p>
+<p><strong>Un trozo más grande para «dar contexto».</strong> Anteponer el título de la sección
+al texto antes de vectorizar empeoró el acierto (66 % → 75 % al quitarlo). El
+prefijo mete ruido en el vector en vez de orientarlo; el contexto útil va en el
+campo <code>tema</code>, escrito con el vocabulario de quien pregunta.</p>
+<h2 id="resumen">Resumen</h2>
+<ol>
+<li>Trocea por unidad de sentido, con un <code>tema</code> en palabras de quien pregunta.
+   Verifica que cada trozo es literal.</li>
+<li>Elige el modelo por idioma y por entrenamiento de recuperación. El tamaño,
+   después.</li>
+<li>Calibra el umbral con preguntas etiquetadas, pesando más los falsos
+   positivos. Y decide explícitamente entre cobertura y precisión.</li>
+</ol>
+    <div class="pie"><a href="https://github.com/GonzaloMonzonC/lumen-protocol">Repositorio</a> · <a href="https://lumen-mvm.cadences.app">lumen-mvm</a> · <a href="https://lumen-wasm.cadences.app">lumen-wasm</a> · <a href="https://github.com/GonzaloMonzonC/lumen-protocol/blob/main/architecture/RAG-EMBEDDINGS.md">Editar esta página</a></div>
+  </main>
+</div>
+<script>
+const inp=document.getElementById('q'),res=document.getElementById('res');
+let idx=[];
+fetch('/search.json').then(r=>r.json()).then(d=>{idx=d});
+inp.addEventListener('input',()=>{
+  const q=inp.value.trim().toLowerCase();
+  if(q.length<2){res.style.display='none';return}
+  const hits=idx.filter(x=>(x.t+' '+x.s+' '+x.h).toLowerCase().includes(q)).slice(0,20);
+  res.innerHTML=hits.length?hits.map(x=>`<a href="${x.u}"><span class="sec">${x.s}</span><br>${x.t}</a>`).join(''):'<a>nada</a>';
+  res.style.display='block';
+});
+document.addEventListener('click',e=>{if(!e.target.closest('.buscar'))res.style.display='none'});
+document.addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement!==inp){e.preventDefault();inp.focus()}});
+</script>
+</body></html>

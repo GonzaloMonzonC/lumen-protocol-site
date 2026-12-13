@@ -1,0 +1,796 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Real status by claim — LUMEN · LUMEN Protocol</title>
+<style>
+:root{--bg:#0a0a0f;--panel:#0e0e15;--card:#111118;--line:#1e1e2a;--tx:#f3f4f6;
+--tx2:#d1d5db;--dim:#9ca3af;--faint:#6b7280;--cyan:#22d3ee;--amber:#fbbf24}
+*{box-sizing:border-box}
+html{scrollbar-color:#2b2b3b var(--bg);scrollbar-width:thin}
+body{margin:0;background:var(--bg);color:var(--tx2);
+ font:15px/1.65 Inter,system-ui,-apple-system,sans-serif}
+a{color:var(--cyan);text-decoration:none}
+a:hover{text-decoration:underline}
+code{font:13px ui-monospace,Consolas,monospace;background:#16161f;padding:1px 5px;
+ border-radius:4px;color:#e5e7eb}
+pre{background:#08080c;border:1px solid var(--line);border-radius:10px;padding:14px;
+ overflow-x:auto;font:13px/1.5 ui-monospace,Consolas,monospace}
+pre code{background:none;padding:0}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14px}
+th,td{border-bottom:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{color:var(--dim);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+.top{position:sticky;top:0;z-index:20;background:#0a0a0fee;backdrop-filter:blur(8px);
+ border-bottom:1px solid var(--line);padding:10px 18px;display:flex;gap:16px;
+ align-items:center;flex-wrap:wrap}
+.brand{font-weight:600;color:var(--tx);letter-spacing:-.01em}
+.brand span{color:var(--cyan)}
+.buscar{flex:1;min-width:220px;max-width:420px}
+.buscar input{width:100%;background:#12121a;border:1px solid var(--line);border-radius:8px;
+ padding:8px 11px;color:var(--tx);font:13px inherit;outline:none}
+.buscar input:focus{border-color:var(--cyan)}
+#res{position:absolute;margin-top:4px;background:#12121a;border:1px solid var(--line);
+ border-radius:8px;max-height:60vh;overflow:auto;width:min(520px,90vw);display:none;z-index:30}
+#res a{display:block;padding:8px 11px;border-bottom:1px solid #1a1a24;color:var(--tx2);font-size:13px}
+#res a:hover{background:#1a1a26;text-decoration:none}
+#res .sec{color:var(--faint);font-size:11px}
+.wrap{display:grid;grid-template-columns:280px minmax(0,1fr);gap:0;align-items:start}
+nav.arbol{position:sticky;top:52px;max-height:calc(100vh - 52px);overflow-y:auto;
+ padding:16px 12px 40px;border-right:1px solid var(--line);font-size:13.5px}
+nav.arbol details{margin:2px 0}
+nav.arbol summary{cursor:pointer;padding:5px 8px;border-radius:6px;color:var(--tx);
+ font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.07em;list-style:none}
+nav.arbol summary::-webkit-details-marker{display:none}
+nav.arbol summary:hover{background:#14141d}
+nav.arbol a{display:block;padding:4px 8px 4px 14px;border-radius:6px;color:var(--dim);
+ white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+nav.arbol a:hover{background:#14141d;color:var(--tx);text-decoration:none}
+nav.arbol a.act{background:#22d3ee14;color:var(--cyan)}
+main{padding:26px 30px 80px;max-width:900px;min-width:0}
+h1{font-size:1.85rem;line-height:1.2;margin:.2em 0 .7em;color:var(--tx);letter-spacing:-.02em}
+h2{font-size:1.28rem;margin:1.7em 0 .5em;color:var(--tx);border-top:1px solid var(--line);
+ padding-top:1.1em}
+h3{font-size:1.05rem;margin:1.3em 0 .4em;color:var(--tx)}
+h4{font-size:.95rem;margin:1.1em 0 .3em;color:var(--dim);text-transform:uppercase;
+ letter-spacing:.06em}
+blockquote{margin:1em 0;padding:.6em 1em;border-left:3px solid var(--cyan);color:var(--dim);
+ background:#0e0e16}
+hr{border:none;border-top:1px solid var(--line);margin:2em 0}
+.migas{font-size:12.5px;color:var(--faint);margin-bottom:6px}
+.migas a{color:var(--dim)}
+.aviso{background:#fbbf2410;border:1px solid #fbbf2440;color:var(--amber);
+ border-radius:8px;padding:10px 13px;font-size:13.5px;margin:0 0 20px}
+.pie{margin-top:60px;padding-top:16px;border-top:1px solid var(--line);color:var(--faint);
+ font-size:12.5px;display:flex;gap:14px;flex-wrap:wrap}
+.idioma{font-size:12px;color:var(--dim);border:1px solid var(--line);border-radius:6px;
+ padding:3px 8px}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}
+ nav.arbol{position:static;max-height:none;border-right:none;border-bottom:1px solid var(--line)}
+ main{padding:20px 16px 60px}}
+</style></head><body>
+<header class="top">
+  <a class="brand" href="/">LUMEN <span>PROTOCOL</span></a>
+  <div class="buscar"><input id="q" placeholder="Buscar en 128 documentos… ( / )" autocomplete="off"><div id="res"></div></div>
+  <a class="idioma" href="/research/estado-real-por-afirmacion.html">ES</a>
+</header>
+<div class="wrap">
+  <nav class="arbol"><details><summary>General <span style='color:#4b5563'>(3)</span></summary><a class="" href="/index.html">LUMEN documentation</a><a class="" href="/index_es.html">Documentación de LUMEN</a><a class="" href="/translations.html">Translation status</a></details><details><summary>ADR <span style='color:#4b5563'>(10)</span></summary><a class="" href="/adr/adr-001-lumen-tasks-proyeccion.html">ADR-001 — lumentasks como proyección separada de tasks</a><a class="" href="/adr/adr-002-perfil-de-nodo.html">ADR-002 — Perfil de nodo: un binario, varias filas</a><a class="" href="/adr/adr-003-identidad-de-flota.html">ADR-003 — Identidad de flota y prueba de bitácora</a><a class="" href="/adr/adr-004-descubrimiento.html">ADR-004 — Descubrimiento de nodos: un protocolo, firmado y con capacidades</a><a class="" href="/adr/adr-005-salto-de-nat.html">ADR-005 — Saltar el NAT entre nodos</a><a class="" href="/adr/adr-006-faro-foro.html">ADR-006 — El faro como foro de nodos</a><a class="" href="/adr/adr-008-rutas-dinamicas.html">ADR-008 — Rutas dinámicas: un endpoint es una fila</a><a class="" href="/adr/adr-009-interfaz-del-nodo.html">ADR-009 — La interfaz del nodo: un árbol de nodos sobre WASM</a><a class="" href="/adr/index.html">Architecture decisions</a><a class="" href="/adr/readme_es.html">Decisiones de arquitectura</a></details><details><summary>Architecture <span style='color:#4b5563'>(23)</span></summary><a class="" href="/architecture/agent_use_cases.html">A2A use cases: agents that share Namespaces across nodes</a><a class="" href="/architecture/arquitectura-capas-politica-autoridad.html">Arquitectura revisada — capas reales, política única, autoridad de escritura</a><a class="" href="/architecture/arquitectura-sitios.html">Arquitectura de sitios — las tres capas</a><a class="" href="/architecture/casos_uso_agentes.html">Casos de uso A2A: agentes que comparten Namespaces entre nodos</a><a class="" href="/architecture/cognitive_os.html">LUMEN Cognitive OS — Arquitectura Completa</a><a class="" href="/architecture/cognitive_os_en.html">LUMEN Cognitive OS — Complete Architecture</a><a class="" href="/architecture/device-gpu-mvm.html">DEVICE gpu: — cómputo en GPU desde M-Light</a><a class="" href="/architecture/extensibilidad-mvm.html">EXTENSIBILIDAD — MVM (Lumen M-Light) — Acceso a Internet (F1)</a><a class="" href="/architecture/map-full-diagnostico.html">El &quot;control de flujo&quot; no era control de flujo: era MDBMAPFULL</a><a class="" href="/architecture/pdb-first-architecture.html">PDB-First Persistence Architecture</a><a class="" href="/architecture/pdb_primer.html">PDB — Process Database (MUMPS-style Hierarchical Key-Value Store) — not the Protein Data Bank</a><a class="" href="/architecture/plan_evolucion.html">Plan de evolución: PDB + M-Light + MVM</a><a class="" href="/architecture/plan_evolucion_en.html">Evolution plan: PDB + M-Light + MVM</a><a class="" href="/architecture/propuesta-mvm-host-agentico.html">Propuesta — la MVM como host agéntico (familia del stack)</a><a class="" href="/architecture/rag-embeddings.html">RAG en M-Light: de TF-IDF a búsqueda vectorial</a><a class="" href="/architecture/rag-embeddings_en.html">RAG in M-Light: from TF-IDF to vector search</a><a class="" href="/architecture/rag-mvm-nativa.html">MVM nativa: el motor M-Light en Linux</a><a class="" href="/architecture/rag-mvm-nativa_en.html">Native MVM: the M-Light engine on Linux</a><a class="" href="/architecture/index.html">Architecture</a><a class="" href="/architecture/readme_es.html">Arquitectura</a><a class="" href="/architecture/roadmap_mlight.html">ROADMAP_MLIGHT</a><a class="" href="/architecture/roadmap_mlight_en.html">ROADMAP_MLIGHT_EN</a><a class="" href="/architecture/spec-m-agent.html">Spec M-Agent v0.3 — lenguaje M + modelo de ejecución LUMEN</a></details><details><summary>History <span style='color:#4b5563'>(6)</span></summary><a class="" href="/history/ajustes.html">Ajustes al plan de evolución PDB + M-Light + MVM</a><a class="" href="/history/doc-map-2026-06-20.html">LUMEN Documentation Map</a><a class="" href="/history/estado-sesion-nov23.html">Estado de la sesión 22-23 nov 2026</a><a class="" href="/history/historial.html">Historial de retiradas de docs/</a><a class="" href="/history/index.html">History</a><a class="" href="/history/readme_es.html">Histórico</a></details><details><summary>Operations <span style='color:#4b5563'>(23)</span></summary><a class="" href="/operations/bug-contar-serie.html">El bug de contarserie / leerserie — cerrado de raíz</a><a class="" href="/operations/bug-func-yield-return.html">RESUELTO — una $$FUNC que cede perdía su valor de retorno</a><a class="" href="/operations/build-i686-so-verificado.html">Compilación .SO verificada (2026-10-01) - paso a paso</a><a class="" href="/operations/build-wasm.html">Build de WASM</a><a class="" href="/operations/coste-verificacion-medido.html">Coste real de verificar — el cuello de un ledger</a><a class="" href="/operations/coste-verificacion-nas-vs-pc.html">Coste de verificar — PC frente a NAS (ARMv7)</a><a class="" href="/operations/ddp-durabilidad-configurable.html">Durabilidad configurable — sync / nosync / lote</a><a class="" href="/operations/ddp-durabilidad-medida-nas.html">Durabilidad unificada — medida real en la NAS</a><a class="" href="/operations/ddp-sync-vs-nosync-nas-pc.html">Sync vs nosync — NAS frente a PC, medido</a><a class="" href="/operations/guia_vm_api.html">🚀 GUÍA: MVM Web Engine + DDP Server (vmapi.py)</a><a class="" href="/operations/guia_vm_api_en.html">🚀 GUIDE: MVM Web Engine + DDP Server (vmapi.py)</a><a class="" href="/operations/lumen-ws-dashboard.html">LUMEN WebSocket Transport — Dashboard Protocol Extension</a><a class="" href="/operations/lumen_thinking_usage.html">Lumen Thinking Tools — Usage Guide</a><a class="" href="/operations/mapsize-en-el-perfil.html">MAPSIZE en el perfil — una sola fuente de verdad</a><a class="" href="/operations/mapsize-por-ambito.html">MAPSIZE — por qué un número fijo no sirve</a><a class="" href="/operations/nas-lote-y-quic-medido.html">Lote y QUIC medidos en la NAS</a><a class="" href="/operations/procedimiento-nodo-asus.html">PROCEDIMIENTO — conectar el Asus como nodo a cadences.app</a><a class="" href="/operations/pump-estado.html">pumpestado() — cierra la ambigüedad también en el ciclo completo</a><a class="" href="/operations/quic-servidor-paralelo.html">Servidor QUIC paralelo — de 10 a 40 barcos</a><a class="" href="/operations/ram-hub-medida.html">RAM del hub — medida, y la conclusión no era la esperada</a><a class="" href="/operations/index.html">Operations</a><a class="" href="/operations/readme_es.html">Operaciones</a><a class="" href="/operations/verificacion-por-lotes-nas.html">Verificación por lotes en la NAS — y por qué los sellos la hacen innecesaria</a></details><details><summary>Protocol <span style='color:#4b5563'>(31)</span></summary><a class="" href="/protocol/cableado-reconvergencia.html">Cableado — las cuatro piezas ahora se llaman</a><a class="" href="/protocol/cierre-reconvergencia.html">Cierre de la reconvergencia — y el bug que apareció al cerrarla</a><a class="" href="/protocol/consulta-zalo-lisa-transporte.html">Consulta a Zalo y Lisa — formato canónico y transporte entre nodos</a><a class="" href="/protocol/cota-de-epoch.html">Cota de epoch — lo que la custodia sola no puede parar</a><a class="" href="/protocol/ddp-barco-codigo-real.html">Replicación de hechos — perfil de barco en código real</a><a class="" href="/protocol/ddp-configurable-perfiles.html">DDP configurable — perfiles y banco de escenarios</a><a class="" href="/protocol/ddp-epoch-custodia.html">Cadena de custodia del epoch</a><a class="" href="/protocol/ddp-flota-e2e.html">DDP de punta a punta — verificación de flota</a><a class="" href="/protocol/ddp-indice.html">DDP de hechos — índice</a><a class="" href="/protocol/ddp-indice_en.html">DDP of facts — index</a><a class="" href="/protocol/ddp-lumen-spec.html">DDP de LUMEN — especificación</a><a class="" href="/protocol/ddp-quic-e2e.html">DDP sobre QUIC real — verificado</a><a class="" href="/protocol/ddp-split-brain-diseno.html">Split-brain — diseño</a><a class="" href="/protocol/ddp_llm_access.html">DDP API — Routines + Data Access for LLMs</a><a class="" href="/protocol/device-mcp-run.html">$DEVICE(&quot;mcp:run&quot;) — ejecutar una rutina en otro nodo, con prueba</a><a class="" href="/protocol/devices-catalogo.html">Catálogo de devices del motor</a><a class="" href="/protocol/digest-recalculable.html">Digest recalculable — detectar que dos réplicas materializaron distinto</a><a class="" href="/protocol/flota-en-recepcion.html">Verificación de flota en la recepción del hub</a><a class="" href="/protocol/flota-replicando.html">Flota replicando — barcos que escriben y convergen en un hub</a><a class="" href="/protocol/hecho-de-conflicto.html">Hecho de conflicto — de detección en memoria a evidencia persistente</a><a class="" href="/protocol/ledger.html">The LUMEN ledger — facts that can be proven</a><a class="" href="/protocol/lumen-universal-protocol-strategy.html">LUMEN Universal Protocol Strategy</a><a class="" href="/protocol/merkle-prueba-inclusion.html">Prueba de inclusión (Merkle) — demostrar un hecho sin entregar el registro</a><a class="" href="/protocol/nodo-real-flota-e2e.html">El nodo real verifica flota de punta a punta</a><a class="" href="/protocol/particion-diagnostico.html">Partición y reconvergencia: estado real</a><a class="" href="/protocol/propuesta-transporte-entre-nodos.html">Propuesta — transporte entre nodos LUMEN (no HTTP pelado)</a><a class="" href="/protocol/index.html">Protocol &amp; ledger</a><a class="" href="/protocol/readme_es.html">Protocolo y ledger</a><a class="" href="/protocol/reconvergencia-diseno.html">Reconvergencia del split-brain — diseño</a><a class="" href="/protocol/revision-cadena-decisiones.html">Revisión de la cadena de decisiones — Poli, Astrid, Smith y Zalo</a><a class="" href="/protocol/tipado-de-hechos.html">Tipado de hechos — la pieza que hace real la reconvergencia</a></details><details open><summary>Research <span style='color:#4b5563'>(22)</span></summary><a class="" href="/research/benchmarks.html">LUMEN — Performance Benchmarks</a><a class="" href="/research/brief-web-oss.html">Brief — Rediseño de lumen.cadences.app como sitio oficial OSS de lumen-protocol</a><a class="" href="/research/ddp-escenarios-estudio.html">Escenarios DDP — estudio</a><a class="" href="/research/ddp-escenarios-papers.html">DDP para los escenarios de los papers — qué hay, qué falta</a><a class="" href="/research/ddp-prototipos-a-vs-b.html">Prototipos A vs B — resultado con las manos</a><a class="" href="/research/democratizacion-lumen-home-radio.html">LUMEN para la democratización de la IA</a><a class="" href="/research/diseno-p0-2-telemetria.html">P0-2 — Telemetría por tool: diseño y plan</a><a class="" href="/research/enterprise-stress-test-2026-06-20-ref.html">Enterprise Stress Test Results — Token-Efficient Tools (June 20, 2026)</a><a class="" href="/research/enterprise-stress-testing-2026-06-20.html">Enterprise Stress Testing — LUMEN MCP Servers</a><a class="" href="/research/estado-real-por-afirmacion.html">Estado real por afirmación — LUMEN</a><a class="act" href="/research/estado-real-por-afirmacion_en.html">Real status by claim — LUMEN</a><a class="" href="/research/estudio-kanban-compartido-nodos.html">Estudio — Kanban compartido entre nodos LUMEN y Hermes (punto único de verdad)</a><a class="" href="/research/estudio-lumen-puente-saas-nodos.html">Estudio — LUMEN como puente entre SaaS organizacional y nodos autónomos</a><a class="" href="/research/p0-1-vs-estudio-juego.html">P0-1 visto desde el estudio del juego — y un hallazgo que lo amplía</a><a class="" href="/research/p0-2-resultado.html">P0-2 — Resultado: telemetría por tool</a><a class="" href="/research/poll-sin-ambiguedad.html">poll() sin ambigüedad — Vacio | Cerrado</a><a class="" href="/research/propuesta-p0-1-perfiles-catalogo.html">P0-1 — Perfiles de catálogo: propuesta basada en el código real</a><a class="" href="/research/index.html">Research &amp; benchmarks</a><a class="" href="/research/readme_es.html">Investigación y benchmarks</a><a class="" href="/research/simulacion-flota-20-nodos.html">Simulación de flota — 20 nodos reales</a><a class="" href="/research/token-efficient-tools-2026-06-20.html">Token-Efficient Tools — LUMEN Cognitive OS</a><a class="" href="/research/validacion-puente-saas-nodos.html">Validación con Zalo y Poli — LUMEN como puente SaaS ↔ nodos</a></details><details><summary>Papers <span style='color:#4b5563'>(3)</span></summary><a class="" href="/research/papers/paper-curacion-distribuida-llm-free.html">Curación distribuida de modelos LLM gratuitos: arquitectura y evaluación empírica de un tejido de inferencia d</a><a class="" href="/research/papers/index.html">Papers</a><a class="" href="/research/papers/readme_es.html">Papers</a></details><details><summary>Security <span style='color:#4b5563'>(7)</span></summary><a class="" href="/security/ed25519-en-arm-diagnostico.html">Por qué Ed25519 es 45× más lento en la NAS — y qué implica para Raspberry</a><a class="" href="/security/flota-con-defensas.html">La flota con las defensas conectadas — y probadas</a><a class="" href="/security/post-quantum.html">Post-quantum cryptography in LUMEN</a><a class="" href="/security/index.html">Security</a><a class="" href="/security/readme_es.html">Seguridad</a><a class="" href="/security/tls-ml-dsa.html">TLS con certificado ML-DSA — spike y estado</a><a class="" href="/security/tls-ml-dsa_en.html">TLS with ML-DSA certificate — spike and status</a></details></nav>
+  <main>
+    <div class="migas"><a href="/">Documentación</a> / research</div>
+    
+    <h1 id="real-status-by-claim-lumen">Real status by claim — LUMEN</h1>
+<blockquote>
+<p>English translation of <a href="/research/estado-real-por-afirmacion.html">ESTADO-REAL-POR-AFIRMACION.md</a>.</p>
+<p>Living document. Every row is a claim that <strong>appears in public material
+or in the specification documents</strong>, with its status checked against the
+repo. The rule: if something is in the "NOT IMPLEMENTED" column, it cannot be
+presented as a product feature.</p>
+</blockquote>
+<p><strong>Last verification:</strong> 24-Nov-2026 (fact replication added 26-Nov-2026) · repo <code>lumen-protocol</code> · 120 <code>.rs</code> files
+scanned + tests executed.</p>
+<h2 id="how-to-read-this-table">How to read this table</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>✅ <strong>VERIFIED</strong></td>
+<td>Implemented and backed by a test or a measurement</td>
+</tr>
+<tr>
+<td>🟡 <strong>PARTIAL</strong></td>
+<td>It exists, but with limits that must be stated when talking about it</td>
+</tr>
+<tr>
+<td>🔵 <strong>DESIGN</strong></td>
+<td>Documented, not implemented. Can be presented as a roadmap</td>
+</tr>
+<tr>
+<td>❌ <strong>DOES NOT EXIST</strong></td>
+<td>Claimed somewhere and there is no code. <strong>Do not use in public material</strong></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<hr />
+<h2 id="replication-of-signed-facts-the-ddp-of-the-papers">Replication of signed facts (the DDP of the papers)</h2>
+<blockquote>
+<p><strong>Watch out for the homonymy.</strong> There are two things called DDP in the repo:</p>
+<ul>
+<li><strong>State DDP</strong> (<code>ddp.rs</code>, <code>pdb-sync</code>): synchronizes PDB keys between
+  nodes. It existed before and has its own limits (it only propagates new
+  keys, not changes or deletions).</li>
+<li><strong>Fact DDP</strong> (<code>lumen-nodo</code>): replication of an append-only record of
+  signed facts. <strong>It is the one that supports the paper scenarios</strong> (fleet,
+  cryptocurrency, swarm) and the one that has been built and measured these days.</li>
+</ul>
+<p>The rows in this table are for the <strong>Fact DDP</strong>.</p>
+</blockquote>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Claim</th>
+<th>Status</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Immutable facts with identity <code>(nodo, serie, seq, instancia)</code></td>
+<td>✅ VERIFIED</td>
+<td><code>replicacion.rs</code>; the node goes inside so that two ships do not collide</td>
+</tr>
+<tr>
+<td>Real Ed25519 signature of the fact</td>
+<td>✅ VERIFIED</td>
+<td><code>identidad.rs</code>; signature, tampering and impostor tests</td>
+</tr>
+<tr>
+<td>Hash chain per series</td>
+<td>✅ VERIFIED</td>
+<td><code>cadena::hash_muestra</code>; verifies with no gaps</td>
+</tr>
+<tr>
+<td>Block seal every 100 (the signature covers the 100 hashes)</td>
+<td>✅ VERIFIED</td>
+<td><code>firmar_bloque</code> + <code>verificar_solo_bloques</code>. <strong>It was discovered that signing only sample 99 left a hole</strong></td>
+</tr>
+<tr>
+<td>v2 format with version (v1 and v2 coexist)</td>
+<td>✅ VERIFIED</td>
+<td><code>contenido_canonico</code> chooses the payload by version; v1 facts <strong>are not re-signed</strong></td>
+</tr>
+<tr>
+<td>LMDB persistence that survives restart</td>
+<td>✅ VERIFIED</td>
+<td><code>hechos_lmdb.rs</code>; 200 facts + signatures survive and on-disk tampering is detected</td>
+</tr>
+<tr>
+<td>Replication over QUIC + TLS 1.3 with fingerprint pinning</td>
+<td>✅ VERIFIED</td>
+<td><code>quic_e2e.rs</code> (200 messages), <code>flota_multinodo.rs</code></td>
+</tr>
+<tr>
+<td>QUIC server that accepts connections in parallel</td>
+<td>✅ VERIFIED</td>
+<td><code>aceptar_conexion()</code>; 10 → 40 ships</td>
+</tr>
+<tr>
+<td>Idempotency (resending does not duplicate)</td>
+<td>✅ VERIFIED</td>
+<td><code>recibir_hechos</code> counts duplicates by hash</td>
+</tr>
+<tr>
+<td><strong>Split-brain: two branches coexist and the conflict is recorded</strong></td>
+<td>✅ VERIFIED</td>
+<td><code>split_brain.rs</code>: 6 facts, 6 saved, 3 conflicts. <strong>Before, 3 were silently lost</strong></td>
+</tr>
+<tr>
+<td><strong>Epoch custody</strong> (a jump requires the signature of the previous one)</td>
+<td>✅ VERIFIED</td>
+<td><code>epoch.rs</code> + <code>recibir_hechos_custodiados</code>; epoch 999 without a chain is rejected</td>
+</tr>
+<tr>
+<td><strong>Fleet verification at reception</strong></td>
+<td>✅ VERIFIED</td>
+<td><code>recibir_hechos_de_flota</code>; without a certificate from the shipowner's root, nothing gets in</td>
+</tr>
+<tr>
+<td>A ship cannot sign facts on behalf of another</td>
+<td>✅ VERIFIED</td>
+<td><code>flota_recepcion.rs</code>; certificate from A + facts from B = rejection</td>
+</tr>
+<tr>
+<td>Configurable replication profiles (JSON)</td>
+<td>✅ VERIFIED</td>
+<td>4 profiles: ship, swarm, ledger, config; retention, signing, durability, conflict, mapsize</td>
+</tr>
+<tr>
+<td>Configurable durability: <code>sync</code> / <code>nosync</code> / <code>lote</code></td>
+<td>✅ VERIFIED</td>
+<td>Measured on NAS: 64 ms/write with fsync, 0.41 ms without it</td>
+</tr>
+<tr>
+<td>Automatic growth of the LMDB map</td>
+<td>✅ VERIFIED</td>
+<td><code>crecer_mapa</code>; started at 32 MB, grew to 128, stored 240,000 facts</td>
+</tr>
+<tr>
+<td><code>poll</code>/<code>pump</code> with explicit state (<code>Vacio</code> vs <code>Cerrado</code>)</td>
+<td>✅ VERIFIED</td>
+<td><code>Lectura</code>; closes the ambiguity of <code>0</code></td>
+</tr>
+<tr>
+<td>Measurement on real hardware (ARMv7 NAS)</td>
+<td>✅ VERIFIED</td>
+<td>21,600 samples: 4.1 s with nosync · 47 s with lote 64 · 23 min with fsync</td>
+</tr>
+<tr>
+<td>Fleet measurement</td>
+<td>✅ VERIFIED</td>
+<td>40 ships → 480,000 facts, zero losses</td>
+</tr>
+<tr>
+<td><strong>Consensus (PoW/PoS/BFT)</strong></td>
+<td>❌ <strong>DOES NOT EXIST</strong></td>
+<td>By design: the paper does not ask for it. Epoch custody is a verifiable signature chain, not consensus</td>
+</tr>
+<tr>
+<td><strong>Certificate revocation</strong></td>
+<td>❌ <strong>DOES NOT EXIST</strong></td>
+<td>If a ship is compromised there is no way to withdraw its certificate without changing the root</td>
+</tr>
+<tr>
+<td><strong>Certificate expiry</strong></td>
+<td>❌ <strong>DOES NOT EXIST</strong></td>
+<td>A 5-year-old certificate is still valid</td>
+</tr>
+<tr>
+<td><strong>Recovery epoch if the key is lost</strong></td>
+<td>🔵 DESIGN</td>
+<td>The ship is trapped in its epoch. It would require a signature from the shipowner's root, which today signs certificates and not recoveries</td>
+</tr>
+<tr>
+<td><strong>Partial replication (large swarms)</strong></td>
+<td>🔵 DESIGN</td>
+<td>The <code>interes</code> policy exists in the profile, untested at scale</td>
+</tr>
+<tr>
+<td><strong>The simulation hub uses <code>recibir_hechos_de_flota</code></strong></td>
+<td>🟡 PARTIAL</td>
+<td>The function is tested; <code>sim_flota</code> does not yet issue certificates</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="what-was-measured-and-must-be-said">What was measured and must be said</h3>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Number</th>
+<th>Where</th>
+<th>Document</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>480,000 facts, 40 ships, 0 losses</td>
+<td>PC</td>
+<td><code>FLOTA-REPLICANDO.md</code></td>
+</tr>
+<tr>
+<td>21,600 samples in 4.1 s (<code>nosync</code>)</td>
+<td>ARMv7 NAS</td>
+<td><code>NAS-LOTE-Y-QUIC-MEDIDO.md</code></td>
+</tr>
+<tr>
+<td>Batch 64 = 47 s · fsync = 23 min</td>
+<td>ARMv7 NAS</td>
+<td>idem</td>
+</tr>
+<tr>
+<td>Verify Ed25519: 78 µs PC / 3,555 µs NAS</td>
+<td>both</td>
+<td><code>COSTE-VERIFICACION-NAS-VS-PC.md</code></td>
+</tr>
+<tr>
+<td>The chain costs 2.4× the signatures on PC; on ARM the signatures dominate 43×</td>
+<td>both</td>
+<td>idem</td>
+</tr>
+<tr>
+<td>The hub handles 40 ships (previously 10)</td>
+<td>PC</td>
+<td><code>QUIC-SERVIDOR-PARALELO.md</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="execution-core">Execution core</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Claim</th>
+<th>Status</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M virtual machine (MVM) that executes M code</td>
+<td>✅ VERIFIED</td>
+<td><code>lumen-mvm</code> + <code>lumen-m-light/src/vm.rs</code> (5,083 lines)</td>
+</tr>
+<tr>
+<td>Native portability (Windows/Linux, 32/64-bit, ARM)</td>
+<td>✅ VERIFIED</td>
+<td>targets <code>i686-unknown-linux-musl</code>, <code>x86_64-unknown-linux-gnu</code>, <code>armv7-unknown-linux-musleabi</code>, <code>lumen_mlight.dll</code> + <code>liblumen_mlight.so</code></td>
+</tr>
+<tr>
+<td>WebAssembly (browser)</td>
+<td>✅ VERIFIED</td>
+<td>target <code>wasm32-unknown-unknown</code>, demo in production with 22 agents</td>
+</tr>
+<tr>
+<td>Persistent processes (spawn, tick, mailbox, kill, survive restart)</td>
+<td>✅ VERIFIED</td>
+<td><code>lumen-mvm</code>, docs/architecture/COGNITIVE_OS.md</td>
+</tr>
+<tr>
+<td>Fibers that wait without blocking</td>
+<td>✅ VERIFIED</td>
+<td><code>fiber_await.rs</code></td>
+</tr>
+<tr>
+<td><strong>No garbage collector</strong></td>
+<td>🟡 <strong>PARTIAL</strong></td>
+<td>It is true <strong>because it is in Rust</strong>, not because of a memory design of its own. Put it this way: "no GC because there is no managed runtime"</td>
+</tr>
+<tr>
+<td><strong>Region-based allocation (arenas)</strong></td>
+<td>❌ <strong>DOES NOT EXIST</strong></td>
+<td>Zero occurrences of <code>arena</code>/<code>bumpalo</code> in 120 <code>.rs</code>. The <code>pool</code>s in the code are <strong>thread pools</strong>, not memory</td>
+</tr>
+<tr>
+<td><strong>Zero-copy MVM↔LMDB memory</strong></td>
+<td>❌ <strong>DOES NOT EXIST</strong></td>
+<td><code>MemoryHost::from_lmdb</code> opens the store; it does not share layout or pointers with the MVM</td>
+</tr>
+<tr>
+<td><strong>No gas metering</strong></td>
+<td>❌ <strong>DOES NOT EXIST</strong></td>
+<td>On the contrary: <code>gas_limit</code> is a real and mandatory parameter in <code>execute()</code></td>
+</tr>
+<tr>
+<td>JIT M→Rust</td>
+<td>🟡 PARTIAL</td>
+<td>There is <code>--jit</code> in <code>mvm-nas</code>, <strong>experimental and disabled by default</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="persistence">Persistence</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Claim</th>
+<th>Status</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LMDB as embedded engine</td>
+<td>✅ <strong>VERIFIED</strong></td>
+<td><code>lmdb_store.rs</code> (880 lines), <code>heed</code> 0.22, <strong>14/14 tests green</strong> (<code>cargo test --features lmdb --test lmdb_host</code>)</td>
+</tr>
+<tr>
+<td>mmap without preloading (fast startup with a large database)</td>
+<td>✅ VERIFIED</td>
+<td>real startup: <code>· store LMDB directo (sin precarga)</code></td>
+</tr>
+<tr>
+<td>Persistence after closing and reopening</td>
+<td>✅ VERIFIED</td>
+<td>test <code>roundtrip_y_persistencia</code></td>
+</tr>
+<tr>
+<td>Nested transactions with rollback</td>
+<td>✅ VERIFIED</td>
+<td>test <code>transacciones_rollback_commit_anidado</code></td>
+</tr>
+<tr>
+<td>SQLite as an alternative</td>
+<td>✅ VERIFIED</td>
+<td><code>storage=sqlite</code>, it is the default engine of <code>mvm-nas</code></td>
+</tr>
+<tr>
+<td><strong>LMDB as the ONLY engine</strong></td>
+<td>🟡 PARTIAL</td>
+<td>It is <strong>optional</strong> (feature <code>lmdb</code>). It must be compiled with the feature or use the <code>mvm-nas</code> binary that ships it</td>
+</tr>
+<tr>
+<td>B+ tree with Copy-on-Write</td>
+<td>✅ VERIFIED</td>
+<td>But it is <strong>a property of LMDB</strong>, not LUMEN's own implementation. Word it as "LMDB provides…"</td>
+</tr>
+<tr>
+<td>Lock-free readers (Single-Writer/Multiple-Readers)</td>
+<td>✅ VERIFIED</td>
+<td>It is the LMDB model</td>
+</tr>
+<tr>
+<td>Hot snapshots without stopping the system</td>
+<td>✅ VERIFIED</td>
+<td><code>snapshot</code> in <code>ddp.rs</code></td>
+</tr>
+<tr>
+<td>15 µs per GET</td>
+<td>✅ VERIFIED</td>
+<td>cited in <code>README.md</code> and <code>docs/architecture/PLAN_EVOLUCION.md</code> (58K GET/s, 27K insert/s)</td>
+</tr>
+<tr>
+<td>Vectors/embeddings in the same database</td>
+<td>✅ VERIFIED</td>
+<td><code>$DEVICE("rag:embed")</code>, <code>docs/architecture/RAG-EMBEDDINGS.md</code>, measured 23/25 on hybrid</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="distribution-and-security">Distribution and security</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Claim</th>
+<th>Status</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DDP with delta synchronization</td>
+<td>✅ VERIFIED</td>
+<td><code>ddp.rs</code>, <code>host.rs</code></td>
+</tr>
+<tr>
+<td>QUIC transport</td>
+<td>✅ VERIFIED</td>
+<td><code>lumen-znet/tests/quic_e2e.rs</code> green</td>
+</tr>
+<tr>
+<td>ChaCha20-Poly1305</td>
+<td>✅ VERIFIED</td>
+<td><code>crypto.rs</code></td>
+</tr>
+<tr>
+<td>Macaroons with caveats</td>
+<td>✅ VERIFIED</td>
+<td><code>tests_macaroon.py</code> executed: <strong>31/31 passed</strong> (24-Nov-2026)</td>
+</tr>
+<tr>
+<td>Identity by public key (Ed25519)</td>
+<td>✅ VERIFIED</td>
+<td><code>tests/flota_pki.rs</code>, 6 tests</td>
+</tr>
+<tr>
+<td>Offline-first / intermittent networks</td>
+<td>✅ VERIFIED</td>
+<td><code>mode=offline</code></td>
+</tr>
+<tr>
+<td><strong>Multicast discovery</strong></td>
+<td>❌ <strong>DOES NOT EXIST</strong></td>
+<td><code>datagram.rs</code> has <code>join_multicast</code>, nobody uses it (acknowledged in ADR-002)</td>
+</tr>
+<tr>
+<td><strong>NAT traversal / ICE-STUN</strong></td>
+<td>❌ <strong>DOES NOT EXIST</strong></td>
+<td>ADR-002: <code>mode=wan</code> is <strong>partial</strong>, QUIC works but NAT does not</td>
+</tr>
+<tr>
+<td><strong>Blockchain-style consensus (PoW/PoS)</strong></td>
+<td>❌ <strong>DOES NOT EXIST</strong></td>
+<td>There is no consensus code. DDP synchronizes state, it does not reach consensus</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="agent-capabilities">Agent capabilities</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Claim</th>
+<th>Status</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>An agent is a row in <code>^PERSONALITY</code></td>
+<td>✅ VERIFIED</td>
+<td>18 real fields in the schema</td>
+</tr>
+<tr>
+<td>Multi-agent orchestration (Smith)</td>
+<td>✅ VERIFIED</td>
+<td><code>smith.rs</code> (1,000 lines), demo in production</td>
+</tr>
+<tr>
+<td>129 MCP tools</td>
+<td>✅ VERIFIED</td>
+<td>4 servers: filesystem 13, web 2, thinking 81, PDB 19</td>
+</tr>
+<tr>
+<td>Deterministic routing without tokens</td>
+<td>✅ VERIFIED</td>
+<td>ordered traversal over the table</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="latency-claims-read-before-publishing">Latency claims — ⚠️ read before publishing</h2>
+<blockquote>
+<h3 id="warning-the-absolute-figures-are-from-a-development-laptop">🔴 WARNING: the absolute figures are from a development laptop</h3>
+<p>All measurements were made on the <strong>Lenovo L13</strong>: Intel i7-10510U
+(4 cores / 8 threads, 1.80 GHz base, 2.30 GHz sustained), <strong>15.7 GB of RAM
+with 13.3 GB used</strong> by the development environment.</p>
+<p><strong>What is genuinely measured is 5 passes with the load recorded</strong>, and the
+correlation is direct (table below). Anything extrapolated to another machine is
+<strong>an estimate</strong>, not a measurement, and it is marked as such.</p>
+</blockquote>
+<h3 id="1-pure-engine-native-rust-bench_nativors">1. Pure engine (native Rust) — <code>bench_nativo.rs</code></h3>
+<p><code>Compiler::compile</code> and <code>Vm::run</code>, <strong>no FFI, no JSON, no Python</strong>. 20,000
+iterations per case, 5 passes, measuring CPU before and after each one:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>case</th>
+<th>compile p50 (min/med/max)</th>
+<th>execute p50 (min/med/max)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 line</td>
+<td>2.0 / <strong>3.6</strong> / 4.9 µs</td>
+<td>—</td>
+</tr>
+<tr>
+<td>4 lines</td>
+<td>4.6 / 8.3 / 11.1 µs</td>
+<td>7.8 / 8.6 / 17.1 µs</td>
+</tr>
+<tr>
+<td>arithmetic</td>
+<td>2.2 / <strong>2.3</strong> / 5.0 µs</td>
+<td>4.6 / 7.2 / 8.9 µs</td>
+</tr>
+<tr>
+<td>assignment</td>
+<td>—</td>
+<td>3.4 / <strong>4.6</strong> / 7.6 µs</td>
+</tr>
+<tr>
+<td><code>$ORDER</code></td>
+<td>2.6 / 3.1 / 5.6 µs</td>
+<td>6.0 / <strong>7.0</strong> / 11.4 µs</td>
+</tr>
+<tr>
+<td>loop 100 iterations</td>
+<td>3.5 / 4.9 / 8.4 µs</td>
+<td>203 / <strong>268</strong> / 469 µs</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The correlation with load is the proof that this is not invented noise:</strong></p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>pass</th>
+<th>CPU before → after</th>
+<th>compile 1 line</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5</td>
+<td>13.6 % → 18.8 %</td>
+<td><strong>2.0 µs</strong></td>
+</tr>
+<tr>
+<td>1</td>
+<td>19.5 % → 82.0 %</td>
+<td>2.3 µs</td>
+</tr>
+<tr>
+<td>3</td>
+<td>60.9 % → 81.1 %</td>
+<td>3.6 µs</td>
+</tr>
+<tr>
+<td>2</td>
+<td>95.7 % → 52.7 %</td>
+<td><strong>4.9 µs</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>The more load, the more latency. With the machine free, <strong>2.0 µs</strong>.</p>
+<h3 id="2-extrapolation-to-another-machine-estimate-not-measurement">2. Extrapolation to another machine — ESTIMATE, not measurement</h3>
+<p><strong>Single-thread</strong> performance factors (what matters: one fiber executing M):</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>machine</th>
+<th>factor</th>
+<th>execute 1 assignment</th>
+<th>loop 100 iterations</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>L13 measured</strong> (CPU free)</td>
+<td>1.15</td>
+<td>2.4 – 4.9 µs</td>
+<td>148 – 409 µs</td>
+</tr>
+<tr>
+<td>Apple M1</td>
+<td>1.70</td>
+<td><strong>1.6 – 3.3 µs</strong></td>
+<td>100 – 277 µs</td>
+</tr>
+<tr>
+<td>Ryzen 7 5800X</td>
+<td>1.75</td>
+<td><strong>1.6 – 3.2 µs</strong></td>
+<td>97 – 269 µs</td>
+</tr>
+<tr>
+<td>Apple M2 Pro</td>
+<td>2.00</td>
+<td><strong>1.4 – 2.8 µs</strong></td>
+<td>85 – 235 µs</td>
+</tr>
+<tr>
+<td>Xeon Silver 4314</td>
+<td>1.30</td>
+<td>2.2 – 4.3 µs</td>
+<td>131 – 362 µs</td>
+</tr>
+<tr>
+<td>EPYC 7763</td>
+<td>1.35</td>
+<td>2.1 – 4.1 µs</td>
+<td>126 – 348 µs</td>
+</tr>
+<tr>
+<td>Raspberry Pi 4 (contrast)</td>
+<td>0.35</td>
+<td>8.0 – 16.0 µs</td>
+<td>486 – 1,343 µs</td>
+</tr>
+<tr>
+<td>NAS ARMv7 neferu (contrast)</td>
+<td>0.12</td>
+<td>23.3 – 46.7 µs</td>
+<td>1,417 – 3,917 µs</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Three warnings that go with this table, without which it is marketing:</strong></p>
+<ol>
+<li>The factor is <strong>single-thread</strong>. A 128-thread EPYC does not make one fiber faster:
+   it scales in concurrent fibers, not in individual latency.</li>
+<li>This moves bytes in cache and memory. <strong>Outside cache, RAM latency dominates</strong>,
+   and the real factor will be worse than the CPU one.</li>
+<li><strong>Only the L13 is measured.</strong> Everything else is an estimate based on public
+   factors. To publish a figure for another machine, it must be measured on it.</li>
+</ol>
+<h3 id="3-full-round-trip-pythonffiengine-bench_latenciapy">3. Full round trip (Python→FFI→engine) — <code>bench_latencia.py</code></h3>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>observed p50</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>compile 1 line</td>
+<td>14 – 27 µs</td>
+</tr>
+<tr>
+<td>execute 1 assignment</td>
+<td>92 – 174 µs</td>
+</tr>
+<tr>
+<td>loop 100 iterations</td>
+<td>380 – 840 µs</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="the-comparison-that-does-hold">The comparison that DOES hold</h3>
+<p>Measured in the same session and under the same load, so the <strong>relationship</strong> survives
+even if the absolute figures do not:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th></th>
+<th>native engine</th>
+<th>via Python</th>
+<th>factor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>compile 1 line</td>
+<td>~2–5 µs</td>
+<td>~14–27 µs</td>
+<td><strong>~6×</strong></td>
+</tr>
+<tr>
+<td>execute 1 assignment</td>
+<td>~3–6 µs</td>
+<td>~92–174 µs</td>
+<td><strong>~18×</strong></td>
+</tr>
+<tr>
+<td><code>$ORDER</code></td>
+<td>~6–11 µs</td>
+<td>~100–178 µs</td>
+<td><strong>~18×</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Architecture conclusion: the bottleneck is the boundary with Python,
+not the engine.</strong> A service in Rust is in the left column. That does not depend
+on the laptop being busy.</p>
+<p><strong>What CANNOT be claimed:</strong></p>
+<ul>
+<li>❌ <strong>"sub-microsecond"</strong> — false in every case. The minimum observed with the
+  machine free was <strong>2.0 µs compiling</strong>, and the minimum extrapolated to an M2 Pro
+  is 1.4 µs. <strong>No measured or estimated scenario goes below 1 µs.</strong></li>
+<li>❌ <strong>"5 µs" or any exact figure from the L13</strong> — it depends on the load: 2.0 µs
+  free, 4.9 µs at 95 %.</li>
+<li>❌ <strong>"p99.99"</strong> — there is no measurement at that depth. The maximum is p99.9.</li>
+<li>✅ <strong>"executes an M statement in 3–5 µs"</strong> (L13, median of 5 passes).</li>
+<li>✅ <strong>"~2 µs on modern hardware"</strong> (estimate with single-thread factor, not a measurement).</li>
+<li>✅ <strong>"the engine is ~18× faster than the FFI boundary"</strong> — measured.</li>
+</ul>
+<h3 id="requirement-to-publish-a-figure">Requirement to publish a figure</h3>
+<ol>
+<li>Dedicated machine, no other processes.</li>
+<li>CPU at fixed frequency (<code>powercfg</code> on Windows, <code>performance</code> governor on Linux).</li>
+<li>Temperature stabilized before measuring.</li>
+<li>Repeat <strong>3–5 passes</strong> and publish the <strong>range</strong>, not the best one.</li>
+<li>Always state CPU, frequency and free memory next to the number.</li>
+</ol>
+<h2 id="corrections-to-previous-documents">Corrections to previous documents</h2>
+<ul>
+<li><strong>"Lightweight Universal <em>Marine</em> Enterprise Network"</strong> and
+  <strong>"Lightweight Ubiquitous <em>Mesh</em> Execution Network"</strong> coexist in the same
+  papers folder: they are <strong>two different expansions of the same acronym</strong>. Pick one.</li>
+<li>The two "Especificación Técnica" <code>.docx</code> files (normal and "V2") are <strong>identical in
+  text</strong>; V2 changes nothing.</li>
+</ul>
+<hr />
+<h2 id="how-to-maintain-this">How to maintain this</h2>
+<p>When adding a new capability to public material, <strong>add its row here first</strong>.
+If the "Evidence" column cannot be filled with a file, a test or a
+measurement, then the status is 🔵 DESIGN or ❌ DOES NOT EXIST — and it is not presented as
+a feature.</p>
+    <div class="pie"><a href="https://github.com/GonzaloMonzonC/lumen-protocol">Repositorio</a> · <a href="https://lumen-mvm.cadences.app">lumen-mvm</a> · <a href="https://lumen-wasm.cadences.app">lumen-wasm</a> · <a href="https://github.com/GonzaloMonzonC/lumen-protocol/blob/main/research/ESTADO-REAL-POR-AFIRMACION_EN.md">Editar esta página</a></div>
+  </main>
+</div>
+<script>
+const inp=document.getElementById('q'),res=document.getElementById('res');
+let idx=[];
+fetch('/search.json').then(r=>r.json()).then(d=>{idx=d});
+inp.addEventListener('input',()=>{
+  const q=inp.value.trim().toLowerCase();
+  if(q.length<2){res.style.display='none';return}
+  const hits=idx.filter(x=>(x.t+' '+x.s+' '+x.h).toLowerCase().includes(q)).slice(0,20);
+  res.innerHTML=hits.length?hits.map(x=>`<a href="${x.u}"><span class="sec">${x.s}</span><br>${x.t}</a>`).join(''):'<a>nada</a>';
+  res.style.display='block';
+});
+document.addEventListener('click',e=>{if(!e.target.closest('.buscar'))res.style.display='none'});
+document.addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement!==inp){e.preventDefault();inp.focus()}});
+</script>
+</body></html>

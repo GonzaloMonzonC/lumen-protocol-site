@@ -1,0 +1,4 @@
+# site/ SE VERSIONA: es lo que se publica.
+.wrangler/
+*.log
+_home.png

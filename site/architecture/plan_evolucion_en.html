@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Evolution plan: PDB + M-Light + MVM · LUMEN Protocol</title>
+<style>
+:root{--bg:#0a0a0f;--panel:#0e0e15;--card:#111118;--line:#1e1e2a;--tx:#f3f4f6;
+--tx2:#d1d5db;--dim:#9ca3af;--faint:#6b7280;--cyan:#22d3ee;--amber:#fbbf24}
+*{box-sizing:border-box}
+html{scrollbar-color:#2b2b3b var(--bg);scrollbar-width:thin}
+body{margin:0;background:var(--bg);color:var(--tx2);
+ font:15px/1.65 Inter,system-ui,-apple-system,sans-serif}
+a{color:var(--cyan);text-decoration:none}
+a:hover{text-decoration:underline}
+code{font:13px ui-monospace,Consolas,monospace;background:#16161f;padding:1px 5px;
+ border-radius:4px;color:#e5e7eb}
+pre{background:#08080c;border:1px solid var(--line);border-radius:10px;padding:14px;
+ overflow-x:auto;font:13px/1.5 ui-monospace,Consolas,monospace}
+pre code{background:none;padding:0}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14px}
+th,td{border-bottom:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{color:var(--dim);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+.top{position:sticky;top:0;z-index:20;background:#0a0a0fee;backdrop-filter:blur(8px);
+ border-bottom:1px solid var(--line);padding:10px 18px;display:flex;gap:16px;
+ align-items:center;flex-wrap:wrap}
+.brand{font-weight:600;color:var(--tx);letter-spacing:-.01em}
+.brand span{color:var(--cyan)}
+.buscar{flex:1;min-width:220px;max-width:420px}
+.buscar input{width:100%;background:#12121a;border:1px solid var(--line);border-radius:8px;
+ padding:8px 11px;color:var(--tx);font:13px inherit;outline:none}
+.buscar input:focus{border-color:var(--cyan)}
+#res{position:absolute;margin-top:4px;background:#12121a;border:1px solid var(--line);
+ border-radius:8px;max-height:60vh;overflow:auto;width:min(520px,90vw);display:none;z-index:30}
+#res a{display:block;padding:8px 11px;border-bottom:1px solid #1a1a24;color:var(--tx2);font-size:13px}
+#res a:hover{background:#1a1a26;text-decoration:none}
+#res .sec{color:var(--faint);font-size:11px}
+.wrap{display:grid;grid-template-columns:280px minmax(0,1fr);gap:0;align-items:start}
+nav.arbol{position:sticky;top:52px;max-height:calc(100vh - 52px);overflow-y:auto;
+ padding:16px 12px 40px;border-right:1px solid var(--line);font-size:13.5px}
+nav.arbol details{margin:2px 0}
+nav.arbol summary{cursor:pointer;padding:5px 8px;border-radius:6px;color:var(--tx);
+ font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.07em;list-style:none}
+nav.arbol summary::-webkit-details-marker{display:none}
+nav.arbol summary:hover{background:#14141d}
+nav.arbol a{display:block;padding:4px 8px 4px 14px;border-radius:6px;color:var(--dim);
+ white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+nav.arbol a:hover{background:#14141d;color:var(--tx);text-decoration:none}
+nav.arbol a.act{background:#22d3ee14;color:var(--cyan)}
+main{padding:26px 30px 80px;max-width:900px;min-width:0}
+h1{font-size:1.85rem;line-height:1.2;margin:.2em 0 .7em;color:var(--tx);letter-spacing:-.02em}
+h2{font-size:1.28rem;margin:1.7em 0 .5em;color:var(--tx);border-top:1px solid var(--line);
+ padding-top:1.1em}
+h3{font-size:1.05rem;margin:1.3em 0 .4em;color:var(--tx)}
+h4{font-size:.95rem;margin:1.1em 0 .3em;color:var(--dim);text-transform:uppercase;
+ letter-spacing:.06em}
+blockquote{margin:1em 0;padding:.6em 1em;border-left:3px solid var(--cyan);color:var(--dim);
+ background:#0e0e16}
+hr{border:none;border-top:1px solid var(--line);margin:2em 0}
+.migas{font-size:12.5px;color:var(--faint);margin-bottom:6px}
+.migas a{color:var(--dim)}
+.aviso{background:#fbbf2410;border:1px solid #fbbf2440;color:var(--amber);
+ border-radius:8px;padding:10px 13px;font-size:13.5px;margin:0 0 20px}
+.pie{margin-top:60px;padding-top:16px;border-top:1px solid var(--line);color:var(--faint);
+ font-size:12.5px;display:flex;gap:14px;flex-wrap:wrap}
+.idioma{font-size:12px;color:var(--dim);border:1px solid var(--line);border-radius:6px;
+ padding:3px 8px}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}
+ nav.arbol{position:static;max-height:none;border-right:none;border-bottom:1px solid var(--line)}
+ main{padding:20px 16px 60px}}
+</style></head><body>
+<header class="top">
+  <a class="brand" href="/">LUMEN <span>PROTOCOL</span></a>
+  <div class="buscar"><input id="q" placeholder="Buscar en 128 documentos… ( / )" autocomplete="off"><div id="res"></div></div>
+  <a class="idioma" href="/architecture/plan_evolucion.html">ES</a>
+</header>
+<div class="wrap">
+  <nav class="arbol"><details><summary>General <span style='color:#4b5563'>(3)</span></summary><a class="" href="/index.html">LUMEN documentation</a><a class="" href="/index_es.html">Documentación de LUMEN</a><a class="" href="/translations.html">Translation status</a></details><details><summary>ADR <span style='color:#4b5563'>(10)</span></summary><a class="" href="/adr/adr-001-lumen-tasks-proyeccion.html">ADR-001 — lumentasks como proyección separada de tasks</a><a class="" href="/adr/adr-002-perfil-de-nodo.html">ADR-002 — Perfil de nodo: un binario, varias filas</a><a class="" href="/adr/adr-003-identidad-de-flota.html">ADR-003 — Identidad de flota y prueba de bitácora</a><a class="" href="/adr/adr-004-descubrimiento.html">ADR-004 — Descubrimiento de nodos: un protocolo, firmado y con capacidades</a><a class="" href="/adr/adr-005-salto-de-nat.html">ADR-005 — Saltar el NAT entre nodos</a><a class="" href="/adr/adr-006-faro-foro.html">ADR-006 — El faro como foro de nodos</a><a class="" href="/adr/adr-008-rutas-dinamicas.html">ADR-008 — Rutas dinámicas: un endpoint es una fila</a><a class="" href="/adr/adr-009-interfaz-del-nodo.html">ADR-009 — La interfaz del nodo: un árbol de nodos sobre WASM</a><a class="" href="/adr/index.html">Architecture decisions</a><a class="" href="/adr/readme_es.html">Decisiones de arquitectura</a></details><details open><summary>Architecture <span style='color:#4b5563'>(23)</span></summary><a class="" href="/architecture/agent_use_cases.html">A2A use cases: agents that share Namespaces across nodes</a><a class="" href="/architecture/arquitectura-capas-politica-autoridad.html">Arquitectura revisada — capas reales, política única, autoridad de escritura</a><a class="" href="/architecture/arquitectura-sitios.html">Arquitectura de sitios — las tres capas</a><a class="" href="/architecture/casos_uso_agentes.html">Casos de uso A2A: agentes que comparten Namespaces entre nodos</a><a class="" href="/architecture/cognitive_os.html">LUMEN Cognitive OS — Arquitectura Completa</a><a class="" href="/architecture/cognitive_os_en.html">LUMEN Cognitive OS — Complete Architecture</a><a class="" href="/architecture/device-gpu-mvm.html">DEVICE gpu: — cómputo en GPU desde M-Light</a><a class="" href="/architecture/extensibilidad-mvm.html">EXTENSIBILIDAD — MVM (Lumen M-Light) — Acceso a Internet (F1)</a><a class="" href="/architecture/map-full-diagnostico.html">El &quot;control de flujo&quot; no era control de flujo: era MDBMAPFULL</a><a class="" href="/architecture/pdb-first-architecture.html">PDB-First Persistence Architecture</a><a class="" href="/architecture/pdb_primer.html">PDB — Process Database (MUMPS-style Hierarchical Key-Value Store) — not the Protein Data Bank</a><a class="" href="/architecture/plan_evolucion.html">Plan de evolución: PDB + M-Light + MVM</a><a class="act" href="/architecture/plan_evolucion_en.html">Evolution plan: PDB + M-Light + MVM</a><a class="" href="/architecture/propuesta-mvm-host-agentico.html">Propuesta — la MVM como host agéntico (familia del stack)</a><a class="" href="/architecture/rag-embeddings.html">RAG en M-Light: de TF-IDF a búsqueda vectorial</a><a class="" href="/architecture/rag-embeddings_en.html">RAG in M-Light: from TF-IDF to vector search</a><a class="" href="/architecture/rag-mvm-nativa.html">MVM nativa: el motor M-Light en Linux</a><a class="" href="/architecture/rag-mvm-nativa_en.html">Native MVM: the M-Light engine on Linux</a><a class="" href="/architecture/index.html">Architecture</a><a class="" href="/architecture/readme_es.html">Arquitectura</a><a class="" href="/architecture/roadmap_mlight.html">ROADMAP_MLIGHT</a><a class="" href="/architecture/roadmap_mlight_en.html">ROADMAP_MLIGHT_EN</a><a class="" href="/architecture/spec-m-agent.html">Spec M-Agent v0.3 — lenguaje M + modelo de ejecución LUMEN</a></details><details><summary>History <span style='color:#4b5563'>(6)</span></summary><a class="" href="/history/ajustes.html">Ajustes al plan de evolución PDB + M-Light + MVM</a><a class="" href="/history/doc-map-2026-06-20.html">LUMEN Documentation Map</a><a class="" href="/history/estado-sesion-nov23.html">Estado de la sesión 22-23 nov 2026</a><a class="" href="/history/historial.html">Historial de retiradas de docs/</a><a class="" href="/history/index.html">History</a><a class="" href="/history/readme_es.html">Histórico</a></details><details><summary>Operations <span style='color:#4b5563'>(23)</span></summary><a class="" href="/operations/bug-contar-serie.html">El bug de contarserie / leerserie — cerrado de raíz</a><a class="" href="/operations/bug-func-yield-return.html">RESUELTO — una $$FUNC que cede perdía su valor de retorno</a><a class="" href="/operations/build-i686-so-verificado.html">Compilación .SO verificada (2026-10-01) - paso a paso</a><a class="" href="/operations/build-wasm.html">Build de WASM</a><a class="" href="/operations/coste-verificacion-medido.html">Coste real de verificar — el cuello de un ledger</a><a class="" href="/operations/coste-verificacion-nas-vs-pc.html">Coste de verificar — PC frente a NAS (ARMv7)</a><a class="" href="/operations/ddp-durabilidad-configurable.html">Durabilidad configurable — sync / nosync / lote</a><a class="" href="/operations/ddp-durabilidad-medida-nas.html">Durabilidad unificada — medida real en la NAS</a><a class="" href="/operations/ddp-sync-vs-nosync-nas-pc.html">Sync vs nosync — NAS frente a PC, medido</a><a class="" href="/operations/guia_vm_api.html">🚀 GUÍA: MVM Web Engine + DDP Server (vmapi.py)</a><a class="" href="/operations/guia_vm_api_en.html">🚀 GUIDE: MVM Web Engine + DDP Server (vmapi.py)</a><a class="" href="/operations/lumen-ws-dashboard.html">LUMEN WebSocket Transport — Dashboard Protocol Extension</a><a class="" href="/operations/lumen_thinking_usage.html">Lumen Thinking Tools — Usage Guide</a><a class="" href="/operations/mapsize-en-el-perfil.html">MAPSIZE en el perfil — una sola fuente de verdad</a><a class="" href="/operations/mapsize-por-ambito.html">MAPSIZE — por qué un número fijo no sirve</a><a class="" href="/operations/nas-lote-y-quic-medido.html">Lote y QUIC medidos en la NAS</a><a class="" href="/operations/procedimiento-nodo-asus.html">PROCEDIMIENTO — conectar el Asus como nodo a cadences.app</a><a class="" href="/operations/pump-estado.html">pumpestado() — cierra la ambigüedad también en el ciclo completo</a><a class="" href="/operations/quic-servidor-paralelo.html">Servidor QUIC paralelo — de 10 a 40 barcos</a><a class="" href="/operations/ram-hub-medida.html">RAM del hub — medida, y la conclusión no era la esperada</a><a class="" href="/operations/index.html">Operations</a><a class="" href="/operations/readme_es.html">Operaciones</a><a class="" href="/operations/verificacion-por-lotes-nas.html">Verificación por lotes en la NAS — y por qué los sellos la hacen innecesaria</a></details><details><summary>Protocol <span style='color:#4b5563'>(31)</span></summary><a class="" href="/protocol/cableado-reconvergencia.html">Cableado — las cuatro piezas ahora se llaman</a><a class="" href="/protocol/cierre-reconvergencia.html">Cierre de la reconvergencia — y el bug que apareció al cerrarla</a><a class="" href="/protocol/consulta-zalo-lisa-transporte.html">Consulta a Zalo y Lisa — formato canónico y transporte entre nodos</a><a class="" href="/protocol/cota-de-epoch.html">Cota de epoch — lo que la custodia sola no puede parar</a><a class="" href="/protocol/ddp-barco-codigo-real.html">Replicación de hechos — perfil de barco en código real</a><a class="" href="/protocol/ddp-configurable-perfiles.html">DDP configurable — perfiles y banco de escenarios</a><a class="" href="/protocol/ddp-epoch-custodia.html">Cadena de custodia del epoch</a><a class="" href="/protocol/ddp-flota-e2e.html">DDP de punta a punta — verificación de flota</a><a class="" href="/protocol/ddp-indice.html">DDP de hechos — índice</a><a class="" href="/protocol/ddp-indice_en.html">DDP of facts — index</a><a class="" href="/protocol/ddp-lumen-spec.html">DDP de LUMEN — especificación</a><a class="" href="/protocol/ddp-quic-e2e.html">DDP sobre QUIC real — verificado</a><a class="" href="/protocol/ddp-split-brain-diseno.html">Split-brain — diseño</a><a class="" href="/protocol/ddp_llm_access.html">DDP API — Routines + Data Access for LLMs</a><a class="" href="/protocol/device-mcp-run.html">$DEVICE(&quot;mcp:run&quot;) — ejecutar una rutina en otro nodo, con prueba</a><a class="" href="/protocol/devices-catalogo.html">Catálogo de devices del motor</a><a class="" href="/protocol/digest-recalculable.html">Digest recalculable — detectar que dos réplicas materializaron distinto</a><a class="" href="/protocol/flota-en-recepcion.html">Verificación de flota en la recepción del hub</a><a class="" href="/protocol/flota-replicando.html">Flota replicando — barcos que escriben y convergen en un hub</a><a class="" href="/protocol/hecho-de-conflicto.html">Hecho de conflicto — de detección en memoria a evidencia persistente</a><a class="" href="/protocol/ledger.html">The LUMEN ledger — facts that can be proven</a><a class="" href="/protocol/lumen-universal-protocol-strategy.html">LUMEN Universal Protocol Strategy</a><a class="" href="/protocol/merkle-prueba-inclusion.html">Prueba de inclusión (Merkle) — demostrar un hecho sin entregar el registro</a><a class="" href="/protocol/nodo-real-flota-e2e.html">El nodo real verifica flota de punta a punta</a><a class="" href="/protocol/particion-diagnostico.html">Partición y reconvergencia: estado real</a><a class="" href="/protocol/propuesta-transporte-entre-nodos.html">Propuesta — transporte entre nodos LUMEN (no HTTP pelado)</a><a class="" href="/protocol/index.html">Protocol &amp; ledger</a><a class="" href="/protocol/readme_es.html">Protocolo y ledger</a><a class="" href="/protocol/reconvergencia-diseno.html">Reconvergencia del split-brain — diseño</a><a class="" href="/protocol/revision-cadena-decisiones.html">Revisión de la cadena de decisiones — Poli, Astrid, Smith y Zalo</a><a class="" href="/protocol/tipado-de-hechos.html">Tipado de hechos — la pieza que hace real la reconvergencia</a></details><details><summary>Research <span style='color:#4b5563'>(22)</span></summary><a class="" href="/research/benchmarks.html">LUMEN — Performance Benchmarks</a><a class="" href="/research/brief-web-oss.html">Brief — Rediseño de lumen.cadences.app como sitio oficial OSS de lumen-protocol</a><a class="" href="/research/ddp-escenarios-estudio.html">Escenarios DDP — estudio</a><a class="" href="/research/ddp-escenarios-papers.html">DDP para los escenarios de los papers — qué hay, qué falta</a><a class="" href="/research/ddp-prototipos-a-vs-b.html">Prototipos A vs B — resultado con las manos</a><a class="" href="/research/democratizacion-lumen-home-radio.html">LUMEN para la democratización de la IA</a><a class="" href="/research/diseno-p0-2-telemetria.html">P0-2 — Telemetría por tool: diseño y plan</a><a class="" href="/research/enterprise-stress-test-2026-06-20-ref.html">Enterprise Stress Test Results — Token-Efficient Tools (June 20, 2026)</a><a class="" href="/research/enterprise-stress-testing-2026-06-20.html">Enterprise Stress Testing — LUMEN MCP Servers</a><a class="" href="/research/estado-real-por-afirmacion.html">Estado real por afirmación — LUMEN</a><a class="" href="/research/estado-real-por-afirmacion_en.html">Real status by claim — LUMEN</a><a class="" href="/research/estudio-kanban-compartido-nodos.html">Estudio — Kanban compartido entre nodos LUMEN y Hermes (punto único de verdad)</a><a class="" href="/research/estudio-lumen-puente-saas-nodos.html">Estudio — LUMEN como puente entre SaaS organizacional y nodos autónomos</a><a class="" href="/research/p0-1-vs-estudio-juego.html">P0-1 visto desde el estudio del juego — y un hallazgo que lo amplía</a><a class="" href="/research/p0-2-resultado.html">P0-2 — Resultado: telemetría por tool</a><a class="" href="/research/poll-sin-ambiguedad.html">poll() sin ambigüedad — Vacio | Cerrado</a><a class="" href="/research/propuesta-p0-1-perfiles-catalogo.html">P0-1 — Perfiles de catálogo: propuesta basada en el código real</a><a class="" href="/research/index.html">Research &amp; benchmarks</a><a class="" href="/research/readme_es.html">Investigación y benchmarks</a><a class="" href="/research/simulacion-flota-20-nodos.html">Simulación de flota — 20 nodos reales</a><a class="" href="/research/token-efficient-tools-2026-06-20.html">Token-Efficient Tools — LUMEN Cognitive OS</a><a class="" href="/research/validacion-puente-saas-nodos.html">Validación con Zalo y Poli — LUMEN como puente SaaS ↔ nodos</a></details><details><summary>Papers <span style='color:#4b5563'>(3)</span></summary><a class="" href="/research/papers/paper-curacion-distribuida-llm-free.html">Curación distribuida de modelos LLM gratuitos: arquitectura y evaluación empírica de un tejido de inferencia d</a><a class="" href="/research/papers/index.html">Papers</a><a class="" href="/research/papers/readme_es.html">Papers</a></details><details><summary>Security <span style='color:#4b5563'>(7)</span></summary><a class="" href="/security/ed25519-en-arm-diagnostico.html">Por qué Ed25519 es 45× más lento en la NAS — y qué implica para Raspberry</a><a class="" href="/security/flota-con-defensas.html">La flota con las defensas conectadas — y probadas</a><a class="" href="/security/post-quantum.html">Post-quantum cryptography in LUMEN</a><a class="" href="/security/index.html">Security</a><a class="" href="/security/readme_es.html">Seguridad</a><a class="" href="/security/tls-ml-dsa.html">TLS con certificado ML-DSA — spike y estado</a><a class="" href="/security/tls-ml-dsa_en.html">TLS with ML-DSA certificate — spike and status</a></details></nav>
+  <main>
+    <div class="migas"><a href="/">Documentación</a> / architecture</div>
+    
+    <h1 id="evolution-plan-pdb-m-light-mvm">Evolution plan: PDB + M-Light + MVM</h1>
+<blockquote>
+<p>English translation of <a href="/architecture/plan_evolucion.html">PLAN_EVOLUCION.md</a>.</p>
+<p>⚠️ <strong>NOTE (July 2026):</strong> This document describes the original plan (Python → Rust).
+The migration to Rust was completed in July 2026 (S1-S4). See current status in
+<a href="/architecture/roadmap_mlight_en.html">ROADMAP_MLIGHT.md</a> and <a href="https://github.com/GonzaloMonzonC/lumen-protocol/blob/main/ARCHITECTURE.md">ARCHITECTURE.md</a>.
+This document remains as a historical reference of the initial design.</p>
+<p>Technical roadmap for the core of the LUMEN ecosystem.
+Aimed at the current team and new members.</p>
+<p>Date: 2026-07-14 · Authors: Gonzalo + Zalo + Hermes
+Revision: v1.1 — corrected against the real code (see <code>ajustes.md</code> at the root).
+Canonical document: this file. Drafts pasted into chat are superseded.</p>
+</blockquote>
+<hr />
+<h2 id="0-executive-summary">0. Executive summary</h2>
+<p>LUMEN is not "a MUMPS for people". It is an <strong>execution stack for agents</strong>:</p>
+<pre><code>Agents (Hermes, Zalo, Lisa, Tom, Angi, Campo...)
+├── M / M-Light        ← execution language for agents
+├── MVM                ← jobs, routines, mailboxes, cron
+├── PDB (^GLOBALS)     ← shared hierarchical memory with no schema
+├── LUMEN              ← zero-copy binary transport (SHM, QUIC)
+└── DDP                ← replication of the same namespace between nodes
+</code></pre>
+<p>Every layer is optimized for the agent's scarce resource: <strong>tokens and
+round-trips</strong>. M compresses the program (~15 tokens vs ~10,000 in JSON tool-calls),
+globals compress the schema (there is none), LUMEN compresses the wire, DDP compresses
+distance.</p>
+<p><strong>The current problem:</strong> the implementation is pure Python (~24,000 lines, bus
+factor 1). The concept is right; the engine has a ceiling.</p>
+<p><strong>The plan:</strong> freeze the surface (spec), optimize the engine internally without
+consumers noticing.</p>
+<hr />
+<h2 id="1-what-do-we-have-today-verified-2026-07-14">1. What do we have today? (verified 2026-07-14)</h2>
+<h3 id="pdb-hierarchical-kv-store-on-sqlite">PDB — hierarchical KV store on SQLite</h3>
+<ul>
+<li>~3,200 lines in <code>implementations/mcp-servers/pdb/pdb_tools.py</code></li>
+<li>Operations: SET/GET/$ORDER/$DATA/KILL/$INCREMENT/MERGE/LOCK/batch/query</li>
+<li>Auto-indexes ^IDX, triggers ON SET/ON KILL, FTS5, embeddings (sqlite-vec)</li>
+<li><strong>15 μs/GET, 58K GET/s, 27K insert/s</strong></li>
+<li>Order-preserving encoding of subkeys (portable byte by byte)</li>
+</ul>
+<h3 id="m-light-m-interpreter-two-generations-living-side-by-side">M-Light — M interpreter (two generations living side by side)</h3>
+<ul>
+<li><strong>v1</strong>: ~1,350 lines in <code>mcp-servers/pdb/m_light.py</code> — direct interpreter,
+  MSM system memory emulation for $VIEW, smart stub (41) with
+  runtime dispatch (see <code>pdb/references/zfuncs-runtime-dispatch.md</code>)</li>
+<li><strong>v2</strong>: compiler (<code>pdb-sync/m_light_compiler.py</code>) + stack-VM
+  (<code>pdb-sync/m_stackvm.py</code>, VM_VERSION 2.0.0) with bytecode cache in ^ROUTINE
+  and SHA256 invalidation</li>
+<li>~70% of MSM STU syntax: $O/$G/$D/$P/$E/$S/$L/$F/$TR,
+  FOR/IF/GOTO/DO/QUIT/NEW, READ/WRITE/OPEN/USE/CLOSE</li>
+<li>Execution surfaces: triggers, pdb_m_eval, M REPL, web console
+  (<code>m_console.py</code>, ports 8084/8085, ZW/ZR/ZJOB), HTTP API
+  <code>POST /vm/execute</code> (<code>vm_api.py</code>, port 8081), D^SS/D^GS/D^%SS dashboards</li>
+</ul>
+<h3 id="mvm-m-process-scheduler">MVM — M process scheduler</h3>
+<ul>
+<li>~1,550 lines in <code>mcp-servers/pdb/mvm.py</code> (⚠ not in pdb-sync as the
+  previous draft said)</li>
+<li>States: READY/RUNNING/WAITING/BLOCKED/HALTED/HIBERNATE/DEAD</li>
+<li>Mailboxes ($IO 99), cron-like background jobs, gas per tick</li>
+<li><strong>Process state persisted in ^STATE/^PROCESSES</strong> — key for durable execution</li>
+</ul>
+<h3 id="ddp-distributed-synchronization-more-advanced-than-believed">DDP — distributed synchronization (more advanced than believed)</h3>
+<p>There are <strong>two parallel implementations</strong> that must be consolidated:</p>
+<ol>
+<li><code>implementations/ddp_sync.py</code> — pulls routines from a Cloudflare Worker;
+   local→edge push is a no-op (<code>pdb_get_pending_local</code> returns <code>[]</code>,
+   ddp_sync.py:131-139)</li>
+<li><strong>pdb-sync suite</strong> (the new one, functional): <code>pdb_journal.py</code> (journal in
+   ^CHANGES with source tagging and anti-loop), <code>pdb_journal_daemon.py</code>,
+   <code>pdb_journal_ddp_bridge.py</code>, <code>pdb_journal_recovery.py</code>,
+   <code>pdb_sync_engine.py</code>, <code>pdb_ddp_client.py</code>. Bidirectional mirroring
+   local↔edge validated (TEST-01 7/7, TEST-02 5/5, TEST-04 12/12,
+   pipeline ~180ms RTT)</li>
+</ol>
+<p>⚠ <strong>Name collision:</strong> the team calls the application journal "WAL"
+(<code>pdb_journal.py</code> → ^CHANGES). Do not confuse it with SQLite's <code>journal_mode=WAL</code>.
+In new docs: "DDP journal" for the application one, "SQLite WAL" for the pragma.</p>
+<h3 id="what-does-not-work-well-today">What does NOT work well today</h3>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Impact</th>
+<th>Root cause</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>~~Slow writes~~ ✅ RESOLVED 2026-07-14</td>
+<td>It was ~115-130 SET/s; now 15-21K SET/s via tool_set (see BENCHMARKS.md)</td>
+<td><code>journal_mode=DELETE</code> → WAL centralized in <code>_apply_pragmas()</code></td>
+</tr>
+<tr>
+<td>~~Active WAL/DELETE conflict~~ ✅ RESOLVED 2026-07-14</td>
+<td>Produced intermittent <code>database is locked</code></td>
+<td>All connections already use WAL; verified 1 writer + 3 concurrent readers with no errors</td>
+</tr>
+<tr>
+<td>No real concurrency</td>
+<td>A single SQLite connection with a thread lock</td>
+<td><code>check_same_thread=False</code> + single connection</td>
+</tr>
+<tr>
+<td>~~Duplicated DDP~~ ✅ RESOLVED 2026-07-14</td>
+<td><code>ddp_sync.py</code> is a deprecated wrapper of the pdb-sync suite; push is no longer a no-op</td>
+<td>A single canonical implementation</td>
+</tr>
+<tr>
+<td>~~Journal with no monotonic seq~~ ✅ RESOLVED 2026-07-14</td>
+<td><code>^CHANGES("journal", seq)</code> + cursors + migrate_legacy</td>
+<td>Total replay order guaranteed</td>
+</tr>
+<tr>
+<td>~~22 direct accesses to SQLite~~ ✅ RESOLVED 2026-07-14</td>
+<td>15 consumers migrated to <code>pdb_connect()</code>/<code>_pdb.py</code>; guard ratchet in <code>tests_contract.py</code></td>
+<td>Only exempt bench/tests remain</td>
+</tr>
+<tr>
+<td>~~Broken hardcoded paths~~ ✅ RESOLVED 2026-07-14</td>
+<td>83 files migrated to <code>_paths.py</code> (repo-relative)</td>
+<td>Only legacy bench/debug scripts with Windows paths remain</td>
+</tr>
+<tr>
+<td>No formal spec</td>
+<td>The code IS the specification</td>
+<td>There is no normative document for the M subset</td>
+</tr>
+<tr>
+<td>~~No multi-tenancy~~ ✅ RESOLVED 2026-07-14</td>
+<td>Macaroons with ns_prefix/op caveats in bridge and DDP</td>
+<td>Edge worker verification still missing (v2)</td>
+</tr>
+<tr>
+<td>No TSTART/TCOMMIT</td>
+<td>Two agents cannot maintain atomic invariants</td>
+<td>Multi-key transactions missing</td>
+</tr>
+<tr>
+<td>Incomplete indirection (@)</td>
+<td>You cannot execute a global name held in a variable from M</td>
+<td>There is an embryo at the tool level (<code>pdb_indirect.py</code> + tests); the @ operator is missing in M-Light</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="2-the-strategy-spec-first-engine-later">2. The strategy: spec first, engine later</h2>
+<p>The guiding principle: <strong>separate the WHAT from the HOW</strong>.</p>
+<ul>
+<li><strong>WHAT</strong> (the surface): globals + M + jobs + DDP. That is the product. It does not change.</li>
+<li><strong>HOW</strong> (the engine): SQLite today, redb tomorrow, Rust the day after. That is
+  replaceable.</li>
+</ul>
+<h3 id="21-close-the-data-contract-pdb-api">2.1 Close the data contract (PDB API)</h3>
+<p>Today the "contract" is the tools: <code>pdb_set</code>, <code>pdb_get</code>, <code>pdb_order</code>, <code>pdb_data</code>,
+<code>pdb_kill</code>, <code>pdb_incr</code>, <code>pdb_merge</code>, <code>pdb_lock</code>, <code>pdb_batch_set</code>, <code>pdb_query</code>,
+<code>pdb_fts_search</code>...</p>
+<p>But <strong>22 files open SQLite directly</strong> (~14 in production: 10 in
+<code>thinking/</code>, <code>ddp_sync.py</code>, and <code>pdb_type.py</code>/<code>pdb_help_system.py</code>/<code>pdb_ttl.py</code>/
+<code>m_routines.py</code> in pdb-sync; the rest are exemptable bench/tests).</p>
+<p><strong>Action:</strong> for each production consumer:
+- If it does something that already has a tool → refactor to use the tool
+- If it does something new → add a new tool
+- Ban <code>sqlite3.connect</code> outside <code>pdb_tools.py</code>
+- <strong>A single source of <code>PDB_PATH</code></strong> (env var + default), zero hardcoded paths</p>
+<p>Result: <strong>1 entry point</strong>. Swapping SQLite for redb = changing 1 place.</p>
+<h3 id="22-m-agent-spec-m-language-execution-model">2.2 M-Agent spec (M language + execution model)</h3>
+<p>A normative document that defines:
+1. The supported M subset: syntax, functions, operators, edge cases
+2. The semantics of globals: $ORDER, $DATA, KILL, MERGE, LOCK
+3. The job model: states, mailboxes, gas, persistence in ^STATE
+4. ^GLOBALS naming convention (see <code>pdb-sync/SYSTEM_SCHEMA.md</code> as a basis)
+5. Lock model: $LOCK semantics, timeouts, deadlock prevention
+6. Layer diagram: API tools → M-Light → PDB → SQLite
+7. Conformance suite: tests that any implementation must pass</p>
+<p><strong>What it is for:</strong>
+- It is the contract you teach to LLMs so they generate correct M
+- It is the basis for porting to Rust: you pass spec + tests, not "port m_light.py"
+- It enables external contributions without reading 24K lines
+- It separates the WHAT (spec) from the HOW (implementation)</p>
+<p><strong>Risk to avoid:</strong> the spec being too dry. Each section includes a brief rationale.</p>
+<p><strong>Sequencing note (v1.1 correction):</strong> <code>@</code> and TSTART/TCOMMIT must be
+implemented <strong>in Python first</strong> (Phase 0-1; <code>@</code> already has an embryo in
+<code>pdb_indirect.py</code>) so that the conformance suite covers them before the port
+to Rust. Otherwise the spec would describe features with no reference implementation.
+Alternative: explicitly mark them as "spec v2".</p>
+<hr />
+<h2 id="3-phased-execution-plan">3. Phased execution plan</h2>
+<pre><code>Phase 1a: WAL fix + paths                 ✅ DONE (2026-07-14, see §3.1)
+Phase 1b: PDB API contract                ✅ DONE (2026-07-14, see §3.2)
+Phase 0:  M-Agent spec                    ✅ v0.1 DELIVERED (spec-m-agent.md)
+Phase 2:  DDP: consolidate + monotonic seq  ✅ DONE (2026-07-14, see §3.3)
+Phase 3:  Macaroons per namespace         ✅ DONE (2026-07-14, see §3.4)
+Phase 4:  lumen-pdb crate (redb)          ✅ DONE (2026-07-15, see §3.5)
+Phase 5:  M-Light in Rust                 ✅ DONE (2026-07-15, see §3.6)
+Phase 6:  MVM on tokio                    ✅ DONE (2026-07-15, see §3.7)
+</code></pre>
+<h3 id="phase-1a-wal-fix-paths-done-2026-07-14">Phase 1a — WAL fix + paths — ✅ DONE (2026-07-14)</h3>
+<ol>
+<li>✅ <code>PRAGMA journal_mode=WAL</code> + <code>synchronous=NORMAL</code> + <code>mmap_size=256MB</code>
+   centralized in <code>_apply_pragmas()</code> (pdb_tools.py) — resolves the
+   active conflict with pdb_ttl.py. Benchmark via API: 15-21K SET/s
+   sustained (was ~115-130); 1 writer + 3 concurrent readers in
+   separate processes, 0 <code>database is locked</code> (see BENCHMARKS.md)</li>
+<li>✅ Unified paths: <code>pdb-sync/_paths.py</code> (repo-relative from
+   <code>__file__</code>, env <code>PDB_PATH</code> &gt; <code>PDB_DB</code> &gt; default) — 81 pdb-sync files
+   migrated + ddp_sync.py + ddp_cron.py</li>
+<li>✅ Verified: 83 offline tests green (stackvm 28, compiler 12,
+   journal 16, indirect 13, bij 14) + smoke test from a foreign cwd</li>
+<li>Minor pending: cached prepared statements (micro-opt, low priority)</li>
+</ol>
+<p><strong>Risk (v1.1 correction — previously said "none"):</strong>
+- <code>synchronous=NORMAL</code> in WAL can lose the last transactions on a
+  power cut (acceptable for this use case, but it must be said)
+- WAL leaves <code>-wal</code>/<code>-shm</code> files: backup scripts that copy the <code>.db</code>
+  raw must checkpoint first or copy all three files
+- Reverting requires <code>PRAGMA wal_checkpoint(TRUNCATE)</code> beforehand</p>
+<h3 id="phase-0-m-agent-spec-v01-delivered-2026-07-14">Phase 0 — M-Agent spec — ✅ v0.1 DELIVERED (2026-07-14)</h3>
+<ul>
+<li><code>docs/architecture/spec-m-agent.md</code>: M subset, globals semantics (normative
+  encode_subkey, $ORDER/$DATA/KILL/LOCK), MVM model (states/gas/mailboxes),
+  namespace convention, access contract, versioning</li>
+<li><code>pdb-sync/run_conformance.py</code>: suite by categories with a self-contained
+  fixture. Baseline: <strong>✅ 425/425 (closed at 0, stable double pass)</strong>
+  — it closed 4 real engine bugs: $DATA false positive for
+  children, out-of-order bytecode cache (idx string) and without labels,
+  StackVM without call_stack outside compile, slow daemon stop</li>
+<li>Pending v0.x: review the spec with Gonzalo (vision)</li>
+</ul>
+<h3 id="phase-1b-pdb-api-contract-done-2026-07-14">Phase 1b — PDB API contract — ✅ DONE (2026-07-14)</h3>
+<ol>
+<li>✅ Public <code>pdb_connect(readonly=)</code> in pdb_tools (env-aware path
+   PDB_PATH&gt;PDB_DB, WAL PRAGMAs, readonly via query_only) + <code>thinking/_pdb.py</code></li>
+<li>✅ 15 production consumers migrated (~30 sites): thinking/
+   (server, objective_loop, pdb_ns, m_commands, file_tools, pdb_watch,
+   fuzzy_search, d_routine_server, replace_gl), pdb-sync (ttl, type,
+   help_system, m_routines, pdb-sync.py), ddp_sync.py</li>
+<li>✅ Bonus: both bridge plugins had a broken <code>_find_server()</code>
+   (it only looked at ~/Documents/GitHub) — fixed with <strong>file</strong>-relative
+   + env LUMEN_PDB_SERVER</li>
+<li>✅ Guard ratchet <code>tests_contract.py</code> (5/5): forbids sqlite3.connect
+   and hardcoded paths outside the allowlist; the allowlist only shrinks</li>
+</ol>
+<h3 id="phase-2-ddp-consolidate-monotonic-seq-done-2026-07-14">Phase 2 — DDP: consolidate + monotonic seq — ✅ DONE (2026-07-14)</h3>
+<ol>
+<li>✅ <strong>Journal v2</strong>: <code>^CHANGES("journal", seq)</code> with atomic seq
+   ($INCREMENT), per-consumer cursors (<code>^CHANGES("cursor", name)</code>) and
+   idempotent <code>migrate_legacy()</code> for the v1 ts-keyed entries.
+   Verified: 15/15 new tests (<code>tests_journal_seq.py</code>) — ts collisions
+   resolved, total order, purge by seq</li>
+<li>✅ <strong>Incremental push</strong>: <code>SyncEngine.push_pending</code> uses the "push"
+   cursor (at-least-once; the cursor only advances after a confirmed push)</li>
+<li>✅ <strong>Consolidation</strong>: <code>ddp_sync.py</code> is now a deprecated wrapper of the
+   pdb-sync suite (same API for <code>ddp_cron.py</code>); its push is NO LONGER a no-op</li>
+<li>✅ <strong>Real bugs caught by the E2E smoke against the live edge</strong>:
+   <code>pull_and_apply</code> crashed with encode_subkey-format keys (the ones
+   full_sync had uploaded) and <code>SyncEngine._log</code> did not exist</li>
+<li>✅ <strong>Verified against the real edge</strong> (ddp-v0.2): pull 500 entries,
+   incremental pull by checkpoint, journal→push→edge round-trip</li>
+<li>Pending: changefeed for subscriptions (move to Phase 3+, non-blocking)</li>
+</ol>
+<h3 id="phase-3-macaroons-per-namespace-done-2026-07-14">Phase 3 — Macaroons per namespace — ✅ DONE (2026-07-14)</h3>
+<ol>
+<li>✅ <code>pdb/pdb_macaroon.py</code>: 1:1 port of <code>macaroon.rs</code> — <strong>byte-for-byte
+   compatibility verified</strong> with a cross golden test (<code>rust/tests/macaroon_golden.rs</code>,
+   cargo test 2/2: Rust encodes identically to Python and verifies Python tokens)</li>
+<li>✅ Caveats: <code>ns_prefix</code> (several = intersection), <code>op = read|write</code>,
+   <code>expiry</code> auto-verified, <code>tool</code>. Fail-closed on unknown caveats</li>
+<li>✅ Bridge enforcement: gate in <code>_call_tool</code> of both plugins
+   (<code>PDB_MACAROON_REQUIRED=1</code>; token in <code>_macaroon</code> arg or env)</li>
+<li>✅ DDP enforcement: <code>X-DDP-Macaroon</code> header (client) + local gate in
+   SyncEngine (push=read, pull/apply=write)</li>
+<li>✅ CLI mint/inspect/verify/keygen; root key env or <code>~/.hermes/</code> (0600)</li>
+<li>✅ <code>tests_macaroon.py</code> 31/31 → conformance <strong>456/456</strong></li>
+<li>Pending (v2): verification in the edge worker (Cloudflare, separate repo)</li>
+</ol>
+<p><strong>Why:</strong> secure external multi-agent. The LUMEN+PDB synergy is here.</p>
+<h3 id="phase-4-lumen-pdb-crate-redb-via-ffi-done-2026-07-15">Phase 4 — lumen-pdb crate (redb) via FFI — ✅ DONE (2026-07-15)</h3>
+<ol>
+<li>✅ <code>subkey.rs</code>: 1:1 port of <code>encode_subkey</code>/<code>decode_subkey</code>; 31 Python
+   golden vectors pin empties, <code>None</code>, negatives, floats, Unicode and multilevel.</li>
+<li>✅ <code>globals.rs</code>: SET/GET/$ORDER/$DATA/KILL/$INCREMENT/MERGE on redb.</li>
+<li>✅ <code>ffi.rs</code>: C ABI + <code>cdylib</code>, bulk set and durable flush.</li>
+<li>✅ <code>lumen_pdb.py</code>: ctypes wrapper and <code>PDB_ENGINE=redb|sqlite</code> with fallback.</li>
+<li>✅ <code>pdb_migrate.py</code>: bulk SQLite→redb, safe destination and optional
+   full raw verification.</li>
+<li>✅ <code>tests_redb.py</code> incorporated into conformance: storage 38/38; full offline
+   suite 494/494. Rust: 4/4 + fmt + clippy with no warnings.</li>
+<li>✅ Reproducible benchmark and raw JSON in <code>implementations/rust/lumen-pdb/</code>.</li>
+</ol>
+<p><strong>Risk:</strong> divergences in the encoding — mitigated with golden tests.</p>
+<p><strong>Local performance result:</strong> equivalent GET (~321k SQLite vs ~328k
+redb ops/s), but redb clearly loses on single commits (~5.5k vs ~90k
+SET/s). Do not change the engine for performance without a concurrent/batch
+benchmark on the target hardware. The redb API covers the core; extensions such as history,
+triggers, partitioning and free SQL remain SQLite-only.</p>
+<p><strong>Decision:</strong> production continues on SQLite. redb remains as an
+experimental/interchangeable engine and a portability proof, not as the default.</p>
+<h3 id="phase-5-m-light-in-rust-done-2026-07-15">Phase 5 — M-Light in Rust — ✅ DONE (2026-07-15)</h3>
+<ol>
+<li>✅ <code>lumen-m-light</code> crate: compiler to versioned bytecode (SHA256) and
+   Rust stack-VM against spec M-Agent v0.2.</li>
+<li>✅ Indirection <code>@</code> integrated in reads, SET and KILL, local and global.</li>
+<li>✅ Nestable TSTART/TCOMMIT/TROLLBACK; automatic rollback on error;
+   atomic sections do not yield mid-transaction.</li>
+<li>✅ Serializable state: IP, stack, locals, call stack, scopes, FOR frames,
+   output, error and gas. <code>save_state/load_state</code> persist in ^STATE.</li>
+<li>✅ C ABI JSON (<code>cdylib</code>) + ctypes wrapper; <code>MLIGHT_ENGINE=rust</code> opt-in with
+   Python fallback. SQLite remains canonical and persistence goes through
+   <code>pdb_tools</code> (triggers, indexes and journal).</li>
+<li>✅ 8 golden vectors shared Rust/Python; Rust 17/17 tests (3 unit +
+   14 integration), wrapper 21/21 and a dedicated conformance category.</li>
+<li>✅ Reproducible benchmark: Rust speeds up FOR 100 ~4x even paying
+   the JSON ABI cost; tiny scripts are dominated by serialization.</li>
+</ol>
+<p><strong>Deliberate limit of Phase 5:</strong> the SQLite adapter uses an optimistic snapshot
+of the referenced namespaces and applies the final diff in a single SQLite
+transaction through the PDB API. The commit is atomic and validates preconditions to
+reject lost updates on the touched keys. That limit only applies to
+isolated <code>execute_sqlite()</code>: the Phase 6 live Host already eliminates the snapshot for
+Jobs and covers mapped/partitioned namespaces.</p>
+<p><strong>Important:</strong> M is not replaced by another language. M is the ISA of the
+agents. It is ported, not replaced.</p>
+<h3 id="phase-6-mvm-on-tokio-done-2026-07-15">Phase 6 — MVM on tokio — ✅ DONE (2026-07-15)</h3>
+<ol>
+<li>✅ <code>lumen-mvm</code> crate: one Tokio actor/task per Job, cooperative round-robin
+   scheduler and <code>tokio::sync::mpsc</code> mailbox.</li>
+<li>✅ Live SQLite Host via C ABI callback: <code>$GET/SET/$ORDER/$DATA/KILL</code>,
+   routines and TSTART/TCOMMIT/TROLLBACK go through <code>pdb_tools</code>; the
+   Phase 5 snapshot/diff disappears for Jobs and mapped namespaces work.</li>
+<li>✅ Full M-Light state + gas persisted automatically per transition
+   in <code>^STATE(pid,"rust_snapshot")</code>, together with the legacy fields, via an
+   atomic SQLite batch. Automatic restore on scheduler creation.</li>
+<li>✅ <code>READ</code> with no input produces <code>WAITING</code> without advancing the IP; a durable
+   message wakes the Job and retries the same instruction.</li>
+<li>✅ <code>HIBERNATE</code> and restore of the remaining time with <code>tokio::time</code> +
+   <code>^SCHEDULE</code>; persistent M cron in <code>^CRON</code>, also without polling.</li>
+<li>✅ C ABI + <code>lumen_mvm.py</code> wrapper; <code>MVM_ENGINE=rust|python</code>, Rust opt-in and
+   Python fallback if the dylib is not available. The MCP tools do not
+   change their API.</li>
+<li>✅ Real SQLite integration covers yield/gas, mapping, transactions,
+   mailbox, timer, restart and cron. Reproducible benchmark in
+   <code>rust/lumen-mvm/benchmark_tokio_vs_python.json</code>.</li>
+</ol>
+<p><strong>Reading the benchmark:</strong> with 50 small Jobs, spawn and tick remain
+equivalent (difference &lt;1.1%) even while persisting snapshot + legacy. Rust
+restores 100 Jobs ~2.6× faster. The Rust mailbox is more expensive because it does
+persist the message and the WAITING→READY transition; the measured Python had already let
+those readers die. The goal remains isolation, exact resumption
+and reactive timers, not replacing the Phase 4 SQLite decision.</p>
+<h3 id="phase-51-post-review-closure-of-f5f6-done-2026-07-15">Phase 5.1 — Post-review closure of F5/F6 — ✅ DONE (2026-07-15)</h3>
+<p>Gaps flagged in the external review of F5, verified and implemented
+(spec M-Agent v0.3):</p>
+<ol>
+<li>✅ <strong>LOCK/UNLOCK as an M command</strong> in the Rust compiler + stack-VM.
+   Without timeout: cooperative lock (the VM yields and the job becomes <code>BLOCKED</code>;
+   the Tokio scheduler retries the instruction on each tick — the scheduler
+   is never blocked). With <code>:timeout</code>: result in <code>$TEST</code>. Dead
+   jobs release their locks. The bridge uses <code>pdb_lock</code>/<code>pdb_unlock</code> with
+   <code>owner=mvm_&lt;pid&gt;</code> (re-entry by the same owner = acquired) over
+   <code>_lock_table</code> — real multi-process contention.</li>
+<li>✅ <strong>$ functions</strong>: <code>$A/$ASCII</code> and <code>$C/$CHAR</code> (exact parity with the
+   Python reference), <code>$FN/$FNUMBER</code> (in both engines, half-away-from-zero
+   rounding) and <code>$H/$HOROLOG</code> in UTC. <code>$T/$TEST</code> serialized
+   in VmState. Review note: $H/$FN were <strong>not</strong> in spec
+   v0.2 nor in the Python reference — they were added as a v0.3 extension,
+   they were not a compliance failure.</li>
+<li>✅ <strong>RedbHost</strong> (<code>lumen-pdb/src/host.rs</code>): the VM's <code>Host</code> trait
+   directly on redb — the Rust VM runs standalone without the Python
+   bridge. Nested TSTART/TCOMMIT/TROLLBACK via per-level undo-log
+   over a WriteTransaction (redb savepoints require a clean
+   transaction); routines from ^ROUTINE; same JSON value format as
+   SQLite/migrator. 7 VM↔redb integration tests.</li>
+<li>✅ Correctness fix in the VM: a READ/LOCK that yields inside a
+   FOR body rewinds <code>body_ip</code> — previously the instruction was skipped on
+   resume.</li>
+<li>✅ Correctness fix in the VM (found by testing real use cases):
+   the exhausted gas slice inside <code>D ^ROUTINE</code> restarted the routine
+   from scratch on every tick → livelock with any routine containing
+   a FOR and a small <code>gas_limit</code>. External routines now execute
+   atomically with respect to the scheduler, like transactions (<code>inline_depth</code>
+   suppresses the per-slice yield; <code>gas_budget</code> still cuts in).</li>
+<li>✅ Full conformance suite after the changes: <strong>519/519</strong>.</li>
+</ol>
+<hr />
+<h2 id="4-what-does-not-change-the-product">4. What does NOT change (the product)</h2>
+<p>Agents and consumers keep seeing exactly the same thing:</p>
+<pre><code>^GLOBAL(subs)=value         ← read/write
+$ORDER(^GLOBAL(subs))       ← ordered iteration
+$DATA(^GLOBAL(subs))        ← existence
+KILL ^GLOBAL(subs)          ← delete
+MERGE ^A(subs)=^B(subs)     ← subtree copy
+LOCK ^GLOBAL                ← mutual exclusion
+DO ^ROUTINE                 ← M routine execution
+F  S N=$O(^T(N)) Q:N=&quot;&quot;     ← M terseness (15 tokens vs 100 tool-calls)
+</code></pre>
+<p><strong>M syntax is not debt: it is the bet.</strong> For a consumer that pays per
+token and per round-trip, a 15-token program competes against 10,000 tokens
+of JSON tool-calls. M is not for people — it is the instruction set of
+the agents.</p>
+<hr />
+<h2 id="5-what-a-team-joining-learns">5. What a team joining learns</h2>
+<ol>
+<li><strong>The data model</strong> — hierarchical tree with no schema, ordered by default.
+   FoundationDB and DynamoDB sell the same thing today as "sorted KV". We
+   have it integrated with the execution language.</li>
+<li><strong>$ORDER is not magic</strong> — it is a range-scan of the B-tree with the
+   order-preserving encoding of subkeys. That encoding (<code>encode_subkey</code>) is the
+   most valuable and portable piece of the project.</li>
+<li><strong>The MVM is not an OS process</strong> — it is a state persisted in ^STATE that a
+   cooperative scheduler resumes. That enables durable execution and migration of
+   jobs between nodes via DDP. Temporal/DBOS/Restate sell the same thing today as
+   "durable execution" — we have had it since the original design.</li>
+<li><strong>DDP is not file sync</strong> — it is replication of the same namespace between
+   nodes. Code and data travel over the same channel.</li>
+<li><strong>LUMEN is not REST</strong> — it is a binary protocol with compression, macaroons and
+   zero-copy SHM. Every layer (M, globals, DDP, LUMEN) is optimized to
+   minimize tokens, round-trips and bytes on the wire.</li>
+</ol>
+<hr />
+<h2 id="6-references">6. References</h2>
+<ul>
+<li><code>ajustes.md</code> (root) — v1.1 review: plan vs code discrepancies</li>
+<li><code>alternativas.md</code> (root) — analysis of alternative storage engines
+  (redb, heed/LMDB, fjall, rusqlite, sled, RocksDB)</li>
+<li><code>alternativa2.md</code> (root) — complementary analysis</li>
+<li><code>docs/architecture/ROADMAP_MLIGHT.md</code> — status of the M subset</li>
+<li><code>docs/architecture/CASOS_USO_AGENTES.md</code> — A2A cases over shared Namespaces,
+  hibernation and migration between nodes</li>
+<li><code>docs/research/BENCHMARKS.md</code> — performance benchmarks</li>
+<li><code>docs/architecture/COGNITIVE_OS.md</code> — vision of the cognitive operating system</li>
+<li><code>docs/INDEX.md</code> — map of all the documentation</li>
+<li><code>implementations/mcp-servers/pdb/m_light.py</code> — M interpreter v1</li>
+<li><code>implementations/python/pdb-sync/m_stackvm.py</code> — stack-VM v2</li>
+<li><code>implementations/mcp-servers/pdb/pdb_tools.py</code> — PDB core</li>
+<li><code>implementations/mcp-servers/pdb/mvm.py</code> — the MVM</li>
+<li><code>implementations/python/pdb-sync/SYSTEM_SCHEMA.md</code> — ^System schema</li>
+</ul>
+    <div class="pie"><a href="https://github.com/GonzaloMonzonC/lumen-protocol">Repositorio</a> · <a href="https://lumen-mvm.cadences.app">lumen-mvm</a> · <a href="https://lumen-wasm.cadences.app">lumen-wasm</a> · <a href="https://github.com/GonzaloMonzonC/lumen-protocol/blob/main/architecture/PLAN_EVOLUCION_EN.md">Editar esta página</a></div>
+  </main>
+</div>
+<script>
+const inp=document.getElementById('q'),res=document.getElementById('res');
+let idx=[];
+fetch('/search.json').then(r=>r.json()).then(d=>{idx=d});
+inp.addEventListener('input',()=>{
+  const q=inp.value.trim().toLowerCase();
+  if(q.length<2){res.style.display='none';return}
+  const hits=idx.filter(x=>(x.t+' '+x.s+' '+x.h).toLowerCase().includes(q)).slice(0,20);
+  res.innerHTML=hits.length?hits.map(x=>`<a href="${x.u}"><span class="sec">${x.s}</span><br>${x.t}</a>`).join(''):'<a>nada</a>';
+  res.style.display='block';
+});
+document.addEventListener('click',e=>{if(!e.target.closest('.buscar'))res.style.display='none'});
+document.addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement!==inp){e.preventDefault();inp.focus()}});
+</script>
+</body></html>

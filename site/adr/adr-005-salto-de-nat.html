@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ADR-005 — Saltar el NAT entre nodos · LUMEN Protocol</title>
+<style>
+:root{--bg:#0a0a0f;--panel:#0e0e15;--card:#111118;--line:#1e1e2a;--tx:#f3f4f6;
+--tx2:#d1d5db;--dim:#9ca3af;--faint:#6b7280;--cyan:#22d3ee;--amber:#fbbf24}
+*{box-sizing:border-box}
+html{scrollbar-color:#2b2b3b var(--bg);scrollbar-width:thin}
+body{margin:0;background:var(--bg);color:var(--tx2);
+ font:15px/1.65 Inter,system-ui,-apple-system,sans-serif}
+a{color:var(--cyan);text-decoration:none}
+a:hover{text-decoration:underline}
+code{font:13px ui-monospace,Consolas,monospace;background:#16161f;padding:1px 5px;
+ border-radius:4px;color:#e5e7eb}
+pre{background:#08080c;border:1px solid var(--line);border-radius:10px;padding:14px;
+ overflow-x:auto;font:13px/1.5 ui-monospace,Consolas,monospace}
+pre code{background:none;padding:0}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14px}
+th,td{border-bottom:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{color:var(--dim);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+.top{position:sticky;top:0;z-index:20;background:#0a0a0fee;backdrop-filter:blur(8px);
+ border-bottom:1px solid var(--line);padding:10px 18px;display:flex;gap:16px;
+ align-items:center;flex-wrap:wrap}
+.brand{font-weight:600;color:var(--tx);letter-spacing:-.01em}
+.brand span{color:var(--cyan)}
+.buscar{flex:1;min-width:220px;max-width:420px}
+.buscar input{width:100%;background:#12121a;border:1px solid var(--line);border-radius:8px;
+ padding:8px 11px;color:var(--tx);font:13px inherit;outline:none}
+.buscar input:focus{border-color:var(--cyan)}
+#res{position:absolute;margin-top:4px;background:#12121a;border:1px solid var(--line);
+ border-radius:8px;max-height:60vh;overflow:auto;width:min(520px,90vw);display:none;z-index:30}
+#res a{display:block;padding:8px 11px;border-bottom:1px solid #1a1a24;color:var(--tx2);font-size:13px}
+#res a:hover{background:#1a1a26;text-decoration:none}
+#res .sec{color:var(--faint);font-size:11px}
+.wrap{display:grid;grid-template-columns:280px minmax(0,1fr);gap:0;align-items:start}
+nav.arbol{position:sticky;top:52px;max-height:calc(100vh - 52px);overflow-y:auto;
+ padding:16px 12px 40px;border-right:1px solid var(--line);font-size:13.5px}
+nav.arbol details{margin:2px 0}
+nav.arbol summary{cursor:pointer;padding:5px 8px;border-radius:6px;color:var(--tx);
+ font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.07em;list-style:none}
+nav.arbol summary::-webkit-details-marker{display:none}
+nav.arbol summary:hover{background:#14141d}
+nav.arbol a{display:block;padding:4px 8px 4px 14px;border-radius:6px;color:var(--dim);
+ white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+nav.arbol a:hover{background:#14141d;color:var(--tx);text-decoration:none}
+nav.arbol a.act{background:#22d3ee14;color:var(--cyan)}
+main{padding:26px 30px 80px;max-width:900px;min-width:0}
+h1{font-size:1.85rem;line-height:1.2;margin:.2em 0 .7em;color:var(--tx);letter-spacing:-.02em}
+h2{font-size:1.28rem;margin:1.7em 0 .5em;color:var(--tx);border-top:1px solid var(--line);
+ padding-top:1.1em}
+h3{font-size:1.05rem;margin:1.3em 0 .4em;color:var(--tx)}
+h4{font-size:.95rem;margin:1.1em 0 .3em;color:var(--dim);text-transform:uppercase;
+ letter-spacing:.06em}
+blockquote{margin:1em 0;padding:.6em 1em;border-left:3px solid var(--cyan);color:var(--dim);
+ background:#0e0e16}
+hr{border:none;border-top:1px solid var(--line);margin:2em 0}
+.migas{font-size:12.5px;color:var(--faint);margin-bottom:6px}
+.migas a{color:var(--dim)}
+.aviso{background:#fbbf2410;border:1px solid #fbbf2440;color:var(--amber);
+ border-radius:8px;padding:10px 13px;font-size:13.5px;margin:0 0 20px}
+.pie{margin-top:60px;padding-top:16px;border-top:1px solid var(--line);color:var(--faint);
+ font-size:12.5px;display:flex;gap:14px;flex-wrap:wrap}
+.idioma{font-size:12px;color:var(--dim);border:1px solid var(--line);border-radius:6px;
+ padding:3px 8px}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}
+ nav.arbol{position:static;max-height:none;border-right:none;border-bottom:1px solid var(--line)}
+ main{padding:20px 16px 60px}}
+</style></head><body>
+<header class="top">
+  <a class="brand" href="/">LUMEN <span>PROTOCOL</span></a>
+  <div class="buscar"><input id="q" placeholder="Buscar en 128 documentos… ( / )" autocomplete="off"><div id="res"></div></div>
+  
+</header>
+<div class="wrap">
+  <nav class="arbol"><details><summary>General <span style='color:#4b5563'>(3)</span></summary><a class="" href="/index.html">LUMEN documentation</a><a class="" href="/index_es.html">Documentación de LUMEN</a><a class="" href="/translations.html">Translation status</a></details><details open><summary>ADR <span style='color:#4b5563'>(10)</span></summary><a class="" href="/adr/adr-001-lumen-tasks-proyeccion.html">ADR-001 — lumentasks como proyección separada de tasks</a><a class="" href="/adr/adr-002-perfil-de-nodo.html">ADR-002 — Perfil de nodo: un binario, varias filas</a><a class="" href="/adr/adr-003-identidad-de-flota.html">ADR-003 — Identidad de flota y prueba de bitácora</a><a class="" href="/adr/adr-004-descubrimiento.html">ADR-004 — Descubrimiento de nodos: un protocolo, firmado y con capacidades</a><a class="act" href="/adr/adr-005-salto-de-nat.html">ADR-005 — Saltar el NAT entre nodos</a><a class="" href="/adr/adr-006-faro-foro.html">ADR-006 — El faro como foro de nodos</a><a class="" href="/adr/adr-008-rutas-dinamicas.html">ADR-008 — Rutas dinámicas: un endpoint es una fila</a><a class="" href="/adr/adr-009-interfaz-del-nodo.html">ADR-009 — La interfaz del nodo: un árbol de nodos sobre WASM</a><a class="" href="/adr/index.html">Architecture decisions</a><a class="" href="/adr/readme_es.html">Decisiones de arquitectura</a></details><details><summary>Architecture <span style='color:#4b5563'>(23)</span></summary><a class="" href="/architecture/agent_use_cases.html">A2A use cases: agents that share Namespaces across nodes</a><a class="" href="/architecture/arquitectura-capas-politica-autoridad.html">Arquitectura revisada — capas reales, política única, autoridad de escritura</a><a class="" href="/architecture/arquitectura-sitios.html">Arquitectura de sitios — las tres capas</a><a class="" href="/architecture/casos_uso_agentes.html">Casos de uso A2A: agentes que comparten Namespaces entre nodos</a><a class="" href="/architecture/cognitive_os.html">LUMEN Cognitive OS — Arquitectura Completa</a><a class="" href="/architecture/cognitive_os_en.html">LUMEN Cognitive OS — Complete Architecture</a><a class="" href="/architecture/device-gpu-mvm.html">DEVICE gpu: — cómputo en GPU desde M-Light</a><a class="" href="/architecture/extensibilidad-mvm.html">EXTENSIBILIDAD — MVM (Lumen M-Light) — Acceso a Internet (F1)</a><a class="" href="/architecture/map-full-diagnostico.html">El &quot;control de flujo&quot; no era control de flujo: era MDBMAPFULL</a><a class="" href="/architecture/pdb-first-architecture.html">PDB-First Persistence Architecture</a><a class="" href="/architecture/pdb_primer.html">PDB — Process Database (MUMPS-style Hierarchical Key-Value Store) — not the Protein Data Bank</a><a class="" href="/architecture/plan_evolucion.html">Plan de evolución: PDB + M-Light + MVM</a><a class="" href="/architecture/plan_evolucion_en.html">Evolution plan: PDB + M-Light + MVM</a><a class="" href="/architecture/propuesta-mvm-host-agentico.html">Propuesta — la MVM como host agéntico (familia del stack)</a><a class="" href="/architecture/rag-embeddings.html">RAG en M-Light: de TF-IDF a búsqueda vectorial</a><a class="" href="/architecture/rag-embeddings_en.html">RAG in M-Light: from TF-IDF to vector search</a><a class="" href="/architecture/rag-mvm-nativa.html">MVM nativa: el motor M-Light en Linux</a><a class="" href="/architecture/rag-mvm-nativa_en.html">Native MVM: the M-Light engine on Linux</a><a class="" href="/architecture/index.html">Architecture</a><a class="" href="/architecture/readme_es.html">Arquitectura</a><a class="" href="/architecture/roadmap_mlight.html">ROADMAP_MLIGHT</a><a class="" href="/architecture/roadmap_mlight_en.html">ROADMAP_MLIGHT_EN</a><a class="" href="/architecture/spec-m-agent.html">Spec M-Agent v0.3 — lenguaje M + modelo de ejecución LUMEN</a></details><details><summary>History <span style='color:#4b5563'>(6)</span></summary><a class="" href="/history/ajustes.html">Ajustes al plan de evolución PDB + M-Light + MVM</a><a class="" href="/history/doc-map-2026-06-20.html">LUMEN Documentation Map</a><a class="" href="/history/estado-sesion-nov23.html">Estado de la sesión 22-23 nov 2026</a><a class="" href="/history/historial.html">Historial de retiradas de docs/</a><a class="" href="/history/index.html">History</a><a class="" href="/history/readme_es.html">Histórico</a></details><details><summary>Operations <span style='color:#4b5563'>(23)</span></summary><a class="" href="/operations/bug-contar-serie.html">El bug de contarserie / leerserie — cerrado de raíz</a><a class="" href="/operations/bug-func-yield-return.html">RESUELTO — una $$FUNC que cede perdía su valor de retorno</a><a class="" href="/operations/build-i686-so-verificado.html">Compilación .SO verificada (2026-10-01) - paso a paso</a><a class="" href="/operations/build-wasm.html">Build de WASM</a><a class="" href="/operations/coste-verificacion-medido.html">Coste real de verificar — el cuello de un ledger</a><a class="" href="/operations/coste-verificacion-nas-vs-pc.html">Coste de verificar — PC frente a NAS (ARMv7)</a><a class="" href="/operations/ddp-durabilidad-configurable.html">Durabilidad configurable — sync / nosync / lote</a><a class="" href="/operations/ddp-durabilidad-medida-nas.html">Durabilidad unificada — medida real en la NAS</a><a class="" href="/operations/ddp-sync-vs-nosync-nas-pc.html">Sync vs nosync — NAS frente a PC, medido</a><a class="" href="/operations/guia_vm_api.html">🚀 GUÍA: MVM Web Engine + DDP Server (vmapi.py)</a><a class="" href="/operations/guia_vm_api_en.html">🚀 GUIDE: MVM Web Engine + DDP Server (vmapi.py)</a><a class="" href="/operations/lumen-ws-dashboard.html">LUMEN WebSocket Transport — Dashboard Protocol Extension</a><a class="" href="/operations/lumen_thinking_usage.html">Lumen Thinking Tools — Usage Guide</a><a class="" href="/operations/mapsize-en-el-perfil.html">MAPSIZE en el perfil — una sola fuente de verdad</a><a class="" href="/operations/mapsize-por-ambito.html">MAPSIZE — por qué un número fijo no sirve</a><a class="" href="/operations/nas-lote-y-quic-medido.html">Lote y QUIC medidos en la NAS</a><a class="" href="/operations/procedimiento-nodo-asus.html">PROCEDIMIENTO — conectar el Asus como nodo a cadences.app</a><a class="" href="/operations/pump-estado.html">pumpestado() — cierra la ambigüedad también en el ciclo completo</a><a class="" href="/operations/quic-servidor-paralelo.html">Servidor QUIC paralelo — de 10 a 40 barcos</a><a class="" href="/operations/ram-hub-medida.html">RAM del hub — medida, y la conclusión no era la esperada</a><a class="" href="/operations/index.html">Operations</a><a class="" href="/operations/readme_es.html">Operaciones</a><a class="" href="/operations/verificacion-por-lotes-nas.html">Verificación por lotes en la NAS — y por qué los sellos la hacen innecesaria</a></details><details><summary>Protocol <span style='color:#4b5563'>(31)</span></summary><a class="" href="/protocol/cableado-reconvergencia.html">Cableado — las cuatro piezas ahora se llaman</a><a class="" href="/protocol/cierre-reconvergencia.html">Cierre de la reconvergencia — y el bug que apareció al cerrarla</a><a class="" href="/protocol/consulta-zalo-lisa-transporte.html">Consulta a Zalo y Lisa — formato canónico y transporte entre nodos</a><a class="" href="/protocol/cota-de-epoch.html">Cota de epoch — lo que la custodia sola no puede parar</a><a class="" href="/protocol/ddp-barco-codigo-real.html">Replicación de hechos — perfil de barco en código real</a><a class="" href="/protocol/ddp-configurable-perfiles.html">DDP configurable — perfiles y banco de escenarios</a><a class="" href="/protocol/ddp-epoch-custodia.html">Cadena de custodia del epoch</a><a class="" href="/protocol/ddp-flota-e2e.html">DDP de punta a punta — verificación de flota</a><a class="" href="/protocol/ddp-indice.html">DDP de hechos — índice</a><a class="" href="/protocol/ddp-indice_en.html">DDP of facts — index</a><a class="" href="/protocol/ddp-lumen-spec.html">DDP de LUMEN — especificación</a><a class="" href="/protocol/ddp-quic-e2e.html">DDP sobre QUIC real — verificado</a><a class="" href="/protocol/ddp-split-brain-diseno.html">Split-brain — diseño</a><a class="" href="/protocol/ddp_llm_access.html">DDP API — Routines + Data Access for LLMs</a><a class="" href="/protocol/device-mcp-run.html">$DEVICE(&quot;mcp:run&quot;) — ejecutar una rutina en otro nodo, con prueba</a><a class="" href="/protocol/devices-catalogo.html">Catálogo de devices del motor</a><a class="" href="/protocol/digest-recalculable.html">Digest recalculable — detectar que dos réplicas materializaron distinto</a><a class="" href="/protocol/flota-en-recepcion.html">Verificación de flota en la recepción del hub</a><a class="" href="/protocol/flota-replicando.html">Flota replicando — barcos que escriben y convergen en un hub</a><a class="" href="/protocol/hecho-de-conflicto.html">Hecho de conflicto — de detección en memoria a evidencia persistente</a><a class="" href="/protocol/ledger.html">The LUMEN ledger — facts that can be proven</a><a class="" href="/protocol/lumen-universal-protocol-strategy.html">LUMEN Universal Protocol Strategy</a><a class="" href="/protocol/merkle-prueba-inclusion.html">Prueba de inclusión (Merkle) — demostrar un hecho sin entregar el registro</a><a class="" href="/protocol/nodo-real-flota-e2e.html">El nodo real verifica flota de punta a punta</a><a class="" href="/protocol/particion-diagnostico.html">Partición y reconvergencia: estado real</a><a class="" href="/protocol/propuesta-transporte-entre-nodos.html">Propuesta — transporte entre nodos LUMEN (no HTTP pelado)</a><a class="" href="/protocol/index.html">Protocol &amp; ledger</a><a class="" href="/protocol/readme_es.html">Protocolo y ledger</a><a class="" href="/protocol/reconvergencia-diseno.html">Reconvergencia del split-brain — diseño</a><a class="" href="/protocol/revision-cadena-decisiones.html">Revisión de la cadena de decisiones — Poli, Astrid, Smith y Zalo</a><a class="" href="/protocol/tipado-de-hechos.html">Tipado de hechos — la pieza que hace real la reconvergencia</a></details><details><summary>Research <span style='color:#4b5563'>(22)</span></summary><a class="" href="/research/benchmarks.html">LUMEN — Performance Benchmarks</a><a class="" href="/research/brief-web-oss.html">Brief — Rediseño de lumen.cadences.app como sitio oficial OSS de lumen-protocol</a><a class="" href="/research/ddp-escenarios-estudio.html">Escenarios DDP — estudio</a><a class="" href="/research/ddp-escenarios-papers.html">DDP para los escenarios de los papers — qué hay, qué falta</a><a class="" href="/research/ddp-prototipos-a-vs-b.html">Prototipos A vs B — resultado con las manos</a><a class="" href="/research/democratizacion-lumen-home-radio.html">LUMEN para la democratización de la IA</a><a class="" href="/research/diseno-p0-2-telemetria.html">P0-2 — Telemetría por tool: diseño y plan</a><a class="" href="/research/enterprise-stress-test-2026-06-20-ref.html">Enterprise Stress Test Results — Token-Efficient Tools (June 20, 2026)</a><a class="" href="/research/enterprise-stress-testing-2026-06-20.html">Enterprise Stress Testing — LUMEN MCP Servers</a><a class="" href="/research/estado-real-por-afirmacion.html">Estado real por afirmación — LUMEN</a><a class="" href="/research/estado-real-por-afirmacion_en.html">Real status by claim — LUMEN</a><a class="" href="/research/estudio-kanban-compartido-nodos.html">Estudio — Kanban compartido entre nodos LUMEN y Hermes (punto único de verdad)</a><a class="" href="/research/estudio-lumen-puente-saas-nodos.html">Estudio — LUMEN como puente entre SaaS organizacional y nodos autónomos</a><a class="" href="/research/p0-1-vs-estudio-juego.html">P0-1 visto desde el estudio del juego — y un hallazgo que lo amplía</a><a class="" href="/research/p0-2-resultado.html">P0-2 — Resultado: telemetría por tool</a><a class="" href="/research/poll-sin-ambiguedad.html">poll() sin ambigüedad — Vacio | Cerrado</a><a class="" href="/research/propuesta-p0-1-perfiles-catalogo.html">P0-1 — Perfiles de catálogo: propuesta basada en el código real</a><a class="" href="/research/index.html">Research &amp; benchmarks</a><a class="" href="/research/readme_es.html">Investigación y benchmarks</a><a class="" href="/research/simulacion-flota-20-nodos.html">Simulación de flota — 20 nodos reales</a><a class="" href="/research/token-efficient-tools-2026-06-20.html">Token-Efficient Tools — LUMEN Cognitive OS</a><a class="" href="/research/validacion-puente-saas-nodos.html">Validación con Zalo y Poli — LUMEN como puente SaaS ↔ nodos</a></details><details><summary>Papers <span style='color:#4b5563'>(3)</span></summary><a class="" href="/research/papers/paper-curacion-distribuida-llm-free.html">Curación distribuida de modelos LLM gratuitos: arquitectura y evaluación empírica de un tejido de inferencia d</a><a class="" href="/research/papers/index.html">Papers</a><a class="" href="/research/papers/readme_es.html">Papers</a></details><details><summary>Security <span style='color:#4b5563'>(7)</span></summary><a class="" href="/security/ed25519-en-arm-diagnostico.html">Por qué Ed25519 es 45× más lento en la NAS — y qué implica para Raspberry</a><a class="" href="/security/flota-con-defensas.html">La flota con las defensas conectadas — y probadas</a><a class="" href="/security/post-quantum.html">Post-quantum cryptography in LUMEN</a><a class="" href="/security/index.html">Security</a><a class="" href="/security/readme_es.html">Seguridad</a><a class="" href="/security/tls-ml-dsa.html">TLS con certificado ML-DSA — spike y estado</a><a class="" href="/security/tls-ml-dsa_en.html">TLS with ML-DSA certificate — spike and status</a></details></nav>
+  <main>
+    <div class="migas"><a href="/">Documentación</a> / adr</div>
+    
+    <h1 id="adr-005-saltar-el-nat-entre-nodos">ADR-005 — Saltar el NAT entre nodos</h1>
+<p><strong>Estado:</strong> B <strong>implementado y medido</strong> · C parcial · 9-10 dic 2026
+<strong>Decide:</strong> cómo se hablan dos nodos que están detrás de NAT distinto.</p>
+<h2 id="contexto">Contexto</h2>
+<p>Hoy la flota se descubre por <strong>multicast UDP</strong> (<code>239.255.77.77:9444</code>) y se habla
+por <strong>HTTP/MCP</strong> contra la URL de cada par (<code>^SYS("MCP",par,"url")</code>). Eso funciona
+en una LAN y no funciona fuera de ella: el anuncio no cruza el router, y la URL
+del par es una IP privada.</p>
+<p>El protocolo, sin embargo, <strong>ya preveía el caso</strong>: <code>secure.rs</code> define cifrado
+extremo a extremo X25519 «pensado para dar confidencialidad cuando el frame
+atraviesa un relay que termina TLS». El relay nunca se construyó.</p>
+<p>Restricciones de la casa: <strong>simplicidad</strong> (cada pieza que no existe es una pieza
+que no falla) y <strong>multiplicar nodos sin multiplicar configuración</strong>.</p>
+<h2 id="opciones">Opciones</h2>
+<h3 id="a-perforacion-de-nat-stunice-hole-punching">A. Perforación de NAT (STUN/ICE + hole punching)</h3>
+<p>Los nodos se descubren direcciones públicas por un servidor STUN e intentan
+abrir un agujero simultáneamente.</p>
+<ul>
+<li><strong>A favor:</strong> sin relay, tráfico directo, latencia mínima.</li>
+<li><strong>En contra:</strong> <strong>falla en NAT simétrico y en CGNAT</strong> — que es justo lo que hay
+  en redes móviles y en muchas instalaciones. Hay que implementar UDP, ICE,
+  keepalives, y depurar el 10-20 % de casos que no conectan. Es el camino más
+  caro para el resultado más frágil.</li>
+<li><strong>Veredicto:</strong> no.</li>
+</ul>
+<h3 id="b-tunel-de-salida-por-nodo-cloudflare-tunnel-u-otro">B. Túnel de salida por nodo (Cloudflare Tunnel u otro)</h3>
+<p>Cada nodo abre una conexión <strong>saliente</strong> hacia un extremo público y queda
+publicado en una URL HTTPS estable.</p>
+<ul>
+<li><strong>A favor:</strong> funciona <strong>siempre</strong> (una conexión saliente nunca la bloquea un
+  NAT), cero protocolo nuevo — <code>mcp:call</code> ya habla HTTP contra una URL, así que
+  solo cambia la URL. Se puede revocar un nodo cerrando su túnel. Un extraño
+  clonando el repo lo entiende en un minuto.</li>
+<li><strong>En contra:</strong> depende de un tercero (Cloudflare) o de un VPS; un proceso más
+  por nodo; no escala a miles de nodos gratuitamente.</li>
+<li><strong>Veredicto:</strong> <strong>sí, como primer paso.</strong> Es la forma más corta de que dos nodos
+  se hablen hoy, y no hipoteca nada.</li>
+</ul>
+<h3 id="c-faro-registro-relay-propio">C. Faro: registro + relay propio</h3>
+<p>Un nodo público (el <strong>faro</strong>) donde los demás se registran por conexión saliente
+y a través del cual se reenvían los frames.</p>
+<ul>
+<li><strong>A favor:</strong> sin dependencia de terceros, escala, y <code>secure.rs</code> ya da E2E sobre
+  un relay que termina TLS. El faro no ve el contenido.</li>
+<li><strong>En contra:</strong> hay que construirlo (registro firmado, reenvío, cuotas, y qué
+  pasa si el faro cae).</li>
+<li><strong>Veredicto:</strong> <strong>sí, como segundo paso</strong>, cuando B se quede corto.</li>
+</ul>
+<h2 id="decision">Decisión</h2>
+<p><strong>B ahora, C después. A nunca.</strong></p>
+<ol>
+<li><strong>B — <code>public_url</code> en el anuncio.</strong> El nodo declara su URL pública (por
+   configuración), y el registro de la flota la usa si existe; si no, la IP de
+   LAN. El cambio es pequeño y no toca el protocolo: es un campo más en el
+   anuncio firmado.</li>
+<li><strong>C — faro.</strong> Un nodo con extremo público donde los demás se registran y
+   refrescan capacidades firmadas. Los frames viajan por él; con <code>secure.rs</code>
+   cableado, el faro reenvía sin poder leer.</li>
+<li><strong><code>secure.rs</code> se cablea</strong> al construir C, no antes: hoy no hay relay por el
+   que atravesar, y activarlo sin relay solo añade una capa que nadie usa.</li>
+</ol>
+<h2 id="consecuencias">Consecuencias</h2>
+<ul>
+<li>Un nodo puede estar <strong>en dos sitios a la vez</strong>: se anuncia en LAN por multicast
+  y en el faro por salida. La flota fusiona ambas fuentes y <strong>deduplica por
+  clave</strong>, no por URL.</li>
+<li><code>^FLOTA</code> sigue siendo la raíz de confianza: una URL solo vale si su capacidad
+  viene firmada por una clave conocida. <strong>Una URL nueva no es un nodo nuevo.</strong></li>
+<li>Revocar = quitar la clave de <code>^FLOTA</code>, no cerrar un puerto.</li>
+<li>El faro <strong>no decide</strong>: reenvía y dice quién está. Si miente sobre quién está,
+  la firma del nodo lo delata.</li>
+</ul>
+<h2 id="lo-que-hay-que-medir-antes-de-dar-esto-por-bueno">Lo que hay que medir antes de dar esto por bueno</h2>
+<ol>
+<li>Dos nodos en NAT distinto se hablan por B: latencia y si el anuncio firmado
+   llega íntegro.</li>
+<li>Caída del túnel: cuánto tarda la flota en dejar de anunciarlo.</li>
+<li>Con C: cuántos saltos añade el relay y qué cuesta en ancho de banda.</li>
+</ol>
+<hr />
+<h2 id="estado-real-10-dic-2026">Estado real (10-dic-2026)</h2>
+<p>Lo que está construido y medido, para que este ADR no envejezca como el resto:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Pieza</th>
+<th>Estado</th>
+<th>Medición</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/health</code> publica <code>clave_pub</code> y <code>public_url</code></td>
+<td>hecho</td>
+<td><code>{"nodo":"maat","clave_pub":"62fa…"}</code> — misma clave por LAN y por túnel</td>
+</tr>
+<tr>
+<td><code>%PEER</code> registra un par verificando su clave</td>
+<td>hecho</td>
+<td>4 caminos probados: correcto, clave falsa, nodo fuera de <code>^FLOTA</code>, URL que no resuelve</td>
+</tr>
+<tr>
+<td>Túnel de salida (B)</td>
+<td>hecho</td>
+<td><strong>asus en red móvil → neferu por URL pública: 830 ms</strong></td>
+</tr>
+<tr>
+<td>Faro: <code>POST /flota/registro</code> y <code>GET /flota</code></td>
+<td>hecho</td>
+<td>registro + listado con deduplicación por nombre</td>
+</tr>
+<tr>
+<td><code>%FARO</code> (alta, lectura, verificación y registro)</td>
+<td><strong>hecho y medido</strong></td>
+<td>2 entradas: una registrada, otra rechazada por clave</td>
+</tr>
+<tr>
+<td><code>mcp:call</code> firmado con identidad de flota</td>
+<td><strong>hecho y medido</strong></td>
+<td>el cliente mandaba el nombre de nodo vacío; corregido. <code>pdb_censo</code> entre nodos, sin token</td>
+</tr>
+<tr>
+<td>Relay de frames (<code>secure.rs</code> cableado)</td>
+<td>no empezado</td>
+<td>solo hace falta si el faro reenvía datos</td>
+</tr>
+<tr>
+<td><strong>Buzón con cursor</strong> (<code>POST /relay</code>, <code>GET /relay?desde=N</code>)</td>
+<td><strong>hecho y medido (11-dic-2026)</strong> · commit <code>1f2ae95</code> de <code>lumen-mvm</code></td>
+<td>10/10 pruebas negativas (anónimo 401, firma de otro 401, replay 401, <code>ts</code> viejo 401, destino inexistente 404 solo si va firmado, sobre no-hex 400, un nodo <strong>no ve</strong> el correo de otro) <strong>+ 5 de entrega real</strong>: seshat recoge lo de maat, maat no ve lo de seshat, thot recibe lo suyo, seshat sigue con 1 tras el envío a thot, <code>--desde</code> no repite</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="lo-que-la-practica-corrigio-del-diseno">Lo que la práctica corrigió del diseño</h3>
+<ul>
+<li><strong>El faro no necesita ser de confianza</strong>, y eso se confirmó: como cada nodo
+  publica su clave, el faro puede mentir sobre quién está y <code>%PEER</code> lo delata.</li>
+<li><strong>Registrar no es lo mismo que poder llamar.</strong> El primer intento real devolvió
+  <code>401 no autorizado</code>: <code>mcp:call</code> pedía credencial aunque el par estuviera
+  verificado. De ahí la pieza de firma.</li>
+<li><strong><code>http:get</code> devuelve un sobre</strong>, no el cuerpo: <code>{status,ok,body,truncated}</code> con
+  el cuerpo escapado. Un cliente que no lo desenvuelva lee el sobre como si
+  fuera la respuesta.</li>
+<li><strong>El anti-SSRF bloquea <code>127.0.0.1</code></strong>, así que el circuito no se puede probar en
+  local: hay que probarlo con una URL pública o con una excepción explícita.</li>
+</ul>
+<h3 id="el-buzon-con-cursor-lo-que-se-construyo-y-por-que-asi">El buzón con cursor (lo que se construyó, y por qué así)</h3>
+<p>El relay de datos no es un proxy. Un proxy exige una conexión abierta entre
+las dos partes; el nodo que solo puede salir no la tiene. Lo que se construyó
+es un <strong>buzón con cursor</strong>:</p>
+<pre><code>emisor ──POST /relay (firmado)──▶ faro guarda (para, de, ts, sobre)
+receptor ─GET /relay?desde=N (firmado)─▶ faro devuelve lo suyo desde N
+</code></pre>
+<p>Cuatro decisiones que no son obvias:</p>
+<ol>
+<li><strong>El destinatario de la lectura es quien firma.</strong> <code>GET /relay</code> no acepta
+   ningún parámetro de nodo. Si lo aceptara, el que firma podría cambiarlo y
+   leer el correo ajeno. No hay campo donde pedirlo, así que el fallo no
+   existe.</li>
+<li><strong>La firma se comprueba antes de mirar <code>^FLOTA</code>.</strong> El primer intento lo
+   hacía al revés y un cliente anónimo podía distinguir «nodo inexistente»
+   (404) de «firma mala» (401): un censo de la flota sin credenciales. Ahora
+   identidad primero, mundo después.</li>
+<li><strong>Se firma el digest del sobre, no el sobre.</strong> Un sobre puede pesar
+   kilobytes; firmar el hex entero obliga a construir una cadena enorme en los
+   dos extremos para el mismo resultado.</li>
+<li><strong>No se borra al entregar.</strong> Si la respuesta se pierde por el camino, el
+   sobre desaparecería sin que nadie lo haya leído. Caduca a los 7 días.</li>
+</ol>
+<p>El sobre es <strong>opaco para el faro</strong>: hex de lo que el cliente ya cifró. Aquí no
+se ha cableado <code>secure.rs</code>; el cifrado E2E de extremo a extremo es ADR-007.
+Mientras eso no exista, el relay transporta bytes y <strong>no promete
+confidencialidad frente al faro</strong>: promete que no hay puerto abierto, que la
+identidad sale de la firma y que nadie recoge el correo de otro.</p>
+<h3 id="correccion-de-fecha-11-dic-2026">Corrección de fecha (11-dic-2026)</h3>
+<p>La fila del buzón decía «hecho y medido (10-dic-2026)» desde el día anterior, y
+<strong>no era cierto</strong>: <code>git log -S RELAY-ENVIO --all</code> estaba vacío, <code>/relay</code>
+devolvía 404 en los cinco nodos vivos y solo existían el cliente
+(<code>tools/relay.py</code>) y las pruebas. El comentario del <code>README</code> de <code>lumen-mvm</code> sí
+lo reconocía («el reenvío de frames por el faro no está construido»); el ADR y
+<code>09-relay.md</code> no. Se construyó el 11-dic y se midió contra un nodo vivo.</p>
+<p>Y un aviso sobre la propia medición: las diez pruebas eran <strong>todas negativas</strong>.
+Un buzón que no entregara nada también las pasaría. Por eso la batería se
+amplió con cinco de entrega real, que son las que prueban que el sobre llega al
+buzón correcto y a ningún otro. Las cinco están en el mensaje del commit
+<code>1f2ae95</code>.</p>
+<p>Otra cosa que la implementación corrigió: el <code>seq</code> del relay <strong>no puede</strong> ser el
+mismo contador que el de <code>mcp:call</code>. El cliente numera con el reloj en
+milisegundos; metido en <code>MCPSEQ</code>, ese valor dejaría al nodo sin poder ejecutar
+rutinas remotas para siempre. Va en <code>RELAYSEQ</code>, separado.</p>
+    <div class="pie"><a href="https://github.com/GonzaloMonzonC/lumen-protocol">Repositorio</a> · <a href="https://lumen-mvm.cadences.app">lumen-mvm</a> · <a href="https://lumen-wasm.cadences.app">lumen-wasm</a> · <a href="https://github.com/GonzaloMonzonC/lumen-protocol/blob/main/adr/ADR-005-salto-de-nat.md">Editar esta página</a></div>
+  </main>
+</div>
+<script>
+const inp=document.getElementById('q'),res=document.getElementById('res');
+let idx=[];
+fetch('/search.json').then(r=>r.json()).then(d=>{idx=d});
+inp.addEventListener('input',()=>{
+  const q=inp.value.trim().toLowerCase();
+  if(q.length<2){res.style.display='none';return}
+  const hits=idx.filter(x=>(x.t+' '+x.s+' '+x.h).toLowerCase().includes(q)).slice(0,20);
+  res.innerHTML=hits.length?hits.map(x=>`<a href="${x.u}"><span class="sec">${x.s}</span><br>${x.t}</a>`).join(''):'<a>nada</a>';
+  res.style.display='block';
+});
+document.addEventListener('click',e=>{if(!e.target.closest('.buscar'))res.style.display='none'});
+document.addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement!==inp){e.preventDefault();inp.focus()}});
+</script>
+</body></html>

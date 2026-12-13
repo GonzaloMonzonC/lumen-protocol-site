@@ -1,0 +1,323 @@
+#!/usr/bin/env python3
+"""Genera el sitio de documentación de lumen-protocol.
+
+A diferencia de los sitios de lumen-mvm y lumen-wasm (seis documentos y una lista
+plana), aquí hay ~190 documentos en siete carpetas. Por eso:
+
+  * la navegación es un ÁRBOL construido recorriendo el sistema de ficheros,
+    no una lista escrita a mano (una lista se queda vieja en silencio);
+  * hay buscador estático (search.json, sin dependencias ni servidor);
+  * se detectan parejas de idioma (X.md / X_EN.md) y se ofrece el cambio;
+  * los enlaces que salen de docs/ apuntan a GitHub, no se rompen.
+
+Uso:
+    python tools/site_gen.py --docs ../lumen-protocol/docs --out site
+"""
+from __future__ import annotations
+
+import argparse
+import html
+import json
+import pathlib
+import posixpath
+import re
+import shutil
+import unicodedata
+
+import markdown
+
+BASE = "https://lumen-protocol.pages.dev"
+REPO = "https://github.com/GonzaloMonzonC/lumen-protocol"
+BLOB = REPO + "/blob/main/"
+
+# Carpetas que se publican con aviso (no son guía vigente).
+AVISO = {
+    "history": "Notas de sesión y planes superados. Se conserva por trazabilidad: NO es guía actual.",
+    "archive": "Material archivado. Se conserva por trazabilidad: NO es guía actual.",
+}
+
+SKIP_DIRS = {".git", "node_modules", "target"}
+
+CSS = """
+:root{--bg:#0a0a0f;--panel:#0e0e15;--card:#111118;--line:#1e1e2a;--tx:#f3f4f6;
+--tx2:#d1d5db;--dim:#9ca3af;--faint:#6b7280;--cyan:#22d3ee;--amber:#fbbf24}
+*{box-sizing:border-box}
+html{scrollbar-color:#2b2b3b var(--bg);scrollbar-width:thin}
+body{margin:0;background:var(--bg);color:var(--tx2);
+ font:15px/1.65 Inter,system-ui,-apple-system,sans-serif}
+a{color:var(--cyan);text-decoration:none}
+a:hover{text-decoration:underline}
+code{font:13px ui-monospace,Consolas,monospace;background:#16161f;padding:1px 5px;
+ border-radius:4px;color:#e5e7eb}
+pre{background:#08080c;border:1px solid var(--line);border-radius:10px;padding:14px;
+ overflow-x:auto;font:13px/1.5 ui-monospace,Consolas,monospace}
+pre code{background:none;padding:0}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14px}
+th,td{border-bottom:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{color:var(--dim);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+.top{position:sticky;top:0;z-index:20;background:#0a0a0fee;backdrop-filter:blur(8px);
+ border-bottom:1px solid var(--line);padding:10px 18px;display:flex;gap:16px;
+ align-items:center;flex-wrap:wrap}
+.brand{font-weight:600;color:var(--tx);letter-spacing:-.01em}
+.brand span{color:var(--cyan)}
+.buscar{flex:1;min-width:220px;max-width:420px}
+.buscar input{width:100%;background:#12121a;border:1px solid var(--line);border-radius:8px;
+ padding:8px 11px;color:var(--tx);font:13px inherit;outline:none}
+.buscar input:focus{border-color:var(--cyan)}
+#res{position:absolute;margin-top:4px;background:#12121a;border:1px solid var(--line);
+ border-radius:8px;max-height:60vh;overflow:auto;width:min(520px,90vw);display:none;z-index:30}
+#res a{display:block;padding:8px 11px;border-bottom:1px solid #1a1a24;color:var(--tx2);font-size:13px}
+#res a:hover{background:#1a1a26;text-decoration:none}
+#res .sec{color:var(--faint);font-size:11px}
+.wrap{display:grid;grid-template-columns:280px minmax(0,1fr);gap:0;align-items:start}
+nav.arbol{position:sticky;top:52px;max-height:calc(100vh - 52px);overflow-y:auto;
+ padding:16px 12px 40px;border-right:1px solid var(--line);font-size:13.5px}
+nav.arbol details{margin:2px 0}
+nav.arbol summary{cursor:pointer;padding:5px 8px;border-radius:6px;color:var(--tx);
+ font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.07em;list-style:none}
+nav.arbol summary::-webkit-details-marker{display:none}
+nav.arbol summary:hover{background:#14141d}
+nav.arbol a{display:block;padding:4px 8px 4px 14px;border-radius:6px;color:var(--dim);
+ white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+nav.arbol a:hover{background:#14141d;color:var(--tx);text-decoration:none}
+nav.arbol a.act{background:#22d3ee14;color:var(--cyan)}
+main{padding:26px 30px 80px;max-width:900px;min-width:0}
+h1{font-size:1.85rem;line-height:1.2;margin:.2em 0 .7em;color:var(--tx);letter-spacing:-.02em}
+h2{font-size:1.28rem;margin:1.7em 0 .5em;color:var(--tx);border-top:1px solid var(--line);
+ padding-top:1.1em}
+h3{font-size:1.05rem;margin:1.3em 0 .4em;color:var(--tx)}
+h4{font-size:.95rem;margin:1.1em 0 .3em;color:var(--dim);text-transform:uppercase;
+ letter-spacing:.06em}
+blockquote{margin:1em 0;padding:.6em 1em;border-left:3px solid var(--cyan);color:var(--dim);
+ background:#0e0e16}
+hr{border:none;border-top:1px solid var(--line);margin:2em 0}
+.migas{font-size:12.5px;color:var(--faint);margin-bottom:6px}
+.migas a{color:var(--dim)}
+.aviso{background:#fbbf2410;border:1px solid #fbbf2440;color:var(--amber);
+ border-radius:8px;padding:10px 13px;font-size:13.5px;margin:0 0 20px}
+.pie{margin-top:60px;padding-top:16px;border-top:1px solid var(--line);color:var(--faint);
+ font-size:12.5px;display:flex;gap:14px;flex-wrap:wrap}
+.idioma{font-size:12px;color:var(--dim);border:1px solid var(--line);border-radius:6px;
+ padding:3px 8px}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}
+ nav.arbol{position:static;max-height:none;border-right:none;border-bottom:1px solid var(--line)}
+ main{padding:20px 16px 60px}}
+"""
+
+JS_BUSCAR = """
+const inp=document.getElementById('q'),res=document.getElementById('res');
+let idx=[];
+fetch('/search.json').then(r=>r.json()).then(d=>{idx=d});
+inp.addEventListener('input',()=>{
+  const q=inp.value.trim().toLowerCase();
+  if(q.length<2){res.style.display='none';return}
+  const hits=idx.filter(x=>(x.t+' '+x.s+' '+x.h).toLowerCase().includes(q)).slice(0,20);
+  res.innerHTML=hits.length?hits.map(x=>`<a href="${x.u}"><span class="sec">${x.s}</span><br>${x.t}</a>`).join(''):'<a>nada</a>';
+  res.style.display='block';
+});
+document.addEventListener('click',e=>{if(!e.target.closest('.buscar'))res.style.display='none'});
+document.addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement!==inp){e.preventDefault();inp.focus()}});
+"""
+
+
+def slug_de(rel: str) -> str:
+    """Ruta relativa (docs/protocol/X.md) -> url (/protocol/x.html)."""
+    rel = rel.replace("\\", "/")
+    sin_ext = rel[:-3] if rel.lower().endswith(".md") else rel
+    partes = sin_ext.split("/")
+    if partes[-1] in ("README", "INDEX"):
+        partes = partes[:-1] + ["index"]
+    limpio = []
+    for p in partes:
+        p = unicodedata.normalize("NFKD", p).encode("ascii", "ignore").decode()
+        p = re.sub(r"[^A-Za-z0-9._-]+", "-", p).strip("-").lower()
+        limpio.append(p or "doc")
+    return "/" + "/".join(limpio) + ".html"
+
+
+def titulo_de(texto: str, rel: str) -> str:
+    m = re.search(r"^#\s+(.+)$", texto, re.M)
+    if m:
+        t = re.sub(r"[*_`◆]", "", m.group(1)).strip()
+        return t[:110]
+    return rel.replace("\\", "/").split("/")[-1].replace(".md", "")
+
+
+def encabezados(texto: str) -> str:
+    return " ".join(re.findall(r"^#{1,3}\s+(.+)$", texto, re.M))[:400]
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--docs", default="../lumen-protocol/docs")
+    ap.add_argument("--out", default="site")
+    a = ap.parse_args()
+    docs = pathlib.Path(a.docs).resolve()
+    out = pathlib.Path(a.out)
+    if not docs.is_dir():
+        raise SystemExit(f"no encuentro {docs}")
+    if out.exists():
+        shutil.rmtree(out)
+    out.mkdir(parents=True)
+
+    # 1) inventario del árbol
+    ficheros = []
+    for f in sorted(docs.rglob("*.md")):
+        rel = f.relative_to(docs).as_posix()
+        if any(part in SKIP_DIRS for part in rel.split("/")):
+            continue
+        ficheros.append((rel, f))
+    mapa = {rel: slug_de(rel) for rel, _ in ficheros}
+    textos = {rel: f.read_text(encoding="utf-8", errors="replace") for rel, f in ficheros}
+
+    # 2) árbol de navegación: carpeta -> [docs]
+    arbol: dict[str, list[tuple[str, str]]] = {}
+    for rel, _ in ficheros:
+        carpeta = posixpath.dirname(rel) or "."
+        arbol.setdefault(carpeta, []).append((rel, titulo_de(textos[rel], rel)))
+
+    def nav_html(actual: str) -> str:
+        bloques = []
+        for carpeta in sorted(arbol):
+            items = arbol[carpeta]
+            if carpeta == ".":
+                etiqueta = "General"
+            else:
+                ultimo = carpeta.split("/")[-1]
+                etiqueta = {"adr": "ADR", "papers": "Papers"}.get(ultimo, ultimo.capitalize())
+            abierto = " open" if posixpath.dirname(actual) == carpeta else ""
+            enlaces = "".join(
+                '<a class="%s" href="%s">%s</a>'
+                % ("act" if rel == actual else "", mapa[rel], html.escape(t))
+                for rel, t in items)
+            bloques.append("<details%s><summary>%s <span style='color:#4b5563'>(%d)</span></summary>%s</details>"
+                           % (abierto, html.escape(etiqueta), len(items), enlaces))
+        return "".join(bloques)
+
+    def resolver_enlaces(texto: str, rel: str) -> str:
+        carpeta = posixpath.dirname(rel)
+
+        def _r(m):
+            destino, ancla = m.group(1), m.group(2) or ""
+            if destino.startswith(("http://", "https://", "#", "mailto:")):
+                return m.group(0)
+            objetivo = posixpath.normpath(posixpath.join(carpeta, destino))
+            if objetivo in mapa:
+                return "](%s%s)" % (mapa[objetivo], ancla)
+            # fuera de docs/ -> GitHub, resolviendo los "../" contra la raíz del repo
+            destino_repo = re.sub(r"^(\.\./)+", "", objetivo)
+            if not re.match(r"^(\.\./)+", objetivo):
+                destino_repo = "docs/" + objetivo
+            return "](%s%s%s)" % (BLOB, destino_repo, ancla)
+        return re.sub(r"\]\(([^)#\s]+\.md)(#[^)]*)?\)", _r, texto)
+
+    # 3) páginas
+    indice_busqueda = []
+    for rel, origen in ficheros:
+        carpeta = posixpath.dirname(rel)
+        cuerpo_md = textos[rel]
+        # pareja de idioma
+        pareja = None
+        if rel.endswith("_EN.md"):
+            cand = rel[:-6] + ".md"
+            pareja = mapa.get(cand)
+        elif "_EN.md" not in rel:
+            cand = rel[:-3] + "_EN.md"
+            pareja = mapa.get(cand)
+
+        migas = '<div class="migas"><a href="/">Documentación</a>'
+        if carpeta:
+            migas += " / " + html.escape(carpeta)
+        migas += "</div>"
+
+        aviso = ""
+        for clave, texto in AVISO.items():
+            if rel.startswith(clave + "/"):
+                aviso = '<div class="aviso">%s</div>' % texto
+
+        idioma = ('<a class="idioma" href="%s">%s</a>'
+                  % (pareja, "ES" if rel.endswith("_EN.md") else "EN")) if pareja else ""
+
+        md = resolver_enlaces(cuerpo_md, rel)
+        cuerpo = markdown.markdown(md, extensions=["tables", "fenced_code", "toc", "sane_lists"])
+        cuerpo = cuerpo.replace("<table>", '<div class="tabla"><table>').replace("</table>", "</table></div>")
+
+        titulo = titulo_de(cuerpo_md, rel)
+        url = mapa[rel]
+        pagina = PLANTILLA.format(
+            ndocs=len(ficheros), titulo=html.escape(titulo), css=CSS, js=JS_BUSCAR,
+            nav=nav_html(rel), migas=migas, aviso=aviso, idioma=idioma,
+            cuerpo=cuerpo,
+            pie=('<a href="%s">Repositorio</a> · <a href="https://lumen-mvm.cadences.app">lumen-mvm</a>'
+                 ' · <a href="https://lumen-wasm.cadences.app">lumen-wasm</a>'
+                 ' · <a href="%s">Editar esta página</a>' % (REPO, BLOB + rel)))
+        destino = out / url.lstrip("/")
+        destino.parent.mkdir(parents=True, exist_ok=True)
+        destino.write_text(pagina, encoding="utf-8", newline="\n")
+
+        indice_busqueda.append({
+            "t": titulo,
+            "u": url,
+            "s": carpeta or "General",
+            "h": encabezados(cuerpo_md),
+        })
+
+    # 4) portada: docs/INDEX.md si existe; si no, lista de carpetas
+    if "INDEX.md" in mapa:
+        home_rel = "INDEX.md"
+        md = resolver_enlaces(textos[home_rel], home_rel)
+        cuerpo = markdown.markdown(md, extensions=["tables", "fenced_code", "sane_lists"])
+        cuerpo = re.sub(r"<h1[^>]*>.*?</h1>", "", cuerpo, count=1, flags=re.S)
+    else:
+        cuerpo = "<h1>Documentación de LUMEN Protocol</h1>" + "".join(
+            '<p><a href="%s">%s</a></p>' % (mapa[items[0][0]], html.escape(c))
+            for c, items in sorted(arbol.items()) if c != ".")
+    (out / "index.html").write_text(PLANTILLA.format(
+        ndocs=len(ficheros), titulo="LUMEN Protocol — documentación", css=CSS, js=JS_BUSCAR,
+        nav=nav_html(home_rel if "INDEX.md" in mapa else ficheros[0][0]),
+        migas="", aviso="", idioma="", cuerpo=cuerpo,
+        pie='<a href="%s">Repositorio</a> · <a href="https://lumen-mvm.cadences.app">lumen-mvm</a>'
+            ' · <a href="https://lumen-wasm.cadences.app">lumen-wasm</a>' % REPO),
+        encoding="utf-8", newline="\n")
+
+    # 5) buscador, sitemap, robots
+    (out / "search.json").write_text(json.dumps(indice_busqueda, ensure_ascii=False),
+                                     encoding="utf-8")
+    rutas = [i["u"] for i in indice_busqueda]
+    (out / "sitemap.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + "".join("  <url><loc>%s%s</loc></url>\n" % (BASE, r) for r in rutas)
+        + "</urlset>\n", encoding="utf-8", newline="\n")
+    (out / "robots.txt").write_text(
+        "User-agent: *\nAllow: /\nSitemap: %s/sitemap.xml\n" % BASE, encoding="utf-8", newline="\n")
+    (out / "_headers").write_text("/*\n  X-Content-Type-Options: nosniff\n", encoding="utf-8")
+
+    print("sitio: %d documentos en %d carpetas -> %s" % (len(ficheros), len(arbol), out))
+    return 0
+
+
+PLANTILLA = """<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{titulo} · LUMEN Protocol</title>
+<style>{css}</style></head><body>
+<header class="top">
+  <a class="brand" href="/">LUMEN <span>PROTOCOL</span></a>
+  <div class="buscar"><input id="q" placeholder="Buscar en {ndocs} documentos… ( / )" autocomplete="off"><div id="res"></div></div>
+  {idioma}
+</header>
+<div class="wrap">
+  <nav class="arbol">{nav}</nav>
+  <main>
+    {migas}
+    {aviso}
+    {cuerpo}
+    <div class="pie">{pie}</div>
+  </main>
+</div>
+<script>{js}</script>
+</body></html>
+"""
+
+if __name__ == "__main__":
+    raise SystemExit(main())

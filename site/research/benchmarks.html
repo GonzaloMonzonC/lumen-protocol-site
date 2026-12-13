@@ -1,0 +1,697 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LUMEN — Performance Benchmarks · LUMEN Protocol</title>
+<style>
+:root{--bg:#0a0a0f;--panel:#0e0e15;--card:#111118;--line:#1e1e2a;--tx:#f3f4f6;
+--tx2:#d1d5db;--dim:#9ca3af;--faint:#6b7280;--cyan:#22d3ee;--amber:#fbbf24}
+*{box-sizing:border-box}
+html{scrollbar-color:#2b2b3b var(--bg);scrollbar-width:thin}
+body{margin:0;background:var(--bg);color:var(--tx2);
+ font:15px/1.65 Inter,system-ui,-apple-system,sans-serif}
+a{color:var(--cyan);text-decoration:none}
+a:hover{text-decoration:underline}
+code{font:13px ui-monospace,Consolas,monospace;background:#16161f;padding:1px 5px;
+ border-radius:4px;color:#e5e7eb}
+pre{background:#08080c;border:1px solid var(--line);border-radius:10px;padding:14px;
+ overflow-x:auto;font:13px/1.5 ui-monospace,Consolas,monospace}
+pre code{background:none;padding:0}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14px}
+th,td{border-bottom:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{color:var(--dim);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+.top{position:sticky;top:0;z-index:20;background:#0a0a0fee;backdrop-filter:blur(8px);
+ border-bottom:1px solid var(--line);padding:10px 18px;display:flex;gap:16px;
+ align-items:center;flex-wrap:wrap}
+.brand{font-weight:600;color:var(--tx);letter-spacing:-.01em}
+.brand span{color:var(--cyan)}
+.buscar{flex:1;min-width:220px;max-width:420px}
+.buscar input{width:100%;background:#12121a;border:1px solid var(--line);border-radius:8px;
+ padding:8px 11px;color:var(--tx);font:13px inherit;outline:none}
+.buscar input:focus{border-color:var(--cyan)}
+#res{position:absolute;margin-top:4px;background:#12121a;border:1px solid var(--line);
+ border-radius:8px;max-height:60vh;overflow:auto;width:min(520px,90vw);display:none;z-index:30}
+#res a{display:block;padding:8px 11px;border-bottom:1px solid #1a1a24;color:var(--tx2);font-size:13px}
+#res a:hover{background:#1a1a26;text-decoration:none}
+#res .sec{color:var(--faint);font-size:11px}
+.wrap{display:grid;grid-template-columns:280px minmax(0,1fr);gap:0;align-items:start}
+nav.arbol{position:sticky;top:52px;max-height:calc(100vh - 52px);overflow-y:auto;
+ padding:16px 12px 40px;border-right:1px solid var(--line);font-size:13.5px}
+nav.arbol details{margin:2px 0}
+nav.arbol summary{cursor:pointer;padding:5px 8px;border-radius:6px;color:var(--tx);
+ font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.07em;list-style:none}
+nav.arbol summary::-webkit-details-marker{display:none}
+nav.arbol summary:hover{background:#14141d}
+nav.arbol a{display:block;padding:4px 8px 4px 14px;border-radius:6px;color:var(--dim);
+ white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+nav.arbol a:hover{background:#14141d;color:var(--tx);text-decoration:none}
+nav.arbol a.act{background:#22d3ee14;color:var(--cyan)}
+main{padding:26px 30px 80px;max-width:900px;min-width:0}
+h1{font-size:1.85rem;line-height:1.2;margin:.2em 0 .7em;color:var(--tx);letter-spacing:-.02em}
+h2{font-size:1.28rem;margin:1.7em 0 .5em;color:var(--tx);border-top:1px solid var(--line);
+ padding-top:1.1em}
+h3{font-size:1.05rem;margin:1.3em 0 .4em;color:var(--tx)}
+h4{font-size:.95rem;margin:1.1em 0 .3em;color:var(--dim);text-transform:uppercase;
+ letter-spacing:.06em}
+blockquote{margin:1em 0;padding:.6em 1em;border-left:3px solid var(--cyan);color:var(--dim);
+ background:#0e0e16}
+hr{border:none;border-top:1px solid var(--line);margin:2em 0}
+.migas{font-size:12.5px;color:var(--faint);margin-bottom:6px}
+.migas a{color:var(--dim)}
+.aviso{background:#fbbf2410;border:1px solid #fbbf2440;color:var(--amber);
+ border-radius:8px;padding:10px 13px;font-size:13.5px;margin:0 0 20px}
+.pie{margin-top:60px;padding-top:16px;border-top:1px solid var(--line);color:var(--faint);
+ font-size:12.5px;display:flex;gap:14px;flex-wrap:wrap}
+.idioma{font-size:12px;color:var(--dim);border:1px solid var(--line);border-radius:6px;
+ padding:3px 8px}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}
+ nav.arbol{position:static;max-height:none;border-right:none;border-bottom:1px solid var(--line)}
+ main{padding:20px 16px 60px}}
+</style></head><body>
+<header class="top">
+  <a class="brand" href="/">LUMEN <span>PROTOCOL</span></a>
+  <div class="buscar"><input id="q" placeholder="Buscar en 128 documentos… ( / )" autocomplete="off"><div id="res"></div></div>
+  
+</header>
+<div class="wrap">
+  <nav class="arbol"><details><summary>General <span style='color:#4b5563'>(3)</span></summary><a class="" href="/index.html">LUMEN documentation</a><a class="" href="/index_es.html">Documentación de LUMEN</a><a class="" href="/translations.html">Translation status</a></details><details><summary>ADR <span style='color:#4b5563'>(10)</span></summary><a class="" href="/adr/adr-001-lumen-tasks-proyeccion.html">ADR-001 — lumentasks como proyección separada de tasks</a><a class="" href="/adr/adr-002-perfil-de-nodo.html">ADR-002 — Perfil de nodo: un binario, varias filas</a><a class="" href="/adr/adr-003-identidad-de-flota.html">ADR-003 — Identidad de flota y prueba de bitácora</a><a class="" href="/adr/adr-004-descubrimiento.html">ADR-004 — Descubrimiento de nodos: un protocolo, firmado y con capacidades</a><a class="" href="/adr/adr-005-salto-de-nat.html">ADR-005 — Saltar el NAT entre nodos</a><a class="" href="/adr/adr-006-faro-foro.html">ADR-006 — El faro como foro de nodos</a><a class="" href="/adr/adr-008-rutas-dinamicas.html">ADR-008 — Rutas dinámicas: un endpoint es una fila</a><a class="" href="/adr/adr-009-interfaz-del-nodo.html">ADR-009 — La interfaz del nodo: un árbol de nodos sobre WASM</a><a class="" href="/adr/index.html">Architecture decisions</a><a class="" href="/adr/readme_es.html">Decisiones de arquitectura</a></details><details><summary>Architecture <span style='color:#4b5563'>(23)</span></summary><a class="" href="/architecture/agent_use_cases.html">A2A use cases: agents that share Namespaces across nodes</a><a class="" href="/architecture/arquitectura-capas-politica-autoridad.html">Arquitectura revisada — capas reales, política única, autoridad de escritura</a><a class="" href="/architecture/arquitectura-sitios.html">Arquitectura de sitios — las tres capas</a><a class="" href="/architecture/casos_uso_agentes.html">Casos de uso A2A: agentes que comparten Namespaces entre nodos</a><a class="" href="/architecture/cognitive_os.html">LUMEN Cognitive OS — Arquitectura Completa</a><a class="" href="/architecture/cognitive_os_en.html">LUMEN Cognitive OS — Complete Architecture</a><a class="" href="/architecture/device-gpu-mvm.html">DEVICE gpu: — cómputo en GPU desde M-Light</a><a class="" href="/architecture/extensibilidad-mvm.html">EXTENSIBILIDAD — MVM (Lumen M-Light) — Acceso a Internet (F1)</a><a class="" href="/architecture/map-full-diagnostico.html">El &quot;control de flujo&quot; no era control de flujo: era MDBMAPFULL</a><a class="" href="/architecture/pdb-first-architecture.html">PDB-First Persistence Architecture</a><a class="" href="/architecture/pdb_primer.html">PDB — Process Database (MUMPS-style Hierarchical Key-Value Store) — not the Protein Data Bank</a><a class="" href="/architecture/plan_evolucion.html">Plan de evolución: PDB + M-Light + MVM</a><a class="" href="/architecture/plan_evolucion_en.html">Evolution plan: PDB + M-Light + MVM</a><a class="" href="/architecture/propuesta-mvm-host-agentico.html">Propuesta — la MVM como host agéntico (familia del stack)</a><a class="" href="/architecture/rag-embeddings.html">RAG en M-Light: de TF-IDF a búsqueda vectorial</a><a class="" href="/architecture/rag-embeddings_en.html">RAG in M-Light: from TF-IDF to vector search</a><a class="" href="/architecture/rag-mvm-nativa.html">MVM nativa: el motor M-Light en Linux</a><a class="" href="/architecture/rag-mvm-nativa_en.html">Native MVM: the M-Light engine on Linux</a><a class="" href="/architecture/index.html">Architecture</a><a class="" href="/architecture/readme_es.html">Arquitectura</a><a class="" href="/architecture/roadmap_mlight.html">ROADMAP_MLIGHT</a><a class="" href="/architecture/roadmap_mlight_en.html">ROADMAP_MLIGHT_EN</a><a class="" href="/architecture/spec-m-agent.html">Spec M-Agent v0.3 — lenguaje M + modelo de ejecución LUMEN</a></details><details><summary>History <span style='color:#4b5563'>(6)</span></summary><a class="" href="/history/ajustes.html">Ajustes al plan de evolución PDB + M-Light + MVM</a><a class="" href="/history/doc-map-2026-06-20.html">LUMEN Documentation Map</a><a class="" href="/history/estado-sesion-nov23.html">Estado de la sesión 22-23 nov 2026</a><a class="" href="/history/historial.html">Historial de retiradas de docs/</a><a class="" href="/history/index.html">History</a><a class="" href="/history/readme_es.html">Histórico</a></details><details><summary>Operations <span style='color:#4b5563'>(23)</span></summary><a class="" href="/operations/bug-contar-serie.html">El bug de contarserie / leerserie — cerrado de raíz</a><a class="" href="/operations/bug-func-yield-return.html">RESUELTO — una $$FUNC que cede perdía su valor de retorno</a><a class="" href="/operations/build-i686-so-verificado.html">Compilación .SO verificada (2026-10-01) - paso a paso</a><a class="" href="/operations/build-wasm.html">Build de WASM</a><a class="" href="/operations/coste-verificacion-medido.html">Coste real de verificar — el cuello de un ledger</a><a class="" href="/operations/coste-verificacion-nas-vs-pc.html">Coste de verificar — PC frente a NAS (ARMv7)</a><a class="" href="/operations/ddp-durabilidad-configurable.html">Durabilidad configurable — sync / nosync / lote</a><a class="" href="/operations/ddp-durabilidad-medida-nas.html">Durabilidad unificada — medida real en la NAS</a><a class="" href="/operations/ddp-sync-vs-nosync-nas-pc.html">Sync vs nosync — NAS frente a PC, medido</a><a class="" href="/operations/guia_vm_api.html">🚀 GUÍA: MVM Web Engine + DDP Server (vmapi.py)</a><a class="" href="/operations/guia_vm_api_en.html">🚀 GUIDE: MVM Web Engine + DDP Server (vmapi.py)</a><a class="" href="/operations/lumen-ws-dashboard.html">LUMEN WebSocket Transport — Dashboard Protocol Extension</a><a class="" href="/operations/lumen_thinking_usage.html">Lumen Thinking Tools — Usage Guide</a><a class="" href="/operations/mapsize-en-el-perfil.html">MAPSIZE en el perfil — una sola fuente de verdad</a><a class="" href="/operations/mapsize-por-ambito.html">MAPSIZE — por qué un número fijo no sirve</a><a class="" href="/operations/nas-lote-y-quic-medido.html">Lote y QUIC medidos en la NAS</a><a class="" href="/operations/procedimiento-nodo-asus.html">PROCEDIMIENTO — conectar el Asus como nodo a cadences.app</a><a class="" href="/operations/pump-estado.html">pumpestado() — cierra la ambigüedad también en el ciclo completo</a><a class="" href="/operations/quic-servidor-paralelo.html">Servidor QUIC paralelo — de 10 a 40 barcos</a><a class="" href="/operations/ram-hub-medida.html">RAM del hub — medida, y la conclusión no era la esperada</a><a class="" href="/operations/index.html">Operations</a><a class="" href="/operations/readme_es.html">Operaciones</a><a class="" href="/operations/verificacion-por-lotes-nas.html">Verificación por lotes en la NAS — y por qué los sellos la hacen innecesaria</a></details><details><summary>Protocol <span style='color:#4b5563'>(31)</span></summary><a class="" href="/protocol/cableado-reconvergencia.html">Cableado — las cuatro piezas ahora se llaman</a><a class="" href="/protocol/cierre-reconvergencia.html">Cierre de la reconvergencia — y el bug que apareció al cerrarla</a><a class="" href="/protocol/consulta-zalo-lisa-transporte.html">Consulta a Zalo y Lisa — formato canónico y transporte entre nodos</a><a class="" href="/protocol/cota-de-epoch.html">Cota de epoch — lo que la custodia sola no puede parar</a><a class="" href="/protocol/ddp-barco-codigo-real.html">Replicación de hechos — perfil de barco en código real</a><a class="" href="/protocol/ddp-configurable-perfiles.html">DDP configurable — perfiles y banco de escenarios</a><a class="" href="/protocol/ddp-epoch-custodia.html">Cadena de custodia del epoch</a><a class="" href="/protocol/ddp-flota-e2e.html">DDP de punta a punta — verificación de flota</a><a class="" href="/protocol/ddp-indice.html">DDP de hechos — índice</a><a class="" href="/protocol/ddp-indice_en.html">DDP of facts — index</a><a class="" href="/protocol/ddp-lumen-spec.html">DDP de LUMEN — especificación</a><a class="" href="/protocol/ddp-quic-e2e.html">DDP sobre QUIC real — verificado</a><a class="" href="/protocol/ddp-split-brain-diseno.html">Split-brain — diseño</a><a class="" href="/protocol/ddp_llm_access.html">DDP API — Routines + Data Access for LLMs</a><a class="" href="/protocol/device-mcp-run.html">$DEVICE(&quot;mcp:run&quot;) — ejecutar una rutina en otro nodo, con prueba</a><a class="" href="/protocol/devices-catalogo.html">Catálogo de devices del motor</a><a class="" href="/protocol/digest-recalculable.html">Digest recalculable — detectar que dos réplicas materializaron distinto</a><a class="" href="/protocol/flota-en-recepcion.html">Verificación de flota en la recepción del hub</a><a class="" href="/protocol/flota-replicando.html">Flota replicando — barcos que escriben y convergen en un hub</a><a class="" href="/protocol/hecho-de-conflicto.html">Hecho de conflicto — de detección en memoria a evidencia persistente</a><a class="" href="/protocol/ledger.html">The LUMEN ledger — facts that can be proven</a><a class="" href="/protocol/lumen-universal-protocol-strategy.html">LUMEN Universal Protocol Strategy</a><a class="" href="/protocol/merkle-prueba-inclusion.html">Prueba de inclusión (Merkle) — demostrar un hecho sin entregar el registro</a><a class="" href="/protocol/nodo-real-flota-e2e.html">El nodo real verifica flota de punta a punta</a><a class="" href="/protocol/particion-diagnostico.html">Partición y reconvergencia: estado real</a><a class="" href="/protocol/propuesta-transporte-entre-nodos.html">Propuesta — transporte entre nodos LUMEN (no HTTP pelado)</a><a class="" href="/protocol/index.html">Protocol &amp; ledger</a><a class="" href="/protocol/readme_es.html">Protocolo y ledger</a><a class="" href="/protocol/reconvergencia-diseno.html">Reconvergencia del split-brain — diseño</a><a class="" href="/protocol/revision-cadena-decisiones.html">Revisión de la cadena de decisiones — Poli, Astrid, Smith y Zalo</a><a class="" href="/protocol/tipado-de-hechos.html">Tipado de hechos — la pieza que hace real la reconvergencia</a></details><details open><summary>Research <span style='color:#4b5563'>(22)</span></summary><a class="act" href="/research/benchmarks.html">LUMEN — Performance Benchmarks</a><a class="" href="/research/brief-web-oss.html">Brief — Rediseño de lumen.cadences.app como sitio oficial OSS de lumen-protocol</a><a class="" href="/research/ddp-escenarios-estudio.html">Escenarios DDP — estudio</a><a class="" href="/research/ddp-escenarios-papers.html">DDP para los escenarios de los papers — qué hay, qué falta</a><a class="" href="/research/ddp-prototipos-a-vs-b.html">Prototipos A vs B — resultado con las manos</a><a class="" href="/research/democratizacion-lumen-home-radio.html">LUMEN para la democratización de la IA</a><a class="" href="/research/diseno-p0-2-telemetria.html">P0-2 — Telemetría por tool: diseño y plan</a><a class="" href="/research/enterprise-stress-test-2026-06-20-ref.html">Enterprise Stress Test Results — Token-Efficient Tools (June 20, 2026)</a><a class="" href="/research/enterprise-stress-testing-2026-06-20.html">Enterprise Stress Testing — LUMEN MCP Servers</a><a class="" href="/research/estado-real-por-afirmacion.html">Estado real por afirmación — LUMEN</a><a class="" href="/research/estado-real-por-afirmacion_en.html">Real status by claim — LUMEN</a><a class="" href="/research/estudio-kanban-compartido-nodos.html">Estudio — Kanban compartido entre nodos LUMEN y Hermes (punto único de verdad)</a><a class="" href="/research/estudio-lumen-puente-saas-nodos.html">Estudio — LUMEN como puente entre SaaS organizacional y nodos autónomos</a><a class="" href="/research/p0-1-vs-estudio-juego.html">P0-1 visto desde el estudio del juego — y un hallazgo que lo amplía</a><a class="" href="/research/p0-2-resultado.html">P0-2 — Resultado: telemetría por tool</a><a class="" href="/research/poll-sin-ambiguedad.html">poll() sin ambigüedad — Vacio | Cerrado</a><a class="" href="/research/propuesta-p0-1-perfiles-catalogo.html">P0-1 — Perfiles de catálogo: propuesta basada en el código real</a><a class="" href="/research/index.html">Research &amp; benchmarks</a><a class="" href="/research/readme_es.html">Investigación y benchmarks</a><a class="" href="/research/simulacion-flota-20-nodos.html">Simulación de flota — 20 nodos reales</a><a class="" href="/research/token-efficient-tools-2026-06-20.html">Token-Efficient Tools — LUMEN Cognitive OS</a><a class="" href="/research/validacion-puente-saas-nodos.html">Validación con Zalo y Poli — LUMEN como puente SaaS ↔ nodos</a></details><details><summary>Papers <span style='color:#4b5563'>(3)</span></summary><a class="" href="/research/papers/paper-curacion-distribuida-llm-free.html">Curación distribuida de modelos LLM gratuitos: arquitectura y evaluación empírica de un tejido de inferencia d</a><a class="" href="/research/papers/index.html">Papers</a><a class="" href="/research/papers/readme_es.html">Papers</a></details><details><summary>Security <span style='color:#4b5563'>(7)</span></summary><a class="" href="/security/ed25519-en-arm-diagnostico.html">Por qué Ed25519 es 45× más lento en la NAS — y qué implica para Raspberry</a><a class="" href="/security/flota-con-defensas.html">La flota con las defensas conectadas — y probadas</a><a class="" href="/security/post-quantum.html">Post-quantum cryptography in LUMEN</a><a class="" href="/security/index.html">Security</a><a class="" href="/security/readme_es.html">Seguridad</a><a class="" href="/security/tls-ml-dsa.html">TLS con certificado ML-DSA — spike y estado</a><a class="" href="/security/tls-ml-dsa_en.html">TLS with ML-DSA certificate — spike and status</a></details></nav>
+  <main>
+    <div class="migas"><a href="/">Documentación</a> / research</div>
+    
+    <h1 id="lumen-performance-benchmarks">LUMEN — Performance Benchmarks</h1>
+<blockquote>
+<p><strong>Which numbers are current?</strong></p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Section</th>
+<th>Machine</th>
+<th>Date</th>
+<th>Authority</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#native-engine--sin-frontier-added-2026-11-24">Native engine — sin frontier</a></td>
+<td>Lenovo L13, i7-10510U</td>
+<td><strong>2026-11-24</strong></td>
+<td>✅ <strong>Current.</strong> Median + range across 5 passes, CPU load measured before/after.</td>
+</tr>
+<tr>
+<td><a href="#micro-operations-microseconds">Micro-operations</a></td>
+<td>mixed</td>
+<td>2026</td>
+<td>⚠️ Read with the section above.</td>
+</tr>
+<tr>
+<td><a href="#m-light-rust-v3--fase-5-2026-07-15">M-Light Rust v3 — Fase 5</a></td>
+<td>Apple Silicon</td>
+<td>2026-07-15</td>
+<td>📜 Historical. Rust vs the old Python evaluator. Kept for the record.</td>
+</tr>
+<tr>
+<td><a href="#mvm-tokio--fase-6-2026-07-15">MVM Tokio — Fase 6</a></td>
+<td>Apple Silicon</td>
+<td>2026-07-15</td>
+<td>📜 Historical. Scheduler comparison.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The July sections (Apple Silicon) are not comparable with the November ones (i7-10510U).</strong>
+Different machine, different generation of the engine. Do not mix a figure from one table with a
+figure from another.</p>
+<p><strong>Every figure here must say: what it measured, on which machine, and when.</strong> If a number in this
+file does not, treat it as a bug and open an issue. Absolute values depend heavily on machine load
+— a benchmark of ours once reported "register a decision = 25 µs" and the real cost, signed and
+durable, was <strong>553 µs</strong>. The arithmetic that exposed it is in the header of
+<a href="../../implementations/rust/lumen-nodo/src/bin/bench_lumen.rs"><code>bench_lumen.rs</code></a> so nobody can cite
+it wrong again.</p>
+</blockquote>
+<hr />
+<h2 id="m-light-rust-v3-fase-5-2026-07-15">M-Light Rust v3 — Fase 5 (2026-07-15)</h2>
+<p>Apple Silicon arm64, macOS 15.7.7, Python 3.14.6, build Rust <code>--release</code>.
+Las cifras Rust incluyen ctypes, JSON request/response y allocation de
+strings; son el coste observable desde Python, no un benchmark nativo ideal.</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Escenario</th>
+<th style="text-align: right;">Python mediana</th>
+<th style="text-align: right;">Rust FFI mediana</th>
+<th>Lectura</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>compilar 1 línea</td>
+<td style="text-align: right;">1,291 µs</td>
+<td style="text-align: right;">2,208 µs</td>
+<td>domina la frontera FFI</td>
+</tr>
+<tr>
+<td>compilar 4 líneas</td>
+<td style="text-align: right;">4,542 µs</td>
+<td style="text-align: right;">3,500 µs</td>
+<td>Rust 1,30× más rápido</td>
+</tr>
+<tr>
+<td>compilar + ejecutar 4 líneas</td>
+<td style="text-align: right;">8,250 µs</td>
+<td style="text-align: right;">10,708 µs</td>
+<td>JSON domina script diminuto</td>
+</tr>
+<tr>
+<td>ejecutar 4 líneas precompiladas</td>
+<td style="text-align: right;">4,250 µs</td>
+<td style="text-align: right;">12,083 µs</td>
+<td>se reenvía bytecode JSON completo</td>
+</tr>
+<tr>
+<td>FOR 1→100</td>
+<td style="text-align: right;">269,875 µs</td>
+<td style="text-align: right;">67,959 µs</td>
+<td>Rust <strong>3,97× más rápido</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Conclusión: el port ya gana cuando hay trabajo real dentro del VM. En scripts
+de 1-4 instrucciones la ABI JSON cuesta más que la ejecución; Fase 6 elimina
+esa copia en Jobs manteniendo handles/programas residentes en el scheduler.
+SQLite no participa en esta medición y continúa como almacenamiento canónico.
+Raw reproducible: <code>implementations/rust/lumen-m-light/benchmark_rust_vs_python.json</code>.</p>
+<h2 id="mvm-tokio-fase-6-2026-07-15">MVM Tokio — Fase 6 (2026-07-15)</h2>
+<p>Mismo Apple Silicon y misma SQLite vía <code>pdb_tools</code> para ambos schedulers.
+Workload: 50 Jobs de 5 SET locales, 50 mensajes durables y restore de 100
+Jobs. No es un benchmark de VM puro: mide deliberadamente persistencia.</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Escenario</th>
+<th style="text-align: right;">Python</th>
+<th style="text-align: right;">Rust Tokio</th>
+<th>Lectura</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>spawn</td>
+<td style="text-align: right;">1.362 Jobs/s</td>
+<td style="text-align: right;">1.347 Jobs/s</td>
+<td>equivalentes (Rust -1,1%)</td>
+</tr>
+<tr>
+<td>tick completo</td>
+<td style="text-align: right;">1.376 Jobs/s</td>
+<td style="text-align: right;">1.365 Jobs/s</td>
+<td>equivalentes (Rust -0,8%)</td>
+</tr>
+<tr>
+<td>mailbox durable</td>
+<td style="text-align: right;">20.495 msg/s</td>
+<td style="text-align: right;">3.959 msg/s</td>
+<td>Python legacy no deja READ en WAITING; no son garantías equivalentes</td>
+</tr>
+<tr>
+<td>restore 100 Jobs</td>
+<td style="text-align: right;">10,76 ms</td>
+<td style="text-align: right;"><strong>4,16 ms</strong></td>
+<td>Rust 2,58× más rápido</td>
+</tr>
+</tbody>
+</table></div>
+<p>La cifra de mailbox no es un speedup objetivo ni una comparación semántica
+perfecta: el scheduler Python actual termina el Job ante READ vacío en ese
+workload, mientras Rust persiste el mensaje y la transición WAITING→READY.
+La conclusión útil es que el callback/SQLite, no Tokio ni el bytecode, domina
+Jobs diminutos. Raw reproducible:
+<code>implementations/rust/lumen-mvm/benchmark_tokio_vs_python.json</code>.</p>
+<p><strong>Date:</strong> 2026-07-12
+<strong>Environment:</strong> Python 3.11, Windows 10, AMD Ryzen</p>
+<h2 id="pdb-storage-sqlite-wal-added-2026-07-14-macosapple-silicon">PDB storage — SQLite WAL (added 2026-07-14, macOS/Apple Silicon)</h2>
+<p>Tras centralizar PRAGMAs en <code>_apply_pragmas()</code> (WAL + synchronous=NORMAL +
+mmap 256MB). BD scratch sin triggers/índices; un commit por SET como hace
+<code>tool_set</code>.</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Escenario</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SQL crudo, journal DELETE (antes)</td>
+<td>5.066 SET/s</td>
+</tr>
+<tr>
+<td>SQL crudo, journal WAL (ahora)</td>
+<td>88.696 SET/s (~18×)</td>
+</tr>
+<tr>
+<td><code>tool_set</code> API, sin lectores</td>
+<td>21.359 SET/s</td>
+</tr>
+<tr>
+<td><code>tool_set</code> API, sostenido 6s con 3 lectores concurrentes</td>
+<td><strong>15.212 SET/s, 0 errores</strong></td>
+</tr>
+<tr>
+<td>3 lectores (<code>tool_get</code>+<code>tool_order</code>) durante escritura sostenida</td>
+<td>~22.000 ops/s cada uno, <strong>0 <code>database is locked</code></strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Referencia pre-WAL en producción: ~115-130 SET/s (bloqueo escritor↔lectores).
+El salto real de la API es ~120×. WAL es persistente en el fichero de BD:
+las conexiones que no tocan el pragma lo heredan automáticamente.</p>
+<h2 id="micro-operations-microseconds">Micro-operations (microseconds)</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Time (μs)</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>compile (1 line)</td>
+<td>5.6</td>
+<td><code>S x=42 W x Q</code></td>
+</tr>
+<tr>
+<td>compile (4 lines)</td>
+<td>16.4</td>
+<td><code>S x=42</code> <code>S y=x+1</code> <code>W y</code> <code>Q</code></td>
+</tr>
+<tr>
+<td>SET x=42 + exec</td>
+<td>17.4</td>
+<td>Single variable assignment</td>
+</tr>
+<tr>
+<td>SET + arithmetic (3 ops)</td>
+<td>11.4</td>
+<td><code>S x=10 S y=x+5 S z=x*y</code></td>
+</tr>
+<tr>
+<td><code>$P("a,b,c",",",2)</code></td>
+<td>8.4</td>
+<td>Piece extraction → "b"</td>
+</tr>
+<tr>
+<td><code>$E("hello",3,7)</code></td>
+<td>12.3</td>
+<td>Extract substring → "llo w"</td>
+</tr>
+<tr>
+<td><code>$TR("hello","aeiou","-----")</code></td>
+<td>24.4</td>
+<td>Character translation</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="native-engine-sin-frontier-added-2026-11-24">Native engine — sin frontier (added 2026-11-24)</h2>
+<p>Las cifras de arriba incluyen ctypes + JSON + allocation (lo que ve Python). Esta
+tabla mide el <strong>motor solo</strong>: <code>Compiler::compile</code> y <code>Vm::run</code> en Rust puro, sin
+FFI ni serialización. Banco: <code>tests/bench_nativo.rs</code>
+(<code>cargo test --release --test bench_nativo -- --nocapture</code>).</p>
+<p><strong>Entorno: Lenovo L13, Intel i7-10510U (4C/8T, 1,80 GHz base), 15,7 GB RAM con
+13,3 GB ocupados.</strong> 20.000 iteraciones por caso, <strong>5 pasadas midiendo la CPU
+antes y después de cada una</strong>. Se publica mediana y rango, no el mejor caso.</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Operation</th>
+<th style="text-align: right;">p50 mediana (µs)</th>
+<th style="text-align: right;">rango entre pasadas (µs)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>compile (1 línea)</td>
+<td style="text-align: right;"><strong>3,6</strong></td>
+<td style="text-align: right;">2,0 – 4,9</td>
+</tr>
+<tr>
+<td>compile (4 líneas)</td>
+<td style="text-align: right;">8,3</td>
+<td style="text-align: right;">4,6 – 11,1</td>
+</tr>
+<tr>
+<td>ejecutar 1 asignación</td>
+<td style="text-align: right;"><strong>4,6</strong></td>
+<td style="text-align: right;">3,4 – 7,6</td>
+</tr>
+<tr>
+<td>aritmética</td>
+<td style="text-align: right;">2,3</td>
+<td style="text-align: right;">2,2 – 5,0</td>
+</tr>
+<tr>
+<td><code>$ORDER</code></td>
+<td style="text-align: right;">7,0</td>
+<td style="text-align: right;">6,0 – 11,4</td>
+</tr>
+<tr>
+<td>bucle 100 iteraciones</td>
+<td style="text-align: right;"><strong>268</strong></td>
+<td style="text-align: right;">203 – 469</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>La correlación con la carga es directa y sirve de control:</strong></p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>pasada</th>
+<th>CPU antes → después</th>
+<th style="text-align: right;">compile 1 línea</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5</td>
+<td>13,6 % → 18,8 %</td>
+<td style="text-align: right;"><strong>2,0 µs</strong></td>
+</tr>
+<tr>
+<td>1</td>
+<td>19,5 % → 82,0 %</td>
+<td style="text-align: right;">2,3 µs</td>
+</tr>
+<tr>
+<td>3</td>
+<td>60,9 % → 81,1 %</td>
+<td style="text-align: right;">3,6 µs</td>
+</tr>
+<tr>
+<td>2</td>
+<td>95,7 % → 52,7 %</td>
+<td style="text-align: right;"><strong>4,9 µs</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="motor-nativo-frente-a-frontera-ffi">Motor nativo frente a frontera FFI</h3>
+<p>Medido en la misma sesión, bajo la misma carga — por eso la <strong>relación</strong> es
+fiable aunque las cifras absolutas dependan de la máquina:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th></th>
+<th style="text-align: right;">nativo</th>
+<th style="text-align: right;">vía Python</th>
+<th style="text-align: right;">factor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>compile 1 línea</td>
+<td style="text-align: right;">~2–5 µs</td>
+<td style="text-align: right;">~14–27 µs</td>
+<td style="text-align: right;"><strong>~6×</strong></td>
+</tr>
+<tr>
+<td>ejecutar 1 asignación</td>
+<td style="text-align: right;">~3–6 µs</td>
+<td style="text-align: right;">~92–174 µs</td>
+<td style="text-align: right;"><strong>~18×</strong></td>
+</tr>
+<tr>
+<td><code>$ORDER</code></td>
+<td style="text-align: right;">~6–11 µs</td>
+<td style="text-align: right;">~100–178 µs</td>
+<td style="text-align: right;"><strong>~18×</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>El cuello de botella es la frontera con Python, no el motor.</strong> Un servicio
+escrito en Rust está en la columna izquierda.</p>
+<h3 id="inline-block-bodies-25-after-the-2026-11-27-fix">Inline block bodies — 25× after the 2026-11-27 fix</h3>
+<p>Every <code>IF &lt;cond&gt; S x=1</code> re-normalised its body <strong>on each execution</strong>: split/join of lines plus
+<strong>42 <code>String::replace</code></strong> over the same unchanged text. Caching the normalised body (keyed by the raw
+body) removed the cost. Measured on 20.000 iterations, release, same session:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Operation</th>
+<th style="text-align: right;">Before</th>
+<th style="text-align: right;">After</th>
+<th style="text-align: right;">Improvement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>IF</code> true (body executes)</td>
+<td style="text-align: right;"><strong>112,65 µs</strong></td>
+<td style="text-align: right;"><strong>4,38 µs</strong></td>
+<td style="text-align: right;"><strong>25,7×</strong></td>
+</tr>
+<tr>
+<td><code>IF</code> false (body skipped)</td>
+<td style="text-align: right;">2,26 µs</td>
+<td style="text-align: right;">1,65 µs</td>
+<td style="text-align: right;">1,4×</td>
+</tr>
+<tr>
+<td>Two nested <code>IF</code>s, both true</td>
+<td style="text-align: right;"><strong>237,00 µs</strong></td>
+<td style="text-align: right;"><strong>7,30 µs</strong></td>
+<td style="text-align: right;"><strong>32,5×</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The ratio is the durable finding, not the absolute:</strong> a true <code>IF</code> used to cost <strong>65×</strong> a false one;
+now it costs <strong>~3×</strong>. That ratio holds across machine load, the absolutes do not. Commit <code>b852aa41</code>.</p>
+<p>This affects all M code in the ecosystem (Poli, Astrid, Smith), not just the benchmark.</p>
+<h3 id="ledger-operations-2026-11-27-windows-pc">Ledger operations (2026-11-27, Windows PC)</h3>
+<p>What a signed-fact ledger actually costs. Banch: <code>lumen-nodo/src/bin/bench_lumen.rs</code>
+(<code>cargo build --release --features motor-lmdb --bin bench_lumen</code>, then run it).
+3 passes, release build, percentiles (not averages — the p99 is what breaks an SLA).</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Operation</th>
+<th style="text-align: right;">p50</th>
+<th style="text-align: right;">p99</th>
+<th style="text-align: right;">p99.9</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Read LMDB</td>
+<td style="text-align: right;"><strong>2,6 µs</strong></td>
+<td style="text-align: right;">6,4 µs</td>
+<td style="text-align: right;">14 µs</td>
+</tr>
+<tr>
+<td>Read LMDB, durable store</td>
+<td style="text-align: right;">3,2 µs</td>
+<td style="text-align: right;">8,1 µs</td>
+<td style="text-align: right;">29 µs</td>
+</tr>
+<tr>
+<td>Hash one fact (SHA-256)</td>
+<td style="text-align: right;">12 µs</td>
+<td style="text-align: right;">80 µs</td>
+<td style="text-align: right;">224 µs</td>
+</tr>
+<tr>
+<td>Write LMDB, <code>nosync</code></td>
+<td style="text-align: right;">27 µs</td>
+<td style="text-align: right;">146 µs</td>
+<td style="text-align: right;">313 µs</td>
+</tr>
+<tr>
+<td>Sign (Ed25519)</td>
+<td style="text-align: right;">36 µs</td>
+<td style="text-align: right;">65 µs</td>
+<td style="text-align: right;">107 µs</td>
+</tr>
+<tr>
+<td>Verify signature</td>
+<td style="text-align: right;">68 µs</td>
+<td style="text-align: right;">123 µs</td>
+<td style="text-align: right;">227 µs</td>
+</tr>
+<tr>
+<td><strong>Sign + write, durable (<code>fsync</code>)</strong></td>
+<td style="text-align: right;"><strong>553 µs</strong></td>
+<td style="text-align: right;">2,1 ms</td>
+<td style="text-align: right;"><strong>42,5 ms</strong></td>
+</tr>
+<tr>
+<td>Write LMDB, durable</td>
+<td style="text-align: right;">495 µs</td>
+<td style="text-align: right;">1,3 ms</td>
+<td style="text-align: right;">10,4 ms</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Two honest readings that must travel together with these numbers:</strong></p>
+<ol>
+<li><strong><code>fsync</code> is the real ceiling.</strong> Sign + durable write is <strong>553 µs p50</strong>, 21× the non-durable
+   write. This is <strong>not an HFT engine and does not claim to be</strong> — an even remotely low-latency
+   matching engine operates in nanoseconds. LUMEN is for recording decisions and facts, not for
+   racing an order book.</li>
+<li><strong>Bulk reconstruction is linear</strong> (measured separately, 200/200 cases identical):</li>
+</ol>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th style="text-align: right;">Decisions</th>
+<th style="text-align: right;">Rebuild</th>
+<th style="text-align: right;">Digest (integrity proof)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">10.200</td>
+<td style="text-align: right;"><strong>112 ms</strong></td>
+<td style="text-align: right;"><strong>57 ms</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>11 µs per decision. Fine for an audit; a very large history needs paging.</p>
+<blockquote>
+<p>These figures were <strong>corrected on 2026-11-27</strong>: an earlier version of this document was going to
+cite "register a decision = 25 µs", which measured only the local write — no signature, no
+<code>fsync</code>. The arithmetic that exposed it (hash 12 µs + sign 36 µs = 48 µs &gt; 25 µs, and
+p99.9 290 µs &lt; fsync p99 1.260 µs) is now written into the header of <code>bench_lumen.rs</code>.</p>
+</blockquote>
+<h3 id="como-leer-estas-cifras">⚠️ Cómo leer estas cifras</h3>
+<ul>
+<li><strong>Solo el L13 está medido.</strong> Cualquier otra máquina es estimación.</li>
+<li><strong>No se puede afirmar «sub-microsegundos»</strong>: el mínimo medido es 2,0 µs y el
+  mínimo estimado en un Apple M2 Pro sería ~1,4 µs. Ningún escenario baja de 1 µs.</li>
+<li><strong>No se puede afirmar «p99.99»</strong>: la profundidad máxima medida es p99.9.</li>
+<li>Para publicar una cifra de otra máquina: medirla allí, con frecuencia fija y
+  3–5 pasadas.</li>
+</ul>
+<p>Estado por afirmación, con lo que está y lo que no: <a href="/research/estado-real-por-afirmacion.html"><code>ESTADO-REAL-POR-AFIRMACION.md</code></a>.</p>
+<h2 id="script-level-operations-milliseconds">Script-level operations (milliseconds)</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Time (ms)</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FOR 1→100 loop</td>
+<td>2.31</td>
+<td><code>F i=1:1:100 S t=t+i</code> (100 iterations)</td>
+</tr>
+<tr>
+<td>DO ^script</td>
+<td>104.5</td>
+<td>First call (module load + compile + exec)</td>
+</tr>
+<tr>
+<td>DO ^script (with bytecode cache)</td>
+<td>~5</td>
+<td>Second call (cache hit, no recompile)</td>
+</tr>
+<tr>
+<td>DO ^script with args</td>
+<td>111.7</td>
+<td><code>$1</code>, <code>$2</code> parameters</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="cloud-ddp-milliseconds">Cloud DDP (milliseconds)</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Time (ms)</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DDP health check</td>
+<td>154</td>
+<td>Cloudflare cold-start dominated</td>
+</tr>
+<tr>
+<td>DDP status</td>
+<td>156</td>
+<td>Cloudflare cold-start dominated</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="key-observations">Key observations</h2>
+<ol>
+<li><strong>Compile is fast</strong> — 5-16 μs for typical scripts</li>
+<li><strong>$functions are fast</strong> — 8-24 μs (pure Python, no regex)</li>
+<li><strong>FOR loop</strong> — 2.3ms for 100 iterations = ~43,000 iterations/sec</li>
+<li><strong>DO ^script overhead</strong> — dominated by Python module imports (~100ms). Bytecode cache reduces to ~5ms</li>
+<li><strong>DDP cloud</strong> — latency is Cloudflare cold-start (150+ms); warm requests would be &lt;20ms</li>
+</ol>
+<h2 id="comparison-with-python-eval">Comparison with Python eval()</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>M-Light v2</th>
+<th>Python eval()</th>
+<th>Slowdown</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Variable assignment</td>
+<td>17 μs</td>
+<td>~0.1 μs</td>
+<td>~170x</td>
+</tr>
+<tr>
+<td>String function ($P)</td>
+<td>8 μs</td>
+<td>~0.5 μs</td>
+<td>~16x</td>
+</tr>
+<tr>
+<td>FOR 100 iterations</td>
+<td>2.3 ms</td>
+<td>~0.3 ms</td>
+<td>~8x</td>
+</tr>
+<tr>
+<td>Full script call</td>
+<td>104 ms</td>
+<td>~1 ms</td>
+<td>~100x</td>
+</tr>
+</tbody>
+</table></div>
+<p>The slowdown is expected — M-Light is a full interpreted MUMPS VM with dispatch tables, opcode handlers, and function tables. Python eval() is native C.</p>
+<h2 id="real-world-impact">Real-world impact</h2>
+<ul>
+<li><strong>Script compilation</strong>: imperceptible (&lt; 0.1ms)</li>
+<li><strong>Data operations</strong> (SET, GET, KILL): imperceptible (μs)</li>
+<li><strong>String processing</strong> ($P, $E, $TR): 8-24 μs — no human noticeable</li>
+<li><strong>DDP sync</strong>: 150ms cloud → dominated by network, not VM</li>
+<li><strong>DO ^script</strong>: 5ms with cache — fast enough for agent automation</li>
+</ul>
+<hr />
+    <div class="pie"><a href="https://github.com/GonzaloMonzonC/lumen-protocol">Repositorio</a> · <a href="https://lumen-mvm.cadences.app">lumen-mvm</a> · <a href="https://lumen-wasm.cadences.app">lumen-wasm</a> · <a href="https://github.com/GonzaloMonzonC/lumen-protocol/blob/main/research/BENCHMARKS.md">Editar esta página</a></div>
+  </main>
+</div>
+<script>
+const inp=document.getElementById('q'),res=document.getElementById('res');
+let idx=[];
+fetch('/search.json').then(r=>r.json()).then(d=>{idx=d});
+inp.addEventListener('input',()=>{
+  const q=inp.value.trim().toLowerCase();
+  if(q.length<2){res.style.display='none';return}
+  const hits=idx.filter(x=>(x.t+' '+x.s+' '+x.h).toLowerCase().includes(q)).slice(0,20);
+  res.innerHTML=hits.length?hits.map(x=>`<a href="${x.u}"><span class="sec">${x.s}</span><br>${x.t}</a>`).join(''):'<a>nada</a>';
+  res.style.display='block';
+});
+document.addEventListener('click',e=>{if(!e.target.closest('.buscar'))res.style.display='none'});
+document.addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement!==inp){e.preventDefault();inp.focus()}});
+</script>
+</body></html>

@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Escenarios DDP — estudio · LUMEN Protocol</title>
+<style>
+:root{--bg:#0a0a0f;--panel:#0e0e15;--card:#111118;--line:#1e1e2a;--tx:#f3f4f6;
+--tx2:#d1d5db;--dim:#9ca3af;--faint:#6b7280;--cyan:#22d3ee;--amber:#fbbf24}
+*{box-sizing:border-box}
+html{scrollbar-color:#2b2b3b var(--bg);scrollbar-width:thin}
+body{margin:0;background:var(--bg);color:var(--tx2);
+ font:15px/1.65 Inter,system-ui,-apple-system,sans-serif}
+a{color:var(--cyan);text-decoration:none}
+a:hover{text-decoration:underline}
+code{font:13px ui-monospace,Consolas,monospace;background:#16161f;padding:1px 5px;
+ border-radius:4px;color:#e5e7eb}
+pre{background:#08080c;border:1px solid var(--line);border-radius:10px;padding:14px;
+ overflow-x:auto;font:13px/1.5 ui-monospace,Consolas,monospace}
+pre code{background:none;padding:0}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14px}
+th,td{border-bottom:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{color:var(--dim);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+.top{position:sticky;top:0;z-index:20;background:#0a0a0fee;backdrop-filter:blur(8px);
+ border-bottom:1px solid var(--line);padding:10px 18px;display:flex;gap:16px;
+ align-items:center;flex-wrap:wrap}
+.brand{font-weight:600;color:var(--tx);letter-spacing:-.01em}
+.brand span{color:var(--cyan)}
+.buscar{flex:1;min-width:220px;max-width:420px}
+.buscar input{width:100%;background:#12121a;border:1px solid var(--line);border-radius:8px;
+ padding:8px 11px;color:var(--tx);font:13px inherit;outline:none}
+.buscar input:focus{border-color:var(--cyan)}
+#res{position:absolute;margin-top:4px;background:#12121a;border:1px solid var(--line);
+ border-radius:8px;max-height:60vh;overflow:auto;width:min(520px,90vw);display:none;z-index:30}
+#res a{display:block;padding:8px 11px;border-bottom:1px solid #1a1a24;color:var(--tx2);font-size:13px}
+#res a:hover{background:#1a1a26;text-decoration:none}
+#res .sec{color:var(--faint);font-size:11px}
+.wrap{display:grid;grid-template-columns:280px minmax(0,1fr);gap:0;align-items:start}
+nav.arbol{position:sticky;top:52px;max-height:calc(100vh - 52px);overflow-y:auto;
+ padding:16px 12px 40px;border-right:1px solid var(--line);font-size:13.5px}
+nav.arbol details{margin:2px 0}
+nav.arbol summary{cursor:pointer;padding:5px 8px;border-radius:6px;color:var(--tx);
+ font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.07em;list-style:none}
+nav.arbol summary::-webkit-details-marker{display:none}
+nav.arbol summary:hover{background:#14141d}
+nav.arbol a{display:block;padding:4px 8px 4px 14px;border-radius:6px;color:var(--dim);
+ white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+nav.arbol a:hover{background:#14141d;color:var(--tx);text-decoration:none}
+nav.arbol a.act{background:#22d3ee14;color:var(--cyan)}
+main{padding:26px 30px 80px;max-width:900px;min-width:0}
+h1{font-size:1.85rem;line-height:1.2;margin:.2em 0 .7em;color:var(--tx);letter-spacing:-.02em}
+h2{font-size:1.28rem;margin:1.7em 0 .5em;color:var(--tx);border-top:1px solid var(--line);
+ padding-top:1.1em}
+h3{font-size:1.05rem;margin:1.3em 0 .4em;color:var(--tx)}
+h4{font-size:.95rem;margin:1.1em 0 .3em;color:var(--dim);text-transform:uppercase;
+ letter-spacing:.06em}
+blockquote{margin:1em 0;padding:.6em 1em;border-left:3px solid var(--cyan);color:var(--dim);
+ background:#0e0e16}
+hr{border:none;border-top:1px solid var(--line);margin:2em 0}
+.migas{font-size:12.5px;color:var(--faint);margin-bottom:6px}
+.migas a{color:var(--dim)}
+.aviso{background:#fbbf2410;border:1px solid #fbbf2440;color:var(--amber);
+ border-radius:8px;padding:10px 13px;font-size:13.5px;margin:0 0 20px}
+.pie{margin-top:60px;padding-top:16px;border-top:1px solid var(--line);color:var(--faint);
+ font-size:12.5px;display:flex;gap:14px;flex-wrap:wrap}
+.idioma{font-size:12px;color:var(--dim);border:1px solid var(--line);border-radius:6px;
+ padding:3px 8px}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}
+ nav.arbol{position:static;max-height:none;border-right:none;border-bottom:1px solid var(--line)}
+ main{padding:20px 16px 60px}}
+</style></head><body>
+<header class="top">
+  <a class="brand" href="/">LUMEN <span>PROTOCOL</span></a>
+  <div class="buscar"><input id="q" placeholder="Buscar en 128 documentos… ( / )" autocomplete="off"><div id="res"></div></div>
+  
+</header>
+<div class="wrap">
+  <nav class="arbol"><details><summary>General <span style='color:#4b5563'>(3)</span></summary><a class="" href="/index.html">LUMEN documentation</a><a class="" href="/index_es.html">Documentación de LUMEN</a><a class="" href="/translations.html">Translation status</a></details><details><summary>ADR <span style='color:#4b5563'>(10)</span></summary><a class="" href="/adr/adr-001-lumen-tasks-proyeccion.html">ADR-001 — lumentasks como proyección separada de tasks</a><a class="" href="/adr/adr-002-perfil-de-nodo.html">ADR-002 — Perfil de nodo: un binario, varias filas</a><a class="" href="/adr/adr-003-identidad-de-flota.html">ADR-003 — Identidad de flota y prueba de bitácora</a><a class="" href="/adr/adr-004-descubrimiento.html">ADR-004 — Descubrimiento de nodos: un protocolo, firmado y con capacidades</a><a class="" href="/adr/adr-005-salto-de-nat.html">ADR-005 — Saltar el NAT entre nodos</a><a class="" href="/adr/adr-006-faro-foro.html">ADR-006 — El faro como foro de nodos</a><a class="" href="/adr/adr-008-rutas-dinamicas.html">ADR-008 — Rutas dinámicas: un endpoint es una fila</a><a class="" href="/adr/adr-009-interfaz-del-nodo.html">ADR-009 — La interfaz del nodo: un árbol de nodos sobre WASM</a><a class="" href="/adr/index.html">Architecture decisions</a><a class="" href="/adr/readme_es.html">Decisiones de arquitectura</a></details><details><summary>Architecture <span style='color:#4b5563'>(23)</span></summary><a class="" href="/architecture/agent_use_cases.html">A2A use cases: agents that share Namespaces across nodes</a><a class="" href="/architecture/arquitectura-capas-politica-autoridad.html">Arquitectura revisada — capas reales, política única, autoridad de escritura</a><a class="" href="/architecture/arquitectura-sitios.html">Arquitectura de sitios — las tres capas</a><a class="" href="/architecture/casos_uso_agentes.html">Casos de uso A2A: agentes que comparten Namespaces entre nodos</a><a class="" href="/architecture/cognitive_os.html">LUMEN Cognitive OS — Arquitectura Completa</a><a class="" href="/architecture/cognitive_os_en.html">LUMEN Cognitive OS — Complete Architecture</a><a class="" href="/architecture/device-gpu-mvm.html">DEVICE gpu: — cómputo en GPU desde M-Light</a><a class="" href="/architecture/extensibilidad-mvm.html">EXTENSIBILIDAD — MVM (Lumen M-Light) — Acceso a Internet (F1)</a><a class="" href="/architecture/map-full-diagnostico.html">El &quot;control de flujo&quot; no era control de flujo: era MDBMAPFULL</a><a class="" href="/architecture/pdb-first-architecture.html">PDB-First Persistence Architecture</a><a class="" href="/architecture/pdb_primer.html">PDB — Process Database (MUMPS-style Hierarchical Key-Value Store) — not the Protein Data Bank</a><a class="" href="/architecture/plan_evolucion.html">Plan de evolución: PDB + M-Light + MVM</a><a class="" href="/architecture/plan_evolucion_en.html">Evolution plan: PDB + M-Light + MVM</a><a class="" href="/architecture/propuesta-mvm-host-agentico.html">Propuesta — la MVM como host agéntico (familia del stack)</a><a class="" href="/architecture/rag-embeddings.html">RAG en M-Light: de TF-IDF a búsqueda vectorial</a><a class="" href="/architecture/rag-embeddings_en.html">RAG in M-Light: from TF-IDF to vector search</a><a class="" href="/architecture/rag-mvm-nativa.html">MVM nativa: el motor M-Light en Linux</a><a class="" href="/architecture/rag-mvm-nativa_en.html">Native MVM: the M-Light engine on Linux</a><a class="" href="/architecture/index.html">Architecture</a><a class="" href="/architecture/readme_es.html">Arquitectura</a><a class="" href="/architecture/roadmap_mlight.html">ROADMAP_MLIGHT</a><a class="" href="/architecture/roadmap_mlight_en.html">ROADMAP_MLIGHT_EN</a><a class="" href="/architecture/spec-m-agent.html">Spec M-Agent v0.3 — lenguaje M + modelo de ejecución LUMEN</a></details><details><summary>History <span style='color:#4b5563'>(6)</span></summary><a class="" href="/history/ajustes.html">Ajustes al plan de evolución PDB + M-Light + MVM</a><a class="" href="/history/doc-map-2026-06-20.html">LUMEN Documentation Map</a><a class="" href="/history/estado-sesion-nov23.html">Estado de la sesión 22-23 nov 2026</a><a class="" href="/history/historial.html">Historial de retiradas de docs/</a><a class="" href="/history/index.html">History</a><a class="" href="/history/readme_es.html">Histórico</a></details><details><summary>Operations <span style='color:#4b5563'>(23)</span></summary><a class="" href="/operations/bug-contar-serie.html">El bug de contarserie / leerserie — cerrado de raíz</a><a class="" href="/operations/bug-func-yield-return.html">RESUELTO — una $$FUNC que cede perdía su valor de retorno</a><a class="" href="/operations/build-i686-so-verificado.html">Compilación .SO verificada (2026-10-01) - paso a paso</a><a class="" href="/operations/build-wasm.html">Build de WASM</a><a class="" href="/operations/coste-verificacion-medido.html">Coste real de verificar — el cuello de un ledger</a><a class="" href="/operations/coste-verificacion-nas-vs-pc.html">Coste de verificar — PC frente a NAS (ARMv7)</a><a class="" href="/operations/ddp-durabilidad-configurable.html">Durabilidad configurable — sync / nosync / lote</a><a class="" href="/operations/ddp-durabilidad-medida-nas.html">Durabilidad unificada — medida real en la NAS</a><a class="" href="/operations/ddp-sync-vs-nosync-nas-pc.html">Sync vs nosync — NAS frente a PC, medido</a><a class="" href="/operations/guia_vm_api.html">🚀 GUÍA: MVM Web Engine + DDP Server (vmapi.py)</a><a class="" href="/operations/guia_vm_api_en.html">🚀 GUIDE: MVM Web Engine + DDP Server (vmapi.py)</a><a class="" href="/operations/lumen-ws-dashboard.html">LUMEN WebSocket Transport — Dashboard Protocol Extension</a><a class="" href="/operations/lumen_thinking_usage.html">Lumen Thinking Tools — Usage Guide</a><a class="" href="/operations/mapsize-en-el-perfil.html">MAPSIZE en el perfil — una sola fuente de verdad</a><a class="" href="/operations/mapsize-por-ambito.html">MAPSIZE — por qué un número fijo no sirve</a><a class="" href="/operations/nas-lote-y-quic-medido.html">Lote y QUIC medidos en la NAS</a><a class="" href="/operations/procedimiento-nodo-asus.html">PROCEDIMIENTO — conectar el Asus como nodo a cadences.app</a><a class="" href="/operations/pump-estado.html">pumpestado() — cierra la ambigüedad también en el ciclo completo</a><a class="" href="/operations/quic-servidor-paralelo.html">Servidor QUIC paralelo — de 10 a 40 barcos</a><a class="" href="/operations/ram-hub-medida.html">RAM del hub — medida, y la conclusión no era la esperada</a><a class="" href="/operations/index.html">Operations</a><a class="" href="/operations/readme_es.html">Operaciones</a><a class="" href="/operations/verificacion-por-lotes-nas.html">Verificación por lotes en la NAS — y por qué los sellos la hacen innecesaria</a></details><details><summary>Protocol <span style='color:#4b5563'>(31)</span></summary><a class="" href="/protocol/cableado-reconvergencia.html">Cableado — las cuatro piezas ahora se llaman</a><a class="" href="/protocol/cierre-reconvergencia.html">Cierre de la reconvergencia — y el bug que apareció al cerrarla</a><a class="" href="/protocol/consulta-zalo-lisa-transporte.html">Consulta a Zalo y Lisa — formato canónico y transporte entre nodos</a><a class="" href="/protocol/cota-de-epoch.html">Cota de epoch — lo que la custodia sola no puede parar</a><a class="" href="/protocol/ddp-barco-codigo-real.html">Replicación de hechos — perfil de barco en código real</a><a class="" href="/protocol/ddp-configurable-perfiles.html">DDP configurable — perfiles y banco de escenarios</a><a class="" href="/protocol/ddp-epoch-custodia.html">Cadena de custodia del epoch</a><a class="" href="/protocol/ddp-flota-e2e.html">DDP de punta a punta — verificación de flota</a><a class="" href="/protocol/ddp-indice.html">DDP de hechos — índice</a><a class="" href="/protocol/ddp-indice_en.html">DDP of facts — index</a><a class="" href="/protocol/ddp-lumen-spec.html">DDP de LUMEN — especificación</a><a class="" href="/protocol/ddp-quic-e2e.html">DDP sobre QUIC real — verificado</a><a class="" href="/protocol/ddp-split-brain-diseno.html">Split-brain — diseño</a><a class="" href="/protocol/ddp_llm_access.html">DDP API — Routines + Data Access for LLMs</a><a class="" href="/protocol/device-mcp-run.html">$DEVICE(&quot;mcp:run&quot;) — ejecutar una rutina en otro nodo, con prueba</a><a class="" href="/protocol/devices-catalogo.html">Catálogo de devices del motor</a><a class="" href="/protocol/digest-recalculable.html">Digest recalculable — detectar que dos réplicas materializaron distinto</a><a class="" href="/protocol/flota-en-recepcion.html">Verificación de flota en la recepción del hub</a><a class="" href="/protocol/flota-replicando.html">Flota replicando — barcos que escriben y convergen en un hub</a><a class="" href="/protocol/hecho-de-conflicto.html">Hecho de conflicto — de detección en memoria a evidencia persistente</a><a class="" href="/protocol/ledger.html">The LUMEN ledger — facts that can be proven</a><a class="" href="/protocol/lumen-universal-protocol-strategy.html">LUMEN Universal Protocol Strategy</a><a class="" href="/protocol/merkle-prueba-inclusion.html">Prueba de inclusión (Merkle) — demostrar un hecho sin entregar el registro</a><a class="" href="/protocol/nodo-real-flota-e2e.html">El nodo real verifica flota de punta a punta</a><a class="" href="/protocol/particion-diagnostico.html">Partición y reconvergencia: estado real</a><a class="" href="/protocol/propuesta-transporte-entre-nodos.html">Propuesta — transporte entre nodos LUMEN (no HTTP pelado)</a><a class="" href="/protocol/index.html">Protocol &amp; ledger</a><a class="" href="/protocol/readme_es.html">Protocolo y ledger</a><a class="" href="/protocol/reconvergencia-diseno.html">Reconvergencia del split-brain — diseño</a><a class="" href="/protocol/revision-cadena-decisiones.html">Revisión de la cadena de decisiones — Poli, Astrid, Smith y Zalo</a><a class="" href="/protocol/tipado-de-hechos.html">Tipado de hechos — la pieza que hace real la reconvergencia</a></details><details open><summary>Research <span style='color:#4b5563'>(22)</span></summary><a class="" href="/research/benchmarks.html">LUMEN — Performance Benchmarks</a><a class="" href="/research/brief-web-oss.html">Brief — Rediseño de lumen.cadences.app como sitio oficial OSS de lumen-protocol</a><a class="act" href="/research/ddp-escenarios-estudio.html">Escenarios DDP — estudio</a><a class="" href="/research/ddp-escenarios-papers.html">DDP para los escenarios de los papers — qué hay, qué falta</a><a class="" href="/research/ddp-prototipos-a-vs-b.html">Prototipos A vs B — resultado con las manos</a><a class="" href="/research/democratizacion-lumen-home-radio.html">LUMEN para la democratización de la IA</a><a class="" href="/research/diseno-p0-2-telemetria.html">P0-2 — Telemetría por tool: diseño y plan</a><a class="" href="/research/enterprise-stress-test-2026-06-20-ref.html">Enterprise Stress Test Results — Token-Efficient Tools (June 20, 2026)</a><a class="" href="/research/enterprise-stress-testing-2026-06-20.html">Enterprise Stress Testing — LUMEN MCP Servers</a><a class="" href="/research/estado-real-por-afirmacion.html">Estado real por afirmación — LUMEN</a><a class="" href="/research/estado-real-por-afirmacion_en.html">Real status by claim — LUMEN</a><a class="" href="/research/estudio-kanban-compartido-nodos.html">Estudio — Kanban compartido entre nodos LUMEN y Hermes (punto único de verdad)</a><a class="" href="/research/estudio-lumen-puente-saas-nodos.html">Estudio — LUMEN como puente entre SaaS organizacional y nodos autónomos</a><a class="" href="/research/p0-1-vs-estudio-juego.html">P0-1 visto desde el estudio del juego — y un hallazgo que lo amplía</a><a class="" href="/research/p0-2-resultado.html">P0-2 — Resultado: telemetría por tool</a><a class="" href="/research/poll-sin-ambiguedad.html">poll() sin ambigüedad — Vacio | Cerrado</a><a class="" href="/research/propuesta-p0-1-perfiles-catalogo.html">P0-1 — Perfiles de catálogo: propuesta basada en el código real</a><a class="" href="/research/index.html">Research &amp; benchmarks</a><a class="" href="/research/readme_es.html">Investigación y benchmarks</a><a class="" href="/research/simulacion-flota-20-nodos.html">Simulación de flota — 20 nodos reales</a><a class="" href="/research/token-efficient-tools-2026-06-20.html">Token-Efficient Tools — LUMEN Cognitive OS</a><a class="" href="/research/validacion-puente-saas-nodos.html">Validación con Zalo y Poli — LUMEN como puente SaaS ↔ nodos</a></details><details><summary>Papers <span style='color:#4b5563'>(3)</span></summary><a class="" href="/research/papers/paper-curacion-distribuida-llm-free.html">Curación distribuida de modelos LLM gratuitos: arquitectura y evaluación empírica de un tejido de inferencia d</a><a class="" href="/research/papers/index.html">Papers</a><a class="" href="/research/papers/readme_es.html">Papers</a></details><details><summary>Security <span style='color:#4b5563'>(7)</span></summary><a class="" href="/security/ed25519-en-arm-diagnostico.html">Por qué Ed25519 es 45× más lento en la NAS — y qué implica para Raspberry</a><a class="" href="/security/flota-con-defensas.html">La flota con las defensas conectadas — y probadas</a><a class="" href="/security/post-quantum.html">Post-quantum cryptography in LUMEN</a><a class="" href="/security/index.html">Security</a><a class="" href="/security/readme_es.html">Seguridad</a><a class="" href="/security/tls-ml-dsa.html">TLS con certificado ML-DSA — spike y estado</a><a class="" href="/security/tls-ml-dsa_en.html">TLS with ML-DSA certificate — spike and status</a></details></nav>
+  <main>
+    <div class="migas"><a href="/">Documentación</a> / research</div>
+    
+    <h1 id="escenarios-ddp-estudio">Escenarios DDP — estudio</h1>
+<blockquote>
+<p>Estudio previo a tocar código, 2026-11-24.
+Todo lo que aparece marcado <strong>VERIFICADO</strong> está leído en el código o ejecutado.
+Lo que es opinión va marcado como tal, con quién lo dijo.</p>
+</blockquote>
+<h2 id="0-resumen-en-tres-frases">0 · Resumen en tres frases</h2>
+<ol>
+<li><strong>La sincronización tal como está no propaga cambios de valor: solo claves nuevas.</strong> Es una pérdida silenciosa de datos.</li>
+<li><strong>El mecanismo incremental correcto ya está escrito y está desconectado.</strong> Parece que hay fase 2 y no la hay.</li>
+<li><strong>La intuición de Gonzalo es la arquitectura correcta</strong>: bootstrap completo primero, incremental después. Hoy solo existe la mitad de la fase 1.</li>
+</ol>
+<hr />
+<h2 id="1-tres-piezas-distintas-que-se-llaman-ddp">1 · Tres piezas distintas que se llaman DDP</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Pieza</th>
+<th>Dónde</th>
+<th>Qué hace</th>
+<th>Estado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>lumen-znet</strong></td>
+<td><code>implementations/rust/lumen-znet/</code></td>
+<td>Transporte de mensajes sobre frames LUMEN. Cabecera 6 B.</td>
+<td>✅ 31 tests</td>
+</tr>
+<tr>
+<td><strong>pdb_sync_engine</strong></td>
+<td><code>implementations/python/pdb-sync/</code></td>
+<td>Sincronización de estado PDB local↔edge</td>
+<td>🟡 §2</td>
+</tr>
+<tr>
+<td><strong>ddp_client.rs</strong></td>
+<td><code>lumen-m-light/src/</code></td>
+<td>Cliente HTTP+HMAC contra <code>vm_api</code></td>
+<td>✅ existe</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>lumen-znet</code> <strong>no sincroniza</strong>: transporta. La sincronización es otra capa.</p>
+<hr />
+<h2 id="2-que-hace-hoy-la-sincronizacion-verificado">2 · Qué hace hoy la sincronización — VERIFICADO</h2>
+<p><code>pdb_sync_engine.push_full_diff(ns)</code>:</p>
+<ol>
+<li>Descarga <strong>todas</strong> las claves del edge paginando desde <code>"1970-01-01"</code>
+   (tope 200 páginas × 500 = 100.000).</li>
+<li>Lee <strong>todas</strong> las claves locales con <code>SELECT subkey, value FROM _globals</code>.</li>
+<li><code>missing = set(local_map) - edge_keys</code> → <strong>diferencia de conjuntos de CLAVES</strong>.</li>
+<li>Empuja solo las que faltan.</li>
+</ol>
+<h3 id="fallo-a-solo-detecta-claves-nuevas-verificado-lectura">Fallo A — solo detecta claves nuevas · VERIFICADO (lectura)</h3>
+<pre><code class="language-python">missing = sorted(set(local_map) - edge_keys)
+</code></pre>
+<p>Si una clave existe en ambos lados con <strong>valor distinto</strong>, no está en <code>missing</code>.
+<strong>No se sincroniza.</strong> El comentario del código dice "compara el contenido REAL",
+pero compara claves. → <strong>Falta prueba empírica (escenario E3).</strong></p>
+<h3 id="fallo-b-cada-sync-se-baja-la-base-entera-verificado-lectura">Fallo B — cada sync se baja la base entera · VERIFICADO (lectura)</h3>
+<p>Arranca en 1970 y pagina todo. Coste <strong>O(base)</strong>, no O(cambios).</p>
+<h3 id="fallo-c-el-journal-incremental-esta-desconectado-verificado-comentario-del-propio-codigo">Fallo C — el journal incremental está desconectado · VERIFICADO (comentario del propio código)</h3>
+<p><code>push_pending()</code> usa cursor de secuencia: <strong>eso sí sería delta de verdad</strong>.
+Pero el código admite literalmente:</p>
+<blockquote>
+<p>"El journal (WAL) del SyncEngine nunca se alimenta en el flujo real
+(MVM/scripts/vm_api escriben directo a _globals) → <code>push_pending</code> devuelve
+applied=0 SIEMPRE"</p>
+</blockquote>
+<h3 id="fallo-d-sin-tombstones-verificado-no-hay-tabla-ni-campo-de-borrado">Fallo D — sin tombstones · VERIFICADO (no hay tabla ni campo de borrado)</h3>
+<p>Los borrados <strong>no se propagan en ninguna dirección</strong>. Peor: si el edge la tiene
+y el local no, puede <strong>resucitar</strong>.</p>
+<hr />
+<h2 id="3-escenarios">3 · Escenarios</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Escenario</th>
+<th>Pregunta</th>
+<th>Hoy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E1</td>
+<td>Nodo vacío → hub con datos</td>
+<td>¿Se lleva todo? ¿Cuánto tarda?</td>
+<td>🟡 solo claves, no valores</td>
+</tr>
+<tr>
+<td>E2</td>
+<td>Hub con datos → nodo vacío</td>
+<td>Igual, inverso</td>
+<td>🟡 idem</td>
+</tr>
+<tr>
+<td>E3</td>
+<td><strong>Clave modificada en local</strong></td>
+<td>¿Sube el cambio o se pierde?</td>
+<td>🔴 <strong>se pierde (A)</strong></td>
+</tr>
+<tr>
+<td>E4</td>
+<td><strong>Modificada en ambos lados</strong></td>
+<td>¿Quién gana? ¿Pérdida silenciosa?</td>
+<td>🔴 no se detecta</td>
+</tr>
+<tr>
+<td>E5</td>
+<td><strong>Clave borrada en un lado</strong></td>
+<td>¿Se borra o resucita?</td>
+<td>🔴 no se propaga (D)</td>
+</tr>
+<tr>
+<td>E6</td>
+<td>Sync interrumpido a mitad</td>
+<td>¿Se reanuda sin duplicar?</td>
+<td>🟡 falta marca de agua</td>
+</tr>
+<tr>
+<td>E7</td>
+<td>Dos nodos al mismo namespace</td>
+<td>¿Convergen?</td>
+<td>🔴 por diseño no</td>
+</tr>
+<tr>
+<td>E8</td>
+<td>Base 100K claves, 1 cambio</td>
+<td>¿Cuánto tarda?</td>
+<td>🔴 O(base)</td>
+</tr>
+<tr>
+<td>E9</td>
+<td>Nodo offline mucho tiempo</td>
+<td>¿Cuánto reconcilia?</td>
+<td>🔴 sin retención de log</td>
+</tr>
+<tr>
+<td>E10</td>
+<td>Fallo de red a mitad de push</td>
+<td>¿Se corrompe?</td>
+<td>🟡 at-least-once por cursor</td>
+</tr>
+<tr>
+<td><strong>E11</strong></td>
+<td><strong>Split-brain / doble escritor con edge caído</strong></td>
+<td>Añadido por Poli</td>
+<td>🔴 no contemplado</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>E3, E4, E5 y E11 son los que pueden estar perdiendo datos hoy.</strong></p>
+<hr />
+<h2 id="4-lo-que-dicen-poli-smith-y-zalo">4 · Lo que dicen Poli, Smith y Zalo</h2>
+<h3 id="poli-orden-de-gravedad">Poli — orden de gravedad</h3>
+<p>Dos pasadas, con <strong>discrepancia</strong> entre ellas (útil, no ruido):</p>
+<ul>
+<li><strong>1ª pasada:</strong> A &gt; C &gt; B &gt; D. "A es pérdida silenciosa de datos".</li>
+<li><strong>2ª pasada:</strong> C &gt; A &gt; B &gt; D. "C es el fallo raíz: el journal vacío hace que
+  toda la arquitectura incremental sea decorativa. <strong>Engaña</strong>: parece que hay
+  camino a fase 2 y no existe. A al menos es visible si comparas valores."</li>
+</ul>
+<p><strong>Me quedo con la segunda.</strong> C es peor porque oculta el problema.</p>
+<p>Aportaciones concretas de Poli:
+- <strong>El bootstrap se olvida del punto de corte.</strong> Hay que capturar la marca de agua
+  <strong>en el mismo instante</strong> que el snapshot, o se pierden las escrituras concurrentes.
+- <strong>Falta estado <code>bootstrap_done</code> persistido por par</strong> (nodo, par). El bootstrap
+  nunca "termina" formalmente.
+- <strong>Tombstones con retención</strong> ≥ ventana máxima de un nodo offline. Sin retención,
+  un nodo offline largo resucita datos.
+- <strong>Timestamp del cliente no basta</strong>: relojes sesgados → gana quien miente.
+  Mínimo: <strong>LWW por versión monotónica del servidor</strong>, no por reloj de cliente.
+- Añade <strong>E11 (split-brain)</strong> a los escenarios.</p>
+<h3 id="smith-multi-dominio">Smith — multi-dominio</h3>
+<p><strong>Discrepancia con Poli, y creo que Smith tiene razón en esto:</strong></p>
+<ul>
+<li><strong>No journal aparte: <code>seq</code> en la propia tabla <code>_globals</code>.</strong> Diff = <code>WHERE seq &gt; cursor</code>.
+  Coste O(cambios), cursor trivial. Un journal separado es frágil precisamente
+  porque los escritores lo esquivan.</li>
+<li><strong>Índice <code>(ns, seq)</code></strong> y <code>content_hash</code> por clave para detectar divergencia barata.</li>
+<li><strong>Ancla del bootstrap:</strong> el edge expone <code>snapshot(watermark=W)</code> con W = max(seq)
+  en el corte atómico. El nodo guarda W y hace incremental <code>seq &gt; W</code>.</li>
+<li><strong>No hace falta estado durable por par</strong> si el edge retiene el log desde
+  <code>min(cursor de nodos vivos)</code>. El cursor vive en el nodo; la retención en el edge.</li>
+<li><strong>Métrica de operación concreta:</strong> ratio de divergencia por par
+  (<code>hash(local)!=hash(edge) / total</code>), lag del cursor y antigüedad del último sync OK.</li>
+<li><strong>Seguridad:</strong> HMAC autentica origen, <strong>no contenido</strong>. Validar tamaño, ACL por
+  namespace, rechazo de seq no monotónico, y no fiarse del timestamp del cliente.</li>
+<li><strong>Si solo hubiera un día:</strong> arreglar A (detectar cambios por valor vía seq/hash).
+  <strong>No haría</strong> tombstones ni rediseño de conflictos todavía: "parecen urgentes pero
+  sin A no hay nada que reconciliar".</li>
+</ul>
+<h3 id="zalo-producto-y-operacion">Zalo — producto y operación</h3>
+<ul>
+<li><strong>Síntomas que ve el usuario:</strong> "edito en un nodo y en el otro sigue el dato viejo";
+  "reaparece lo que borré"; "se pisa el trabajo entre dos personas".</li>
+<li><strong>Lo nota primero: A</strong> — "es lo que rompe la confianza".</li>
+<li><strong>B le da igual al cliente</strong>: lo sufre el operador (coste, latencia).</li>
+<li><strong>C es tolerable hasta que pasa una vez</strong> en producción; entonces es grave.</li>
+<li><strong>D es dolor solo del operador.</strong></li>
+<li><strong>Promesa que hoy es mentira:</strong> "sincronización entre tus nodos" / "tus datos
+  iguales en todos".</li>
+<li><strong>Promesa sostenible hoy:</strong> "réplica de claves nuevas hacia el edge; los cambios
+  y borrados se gestionan manualmente".</li>
+</ul>
+<hr />
+<h2 id="5-discrepancias-que-hay-que-resolver-antes-de-decidir">5 · Discrepancias que hay que resolver antes de decidir</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Tema</th>
+<th>Poli</th>
+<th>Smith</th>
+<th>A decidir</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gravedad</td>
+<td>1ª: A&gt;C · 2ª: C&gt;A</td>
+<td>A primero</td>
+<td><strong>C o A primero</strong></td>
+</tr>
+<tr>
+<td>Dónde va el <code>seq</code></td>
+<td>Journal con cursor</td>
+<td><strong>En la tabla <code>_globals</code></strong></td>
+<td>Smith es más robusto: los escritores ya esquivan el journal</td>
+</tr>
+<tr>
+<td>Estado por par</td>
+<td><code>bootstrap_done</code> persistido</td>
+<td>Derivable de cursores + retención</td>
+<td>Depende de cuánto se quiera aguantar nodos offline</td>
+</tr>
+<tr>
+<td>Conflictos</td>
+<td>LWW con versión de servidor</td>
+<td>Epoch/term por par para split-brain</td>
+<td>Lo mínimo: versión de servidor; split-brain documentado</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="6-orden-de-trabajo-propuesto-a-validar-con-gonzalo">6 · Orden de trabajo propuesto (a validar con Gonzalo)</h2>
+<p><strong>Fase 0 — demostrar el fallo (medio día)</strong>
+1. Prueba empírica de E3: escribir clave en local, cambiarla en edge, sincronizar.
+   Confirmar que <strong>no</strong> se propaga. Sin esto, todo lo demás es teoría.
+2. Medir E8: coste real de sync con base grande y un solo cambio.</p>
+<p><strong>Fase 1 — no perder datos (el mínimo serio)</strong>
+3. Diff <strong>por valor</strong>, no por clave. Con <code>content_hash</code> o comparación directa.
+4. <code>seq</code> monotónico en <code>_globals</code> + índice <code>(ns, seq)</code>.
+5. Cursor persistido en el nodo; retención en el edge.</p>
+<p><strong>Fase 2 — fase incremental real</strong>
+6. Bootstrap con marca de agua atómica y <code>bootstrap_done</code> por par.
+7. Activación de <code>push_pending</code> sobre el <code>seq</code> real.</p>
+<p><strong>Fase 3 — borrados y conflictos</strong>
+8. Tombstones con retención y compactación.
+9. Resolución por versión de servidor; split-brain documentado.</p>
+<p><strong>Lo que NO se hace ahora</strong> (aunque parezca urgente): CRDT completo, rediseño de
+conflictos, adaptador MSM. Y <strong>no</strong> se toca <code>lumen-znet</code>, que está sano.</p>
+<hr />
+<h2 id="7-hipotesis-a-validar">7 · Hipótesis a validar</h2>
+<ul>
+<li><strong>H1:</strong> hoy se pierden modificaciones de valor en silencio (E3). → ✅ <strong>CONFIRMADA, ver §8</strong></li>
+<li><strong>H2:</strong> el coste de sync es O(base completa), no O(cambios). → Fase 0.2</li>
+<li><strong>H3:</strong> poner <code>seq</code> en <code>_globals</code> da fase 2 real sin cambiar el protocolo. → Fase 1</li>
+<li><strong>H4:</strong> <code>lumen-znet</code> no necesita cambios para nada de esto. → a confirmar</li>
+</ul>
+<hr />
+<h2 id="8-h1-confirmada-prueba-ejecutada-2026-11-24">8 · H1 CONFIRMADA — prueba ejecutada (2026-11-24)</h2>
+<p>Reproducción del algoritmo real de <code>push_full_diff</code> sobre SQLite en memoria
+(<code>set(local) - set(edge)</code>). <strong>No toca el edge ni la PDB real.</strong></p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Caso</th>
+<th>Antes</th>
+<th>Qué hizo el sync</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1</strong> · Clave nueva</td>
+<td>local <code>k1=original</code>, edge vacío</td>
+<td>empujó <code>k1</code></td>
+<td>✅ <strong>se propaga</strong></td>
+</tr>
+<tr>
+<td><strong>2</strong> · <strong>Valor modificado en local</strong></td>
+<td>local <code>k1=MODIFICADO</code>, edge <code>k1=original</code></td>
+<td><strong>empujó NADA</strong></td>
+<td>🔴 <strong>el cambio NO se propaga</strong></td>
+</tr>
+<tr>
+<td><strong>3</strong> · Valor modificado en el edge</td>
+<td>local <code>k1=original</code>, edge <code>k1=MODIFICADO</code></td>
+<td><strong>empujó NADA</strong></td>
+<td>🔴 <strong>divergencia, nadie reconcilia</strong></td>
+</tr>
+<tr>
+<td><strong>4</strong> · Clave borrada en local</td>
+<td>existía en los dos</td>
+<td>empujó <code>k2</code>, <strong>no el borrado</strong></td>
+<td>🔴 <strong><code>k1</code> sigue en el edge</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Salida literal del caso 2:</p>
+<pre><code>CASO 2 · valor modificado en local
+  antes: local={k1:MODIFICADO}  edge={k1:original}
+  empujadas: (NINGUNA)
+  edge despues: {'k1': 'original'}
+  -&gt; ** FALLO CONFIRMADO **: el cambio NO se propaga
+</code></pre>
+<p><strong>Lo que esto significa en producción:</strong> cualquier dato que se edite en un nodo
+después del primer envío <strong>se queda en ese nodo</strong>. El edge nunca lo ve. Y no hay
+error, ni aviso, ni log: el sync dice "ok, 0 aplicadas" y todo parece correcto.</p>
+<p>Es exactamente lo que Zalo describió como síntoma de usuario: <em>"edito algo en un
+nodo y en el otro sigue el dato viejo: no se ha guardado"</em>.</p>
+<p><strong>Única cosa que hoy funciona: la creación de claves nuevas.</strong> Es la mitad de la
+fase 1 y nada de la fase 2.</p>
+    <div class="pie"><a href="https://github.com/GonzaloMonzonC/lumen-protocol">Repositorio</a> · <a href="https://lumen-mvm.cadences.app">lumen-mvm</a> · <a href="https://lumen-wasm.cadences.app">lumen-wasm</a> · <a href="https://github.com/GonzaloMonzonC/lumen-protocol/blob/main/research/DDP-ESCENARIOS-estudio.md">Editar esta página</a></div>
+  </main>
+</div>
+<script>
+const inp=document.getElementById('q'),res=document.getElementById('res');
+let idx=[];
+fetch('/search.json').then(r=>r.json()).then(d=>{idx=d});
+inp.addEventListener('input',()=>{
+  const q=inp.value.trim().toLowerCase();
+  if(q.length<2){res.style.display='none';return}
+  const hits=idx.filter(x=>(x.t+' '+x.s+' '+x.h).toLowerCase().includes(q)).slice(0,20);
+  res.innerHTML=hits.length?hits.map(x=>`<a href="${x.u}"><span class="sec">${x.s}</span><br>${x.t}</a>`).join(''):'<a>nada</a>';
+  res.style.display='block';
+});
+document.addEventListener('click',e=>{if(!e.target.closest('.buscar'))res.style.display='none'});
+document.addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement!==inp){e.preventDefault();inp.focus()}});
+</script>
+</body></html>

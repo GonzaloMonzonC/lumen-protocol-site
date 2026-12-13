@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Estado de la sesión 22-23 nov 2026 · LUMEN Protocol</title>
+<style>
+:root{--bg:#0a0a0f;--panel:#0e0e15;--card:#111118;--line:#1e1e2a;--tx:#f3f4f6;
+--tx2:#d1d5db;--dim:#9ca3af;--faint:#6b7280;--cyan:#22d3ee;--amber:#fbbf24}
+*{box-sizing:border-box}
+html{scrollbar-color:#2b2b3b var(--bg);scrollbar-width:thin}
+body{margin:0;background:var(--bg);color:var(--tx2);
+ font:15px/1.65 Inter,system-ui,-apple-system,sans-serif}
+a{color:var(--cyan);text-decoration:none}
+a:hover{text-decoration:underline}
+code{font:13px ui-monospace,Consolas,monospace;background:#16161f;padding:1px 5px;
+ border-radius:4px;color:#e5e7eb}
+pre{background:#08080c;border:1px solid var(--line);border-radius:10px;padding:14px;
+ overflow-x:auto;font:13px/1.5 ui-monospace,Consolas,monospace}
+pre code{background:none;padding:0}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14px}
+th,td{border-bottom:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{color:var(--dim);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+.top{position:sticky;top:0;z-index:20;background:#0a0a0fee;backdrop-filter:blur(8px);
+ border-bottom:1px solid var(--line);padding:10px 18px;display:flex;gap:16px;
+ align-items:center;flex-wrap:wrap}
+.brand{font-weight:600;color:var(--tx);letter-spacing:-.01em}
+.brand span{color:var(--cyan)}
+.buscar{flex:1;min-width:220px;max-width:420px}
+.buscar input{width:100%;background:#12121a;border:1px solid var(--line);border-radius:8px;
+ padding:8px 11px;color:var(--tx);font:13px inherit;outline:none}
+.buscar input:focus{border-color:var(--cyan)}
+#res{position:absolute;margin-top:4px;background:#12121a;border:1px solid var(--line);
+ border-radius:8px;max-height:60vh;overflow:auto;width:min(520px,90vw);display:none;z-index:30}
+#res a{display:block;padding:8px 11px;border-bottom:1px solid #1a1a24;color:var(--tx2);font-size:13px}
+#res a:hover{background:#1a1a26;text-decoration:none}
+#res .sec{color:var(--faint);font-size:11px}
+.wrap{display:grid;grid-template-columns:280px minmax(0,1fr);gap:0;align-items:start}
+nav.arbol{position:sticky;top:52px;max-height:calc(100vh - 52px);overflow-y:auto;
+ padding:16px 12px 40px;border-right:1px solid var(--line);font-size:13.5px}
+nav.arbol details{margin:2px 0}
+nav.arbol summary{cursor:pointer;padding:5px 8px;border-radius:6px;color:var(--tx);
+ font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.07em;list-style:none}
+nav.arbol summary::-webkit-details-marker{display:none}
+nav.arbol summary:hover{background:#14141d}
+nav.arbol a{display:block;padding:4px 8px 4px 14px;border-radius:6px;color:var(--dim);
+ white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+nav.arbol a:hover{background:#14141d;color:var(--tx);text-decoration:none}
+nav.arbol a.act{background:#22d3ee14;color:var(--cyan)}
+main{padding:26px 30px 80px;max-width:900px;min-width:0}
+h1{font-size:1.85rem;line-height:1.2;margin:.2em 0 .7em;color:var(--tx);letter-spacing:-.02em}
+h2{font-size:1.28rem;margin:1.7em 0 .5em;color:var(--tx);border-top:1px solid var(--line);
+ padding-top:1.1em}
+h3{font-size:1.05rem;margin:1.3em 0 .4em;color:var(--tx)}
+h4{font-size:.95rem;margin:1.1em 0 .3em;color:var(--dim);text-transform:uppercase;
+ letter-spacing:.06em}
+blockquote{margin:1em 0;padding:.6em 1em;border-left:3px solid var(--cyan);color:var(--dim);
+ background:#0e0e16}
+hr{border:none;border-top:1px solid var(--line);margin:2em 0}
+.migas{font-size:12.5px;color:var(--faint);margin-bottom:6px}
+.migas a{color:var(--dim)}
+.aviso{background:#fbbf2410;border:1px solid #fbbf2440;color:var(--amber);
+ border-radius:8px;padding:10px 13px;font-size:13.5px;margin:0 0 20px}
+.pie{margin-top:60px;padding-top:16px;border-top:1px solid var(--line);color:var(--faint);
+ font-size:12.5px;display:flex;gap:14px;flex-wrap:wrap}
+.idioma{font-size:12px;color:var(--dim);border:1px solid var(--line);border-radius:6px;
+ padding:3px 8px}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}
+ nav.arbol{position:static;max-height:none;border-right:none;border-bottom:1px solid var(--line)}
+ main{padding:20px 16px 60px}}
+</style></head><body>
+<header class="top">
+  <a class="brand" href="/">LUMEN <span>PROTOCOL</span></a>
+  <div class="buscar"><input id="q" placeholder="Buscar en 128 documentos… ( / )" autocomplete="off"><div id="res"></div></div>
+  
+</header>
+<div class="wrap">
+  <nav class="arbol"><details><summary>General <span style='color:#4b5563'>(3)</span></summary><a class="" href="/index.html">LUMEN documentation</a><a class="" href="/index_es.html">Documentación de LUMEN</a><a class="" href="/translations.html">Translation status</a></details><details><summary>ADR <span style='color:#4b5563'>(10)</span></summary><a class="" href="/adr/adr-001-lumen-tasks-proyeccion.html">ADR-001 — lumentasks como proyección separada de tasks</a><a class="" href="/adr/adr-002-perfil-de-nodo.html">ADR-002 — Perfil de nodo: un binario, varias filas</a><a class="" href="/adr/adr-003-identidad-de-flota.html">ADR-003 — Identidad de flota y prueba de bitácora</a><a class="" href="/adr/adr-004-descubrimiento.html">ADR-004 — Descubrimiento de nodos: un protocolo, firmado y con capacidades</a><a class="" href="/adr/adr-005-salto-de-nat.html">ADR-005 — Saltar el NAT entre nodos</a><a class="" href="/adr/adr-006-faro-foro.html">ADR-006 — El faro como foro de nodos</a><a class="" href="/adr/adr-008-rutas-dinamicas.html">ADR-008 — Rutas dinámicas: un endpoint es una fila</a><a class="" href="/adr/adr-009-interfaz-del-nodo.html">ADR-009 — La interfaz del nodo: un árbol de nodos sobre WASM</a><a class="" href="/adr/index.html">Architecture decisions</a><a class="" href="/adr/readme_es.html">Decisiones de arquitectura</a></details><details><summary>Architecture <span style='color:#4b5563'>(23)</span></summary><a class="" href="/architecture/agent_use_cases.html">A2A use cases: agents that share Namespaces across nodes</a><a class="" href="/architecture/arquitectura-capas-politica-autoridad.html">Arquitectura revisada — capas reales, política única, autoridad de escritura</a><a class="" href="/architecture/arquitectura-sitios.html">Arquitectura de sitios — las tres capas</a><a class="" href="/architecture/casos_uso_agentes.html">Casos de uso A2A: agentes que comparten Namespaces entre nodos</a><a class="" href="/architecture/cognitive_os.html">LUMEN Cognitive OS — Arquitectura Completa</a><a class="" href="/architecture/cognitive_os_en.html">LUMEN Cognitive OS — Complete Architecture</a><a class="" href="/architecture/device-gpu-mvm.html">DEVICE gpu: — cómputo en GPU desde M-Light</a><a class="" href="/architecture/extensibilidad-mvm.html">EXTENSIBILIDAD — MVM (Lumen M-Light) — Acceso a Internet (F1)</a><a class="" href="/architecture/map-full-diagnostico.html">El &quot;control de flujo&quot; no era control de flujo: era MDBMAPFULL</a><a class="" href="/architecture/pdb-first-architecture.html">PDB-First Persistence Architecture</a><a class="" href="/architecture/pdb_primer.html">PDB — Process Database (MUMPS-style Hierarchical Key-Value Store) — not the Protein Data Bank</a><a class="" href="/architecture/plan_evolucion.html">Plan de evolución: PDB + M-Light + MVM</a><a class="" href="/architecture/plan_evolucion_en.html">Evolution plan: PDB + M-Light + MVM</a><a class="" href="/architecture/propuesta-mvm-host-agentico.html">Propuesta — la MVM como host agéntico (familia del stack)</a><a class="" href="/architecture/rag-embeddings.html">RAG en M-Light: de TF-IDF a búsqueda vectorial</a><a class="" href="/architecture/rag-embeddings_en.html">RAG in M-Light: from TF-IDF to vector search</a><a class="" href="/architecture/rag-mvm-nativa.html">MVM nativa: el motor M-Light en Linux</a><a class="" href="/architecture/rag-mvm-nativa_en.html">Native MVM: the M-Light engine on Linux</a><a class="" href="/architecture/index.html">Architecture</a><a class="" href="/architecture/readme_es.html">Arquitectura</a><a class="" href="/architecture/roadmap_mlight.html">ROADMAP_MLIGHT</a><a class="" href="/architecture/roadmap_mlight_en.html">ROADMAP_MLIGHT_EN</a><a class="" href="/architecture/spec-m-agent.html">Spec M-Agent v0.3 — lenguaje M + modelo de ejecución LUMEN</a></details><details open><summary>History <span style='color:#4b5563'>(6)</span></summary><a class="" href="/history/ajustes.html">Ajustes al plan de evolución PDB + M-Light + MVM</a><a class="" href="/history/doc-map-2026-06-20.html">LUMEN Documentation Map</a><a class="act" href="/history/estado-sesion-nov23.html">Estado de la sesión 22-23 nov 2026</a><a class="" href="/history/historial.html">Historial de retiradas de docs/</a><a class="" href="/history/index.html">History</a><a class="" href="/history/readme_es.html">Histórico</a></details><details><summary>Operations <span style='color:#4b5563'>(23)</span></summary><a class="" href="/operations/bug-contar-serie.html">El bug de contarserie / leerserie — cerrado de raíz</a><a class="" href="/operations/bug-func-yield-return.html">RESUELTO — una $$FUNC que cede perdía su valor de retorno</a><a class="" href="/operations/build-i686-so-verificado.html">Compilación .SO verificada (2026-10-01) - paso a paso</a><a class="" href="/operations/build-wasm.html">Build de WASM</a><a class="" href="/operations/coste-verificacion-medido.html">Coste real de verificar — el cuello de un ledger</a><a class="" href="/operations/coste-verificacion-nas-vs-pc.html">Coste de verificar — PC frente a NAS (ARMv7)</a><a class="" href="/operations/ddp-durabilidad-configurable.html">Durabilidad configurable — sync / nosync / lote</a><a class="" href="/operations/ddp-durabilidad-medida-nas.html">Durabilidad unificada — medida real en la NAS</a><a class="" href="/operations/ddp-sync-vs-nosync-nas-pc.html">Sync vs nosync — NAS frente a PC, medido</a><a class="" href="/operations/guia_vm_api.html">🚀 GUÍA: MVM Web Engine + DDP Server (vmapi.py)</a><a class="" href="/operations/guia_vm_api_en.html">🚀 GUIDE: MVM Web Engine + DDP Server (vmapi.py)</a><a class="" href="/operations/lumen-ws-dashboard.html">LUMEN WebSocket Transport — Dashboard Protocol Extension</a><a class="" href="/operations/lumen_thinking_usage.html">Lumen Thinking Tools — Usage Guide</a><a class="" href="/operations/mapsize-en-el-perfil.html">MAPSIZE en el perfil — una sola fuente de verdad</a><a class="" href="/operations/mapsize-por-ambito.html">MAPSIZE — por qué un número fijo no sirve</a><a class="" href="/operations/nas-lote-y-quic-medido.html">Lote y QUIC medidos en la NAS</a><a class="" href="/operations/procedimiento-nodo-asus.html">PROCEDIMIENTO — conectar el Asus como nodo a cadences.app</a><a class="" href="/operations/pump-estado.html">pumpestado() — cierra la ambigüedad también en el ciclo completo</a><a class="" href="/operations/quic-servidor-paralelo.html">Servidor QUIC paralelo — de 10 a 40 barcos</a><a class="" href="/operations/ram-hub-medida.html">RAM del hub — medida, y la conclusión no era la esperada</a><a class="" href="/operations/index.html">Operations</a><a class="" href="/operations/readme_es.html">Operaciones</a><a class="" href="/operations/verificacion-por-lotes-nas.html">Verificación por lotes en la NAS — y por qué los sellos la hacen innecesaria</a></details><details><summary>Protocol <span style='color:#4b5563'>(31)</span></summary><a class="" href="/protocol/cableado-reconvergencia.html">Cableado — las cuatro piezas ahora se llaman</a><a class="" href="/protocol/cierre-reconvergencia.html">Cierre de la reconvergencia — y el bug que apareció al cerrarla</a><a class="" href="/protocol/consulta-zalo-lisa-transporte.html">Consulta a Zalo y Lisa — formato canónico y transporte entre nodos</a><a class="" href="/protocol/cota-de-epoch.html">Cota de epoch — lo que la custodia sola no puede parar</a><a class="" href="/protocol/ddp-barco-codigo-real.html">Replicación de hechos — perfil de barco en código real</a><a class="" href="/protocol/ddp-configurable-perfiles.html">DDP configurable — perfiles y banco de escenarios</a><a class="" href="/protocol/ddp-epoch-custodia.html">Cadena de custodia del epoch</a><a class="" href="/protocol/ddp-flota-e2e.html">DDP de punta a punta — verificación de flota</a><a class="" href="/protocol/ddp-indice.html">DDP de hechos — índice</a><a class="" href="/protocol/ddp-indice_en.html">DDP of facts — index</a><a class="" href="/protocol/ddp-lumen-spec.html">DDP de LUMEN — especificación</a><a class="" href="/protocol/ddp-quic-e2e.html">DDP sobre QUIC real — verificado</a><a class="" href="/protocol/ddp-split-brain-diseno.html">Split-brain — diseño</a><a class="" href="/protocol/ddp_llm_access.html">DDP API — Routines + Data Access for LLMs</a><a class="" href="/protocol/device-mcp-run.html">$DEVICE(&quot;mcp:run&quot;) — ejecutar una rutina en otro nodo, con prueba</a><a class="" href="/protocol/devices-catalogo.html">Catálogo de devices del motor</a><a class="" href="/protocol/digest-recalculable.html">Digest recalculable — detectar que dos réplicas materializaron distinto</a><a class="" href="/protocol/flota-en-recepcion.html">Verificación de flota en la recepción del hub</a><a class="" href="/protocol/flota-replicando.html">Flota replicando — barcos que escriben y convergen en un hub</a><a class="" href="/protocol/hecho-de-conflicto.html">Hecho de conflicto — de detección en memoria a evidencia persistente</a><a class="" href="/protocol/ledger.html">The LUMEN ledger — facts that can be proven</a><a class="" href="/protocol/lumen-universal-protocol-strategy.html">LUMEN Universal Protocol Strategy</a><a class="" href="/protocol/merkle-prueba-inclusion.html">Prueba de inclusión (Merkle) — demostrar un hecho sin entregar el registro</a><a class="" href="/protocol/nodo-real-flota-e2e.html">El nodo real verifica flota de punta a punta</a><a class="" href="/protocol/particion-diagnostico.html">Partición y reconvergencia: estado real</a><a class="" href="/protocol/propuesta-transporte-entre-nodos.html">Propuesta — transporte entre nodos LUMEN (no HTTP pelado)</a><a class="" href="/protocol/index.html">Protocol &amp; ledger</a><a class="" href="/protocol/readme_es.html">Protocolo y ledger</a><a class="" href="/protocol/reconvergencia-diseno.html">Reconvergencia del split-brain — diseño</a><a class="" href="/protocol/revision-cadena-decisiones.html">Revisión de la cadena de decisiones — Poli, Astrid, Smith y Zalo</a><a class="" href="/protocol/tipado-de-hechos.html">Tipado de hechos — la pieza que hace real la reconvergencia</a></details><details><summary>Research <span style='color:#4b5563'>(22)</span></summary><a class="" href="/research/benchmarks.html">LUMEN — Performance Benchmarks</a><a class="" href="/research/brief-web-oss.html">Brief — Rediseño de lumen.cadences.app como sitio oficial OSS de lumen-protocol</a><a class="" href="/research/ddp-escenarios-estudio.html">Escenarios DDP — estudio</a><a class="" href="/research/ddp-escenarios-papers.html">DDP para los escenarios de los papers — qué hay, qué falta</a><a class="" href="/research/ddp-prototipos-a-vs-b.html">Prototipos A vs B — resultado con las manos</a><a class="" href="/research/democratizacion-lumen-home-radio.html">LUMEN para la democratización de la IA</a><a class="" href="/research/diseno-p0-2-telemetria.html">P0-2 — Telemetría por tool: diseño y plan</a><a class="" href="/research/enterprise-stress-test-2026-06-20-ref.html">Enterprise Stress Test Results — Token-Efficient Tools (June 20, 2026)</a><a class="" href="/research/enterprise-stress-testing-2026-06-20.html">Enterprise Stress Testing — LUMEN MCP Servers</a><a class="" href="/research/estado-real-por-afirmacion.html">Estado real por afirmación — LUMEN</a><a class="" href="/research/estado-real-por-afirmacion_en.html">Real status by claim — LUMEN</a><a class="" href="/research/estudio-kanban-compartido-nodos.html">Estudio — Kanban compartido entre nodos LUMEN y Hermes (punto único de verdad)</a><a class="" href="/research/estudio-lumen-puente-saas-nodos.html">Estudio — LUMEN como puente entre SaaS organizacional y nodos autónomos</a><a class="" href="/research/p0-1-vs-estudio-juego.html">P0-1 visto desde el estudio del juego — y un hallazgo que lo amplía</a><a class="" href="/research/p0-2-resultado.html">P0-2 — Resultado: telemetría por tool</a><a class="" href="/research/poll-sin-ambiguedad.html">poll() sin ambigüedad — Vacio | Cerrado</a><a class="" href="/research/propuesta-p0-1-perfiles-catalogo.html">P0-1 — Perfiles de catálogo: propuesta basada en el código real</a><a class="" href="/research/index.html">Research &amp; benchmarks</a><a class="" href="/research/readme_es.html">Investigación y benchmarks</a><a class="" href="/research/simulacion-flota-20-nodos.html">Simulación de flota — 20 nodos reales</a><a class="" href="/research/token-efficient-tools-2026-06-20.html">Token-Efficient Tools — LUMEN Cognitive OS</a><a class="" href="/research/validacion-puente-saas-nodos.html">Validación con Zalo y Poli — LUMEN como puente SaaS ↔ nodos</a></details><details><summary>Papers <span style='color:#4b5563'>(3)</span></summary><a class="" href="/research/papers/paper-curacion-distribuida-llm-free.html">Curación distribuida de modelos LLM gratuitos: arquitectura y evaluación empírica de un tejido de inferencia d</a><a class="" href="/research/papers/index.html">Papers</a><a class="" href="/research/papers/readme_es.html">Papers</a></details><details><summary>Security <span style='color:#4b5563'>(7)</span></summary><a class="" href="/security/ed25519-en-arm-diagnostico.html">Por qué Ed25519 es 45× más lento en la NAS — y qué implica para Raspberry</a><a class="" href="/security/flota-con-defensas.html">La flota con las defensas conectadas — y probadas</a><a class="" href="/security/post-quantum.html">Post-quantum cryptography in LUMEN</a><a class="" href="/security/index.html">Security</a><a class="" href="/security/readme_es.html">Seguridad</a><a class="" href="/security/tls-ml-dsa.html">TLS con certificado ML-DSA — spike y estado</a><a class="" href="/security/tls-ml-dsa_en.html">TLS with ML-DSA certificate — spike and status</a></details></nav>
+  <main>
+    <div class="migas"><a href="/">Documentación</a> / history</div>
+    <div class="aviso">Notas de sesión y planes superados. Se conserva por trazabilidad: NO es guía actual.</div>
+    <h1 id="estado-de-la-sesion-22-23-nov-2026">Estado de la sesión 22-23 nov 2026</h1>
+<blockquote>
+<p>Traspaso para retomar en frío. Lo hecho, lo verificado y lo que queda.</p>
+</blockquote>
+<h2 id="hecho-y-verificado-en-produccion">Hecho y verificado en producción</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Qué</th>
+<th>Dónde</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Smith</strong>: asesores vuelven a lanzarse (doble escape en Python y en M)</td>
+<td><code>poli</code></td>
+</tr>
+<tr>
+<td><strong><code>entries_for_fiber</code></strong>: el fiber ve la PDB del turno</td>
+<td><code>lumen-m-light/src/host.rs</code></td>
+</tr>
+<tr>
+<td><strong><code>DEVICE_CATALOG</code></strong> declaraba mal <code>audio/img/cam</code></td>
+<td><code>host.rs</code></td>
+</tr>
+<tr>
+<td><strong><code>hw:temp</code></strong> cae a <code>/sys/class/hwmon</code> + 11 tests</td>
+<td><code>hw.rs</code></td>
+</tr>
+<tr>
+<td><strong><code>sys:mvm</code></strong> paniqueaba en WASM</td>
+<td><code>host.rs</code></td>
+</tr>
+<tr>
+<td><strong><code>m_execute_async</code></strong>: el bucle ceder/inject/reanudar vive en el motor</td>
+<td><code>wasm.rs</code></td>
+</tr>
+<tr>
+<td><strong>Estado observable de Smith</strong> (<code>^SMITHID</code>: fase, dominios, asesores, ms)</td>
+<td><code>poli</code></td>
+</tr>
+<tr>
+<td><strong>Tres <code>SET OUT=""</code></strong> que rompían parámetros <code>.ref</code></td>
+<td><code>poli</code></td>
+</tr>
+<tr>
+<td><strong>Web</strong>: <code>/agents</code>, bilingüe, menos venta</td>
+<td><code>lumen-site</code></td>
+</tr>
+<tr>
+<td><strong>LLM de pruebas</strong>: cascada de 11 modelos <code>:free</code>, 1500 tokens, rate limit por minuto</td>
+<td><code>lumen-site/functions</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>79/79 tests Rust verdes.</strong></p>
+<h2 id="segunda-tanda-23-nov-tarde">Segunda tanda (23-nov, tarde)</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Qué</th>
+<th>Dónde</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>BUG <code>$$FUNC</code> que cede pierde su retorno — CERRADO</strong></td>
+<td><code>lumen-m-light/src/vm.rs</code> (<code>27c330f8</code>)</td>
+</tr>
+<tr>
+<td><strong>Smith de punta a punta</strong>: <code>RET=1</code> + 223 caracteres por <code>.REF</code></td>
+<td>verificado</td>
+</tr>
+<tr>
+<td>Regresión nueva: <code>funcion_que_cede_devuelve_su_valor_de_retorno</code></td>
+<td><code>vm.rs</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>80/80 tests Rust verdes.</strong></p>
+<p>El bug del intérprete que bloqueaba Smith está resuelto. Resumen de la causa:
+<code>reanudar_funcion</code> borraba <code>yield_future</code> (y <code>$DEVICE("llm:call")</code> es
+re-ejecutable por diseño → fork nuevo en cada resume, bucle infinito), y el
+valor del <code>QUIT</code> viajaba en <code>return_value</code>, un registro efímero que ya se
+había consumido. Ahora el valor se deposita en <code>state.vars</code>
+(<code>%QUITFUNC:LABEL.RUT#depth</code>) —el mismo mecanismo que hace funcionar <code>.REF</code>—
+y se recoge al re-evaluar la expresión.</p>
+<p>Detalle completo en <code>docs/operations/BUG-func-yield-return.md</code>.</p>
+<h2 id="limpieza-hecha">Limpieza hecha</h2>
+<ul>
+<li>Borrado <code>lumen-protocol-web</code> (repo + proyecto Cloudflare): duplicaba la demo.</li>
+<li>Borrado <code>lumen-agents</code>: era la tercera copia de las rutinas. Rescatado su
+  <code>seed/personas.mac</code> y dos docs → <code>poli/seed/</code> y <code>poli/docs/</code>.</li>
+<li>Borrado <code>orchestrator.m</code>: no compilaba como etiqueta y nadie lo usaba.</li>
+<li>Borrados 1,4 MB de wasm duplicado en <code>lumen-site/site/demo/</code>.</li>
+</ul>
+<p><strong>Ahora hay UNA sola copia de <code>SMITH.mac</code></strong> (<code>poli/src/core/</code>). Antes había
+dos con contenido distinto, y los fixes se hacían en la que no se ejecutaba.</p>
+<h2 id="lo-que-queda-abierto">Lo que queda abierto</h2>
+<h3 id="1-bug-del-interprete-resuelto-23-nov-tarde">1. BUG del intérprete — RESUELTO (23-nov, tarde)</h3>
+<p><code>docs/operations/BUG-func-yield-return.md</code></p>
+<p>Cerrado en <code>27c330f8</code>. Una <code>$$FUNC</code> que cede conserva ahora su valor de
+retorno. Afectaba a cualquier <code>S = $$FUNC()</code> con LLM dentro y fallaba en
+silencio.</p>
+<h3 id="2-smith-de-punta-a-punta-resuelto">2. Smith de punta a punta — RESUELTO</h3>
+<p>Verificado: <code>$$STREAM^SMITH</code> devuelve <code>RET=1</code> <strong>y</strong> llena <code>.REF</code> con 223
+caracteres de los asesores. Las dos vías funcionan a la vez.</p>
+<p><strong>Nota sobre credenciales</strong>: <code>llm_router.mac</code> elige <code>deepseek</code> por defecto.
+Sin <code>DEEPSEEK_API_KEY</code> el pipeline devuelve un <code>401</code> de <code>api.deepseek.com</code>
+—correctamente, dentro de <code>OUT</code>, sin romper—. Para pruebas con mock:
+<code>S ^LLMROUTER("fast")="local^m"</code> (y lo mismo para <code>balanced</code> y <code>deep</code>).</p>
+<h3 id="3-fibers-en-wasm-en-gran-parte-resuelto-sin-rayon">3. Fibers en WASM — EN GRAN PARTE RESUELTO, SIN RAYON</h3>
+<p>No hay hilos: <code>fiber:bg</code> da error limpio porque el pool usa
+<code>std::thread::spawn</code> + <code>mpsc</code>, que no existen en wasm32.</p>
+<p><strong>Pero Smith ya no los necesita.</strong> Se descubrió que <code>llm:fork</code> y <code>llm:await</code>
+SÍ funcionan en el navegador, y que basta con sustituir <code>$FIBER("bg")</code> por
+ese par para tener el pipeline completo. Medido en el WASM real:</p>
+<pre><code>llm:fork  -&gt; id (encola, no bloquea)
+llm:await -&gt; texto (o vacío hasta que el host inyecte)
+ciclo completo con m_execute_async: RET=1 | FASE=hecho | N=2 | RESP=2
+</code></pre>
+<p>Consecuencia: <strong><code>wasm-bindgen-rayon</code> deja de ser necesario para Smith</strong>. Solo
+haría falta para correr M arbitrario en paralelo en el edge — no para LLM.
+La vía de <code>COOP</code>/<code>COEP</code> y el rediseño async de <code>vm.rs</code> quedan aparcados
+hasta que aparezca ese caso.</p>
+<p>Diferencia práctica entre los dos caminos:
+- <strong>nodo (fibers)</strong>: paralelismo real, N llamadas HTTP a la vez.
+- <strong>navegador (fork)</strong>: concurrencia, el host las resuelve entre pasadas.</p>
+<h3 id="4-indexeddb">4. IndexedDB</h3>
+<p>Valorado: <strong>no va en el motor</strong> (IndexedDB no tiene API síncrona y <code>$SET</code> sí).
+Va en el consumidor: guardar el array <code>globals</code> que ya devuelve cada ejecución.</p>
+<p><strong>Ojo al probar en WASM</strong>: <code>m_execute_routines_out</code> NO persiste globals entre
+llamadas. Hay que pasar <code>r.globals</code> de una a la siguiente, como hace la
+consola con su variable <code>globals</code>. Si no, cada ejecución arranca con la PDB
+vacía y los síntomas engañan (un seed que "no funciona", un <code>DETECT</code> que
+siempre devuelve <code>poli</code>).</p>
+<h3 id="5-ejemplo-de-flujo-de-acceso">5. Ejemplo de flujo de acceso</h3>
+<p>Diseñado, sin construir: código de acceso → PDB → registro → LLM detecta
+patrón → escribe regla → se aplica en caliente. <strong>Sin HTTP y sin visión
+facial</strong> (descartadas por RGPD y por no caber en el binario).</p>
+<h3 id="6-consola-pintar-el-estado-de-smith-en-vivo">6. Consola: pintar el estado de Smith en vivo</h3>
+<p><code>^SMITHID</code> ya publica todo lo necesario — <code>fase</code>, <code>dominios</code>, <code>n</code>, <code>resp</code>,
+<code>fallidos</code>, <code>timeouts</code>, <code>ms</code>, <code>res</code> y la traza <code>hist</code>. La consola todavía no
+lo lee. <strong>Media hora de trabajo y es lo que más se ve en la demo.</strong></p>
+<h2 id="smith-orquestacion-23-nov-noche">Smith: orquestación (23-nov, noche)</h2>
+<p>Tras el bug del intérprete, se revisó la orquestación entera y se reescribió
+lo que estaba mal. Cuatro commits en <code>poli</code> (<code>8e84e20</code> → <code>e05b70e</code>) más uno
+en <code>lumen-protocol</code> (<code>5f9839f1</code>).</p>
+<h3 id="lo-que-se-arreglo">Lo que se arregló</h3>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Problema</th>
+<th>Estado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>DEVICE_CATALOG</code> no listaba <code>fiber:*</code></td>
+<td>el device funcionaba pero <code>sys:has</code> daba 0 <strong>también en el nodo</strong>; Smith tomaba el camino de navegador en el nodo y acababa en <code>stack overflow</code></td>
+</tr>
+<tr>
+<td><code>wasm_llm_fork</code> deduplicaba contra una lista que se vacía (<code>mem::take</code>)</td>
+<td>3 forks del mismo prompt daban <code>1,2,3</code>; ahora <code>1,1,1</code></td>
+</tr>
+<tr>
+<td><code>llm:await</code> que cede revienta el motor wasm</td>
+<td>en wasm no cede; el host completa los forks</td>
+</tr>
+<tr>
+<td><code>m_execute_async</code> solo reanudaba</td>
+<td>ahora repite si completó con forks en vuelo</td>
+</tr>
+<tr>
+<td>Tres listas de agentes desincronizadas</td>
+<td><code>SMITHKW</code> lee la PDB: <code>KW</code>, <code>LABEL</code> y <code>MODES</code></td>
+</tr>
+<tr>
+<td><code>ACTIVE()</code> preguntaba por <code>smith:stream</code>, que Smith no usa</td>
+<td>ahora por <code>llm:fork</code></td>
+</tr>
+<tr>
+<td>Cabecera documentaba una arquitectura fantasma</td>
+<td>reescrita</td>
+</tr>
+<tr>
+<td>Timeout único de 120 s por asesor</td>
+<td>dos niveles: <code>timeout_ms</code> (90 s) y <code>deadline_ms</code> (150 s)</td>
+</tr>
+<tr>
+<td>Un timeout y un error eran indistinguibles</td>
+<td><code>JUNTA</code> lee el campo <code>ok</code>; <code>^SMITHID("fallidos")</code></td>
+</tr>
+<tr>
+<td>Tope de 3 dominios invisible</td>
+<td><code>max_dominios</code> configurable, con aviso si se sube</td>
+</tr>
+<tr>
+<td>Sin revisión del resultado</td>
+<td>fase <code>revisando</code> + <code>max_rehacer</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="maquina-de-fases-patron-tomado-de-lisa">Máquina de fases (patrón tomado de Lisa)</h3>
+<p><code>STREAM</code> ya no es una función monolítica: es un bucle sobre <code>PASO^SMITH</code>, que
+avanza <strong>una</strong> fase y vuelve. Fases:</p>
+<pre><code>recibido -&gt; detectando -&gt; lanzando -&gt; esperando -&gt; sintetizando -&gt; revisando
+                                                                      |
+                                                          hecho / fallido (1 rehacer)
+</code></pre>
+<p><code>vacio</code> es terminal (sin asesores). Cada transición queda en
+<code>^SMITHID("hist",n)</code> con formato <code>desde|hasta|motivo|hora</code>, así que se puede
+reconstruir por dónde pasó, no solo dónde está.</p>
+<p>Lo que <strong>no</strong> se copió de Lisa: sus 8 estados (<code>PLANNING</code>, <code>BLOCKED</code>,
+<code>REVIEWING</code> con feedback iterativo). Smith no planifica pasos ni los ejecuta;
+reparte una consulta. Meter ese vocabulario sería disfrazar de progreso algo
+que no lo es.</p>
+<h3 id="configuracion-nueva-en-smith">Configuración nueva en <code>^SMITH</code></h3>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Global</th>
+<th>Defecto</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>^SMITH("regla","max_dominios")</code></td>
+<td>3</td>
+<td>tope de asesores por consulta</td>
+</tr>
+<tr>
+<td><code>^SMITH("regla","timeout_ms")</code></td>
+<td>90000</td>
+<td>timeout <strong>por asesor</strong></td>
+</tr>
+<tr>
+<td><code>^SMITH("regla","deadline_ms")</code></td>
+<td>150000</td>
+<td>tope del pipeline entero</td>
+</tr>
+<tr>
+<td><code>^SMITH("regla","max_rehacer")</code></td>
+<td>1</td>
+<td>reintentos de la síntesis en <code>revisando</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Ojo con <code>timeout_ms</code>:</strong> <code>fiber:await_all</code> lo aplica a CADA asesor, no al
+lote. 3 asesores a 90 s son hasta 270 s. Por eso existe <code>deadline_ms</code>, que es
+el que acota de verdad.</p>
+<h2 id="decisiones-tomadas-no-reabrir">Decisiones tomadas (no reabrir)</h2>
+<ul>
+<li><strong><code>lumen.cadences.app</code> ES la página oficial de lumen-protocol.</strong> El
+  subdominio <code>lumen-protocol.cadences.app</code> queda en standby: el SEO ya apunta
+  a <code>lumen.cadences.app</code>.</li>
+<li><strong>Frontera LUMEN/ECOS: se queda como está.</strong> No se redefine qué se libera.</li>
+<li><strong>Idioma: inglés y español, todo traducido.</strong> En <code>lumen-site</code> el defecto es
+  español (público hispanohablante); en un sitio del protocolo sería inglés.</li>
+<li><strong>La web usa <code>lumen-site</code></strong>, no un repo nuevo. No crear más repos de web.</li>
+</ul>
+<h2 id="trampas-conocidas-de-m-light">Trampas conocidas de M-Light</h2>
+<p>En <code>skills/lumen/mvm-interpreter-pitfalls</code>, que es la fuente viva. Resumen de
+las caras, todas con caso mínimo reproducible:</p>
+<ul>
+<li><code>FOR</code> que duplica iteraciones si el cuerpo llama a ciertas cosas (crear
+  fibers, ceder, <code>DEVICE</code> dentro).</li>
+<li><code>QUIT</code> sin valor devuelve vacío — <strong>es correcto</strong>.</li>
+<li><code>SET .ref = "literal"</code> rompe la referencia.</li>
+<li><strong>NO borrar <code>yield_future</code> al reanudar.</strong> <code>$DEVICE("llm:call")</code> es
+  re-ejecutable por diseño: reutiliza el id para hacer <code>poll</code>. Borrarlo
+  dispara un LLM nuevo en cada resume (bucle infinito).</li>
+<li><strong>Rebobinar el ip para re-evaluar una expresión exige truncar
+  <code>state.output</code></strong> a su longitud previa, o el <code>WRITE</code> de cada intento se
+  acumula.</li>
+<li><strong><code>IF cond GOTO ETIQUETA</code> NO SALTA — la condición se ignora.</strong> Verificado
+  con caso mínimo: imprime la línea siguiente tanto si la condición es cierta
+  como si no. Para despachar por estado, encadena <code>IF ... QUIT 1</code> y
+  <code>QUIT $$SIGUIENTE^RUTINA(args)</code>. Y ojo: una llamada a rutina <strong>no comparte
+  locales</strong>.</li>
+<li><strong><code>GOTO</code> a etiqueta en una rutina que luego cede</strong> pierde el resultado y en
+  WASM acaba en <code>unreachable</code>.</li>
+<li><strong><code>.ref</code> de dos saltos no propaga</strong>: <code>DO OTRA(ids,.OUT)</code> deja <code>OUT</code> vacío;
+  hace falta una variable local intermedia.</li>
+<li><strong>Varios <code>llm:await</code> en UNA línea</strong> revientan el motor wasm con 2+ ids.
+  Uno por línea.</li>
+<li><strong><code>DO</code> con cuerpo de puntos</strong> duplica efectos cuando la rutina cede.</li>
+<li><code>$GLOBAL</code> no existe.</li>
+<li><strong><code>m_llm_pending()</code> hace <code>mem::take</code></strong>: vacía la lista al leerla. Cualquier
+  deduplicación que dependa de ella se rompe en cuanto el host la consulta.</li>
+<li><strong>En WASM, <code>m_execute_routines_out</code> no persiste globals</strong>: hay que pasar
+  <code>r.globals</code> entre llamadas o cada ejecución arranca con la PDB vacía.</li>
+<li>Probar fibers con mock <strong>persistente</strong>, no embebido.</li>
+</ul>
+    <div class="pie"><a href="https://github.com/GonzaloMonzonC/lumen-protocol">Repositorio</a> · <a href="https://lumen-mvm.cadences.app">lumen-mvm</a> · <a href="https://lumen-wasm.cadences.app">lumen-wasm</a> · <a href="https://github.com/GonzaloMonzonC/lumen-protocol/blob/main/history/ESTADO-sesion-nov23.md">Editar esta página</a></div>
+  </main>
+</div>
+<script>
+const inp=document.getElementById('q'),res=document.getElementById('res');
+let idx=[];
+fetch('/search.json').then(r=>r.json()).then(d=>{idx=d});
+inp.addEventListener('input',()=>{
+  const q=inp.value.trim().toLowerCase();
+  if(q.length<2){res.style.display='none';return}
+  const hits=idx.filter(x=>(x.t+' '+x.s+' '+x.h).toLowerCase().includes(q)).slice(0,20);
+  res.innerHTML=hits.length?hits.map(x=>`<a href="${x.u}"><span class="sec">${x.s}</span><br>${x.t}</a>`).join(''):'<a>nada</a>';
+  res.style.display='block';
+});
+document.addEventListener('click',e=>{if(!e.target.closest('.buscar'))res.style.display='none'});
+document.addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement!==inp){e.preventDefault();inp.focus()}});
+</script>
+</body></html>

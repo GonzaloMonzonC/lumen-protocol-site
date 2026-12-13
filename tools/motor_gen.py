@@ -139,6 +139,8 @@ def generar_motor(docs: pathlib.Path, textos: dict, mapa: dict, out: pathlib.Pat
         titulo = re.sub(r"[*_`◆]", "", m.group(1)).strip()[:90] if m else rel
         base = mapa[rel].strip("/").replace(".html", "")
         for i, t in enumerate(_trocear(limpio)):
+            if t.count(".md") >= 5 or t.count("]( ") >= 5:
+                continue   # lista de enlaces: no es contenido
             trozos.append({"id": base + "#" + str(i), "url": mapa[rel], "t": titulo, "x": t})
 
     (destino / "corpus.json").write_text(json.dumps({"docs": trozos}, ensure_ascii=False), encoding="utf-8")
@@ -158,7 +160,10 @@ def generar_motor(docs: pathlib.Path, textos: dict, mapa: dict, out: pathlib.Pat
         '<title>Buscar con el motor · LUMEN Protocol</title>'
         "<style>" + css + MOTOR_CSS + "</style></head><body>"
         '<header class="top"><a class="brand" href="/">LUMEN <span>PROTOCOL</span></a>'
-        '<span style="color:var(--faint);font-size:12.5px">buscar con el motor · BM25 en tu navegador</span></header>'
+        '<span style="color:var(--faint);font-size:12.5px">buscar con el motor · BM25 en tu navegador</span>'
+        '<a href="https://lumen-wasm.cadences.app/demo/voz/" target="_blank" rel="noopener" '
+        'style="font-size:12.5px;border:1px solid var(--line);border-radius:8px;padding:7px 11px;color:var(--dim)">'
+        'preguntar hablando ↗</a></header>'
         '<div class="mwrap"><h1>Buscar con el motor</h1>'
         '<p class="sub">La consulta la resuelve <code>rag:query</code> del motor, con el corpus de esta '
         'documentación cargado en tu pestaña. Nada sale de aquí. Para filtrar por título mientras escribes, '

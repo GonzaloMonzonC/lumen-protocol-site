@@ -70,6 +70,9 @@ hr{border:none;border-top:1px solid var(--line);margin:2em 0}
 <header class="top">
   <a class="brand" href="/">LUMEN <span>PROTOCOL</span></a>
   <div class="buscar"><input id="q" placeholder="Buscar en 129 documentos… ( / )" autocomplete="off"><div id="res"></div></div>
+  <a id="rag" href="https://lumen-wasm.cadences.app/demo/rag/" target="_blank" rel="noopener"
+     title="Buscar con el motor (RAG), en tu navegador"
+     style="font-size:12.5px;border:1px solid var(--line);border-radius:8px;padding:7px 11px;color:var(--dim)">buscar con el motor ↗</a>
   
 </header>
 <div class="wrap">
@@ -327,6 +330,12 @@ inp.addEventListener('input',()=>{
 });
 document.addEventListener('click',e=>{if(!e.target.closest('.buscar'))res.style.display='none'});
 document.addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement!==inp){e.preventDefault();inp.focus()}
-  if(e.key==='Escape'){res.style.display='none';inp.blur()}});
+  if(e.key==='Escape'){res.style.display='none';inp.blur()}
+  // Ctrl+Enter (o Cmd+Enter): la pregunta va al motor, no al filtro
+  if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();
+    location.href='https://lumen-wasm.cadences.app/demo/rag/?q='+encodeURIComponent(inp.value)}});
+const rag=document.getElementById('rag');
+if(rag)rag.addEventListener('click',()=>{if(inp.value.trim())
+  rag.href='https://lumen-wasm.cadences.app/demo/rag/?q='+encodeURIComponent(inp.value.trim())});
 </script>
 </body></html>

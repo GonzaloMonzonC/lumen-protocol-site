@@ -106,17 +106,33 @@ hr{border:none;border-top:1px solid var(--line);margin:2em 0}
 
 JS_BUSCAR = """
 const inp=document.getElementById('q'),res=document.getElementById('res');
+// sin acentos ni mayusculas: 'indexacion' encuentra 'indexación'
+const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 let idx=[];
-fetch('/search.json').then(r=>r.json()).then(d=>{idx=d});
+fetch('/search.json').then(r=>r.json()).then(d=>{idx=d.map(x=>({...x,
+  nt:norm(x.t), ns:norm(x.s), nh:norm(x.h||''), nx:norm(x.x||'')}))});
 inp.addEventListener('input',()=>{
-  const q=inp.value.trim().toLowerCase();
+  const q=norm(inp.value.trim());
   if(q.length<2){res.style.display='none';return}
-  const hits=idx.filter(x=>(x.t+' '+x.s+' '+x.h).toLowerCase().includes(q)).slice(0,20);
-  res.innerHTML=hits.length?hits.map(x=>`<a href="${x.u}"><span class="sec">${x.s}</span><br>${x.t}</a>`).join(''):'<a>nada</a>';
+  const hits=[];
+  for(const x of idx){
+    let p=0;
+    if(x.nt.includes(q))p+=100;          // el titulo manda
+    else if(x.nh.includes(q))p+=30;      // luego los encabezados
+    else if(x.nx.includes(q))p+=8;       // y por ultimo el cuerpo
+    else if(x.ns.includes(q))p+=3;
+    if(p)hits.push({x,p});
+  }
+  hits.sort((a,b)=>b.p-a.p);
+  res.innerHTML=hits.length?hits.slice(0,15).map(({x,p})=>{
+    const t=x.t.replace(new RegExp('('+q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig'),'<mark style="background:#22d3ee33;color:#e5e7eb">$1</mark>');
+    return `<a href="${x.u}"><span class="sec">${x.s}</span><br>${t}</a>`;
+  }).join(''):'<a>nada para «'+inp.value+'»</a>';
   res.style.display='block';
 });
 document.addEventListener('click',e=>{if(!e.target.closest('.buscar'))res.style.display='none'});
-document.addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement!==inp){e.preventDefault();inp.focus()}});
+document.addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement!==inp){e.preventDefault();inp.focus()}
+  if(e.key==='Escape'){res.style.display='none';inp.blur()}});
 """
 
 
@@ -255,11 +271,16 @@ def main() -> int:
         destino.parent.mkdir(parents=True, exist_ok=True)
         destino.write_text(pagina, encoding="utf-8", newline="\n")
 
+        extracto = re.sub(r"```.*?```", " ", cuerpo_md, flags=re.S)
+        extracto = re.sub(r"^\s*(#{1,6}|>|\|).*$", " ", extracto, flags=re.M)
+        extracto = re.sub(r"[*_`\[\]()]", " ", extracto)
+        extracto = re.sub(r"\s+", " ", extracto).strip()[:700]
         indice_busqueda.append({
             "t": titulo,
             "u": url,
             "s": carpeta or "General",
             "h": encabezados(cuerpo_md),
+            "x": extracto,
         })
 
     # 4) portada: docs/INDEX.md si existe; si no, lista de carpetas

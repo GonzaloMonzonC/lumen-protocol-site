@@ -145,6 +145,60 @@ si pierde la nube, sigue decidiendo.</p>
 <h2 id="puedo-hacer-un-fork-y-venderlo">¿Puedo hacer un fork y venderlo?</h2>
 <p>Sí. MIT lo permite, manteniendo el aviso de copyright. No hay cláusula que lo
 impida ni obligación de publicar tus cambios.</p>
+<h2 id="como-se-autentica-un-nodo-que-cifrado-usais">¿Cómo se autentica un nodo? ¿Qué cifrado usáis?</h2>
+<p>Un nodo se identifica con <strong>clave pública/privada (Ed25519)</strong> y los mensajes entre
+nodos se firman: la identidad no es un usuario y contraseña, es una clave. El
+transporte usa <strong>QUIC con TLS 1.3</strong> y hay una capa <strong>post-cuántica híbrida</strong> (ML-DSA)
+en los enlaces. Para llamadas máquina a máquina hay <strong>HMAC-SHA256</strong>. Todo eso está
+en la sección de Seguridad, con el detalle de cada pieza.</p>
+<h2 id="esto-aguanta-un-ataque-de-replay">¿Esto aguanta un ataque de replay?</h2>
+<p>Sí, hay <strong>anti-replay</strong>: cada mensaje lleva un número de secuencia por nodo (<code>^MCPSEQ</code>)
+y un mensaje repetido se descarta. Está implementado y probado; no es una intención.</p>
+<h2 id="habeis-auditado-el-codigo">¿Habéis auditado el código?</h2>
+<p>Hay <strong>auditoría propia documentada</strong>: revisión de dependencias contra vulnerabilidades
+reales, auditoría de código nativo (<code>unsafe</code>, FFI) y pruebas de protocolo. Lo que <strong>no</strong>
+hay es una auditoría externa pagada. La diferencia importa y aquí se dice.</p>
+<h2 id="en-que-se-diferencia-de-langchain-u-otros-orquestadores">¿En qué se diferencia de LangChain u otros orquestadores?</h2>
+<p>No es un orquestador: <strong>no hay un grafo de agentes en código</strong>. En LUMEN una decisión
+es una <strong>fila</strong> en la base de datos, y el motor la ejecuta de forma determinista. Eso
+significa que el mismo estado da la misma decisión, que se puede comparar entre nodos
+con un digest y que no hace falta un runtime de orquestación aparte: el motor <strong>es</strong>
+el runtime.</p>
+<h2 id="se-puede-migrar-lo-que-tengo-en-postgres">¿Se puede migrar lo que tengo en Postgres?</h2>
+<p><strong>No hay un importador de Postgres</strong> y decirlo es la respuesta honesta. Lo que sí hay
+es una base jerárquica (PDB) a la que se pueden cargar datos por lotes con
+herramientas de importación, y una capa SQL. Si tu modelo de datos depende de SQL
+complejo, esto no es un reemplazo directo.</p>
+<h2 id="funciona-con-catalan-o-con-otros-idiomas">¿Funciona con catalán o con otros idiomas?</h2>
+<p>El motor es <strong>agnóstico al idioma</strong>: las rutinas y la base no entienden de lenguas. La
+documentación está en español e inglés, y la demo busca en español. Un corpus en
+catalán funciona igual si se indexa; lo que no hay es la documentación traducida.</p>
+<h2 id="me-sirve-para-llevar-los-pedidos-de-mi-tienda">¿Me sirve para llevar los pedidos de mi tienda?</h2>
+<p>Como motor de decisión, sí: pedidos, stock y reglas caben en la base y el motor los
+ejecuta sin nube. Lo que <strong>no</strong> es: no es un ERP con pantallas de facturación. Hay
+aplicaciones encima (ProjectOS/TPV) que sí lo son.</p>
+<h2 id="cuantos-documentos-puede-indexar-puedo-meter-30000">¿Cuántos documentos puede indexar? ¿Puedo meter 30.000?</h2>
+<p><strong>Probado con 31.971 documentos</strong> en un nodo (índice en disco, búsqueda en 5,5 ms).
+30.000 no es un problema de tamaño: es el orden de magnitud con el que ya se ha
+medido. Lo que crece con el corpus es el tiempo de construcción del índice, no la
+consulta.</p>
+<h2 id="que-puertos-abre-y-a-donde-llama">¿Qué puertos abre y a dónde llama?</h2>
+<p><strong>No abre puertos hacia fuera.</strong> Las salidas son conexiones <strong>salientes</strong> (bridges
+HTTP y túneles) y la replicación va por QUIC. En local, el nodo escucha en su puerto
+HTTP/MCP (por defecto <strong>8142</strong>) y nada más. Sin configurar un túnel, no hay nada
+expuesto a internet.</p>
+<h2 id="corre-en-windows-y-en-un-servidor-viejo">¿Corre en Windows? ¿Y en un servidor viejo?</h2>
+<p><strong>Sí a las dos.</strong> Se desarrolla en Windows y compila para x86_64 e i686; el binario
+es de <strong>~4 MB</strong> y la base de datos es un fichero, así que un servidor modesto sirve.
+En ARM (armv7) también compila: se ha usado en una NAS.</p>
+<h2 id="cuantos-usuarios-teneis">¿Cuántos usuarios tenéis?</h2>
+<p><strong>No hay una cifra pública</strong>, y no se va a inventar. El proyecto está en fase de
+desarrollo activo con usuarios técnicos; las métricas que se publican son de
+rendimiento, no de audiencia.</p>
+<h2 id="teneis-documentacion-decente">¿Tenéis documentación decente?</h2>
+<p>Sí, y es <strong>verificable</strong>: 133 documentos publicados, con buscador, mapa canónico,
+versión en inglés de lo importante y esta misma FAQ. Cada afirmación técnica enlaza
+al documento que la sostiene; lo que no está medido, se dice.</p>
     <div class="pie"><a href="https://github.com/GonzaloMonzonC/lumen-protocol">Repositorio</a> · <a href="https://lumen-mvm.cadences.app">lumen-mvm</a> · <a href="https://lumen-wasm.cadences.app">lumen-wasm</a> · <a href="https://github.com/GonzaloMonzonC/lumen-protocol/blob/main/architecture/faq-evaluadores.md">Editar esta página</a></div>
   </main>
 </div>

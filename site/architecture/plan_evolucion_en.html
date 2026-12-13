@@ -24,7 +24,7 @@ th{color:var(--dim);font-size:12px;text-transform:uppercase;letter-spacing:.06em
  align-items:center;flex-wrap:wrap}
 .brand{font-weight:600;color:var(--tx);letter-spacing:-.01em}
 .brand span{color:var(--cyan)}
-.buscar{flex:1;min-width:220px;max-width:420px}
+.buscar{flex:1;min-width:220px;max-width:420px;position:relative}
 .buscar input{width:100%;background:#12121a;border:1px solid var(--line);border-radius:8px;
  padding:8px 11px;color:var(--tx);font:13px inherit;outline:none}
 .buscar input:focus{border-color:var(--cyan)}
@@ -70,7 +70,7 @@ hr{border:none;border-top:1px solid var(--line);margin:2em 0}
 <header class="top">
   <a class="brand" href="/">LUMEN <span>PROTOCOL</span></a>
   <div class="buscar"><input id="q" placeholder="Buscar en 129 documentos… ( / )" autocomplete="off"><div id="res"></div></div>
-  <a id="rag" href="https://lumen-wasm.cadences.app/demo/rag/" target="_blank" rel="noopener"
+  <a id="rag" href="/motor/"
      title="Buscar con el motor (RAG), en tu navegador"
      style="font-size:12.5px;border:1px solid var(--line);border-radius:8px;padding:7px 11px;color:var(--dim)">buscar con el motor ↗</a>
   <a class="idioma" href="/architecture/plan_evolucion.html">ES</a>
@@ -525,7 +525,10 @@ the agents.</p>
 <script>
 const inp=document.getElementById('q'),res=document.getElementById('res');
 // sin acentos ni mayusculas: 'indexacion' encuentra 'indexación'
-const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+// sin acentos por puntos de codigo: nada de escapes que Python se coma
+const norm=s=>Array.from(String(s).normalize('NFD'))
+  .filter(c=>{const n=c.codePointAt(0);return n<0x300||n>0x36f})
+  .join('').toLowerCase();
 let idx=[];
 fetch('/search.json').then(r=>r.json()).then(d=>{idx=d.map(x=>({...x,
   nt:norm(x.t), ns:norm(x.s), nh:norm(x.h||''), nx:norm(x.x||'')}))});
@@ -543,7 +546,10 @@ inp.addEventListener('input',()=>{
   }
   hits.sort((a,b)=>b.p-a.p);
   res.innerHTML=hits.length?hits.slice(0,15).map(({x,p})=>{
-    const t=x.t.replace(new RegExp('('+q.replace(/[.*+?^${}()|[\]\]/g,'\$&')+')','ig'),'<mark style="background:#22d3ee33;color:#e5e7eb">$1</mark>');
+    // resaltado sin literales de barra invertida: Python se comia los escapes
+    const BS=String.fromCharCode(92), ESP='.+*?^$()[]{}|'+BS;
+    const esc=s=>Array.from(s).map(c=>ESP.indexOf(c)>=0?BS+c:c).join('');
+    const t=x.t.replace(new RegExp('('+esc(q)+')','ig'),'<mark style="background:#22d3ee33;color:#e5e7eb">$1</mark>');
     return `<a href="${x.u}"><span class="sec">${x.s}</span><br>${t}</a>`;
   }).join(''):'<a>nada para «'+inp.value+'»</a>';
   res.style.display='block';
@@ -551,11 +557,11 @@ inp.addEventListener('input',()=>{
 document.addEventListener('click',e=>{if(!e.target.closest('.buscar'))res.style.display='none'});
 document.addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement!==inp){e.preventDefault();inp.focus()}
   if(e.key==='Escape'){res.style.display='none';inp.blur()}
-  // Ctrl+Enter (o Cmd+Enter): la pregunta va al motor, no al filtro
-  if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();
-    location.href='https://lumen-wasm.cadences.app/demo/rag/?q='+encodeURIComponent(inp.value)}});
+  // Enter: la pregunta va al motor de ESTE sitio
+  if(e.key==='Enter'){e.preventDefault();
+    location.href='/motor/'+(inp.value.trim()?'?q='+encodeURIComponent(inp.value.trim()):'')}});
 const rag=document.getElementById('rag');
 if(rag)rag.addEventListener('click',()=>{if(inp.value.trim())
-  rag.href='https://lumen-wasm.cadences.app/demo/rag/?q='+encodeURIComponent(inp.value.trim())});
+  rag.href='/motor/'+(inp.value.trim()?'?q='+encodeURIComponent(inp.value.trim()):'')});
 </script>
 </body></html>

@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Demo de voz: el bucle cognitivo hablando · LUMEN Protocol</title>
+<style>
+:root{--bg:#0a0a0f;--panel:#0e0e15;--card:#111118;--line:#1e1e2a;--tx:#f3f4f6;
+--tx2:#d1d5db;--dim:#9ca3af;--faint:#6b7280;--cyan:#22d3ee;--amber:#fbbf24}
+*{box-sizing:border-box}
+html{scrollbar-color:#2b2b3b var(--bg);scrollbar-width:thin}
+body{margin:0;background:var(--bg);color:var(--tx2);
+ font:15px/1.65 Inter,system-ui,-apple-system,sans-serif}
+a{color:var(--cyan);text-decoration:none}
+a:hover{text-decoration:underline}
+code{font:13px ui-monospace,Consolas,monospace;background:#16161f;padding:1px 5px;
+ border-radius:4px;color:#e5e7eb}
+pre{background:#08080c;border:1px solid var(--line);border-radius:10px;padding:14px;
+ overflow-x:auto;font:13px/1.5 ui-monospace,Consolas,monospace}
+pre code{background:none;padding:0}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14px}
+th,td{border-bottom:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{color:var(--dim);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+.top{position:sticky;top:0;z-index:20;background:#0a0a0fee;backdrop-filter:blur(8px);
+ border-bottom:1px solid var(--line);padding:10px 18px;display:flex;gap:16px;
+ align-items:center;flex-wrap:wrap}
+.brand{font-weight:600;color:var(--tx);letter-spacing:-.01em}
+.brand span{color:var(--cyan)}
+.buscar{flex:1;min-width:220px;max-width:420px;position:relative}
+.buscar input{width:100%;background:#12121a;border:1px solid var(--line);border-radius:8px;
+ padding:8px 11px;color:var(--tx);font:13px inherit;outline:none}
+.buscar input:focus{border-color:var(--cyan)}
+#res{position:absolute;margin-top:4px;background:#12121a;border:1px solid var(--line);
+ border-radius:8px;max-height:60vh;overflow:auto;width:min(520px,90vw);display:none;z-index:30}
+#res a{display:block;padding:8px 11px;border-bottom:1px solid #1a1a24;color:var(--tx2);font-size:13px}
+#res a:hover{background:#1a1a26;text-decoration:none}
+#res .sec{color:var(--faint);font-size:11px}
+.wrap{display:grid;grid-template-columns:280px minmax(0,1fr);gap:0;align-items:start}
+nav.arbol{position:sticky;top:52px;max-height:calc(100vh - 52px);overflow-y:auto;
+ padding:16px 12px 40px;border-right:1px solid var(--line);font-size:13.5px}
+nav.arbol details{margin:2px 0}
+nav.arbol summary{cursor:pointer;padding:5px 8px;border-radius:6px;color:var(--tx);
+ font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.07em;list-style:none}
+nav.arbol summary::-webkit-details-marker{display:none}
+nav.arbol summary:hover{background:#14141d}
+nav.arbol a{display:block;padding:4px 8px 4px 14px;border-radius:6px;color:var(--dim);
+ white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+nav.arbol a:hover{background:#14141d;color:var(--tx);text-decoration:none}
+nav.arbol a.act{background:#22d3ee14;color:var(--cyan)}
+main{padding:26px 30px 80px;max-width:900px;min-width:0}
+h1{font-size:1.85rem;line-height:1.2;margin:.2em 0 .7em;color:var(--tx);letter-spacing:-.02em}
+h2{font-size:1.28rem;margin:1.7em 0 .5em;color:var(--tx);border-top:1px solid var(--line);
+ padding-top:1.1em}
+h3{font-size:1.05rem;margin:1.3em 0 .4em;color:var(--tx)}
+h4{font-size:.95rem;margin:1.1em 0 .3em;color:var(--dim);text-transform:uppercase;
+ letter-spacing:.06em}
+blockquote{margin:1em 0;padding:.6em 1em;border-left:3px solid var(--cyan);color:var(--dim);
+ background:#0e0e16}
+hr{border:none;border-top:1px solid var(--line);margin:2em 0}
+.migas{font-size:12.5px;color:var(--faint);margin-bottom:6px}
+.migas a{color:var(--dim)}
+.aviso{background:#fbbf2410;border:1px solid #fbbf2440;color:var(--amber);
+ border-radius:8px;padding:10px 13px;font-size:13.5px;margin:0 0 20px}
+.pie{margin-top:60px;padding-top:16px;border-top:1px solid var(--line);color:var(--faint);
+ font-size:12.5px;display:flex;gap:14px;flex-wrap:wrap}
+.idioma{font-size:12px;color:var(--dim);border:1px solid var(--line);border-radius:6px;
+ padding:3px 8px}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}
+ nav.arbol{position:static;max-height:none;border-right:none;border-bottom:1px solid var(--line)}
+ main{padding:20px 16px 60px}}
+</style></head><body>
+<header class="top">
+  <a class="brand" href="/">LUMEN <span>PROTOCOL</span></a>
+  <div class="buscar"><input id="q" placeholder="Buscar en 136 documentos… ( / )" autocomplete="off"><div id="res"></div></div>
+  <a id="rag" href="/motor/"
+     title="Buscar con el motor (RAG), en tu navegador"
+     style="font-size:12.5px;border:1px solid var(--line);border-radius:8px;padding:7px 11px;color:var(--dim)">buscar con el motor ↗</a>
+  <a href="https://lumen-wasm.cadences.app/demo/voz/" target="_blank" rel="noopener"
+     title="Preguntar a la documentación hablando (demo de voz)"
+     style="font-size:12.5px;border:1px solid var(--line);border-radius:8px;padding:7px 11px;color:var(--dim)">preguntar hablando ↗</a>
+  
+</header>
+<div class="wrap">
+  <nav class="arbol"><details><summary>General <span style='color:#4b5563'>(3)</span></summary><a class="" href="/index.html">LUMEN documentation</a><a class="" href="/index_es.html">Documentación de LUMEN</a><a class="" href="/translations.html">Translation status</a></details><details><summary>ADR <span style='color:#4b5563'>(10)</span></summary><a class="" href="/adr/adr-001-lumen-tasks-proyeccion.html">ADR-001 — lumentasks como proyección separada de tasks</a><a class="" href="/adr/adr-002-perfil-de-nodo.html">ADR-002 — Perfil de nodo: un binario, varias filas</a><a class="" href="/adr/adr-003-identidad-de-flota.html">ADR-003 — Identidad de flota y prueba de bitácora</a><a class="" href="/adr/adr-004-descubrimiento.html">ADR-004 — Descubrimiento de nodos: un protocolo, firmado y con capacidades</a><a class="" href="/adr/adr-005-salto-de-nat.html">ADR-005 — Saltar el NAT entre nodos</a><a class="" href="/adr/adr-006-faro-foro.html">ADR-006 — El faro como foro de nodos</a><a class="" href="/adr/adr-008-rutas-dinamicas.html">ADR-008 — Rutas dinámicas: un endpoint es una fila</a><a class="" href="/adr/adr-009-interfaz-del-nodo.html">ADR-009 — La interfaz del nodo: un árbol de nodos sobre WASM</a><a class="" href="/adr/index.html">Architecture decisions</a><a class="" href="/adr/readme_es.html">Decisiones de arquitectura</a></details><details open><summary>Architecture <span style='color:#4b5563'>(28)</span></summary><a class="" href="/architecture/agent_use_cases.html">A2A use cases: agents that share Namespaces across nodes</a><a class="" href="/architecture/arquitectura-capas-politica-autoridad.html">Arquitectura revisada — capas reales, política única, autoridad de escritura</a><a class="" href="/architecture/arquitectura-sitios.html">Arquitectura de sitios — las tres capas</a><a class="" href="/architecture/casos_uso_agentes.html">Casos de uso A2A: agentes que comparten Namespaces entre nodos</a><a class="" href="/architecture/cognitive_os.html">LUMEN Cognitive OS — Arquitectura Completa</a><a class="" href="/architecture/cognitive_os_en.html">LUMEN Cognitive OS — Complete Architecture</a><a class="act" href="/architecture/demo-de-voz.html">Demo de voz: el bucle cognitivo hablando</a><a class="" href="/architecture/device-gpu-mvm.html">DEVICE gpu: — cómputo en GPU desde M-Light</a><a class="" href="/architecture/extensibilidad-mvm.html">EXTENSIBILIDAD — MVM (Lumen M-Light) — Acceso a Internet (F1)</a><a class="" href="/architecture/faq-evaluadores.html">Preguntas frecuentes de quien evalúa LUMEN</a><a class="" href="/architecture/m-light.html">M-Light (MVM) — el motor que decide</a><a class="" href="/architecture/map-full-diagnostico.html">El &quot;control de flujo&quot; no era control de flujo: era MDBMAPFULL</a><a class="" href="/architecture/pdb-first-architecture.html">PDB-First Persistence Architecture</a><a class="" href="/architecture/pdb_primer.html">PDB — Process Database (MUMPS-style Hierarchical Key-Value Store) — not the Protein Data Bank</a><a class="" href="/architecture/plan_evolucion.html">Plan de evolución: PDB + M-Light + MVM</a><a class="" href="/architecture/plan_evolucion_en.html">Evolution plan: PDB + M-Light + MVM</a><a class="" href="/architecture/propuesta-mvm-host-agentico.html">Propuesta — la MVM como host agéntico (familia del stack)</a><a class="" href="/architecture/que-es-lumen.html">Qué es LUMEN</a><a class="" href="/architecture/rag-embeddings.html">RAG en M-Light: de TF-IDF a búsqueda vectorial</a><a class="" href="/architecture/rag-embeddings_en.html">RAG in M-Light: from TF-IDF to vector search</a><a class="" href="/architecture/rag-mvm-nativa.html">MVM nativa: el motor M-Light en Linux</a><a class="" href="/architecture/rag-mvm-nativa_en.html">Native MVM: the M-Light engine on Linux</a><a class="" href="/architecture/rag-rendimiento.html">Rendimiento del RAG — lo medido, con cifras</a><a class="" href="/architecture/index.html">Architecture</a><a class="" href="/architecture/readme_es.html">Arquitectura</a><a class="" href="/architecture/roadmap_mlight.html">ROADMAP_MLIGHT</a><a class="" href="/architecture/roadmap_mlight_en.html">ROADMAP_MLIGHT_EN</a><a class="" href="/architecture/spec-m-agent.html">Spec M-Agent v0.3 — lenguaje M + modelo de ejecución LUMEN</a></details><details><summary>History <span style='color:#4b5563'>(6)</span></summary><a class="" href="/history/ajustes.html">Ajustes al plan de evolución PDB + M-Light + MVM</a><a class="" href="/history/doc-map-2026-06-20.html">LUMEN Documentation Map</a><a class="" href="/history/estado-sesion-nov23.html">Estado de la sesión 22-23 nov 2026</a><a class="" href="/history/historial.html">Historial de retiradas de docs/</a><a class="" href="/history/index.html">History</a><a class="" href="/history/readme_es.html">Histórico</a></details><details><summary>Operations <span style='color:#4b5563'>(25)</span></summary><a class="" href="/operations/asus-llm-puerta-nodos.html">Puerta de los nodos para la demo: asus-llm</a><a class="" href="/operations/bug-contar-serie.html">El bug de contarserie / leerserie — cerrado de raíz</a><a class="" href="/operations/bug-func-yield-return.html">RESUELTO — una $$FUNC que cede perdía su valor de retorno</a><a class="" href="/operations/build-i686-so-verificado.html">Compilación .SO verificada (2026-10-01) - paso a paso</a><a class="" href="/operations/build-wasm.html">Build de WASM</a><a class="" href="/operations/coste-verificacion-medido.html">Coste real de verificar — el cuello de un ledger</a><a class="" href="/operations/coste-verificacion-nas-vs-pc.html">Coste de verificar — PC frente a NAS (ARMv7)</a><a class="" href="/operations/ddp-durabilidad-configurable.html">Durabilidad configurable — sync / nosync / lote</a><a class="" href="/operations/ddp-durabilidad-medida-nas.html">Durabilidad unificada — medida real en la NAS</a><a class="" href="/operations/ddp-sync-vs-nosync-nas-pc.html">Sync vs nosync — NAS frente a PC, medido</a><a class="" href="/operations/guia_vm_api.html">🚀 GUÍA: MVM Web Engine + DDP Server (vmapi.py)</a><a class="" href="/operations/guia_vm_api_en.html">🚀 GUIDE: MVM Web Engine + DDP Server (vmapi.py)</a><a class="" href="/operations/lumen-ws-dashboard.html">LUMEN WebSocket Transport — Dashboard Protocol Extension</a><a class="" href="/operations/lumen_thinking_usage.html">Lumen Thinking Tools — Usage Guide</a><a class="" href="/operations/mapsize-en-el-perfil.html">MAPSIZE en el perfil — una sola fuente de verdad</a><a class="" href="/operations/mapsize-por-ambito.html">MAPSIZE — por qué un número fijo no sirve</a><a class="" href="/operations/nas-lote-y-quic-medido.html">Lote y QUIC medidos en la NAS</a><a class="" href="/operations/nodos-experto-diseno.html">Nodos de conocimiento: un experto por dominio</a><a class="" href="/operations/procedimiento-nodo-asus.html">PROCEDIMIENTO — conectar el Asus como nodo a cadences.app</a><a class="" href="/operations/pump-estado.html">pumpestado() — cierra la ambigüedad también en el ciclo completo</a><a class="" href="/operations/quic-servidor-paralelo.html">Servidor QUIC paralelo — de 10 a 40 barcos</a><a class="" href="/operations/ram-hub-medida.html">RAM del hub — medida, y la conclusión no era la esperada</a><a class="" href="/operations/index.html">Operations</a><a class="" href="/operations/readme_es.html">Operaciones</a><a class="" href="/operations/verificacion-por-lotes-nas.html">Verificación por lotes en la NAS — y por qué los sellos la hacen innecesaria</a></details><details><summary>Protocol <span style='color:#4b5563'>(32)</span></summary><a class="" href="/protocol/cableado-reconvergencia.html">Cableado — las cuatro piezas ahora se llaman</a><a class="" href="/protocol/cierre-reconvergencia.html">Cierre de la reconvergencia — y el bug que apareció al cerrarla</a><a class="" href="/protocol/consulta-zalo-lisa-transporte.html">Consulta a Zalo y Lisa — formato canónico y transporte entre nodos</a><a class="" href="/protocol/cota-de-epoch.html">Cota de epoch — lo que la custodia sola no puede parar</a><a class="" href="/protocol/ddp-barco-codigo-real.html">Replicación de hechos — perfil de barco en código real</a><a class="" href="/protocol/ddp-configurable-perfiles.html">DDP configurable — perfiles y banco de escenarios</a><a class="" href="/protocol/ddp-epoch-custodia.html">Cadena de custodia del epoch</a><a class="" href="/protocol/ddp-flota-e2e.html">DDP de punta a punta — verificación de flota</a><a class="" href="/protocol/ddp-indice.html">DDP de hechos — índice</a><a class="" href="/protocol/ddp-indice_en.html">DDP of facts — index</a><a class="" href="/protocol/ddp-lumen-spec.html">DDP de LUMEN — especificación</a><a class="" href="/protocol/ddp-quic-e2e.html">DDP sobre QUIC real — verificado</a><a class="" href="/protocol/ddp-split-brain-diseno.html">Split-brain — diseño</a><a class="" href="/protocol/ddp_llm_access.html">DDP API — Routines + Data Access for LLMs</a><a class="" href="/protocol/device-mcp-run.html">$DEVICE(&quot;mcp:run&quot;) — ejecutar una rutina en otro nodo, con prueba</a><a class="" href="/protocol/devices-catalogo.html">Catálogo de devices del motor</a><a class="" href="/protocol/devices-plantilla.html">Plantilla de documentación de un device</a><a class="" href="/protocol/digest-recalculable.html">Digest recalculable — detectar que dos réplicas materializaron distinto</a><a class="" href="/protocol/flota-en-recepcion.html">Verificación de flota en la recepción del hub</a><a class="" href="/protocol/flota-replicando.html">Flota replicando — barcos que escriben y convergen en un hub</a><a class="" href="/protocol/hecho-de-conflicto.html">Hecho de conflicto — de detección en memoria a evidencia persistente</a><a class="" href="/protocol/ledger.html">The LUMEN ledger — facts that can be proven</a><a class="" href="/protocol/lumen-universal-protocol-strategy.html">LUMEN Universal Protocol Strategy</a><a class="" href="/protocol/merkle-prueba-inclusion.html">Prueba de inclusión (Merkle) — demostrar un hecho sin entregar el registro</a><a class="" href="/protocol/nodo-real-flota-e2e.html">El nodo real verifica flota de punta a punta</a><a class="" href="/protocol/particion-diagnostico.html">Partición y reconvergencia: estado real</a><a class="" href="/protocol/propuesta-transporte-entre-nodos.html">Propuesta — transporte entre nodos LUMEN (no HTTP pelado)</a><a class="" href="/protocol/index.html">Protocol &amp; ledger</a><a class="" href="/protocol/readme_es.html">Protocolo y ledger</a><a class="" href="/protocol/reconvergencia-diseno.html">Reconvergencia del split-brain — diseño</a><a class="" href="/protocol/revision-cadena-decisiones.html">Revisión de la cadena de decisiones — Poli, Astrid, Smith y Zalo</a><a class="" href="/protocol/tipado-de-hechos.html">Tipado de hechos — la pieza que hace real la reconvergencia</a></details><details><summary>Research <span style='color:#4b5563'>(22)</span></summary><a class="" href="/research/benchmarks.html">LUMEN — Performance Benchmarks</a><a class="" href="/research/brief-web-oss.html">Brief — Rediseño de lumen.cadences.app como sitio oficial OSS de lumen-protocol</a><a class="" href="/research/ddp-escenarios-estudio.html">Escenarios DDP — estudio</a><a class="" href="/research/ddp-escenarios-papers.html">DDP para los escenarios de los papers — qué hay, qué falta</a><a class="" href="/research/ddp-prototipos-a-vs-b.html">Prototipos A vs B — resultado con las manos</a><a class="" href="/research/democratizacion-lumen-home-radio.html">LUMEN para la democratización de la IA</a><a class="" href="/research/diseno-p0-2-telemetria.html">P0-2 — Telemetría por tool: diseño y plan</a><a class="" href="/research/enterprise-stress-test-2026-06-20-ref.html">Enterprise Stress Test Results — Token-Efficient Tools (June 20, 2026)</a><a class="" href="/research/enterprise-stress-testing-2026-06-20.html">Enterprise Stress Testing — LUMEN MCP Servers</a><a class="" href="/research/estado-real-por-afirmacion.html">Estado real por afirmación — LUMEN</a><a class="" href="/research/estado-real-por-afirmacion_en.html">Real status by claim — LUMEN</a><a class="" href="/research/estudio-kanban-compartido-nodos.html">Estudio — Kanban compartido entre nodos LUMEN y Hermes (punto único de verdad)</a><a class="" href="/research/estudio-lumen-puente-saas-nodos.html">Estudio — LUMEN como puente entre SaaS organizacional y nodos autónomos</a><a class="" href="/research/p0-1-vs-estudio-juego.html">P0-1 visto desde el estudio del juego — y un hallazgo que lo amplía</a><a class="" href="/research/p0-2-resultado.html">P0-2 — Resultado: telemetría por tool</a><a class="" href="/research/poll-sin-ambiguedad.html">poll() sin ambigüedad — Vacio | Cerrado</a><a class="" href="/research/propuesta-p0-1-perfiles-catalogo.html">P0-1 — Perfiles de catálogo: propuesta basada en el código real</a><a class="" href="/research/index.html">Research &amp; benchmarks</a><a class="" href="/research/readme_es.html">Investigación y benchmarks</a><a class="" href="/research/simulacion-flota-20-nodos.html">Simulación de flota — 20 nodos reales</a><a class="" href="/research/token-efficient-tools-2026-06-20.html">Token-Efficient Tools — LUMEN Cognitive OS</a><a class="" href="/research/validacion-puente-saas-nodos.html">Validación con Zalo y Poli — LUMEN como puente SaaS ↔ nodos</a></details><details><summary>Papers <span style='color:#4b5563'>(3)</span></summary><a class="" href="/research/papers/paper-curacion-distribuida-llm-free.html">Curación distribuida de modelos LLM gratuitos: arquitectura y evaluación empírica de un tejido de inferencia d</a><a class="" href="/research/papers/index.html">Papers</a><a class="" href="/research/papers/readme_es.html">Papers</a></details><details><summary>Security <span style='color:#4b5563'>(7)</span></summary><a class="" href="/security/ed25519-en-arm-diagnostico.html">Por qué Ed25519 es 45× más lento en la NAS — y qué implica para Raspberry</a><a class="" href="/security/flota-con-defensas.html">La flota con las defensas conectadas — y probadas</a><a class="" href="/security/post-quantum.html">Post-quantum cryptography in LUMEN</a><a class="" href="/security/index.html">Security</a><a class="" href="/security/readme_es.html">Seguridad</a><a class="" href="/security/tls-ml-dsa.html">TLS con certificado ML-DSA — spike y estado</a><a class="" href="/security/tls-ml-dsa_en.html">TLS with ML-DSA certificate — spike and status</a></details></nav>
+  <main>
+    <div class="migas"><a href="/">Documentación</a> / architecture</div>
+    
+    <h1 id="demo-de-voz-el-bucle-cognitivo-hablando">Demo de voz: el bucle cognitivo hablando</h1>
+<blockquote>
+<p><code>https://lumen-wasm.cadences.app/demo/voz/</code> es la implementación de referencia de una
+idea concreta: <strong>el mismo motor que razona decide qué se dice y por qué camino</strong>, y una
+capa de voz lo pronuncia con pausas medidas. No es un chatbot con voz encima: la rutina
+M es la que busca, decide y escribe la respuesta; la voz solo la lee.</p>
+<p>Este documento recoge lo que está <strong>medido</strong> en esa demo (14-dic-2026). Lo que no se ha
+medido no se afirma.</p>
+</blockquote>
+<h2 id="que-hay-en-el-bucle">Qué hay en el bucle</h2>
+<pre><code>pregunta → rutina M (voz.m) → RAG en el navegador (corpus.json → ^RAG)
+        → modelo (frontera del nodo → cadena free) → ^VOZ(&quot;out&quot;)
+        → director de voz → motor de habla
+</code></pre>
+<p>Tres decisiones que definen el resto:</p>
+<ol>
+<li><strong>Todo el razonamiento vive en la rutina M</strong>, no en JavaScript. El host solo pinta,
+   habla y guarda memoria. Cambiar el comportamiento de la demo es editar <code>voz.m</code>.</li>
+<li><strong>La voz no inventa nada</strong>: lee <code>^VOZ("out")</code> después de limpiarla (sin citas de trozo,
+   sin unidades raras, sin la firma del nodo).</li>
+<li><strong>Se dice por qué camino se fue</strong> (<code>^VOZ("via")</code>): <code>rag+modelo</code>, <code>foco+modelo</code>,
+   <code>mapa+modelo</code>, <code>regla</code>, <code>sin-documentar</code>, <code>rag-sin-modelo</code>. El chip lo enseña.</li>
+</ol>
+<h2 id="el-director-de-voz">El director de voz</h2>
+<p>Portado de las ideas de <code>gen_director_audio.py</code> (los audiolibros). Lo que se pudo traer:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>idea del audiolibro</th>
+<th>en el navegador</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>pausas reales entre segmentos (0,35 s de silencio medido)</td>
+<td>temporizadores: 520 ms entre párrafos, 420 ms tras un título, 260 ms entre puntos de lista</td>
+</tr>
+<tr>
+<td>prosodia por personaje (narradora −6 %, máquina −4 %)</td>
+<td><code>rate</code>/<code>pitch</code> por tipo de bloque; la primera frase de cada bloque entra un 5 % más lenta</td>
+</tr>
+<tr>
+<td>dos voces (narración y máquina del libro)</td>
+<td>las citas <code>« »</code> se leen con <strong>otra voz</strong> distinta de la principal</td>
+</tr>
+<tr>
+<td><code>fix_tts</code>: números a palabras, siglas expandidas</td>
+<td><code>paraElOido()</code> + diccionario de pronunciación</td>
+</tr>
+<tr>
+<td>énfasis palabra a palabra (SSML)</td>
+<td><strong>no se puede</strong>: <code>speechSynthesis</code> no acepta SSML</td>
+</tr>
+</tbody>
+</table></div>
+<p>Dentro de un bloque las frases se encolan de golpe (encadenarlas con <code>onend</code> mete ~0,2 s
+por frase y se nota); entre bloques sí hay silencio.</p>
+<h2 id="el-problema-de-la-rampa-y-el-truco-eco">El problema de la rampa (y el truco <code>eco</code>)</h2>
+<p>En Windows, <strong>cada locución nueva arranca el dispositivo de audio</strong> y una rampa de
+~100-200 ms se come el principio: se pierde media palabra. Medido de oído por Gonzalo,
+no en laboratorio.</p>
+<p>Lo que <strong>no</strong> funcionó o no bastó: subir el <code>max_tokens</code>, cambiar de voz, encolar de
+golpe, un <code>…</code> delante.</p>
+<p>Lo que <strong>sí</strong> funciona, y es la solución del proyecto: el audio se sintetiza en el
+servidor (Aura-2) y se le mete <strong>400 ms de silencio delante</strong> — la rampa se come el
+silencio. Es lo mismo que hacen los audiolibros, por eso allí no se pierde nada.</p>
+<p>Como truco cuando se usa la voz del navegador (sin red), existe el modo <code>eco</code>: se repite
+el arranque de la frase para que la rampa se coma la <strong>copia</strong>. Palabras cortas enteras
+(«El El digest…»), largas por sus 4 primeras letras.</p>
+<blockquote>
+<p><strong>Aviso de método:</strong> este defecto <strong>no se reproduce en Chrome headless</strong>. Se montó un
+banco que cuenta palabras por eventos <code>boundary</code> y da 21/21 en todos los modos, con y
+sin separación. La rampa es de audio/render: el juez es el oído.</p>
+</blockquote>
+<h2 id="diccionario-de-pronunciacion">Diccionario de pronunciación</h2>
+<p><code>demo/voz/pronunciacion.json</code>: cómo se <strong>dice</strong> cada término del corpus. 49 entradas
+curadas. No lo decide un script porque no se puede: <code>RAG</code> se dice <em>rag</em> (palabra) y <code>PDB</code>
+se dice <em>pe-de-be</em> (letras), y eso es criterio.</p>
+<p><code>tools/diccionario_voz.py</code> recorre el corpus y <strong>propone</strong> candidatos con frecuencia y
+contexto (889 términos con ≥2 apariciones, clasificados en SIGLA / CAMEL / DIGITO /
+SEPARADO). Entre ellos salen falsos positivos —<code>NO</code>, <code>GET</code>, <code>SET</code>, <code>VERIFICADO</code>, <code>MB</code>—
+que es exactamente la razón de que el diccionario sea curado y no automático.</p>
+<p>Reglas de la casa:</p>
+<ul>
+<li>siglas pronunciables como palabra → se dejan en palabra (<code>RAG</code>, <code>NAS</code>, <code>QUIC</code>, <code>MUMPS</code>);</li>
+<li>siglas que no → se deletrean (<code>PDB</code>, <code>MVM</code>, <code>LLM</code>, <code>MCP</code>, <code>DDP</code>, <code>WASM</code>);</li>
+<li>nombres propios, a la española (<code>Neferu</code> → <em>Neferú</em>, <code>Vallmoll</code> → <em>Vallmol</em>).</li>
+</ul>
+<p>El reemplazo es <strong>por token</strong> y solo afecta a lo que va a la voz: en pantalla se respeta
+el original. Se aplica igual al motor del navegador y al mp3.</p>
+<p>Correcciones hechas de oído (no por gusto): <code>JSON</code> → <em>yeison</em>, <code>SQL</code> → <em>ese ku ele</em>,
+<code>WASM</code> → <em>uve doble a ese eme</em>.</p>
+<h2 id="unidades-y-texto-para-el-oido">Unidades y texto para el oído</h2>
+<p>Lo que se escribe y lo que se dice <strong>no son lo mismo</strong>:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>se escribe</th>
+<th>se dice</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>5254 ms</code></td>
+<td>5254 milisegundos</td>
+</tr>
+<tr>
+<td><code>4 MB</code> · <code>2 GB</code> · <code>500 kg</code> · <code>3 km</code></td>
+<td>4 megas · 2 gigas · 500 kilos · 3 kilómetros</td>
+</tr>
+<tr>
+<td><code>30 €</code> · <code>40 %</code></td>
+<td>30 euros · 40 por ciento</td>
+</tr>
+<tr>
+<td><code>2.5</code></td>
+<td>2,5 (se dice <em>coma</em>)</td>
+</tr>
+<tr>
+<td><code>etc.</code> · <code>p. ej.</code> · <code>nº 3</code> · <code>A vs B</code></td>
+<td>etcétera · por ejemplo · número 3 · frente a</td>
+</tr>
+</tbody>
+</table></div>
+<p>Y se quitan para el oído (no para la pantalla): <code>()</code>, <code>[]</code>, comillas angulares y URLs.
+El sintetizador se queda <strong>muy pausado</strong> en <code>(</code> y en <code>»</code>.</p>
+<h2 id="la-firma-del-nodo">La firma del nodo</h2>
+<p>El nodo añade al final del texto:</p>
+<pre><code>— modelo: deepseek-flash · 5254 ms (llamada 1003 ms · pacing 0 ms · PDB 795 ms)
+</code></pre>
+<p>Es un dato del nodo, no de la respuesta: <code>sinFirma()</code> la corta antes de pintar, de hablar
+y de registrar. <strong>Cuidado</strong>: esa firma acaba en <code>)</code>, y un detector de frases cortadas que
+mire solo el último carácter concluirá que la respuesta está completa. Le pasó a esta
+demo: las respuestas se quedaban a media palabra y el sistema no lo notaba.</p>
+<h2 id="respuestas-cortadas">Respuestas cortadas</h2>
+<p>El tope de tokens manda (400/800/700 según longitud) y una respuesta larga se corta a
+media frase. La demo lo <strong>detecta</strong> (no acaba en <code>. ! ? … » " ) ]</code>, ya sin la firma) y
+pide al modelo que <strong>continúe desde el corte</strong>, con el mismo motor que respondió, hasta
+dos veces. Al empalmar se quita el solape (trozo repetido o la palabra duplicada:
+«bien el» + «el pragmatismo» → «bien el pragmatismo»). El chip dice <code>continuada ×N</code>.</p>
+<h2 id="el-informe-determinista">El informe (determinista)</h2>
+<p>Cada turno se registra (<code>lw_voz_log</code>, 50 turnos) con: pregunta, respuesta íntegra, vía,
+tono, modelo, latencia total y del modelo, llamadas, error, html, voz y locuciones, y los
+trozos citados con su % respecto al mejor de <strong>ese</strong> turno.</p>
+<p><code>/demo/voz/informe.html</code> lo convierte en un <strong>acta</strong> con tres niveles —resumen, medio,
+extenso— imprimible y descargable en Markdown. <strong>Ningún modelo redacta el informe</strong>: si
+un dato no está en el registro, no se dice.</p>
+<h3 id="la-sintesis-narrativa-rutina-mvm-opcional">La síntesis narrativa (rutina MVM, opcional)</h3>
+<p>El resultado sigue siendo determinista; encima hay un botón <strong>«redactar síntesis»</strong> que
+es lo único que llama a un modelo, y <strong>solo al pulsarlo</strong> (al cargar, cero peticiones).</p>
+<ul>
+<li>La página calcula los agregados (turnos, vías, documentos citados, incidencias,
+  latencia) y los pasa en <code>^INF("datos")</code>.</li>
+<li>La rutina <strong><code>informe.m</code></strong> (nombre <code>INF</code>) corre en el MVM (wasm), arma el prompt y lo
+  pide por <code>$DEVICE("llm:call",…)</code>; deja <code>^INF("sintesis")</code> y <code>^INF("via")</code>.</li>
+<li>El prompt prohíbe inventar cifras, documentos o citas: «si algún dato no está en la
+  lista, no lo menciones ni lo estimes».</li>
+<li>El JS <strong>solo pinta</strong> lo que devuelve la rutina, con la nota de que es del modelo. Si
+  no responde, lo dice y el acta determinista sigue valiendo.</li>
+<li>Va en sesión propia (<code>X-Lumen-Session: informe-&lt;ts&gt;</code>) para que el historial de la
+  demo no se cuele en el acta. El worker reenvía esa cabecera y admite el preflight.</li>
+<li>Medido: <code>_t_sintesis</code> 11/11 (cero llamadas al cargar, datos = registro, una llamada al
+  pulsar, el texto cita el documento citado) y <code>_t_informe</code> 20/20.</li>
+</ul>
+<p>Y un fallo que salió al medirlo: <code>esDocumentada()</code> usaba <code>/rag|document/i</code> y contaba
+<code>sin-documentar</code> como documentado —el «% con documentación» salía al 100 %—; ahora
+excluye «sin-documentar» y cuenta <code>rag</code>/<code>foco</code>/<code>mapa</code>.</p>
+<h2 id="el-nucleo-demovozcore">El núcleo (<code>demo/voz/core/</code>)</h2>
+<p>La lógica de la demo está extraída en <code>lumen-wasm/demo/voz/core/</code>: ES modules sin DOM con
+dependencias inyectadas (<code>almacen</code>, <code>memoria</code>, <code>cadena</code>, <code>motor</code>, <code>voz</code>, <code>sesion</code>, y la
+fachada <code>crearNucleo</code>). <code>index.html</code> solo hace de interfaz (pintar, modal, asistente,
+perfiles) y baja de ~2.394 a ~1.345 líneas. Cada módulo acepta un almacén y un <code>fetch</code>
+de mentira, así que el núcleo corre también en Node: <code>corpus/_t_nucleo.mjs</code> lo prueba sin
+navegador (23/23). El informe usa la misma forma: determinismo y datos en el JS, y la
+rutina M (<code>informe.m</code>) corre en el MVM.</p>
+<h2 id="perfiles-la-rutina-es-el-perfil">Perfiles: la rutina es el perfil</h2>
+<p>La demo trae <strong>ocho rutinas de fábrica</strong> en <code>demo/voz/rutinas/</code> y un desplegable
+con dos grupos: <strong>De fábrica</strong> (esos ocho) y <strong>Tuyos</strong> (los que guardes en
+<code>localStorage</code>). Elegir uno carga su <code>.m</code> en el editor, se compila y se prueba en
+seco antes de usarlo. Los de fábrica no se borran; se editan y se restauran.</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>id</th>
+<th>quién es</th>
+<th>qué cambia respecto a la de fábrica</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>explica</code></td>
+<td>neutro</td>
+<td>la original: qué es, cómo funciona, para qué sirve</td>
+</tr>
+<tr>
+<td><code>cto</code></td>
+<td>Marta, CTO</td>
+<td>orden de decisión (¿sirve?, ¿riesgo?, ¿cómo?); <strong>pregunta</strong></td>
+</tr>
+<tr>
+<td><code>operaciones</code></td>
+<td>Paco, planta industrial</td>
+<td>turnos, caídas, pide el número concreto</td>
+</tr>
+<tr>
+<td><code>dev-top</code></td>
+<td>Iván, ingeniero senior</td>
+<td>el cómo, el límite y el fallo conocido</td>
+</tr>
+<tr>
+<td><code>negocio</code></td>
+<td>Jorge, comercial</td>
+<td>casos y cifras; si no hay, lo dice claro</td>
+</tr>
+<tr>
+<td><code>curioso</code></td>
+<td>Diego, 15 años</td>
+<td><strong>traduce toda sigla</strong>; analogías, frases cortas</td>
+</tr>
+<tr>
+<td><code>periodista</code></td>
+<td>Laura</td>
+<td>titular de dos frases + quién está detrás</td>
+</tr>
+<tr>
+<td><code>competidor</code></td>
+<td>busca el punto débil</td>
+<td>«si no hay nada en contra, lo digo»</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Un perfil no es un parámetro: es un fichero M.</strong> El host no sabe de perfiles; coge
+<code>rutinas/&lt;id&gt;.m</code> y lo pone en el editor. Cada rutina decide cuántas veces llama al
+modelo, si devuelve HTML, o si pregunta al usuario. <code>rutinas/index.json</code> es solo el
+índice del desplegable (<code>id</code>, <code>nombre</code>, <code>desc</code>).</p>
+<p>El harness (<code>corpus/_t_rutinas.mjs</code>, 21 checks) exige a todas: compilan, escriben
+<code>^VOZ("out")</code> y <code>^VOZ("via")</code>, y no inventan. Lo demás —persona, tono, reglas— es
+libre. Ocho rutinas = ocho ficheros; ninguna línea de JS cambia entre ellos.</p>
+<h3 id="preguntar-al-usuario-userask-y-la-trampa-de-0">Preguntar al usuario (<code>user:ask</code>) — y la trampa de <code>""=0</code></h3>
+<p><code>$DEVICE("user:ask", "pregunta")</code> abre un <strong>modal</strong> y espera: el motor cede, la
+página pregunta, tú respondes, y la rutina sigue con el texto en la variable.</p>
+<pre><code class="language-m"> I NF=0 D
+ . S ASK1=$DEVICE(&quot;user:ask&quot;,&quot;¿Qué tamaño tiene tu empresa y dónde lo pondrías?&quot;)
+ . I ASK1'=&quot;&quot; S Q=Q_&quot; (contexto del CTO: &quot;_ASK1_&quot;)&quot;
+</code></pre>
+<p>Funciona en wasm por <strong>dos</strong> caminos: <code>m_execute_async(…, llm_cb, user_cb)</code> (el
+bucle está en Rust y llama a <code>user_cb(id, pregunta)</code>, que es lo que usa la demo de
+voz), o el loop manual <code>m_execute_resume</code> + <code>m_user_pending()</code> + <code>m_user_inject</code>
+(el patrón de ECOS <code>/play</code>, <code>askUserModal</code>, que da control total sobre el modal).</p>
+<p><strong>La trampa, medida:</strong> la guarda no puede ser <code>I ASK1=0</code>. En M-Light <code>""=0</code> es
+<strong>falso</strong> (no es MUMPS clásico), así que con la variable vacía el <code>IF</code> nunca entra
+y el modal no se abre — en silencio. Vale <code>I ASK1=""</code>, <code>I ASK1'=""</code> o <code>I +ASK1=0</code>.
+Con <code>I ASK1=0</code> el banco salía verde en el <code>out</code> y el <code>user:ask</code> no llegaba a
+llamarse: solo un banco que cuente <strong>cuántas preguntas</strong> lo caza.</p>
+<p>Y tras la cesión se <strong>re-ejecuta el prólogo</strong> de la rutina: lo que tenga que
+sobrevivir a un <code>user:ask</code> o a un <code>llm:call</code> va en <code>^VOZ(...)</code>, no en una
+<code>NEW</code> local.</p>
+<h3 id="formularios-userask-con-varias-preguntas-y-widgets">Formularios: <code>user:ask</code> con varias preguntas y widgets</h3>
+<p>Si el texto del <code>user:ask</code> empieza por <code>form:</code> y a continuación va un JSON, la
+página abre un <strong>formulario</strong> (no la pregunta de una línea) y devuelve <strong>los
+campos en JSON</strong>:</p>
+<pre><code class="language-m"> S ESQ=&quot;form:{&quot;&quot;title&quot;&quot;:&quot;&quot;antes de responder&quot;&quot;,&quot;&quot;fields&quot;&quot;:[{&quot;&quot;id&quot;&quot;:&quot;&quot;tam&quot;&quot;,&quot;&quot;label&quot;&quot;:&quot;&quot;¿Tamaño?&quot;&quot;,&quot;&quot;type&quot;&quot;:&quot;&quot;select&quot;&quot;,&quot;&quot;options&quot;&quot;:[&quot;&quot;1-10&quot;&quot;,&quot;&quot;11-50&quot;&quot;,&quot;&quot;51-200&quot;&quot;,&quot;&quot;+200&quot;&quot;]},{&quot;&quot;id&quot;&quot;:&quot;&quot;presu&quot;&quot;,&quot;&quot;label&quot;&quot;:&quot;&quot;Presupuesto&quot;&quot;,&quot;&quot;type&quot;&quot;:&quot;&quot;range&quot;&quot;,&quot;&quot;min&quot;&quot;:0,&quot;&quot;max&quot;&quot;:5000,&quot;&quot;default&quot;&quot;:500}]}&quot;
+ S R=$DEVICE(&quot;user:ask&quot;,ESQ)
+ ; R = {&quot;tam&quot;:&quot;11-50&quot;,&quot;presu&quot;:500}  -&gt; se mete en el prompt tal cual
+</code></pre>
+<p>El esquema admite <code>title</code>, <code>sub</code> y <code>fields[]</code> con <code>id</code>, <code>label</code>, <code>type</code>,
+<code>options</code>, <code>default</code>, <code>placeholder</code>, <code>required</code>, <code>pattern</code>, <code>min</code>, <code>max</code>, <code>step</code>.
+Tipos: <code>text</code>, <code>textarea</code>, <code>select</code>, <code>radio</code>, <code>checkbox</code>, <code>range</code> (con valor
+visible). <code>required</code> vacío o <code>pattern</code> que no casa bloquean el envío y marcan el
+campo. «Saltar» devuelve los valores por defecto (siempre hay respuesta, nunca
+cuelga). Lo resuelve <code>demo/voz/form-modal.js</code> (7 checks en <code>corpus/_t_form.mjs</code>).</p>
+<p>El CTO lo usa en su primera vuelta: una sola llamada al device pide tamaño,
+dónde y presupuesto. El texto libre (sin <code>form:</code>) sigue siendo el modal de antes.</p>
+<h3 id="los-datos-del-que-pregunta-se-guardan-no-se-re-preguntan">Los datos del que pregunta se guardan: no se re-preguntan</h3>
+<p>Un perfil no le pregunta a nadie «¿cuánto factura tu empresa?» para hablar de
+documentación. El CTO pregunta <strong>solo lo que aún no sabe</strong>, y lo que responde el
+usuario se queda en las <strong>notas</strong> (<code>^VOZ("nota",1..nNotas)</code>, que el host guarda
+cuando la rutina escribe <code>^VOZ("notaNueva")</code> y re-inyecta en cada turno):</p>
+<pre><code>nota:  cto|tam=+200|donde=cpd|presu=2000
+</code></pre>
+<ul>
+<li>Si las tres claves están en alguna nota <code>cto|…</code>, <strong>no abre el formulario</strong>:
+  las mete en el prompt como «datos ya sabidos».</li>
+<li>Si falta alguna, pregunta (y con la respuesta guarda la nota <code>cto|…</code>).</li>
+<li>Si el usuario dice «cambia mi tamaño», «otra vez lo del presupuesto» o
+  «vuelve a preguntar» (<code>REASK</code>), sí pregunta.</li>
+<li>Si hay datos sabidos, la rutina los añade al prompt (<code>datos ya sabidos: …</code>)
+  para que la respuesta use el contexto sin volver a pedirlo.</li>
+</ul>
+<p>Banco: <code>_t_rutinas.mjs</code> — 1ª vez pregunta, con notas no pregunta, con «cambia mi
+tamaño» sí (25/25). Las rutinas siguen siendo <strong>ficheros sueltos</strong> en
+<code>demo/voz/rutinas/*.m</code> que el host baja del servidor (<code>rutinas/index.json</code>); el
+perfil es el fichero, no un parámetro.</p>
+<h3 id="que-te-parece-lumen-las-preguntas-de-opinion-no-van-al-rag">«¿Qué te parece LUMEN?» — las preguntas de opinión no van al RAG</h3>
+<p>Síntoma: preguntas «qué te parece LUMEN» y el perfil contesta «fase 1 a medias,
+no hay fase 2, si se pierde el corpus…» o «el wasm está 37 commits por detrás»,
+crítico y exagerado con cualquier perfil.</p>
+<p>Causa: la búsqueda trae <strong>avisos técnicos con fecha</strong> — <code>research/ddp-escenarios-estudio</code>
+(«Estudio previo… 2026-11-24: hoy solo existe la mitad de la fase 1») y
+<code>adr/ADR-009</code> («el .wasm publicado está viejo… 37 commits») — y el modelo los lee
+como <strong>estado de hoy</strong>. No es un fallo del perfil: es la búsqueda (la pregunta es
+de opinión, no de documentación).</p>
+<p>Arreglo en la rutina, antes del <code>rag:query</code>:</p>
+<pre><code class="language-m"> S QM=$TR(Q,&quot;abcdefghijklmnopqrstuvwxyz&quot;,&quot;ABCDEFGHIJKLMNOPQRSTUVWXYZ&quot;)
+ S OPIN=0
+ I $F(QM,&quot;TE PARECE&quot;)!($F(QM,&quot;QUE OPINAS&quot;))!($F(QM,&quot;QUE PIENSAS&quot;)) S OPIN=1
+ I OPIN S R=&quot;&quot;,DOMQ=0,GEN=0
+ I OPIN S P=P_&quot; Es una pregunta de OPINION ... contesta con tu criterio de persona ...&quot;
+ I 'OPIN S R=$DEVICE(&quot;rag:query&quot;,Q,,4,,0)
+</code></pre>
+<ul>
+<li><code>via</code> pasa a <code>opinion</code> (chip en la página: «opinión · sin buscar en la
+  documentación»), <code>ctx</code> vacío, no se avisa de «no está documentado».</li>
+<li><strong>Sigue buscando</strong> en preguntas normales: el banco lo comprueba (<code>ctx &gt; 200</code>).</li>
+<li>Y una regla extra en el prompt de los trozos: un estudio/ADR/etc. habla de su
+  fecha, no de hoy; no generalizarlo a todo LUMEN.</li>
+</ul>
+<p>Banco: <code>_t_rutinas.mjs</code> — <code>opinion: via=opinion y sin trozos</code> +
+<code>pregunta normal: sigue buscando</code> (25/25).</p>
+<p><strong>Las sugerencias del modal</strong> («secciones del documento» + preguntas del modelo)
+llaman a la frontera y pueden tardar ~20 s: mientras tanto el hint lo dice y el
+botón no se bloquea (pone «otra vez»). Si la frontera falla, caen a las secciones
+del documento sin error visible.</p>
+<h2 id="limites-conocidos">Límites conocidos</h2>
+<ul>
+<li><strong>Latencia</strong>: 6-14 s por respuesta en la cadena free; el primer turno tras cargar ha
+  llegado a 30 s (arranque del wasm + corpus). Con la <strong>frontera</strong> ya hay streaming real
+  (ver «/live» abajo): el primer trozo llega a ~1,3–2,9 s según el TTFT del modelo. La
+  cadena free NO tiene streaming: si se cae a ella, la respuesta llega entera.</li>
+<li><strong>Endpoint de voz con límite por IP</strong>: una respuesta son 3-4 peticiones (una por
+  bloque) más la precarga; se serializan con 700 ms de separación y un 429 se reintenta
+  (máx. 4 intentos por bloque) en vez de degradar a la voz del navegador.</li>
+<li><strong>Un solo nodo</strong> en la frontera; si cae, todo va a la cadena free.</li>
+<li><strong>La rampa</strong> sigue estando en la voz del navegador: el modo <code>eco</code> la mitiga, no la
+  elimina.</li>
+<li><strong>iOS Safari (iPhone)</strong>: el <code>speechSynthesis</code> exige <strong>un gesto en el mismo tick</strong>:
+  si el <code>speak()</code> llega tras un <code>await</code> (la respuesta, que viene de la red) o tras un
+  <code>setTimeout</code>, el permiso caduca y <strong>no suena</strong> — se oía el relleno («a ver, déjame
+  mirarlo…», que va en el clic) y luego nada. Arreglo en <code>core/voz.js</code>: <code>esIOS</code>,
+  <code>armarSesionVoz()</code> (un <code>speak(' ')</code> silencioso dentro del gesto — la «sesión
+  confiable» de easy-speech; se re-arma en cada <code>pointerdown</code>/<code>keydown</code>) y
+  <code>hablarNavegador</code> <strong>arranca síncrono en iOS</strong> (sin el <code>setTimeout(60)</code> que usa en
+  escritorio). En <code>/live</code>, además, el micro y la voz pelean por la sesión de audio:
+  con el reconocedor abierto (<code>continuous</code>) la voz no suena, así que <strong>en iOS el
+  micro se suelta mientras suena la voz y se reanuda al terminar</strong> (<code>pausaMicro</code>;
+  <code>onHablando</code>). Consecuencia: en iOS el barge-in por voz no existe (queda el botón
+  «Parar voz»); en Chrome/Edge/Android sigue igual. VoiceOver (lector de pantalla)
+  lee <code>#resp</code> por <code>aria-live</code> — eso no depende del TTS y por eso sí se oye.
+  Banco: <code>_t_ios_voz.mjs</code> (iPhone simulado con UA + <code>ontouchend</code>, voz y reconocedor
+  de mentira): 5/5 en prod.</li>
+</ul>
+<h2 id="lo-que-no-se-ha-hecho-y-por-que">Lo que NO se ha hecho (y por qué)</h2>
+<ul>
+<li>~~<strong>Streaming/live</strong>~~: <strong>HECHO</strong> (L1, 14–15 dic 2026). Ver «/live» abajo.</li>
+<li><strong>Síntesis narrativa del informe</strong>: ya hecha (rutina <code>informe.m</code> + botón, ver arriba). El
+  core está extraído (<code>demo/voz/core/</code>, I4) y <code>/live</code> lo usa; el informe aún no vive
+  dentro de <code>/live</code>.</li>
+</ul>
+<h2 id="live-hablar-mientras-llega-l1">/live — hablar mientras llega (L1)</h2>
+<p><code>/demo/voz/live/</code> usa el <strong>mismo core</strong> (<code>demo/voz/core/</code>) con la misma rutina <code>voz.m</code> y
+la misma memoria; lo único que cambia es que la respuesta se pide con <code>stream:true</code> y se
+pinta y se habla <strong>según llega</strong>.</p>
+<ul>
+<li><strong>Nodo</strong> (<code>lumen-mvm</code>): <code>handle_chat</code> recibe el socket; con <code>stream:true</code> pide al
+  upstream con <code>llm_call_stream_json</code> (<code>minreq::send_lazy</code> + <code>leer_sse</code>) y reemite por
+  SSE con <code>flush</code> por delta (<code>sse_cabecera</code> una vez al primer delta, <code>sse_delta</code>,
+  <code>sse_fin</code> + <code>[DONE]</code>; al final, como delta, el pie «— modelo: …»). Caída al siguiente
+  proveedor solo si aún no se emitió nada. Medido: 317 deltas en un turno, primero a
+  5,6 s y último a 7,5 s (antes de recortar el arranque).</li>
+<li><strong>Worker</strong>: <code>stream:true</code> → devuelve el cuerpo SSE del nodo tal cual (nada de <code>r.json()</code>).</li>
+<li><strong>Core</strong>: <code>cadena.responderFlujo(prompt, {tope, paso, alTrozo, primerByteMs, atascoMs,
+  totalMs})</code> lee el SSE con <code>getReader()</code> y llama a <code>alTrozo(delta, acumulado)</code>;
+  <code>sesion.preguntar(entrada, {alTrozo, tiemposFlujo})</code> lo usa. Si la frontera falla antes
+  del primer byte (HTTP != 200, red, o límite de tiempo) <strong>cae a la cadena free</strong> como el
+  camino normal; si corta a mitad devuelve lo recibido marcando el corte.
+  Tiempos máximos por defecto: 45 s cabeceras · 30 s de atasco · 150 s totales (un nodo
+  colgado ya no deja la página en «preguntando…»).</li>
+<li><strong>Arranque medido</strong> (log del nodo, 14-dic): con <code>lumen-ds-memory-plus</code> el <code>pre</code> era
+  <code>memoria=2611 ms</code> de los que <code>expansion=2513 ms</code> (<code>reescribe_consulta</code> = una llamada
+  entera al modelo antes de la principal) → primer delta 4,2 s. Ahora la reescritura pide
+  <code>reasoning_effort:"none"</code>: <strong>543 ms</strong> (y desaparece el <code>finish=length</code> vacío que daba
+  «expansión fallida»), <code>pre</code> 633 ms, primer delta ~1,3–2,9 s según el TTFT. Las
+  reescrituras se cachean por pregunta en el nodo (2.ª vez: 0 ms).</li>
+<li><strong>Página</strong>: pinta cada delta; la <strong>voz</strong> solo recibe frases COMPLETAS (<code>hablarHasta</code> con
+  <code>encolar</code>, <code>sinMuletilla</code>) y la cola al cerrar; lo ya oído se pinta en blanco, lo que
+  falta atenuado y un cursor ▍ mientras suena (estilo «live captions»);
+  <code>#estado</code> dice la fase (pensando… / hablando… / escribiendo…). <code>?simple=1</code> usa
+  <code>lumen-ds-memory</code> (sin expansión); <code>?dicho=…</code> pregunta sola al cargar.</li>
+<li><strong>Bancos</strong>: <code>_t_live</code> 9 · <code>_t_live_fondo</code> 16 (TTS simulado con duración por frase,
+  capturas, dictado sin acentos, parar voz, entrada vacía, triple clic = 1 petición,
+  móvil) · <code>_t_live_mas</code> 21 (deep link, voz apagada, modelo pedido, XSS por SSE, frontera
+  429 → free, clic durante el stream, nodo colgado → corta por <code>primerByteMs</code> y contesta
+  por free en 4,4 s) · <code>_t_nucleo</code> 34 (Node, con flujos de mentira).</li>
+</ul>
+    <div class="pie"><a href="https://github.com/GonzaloMonzonC/lumen-protocol">Repositorio</a> · <a href="https://lumen-mvm.cadences.app">lumen-mvm</a> · <a href="https://lumen-wasm.cadences.app">lumen-wasm</a> · <a href="https://github.com/GonzaloMonzonC/lumen-protocol/blob/main/architecture/DEMO-DE-VOZ.md">Editar esta página</a></div>
+  </main>
+</div>
+<script>
+const inp=document.getElementById('q'),res=document.getElementById('res');
+// sin acentos ni mayusculas: 'indexacion' encuentra 'indexación'
+// sin acentos por puntos de codigo: nada de escapes que Python se coma
+const norm=s=>Array.from(String(s).normalize('NFD'))
+  .filter(c=>{const n=c.codePointAt(0);return n<0x300||n>0x36f})
+  .join('').toLowerCase();
+let idx=[];
+fetch('/search.json').then(r=>r.json()).then(d=>{idx=d.map(x=>({...x,
+  nt:norm(x.t), ns:norm(x.s), nh:norm(x.h||''), nx:norm(x.x||'')}))});
+inp.addEventListener('input',()=>{
+  const q=norm(inp.value.trim());
+  if(q.length<2){res.style.display='none';return}
+  const hits=[];
+  for(const x of idx){
+    let p=0;
+    if(x.nt.includes(q))p+=100;          // el titulo manda
+    else if(x.nh.includes(q))p+=30;      // luego los encabezados
+    else if(x.nx.includes(q))p+=8;       // y por ultimo el cuerpo
+    else if(x.ns.includes(q))p+=3;
+    if(p)hits.push({x,p});
+  }
+  hits.sort((a,b)=>b.p-a.p);
+  res.innerHTML=hits.length?hits.slice(0,15).map(({x,p})=>{
+    // resaltado sin literales de barra invertida: Python se comia los escapes
+    const BS=String.fromCharCode(92), ESP='.+*?^$()[]{}|'+BS;
+    const esc=s=>Array.from(s).map(c=>ESP.indexOf(c)>=0?BS+c:c).join('');
+    const t=x.t.replace(new RegExp('('+esc(q)+')','ig'),'<mark style="background:#22d3ee33;color:#e5e7eb">$1</mark>');
+    return `<a href="${x.u}"><span class="sec">${x.s}</span><br>${t}</a>`;
+  }).join(''):'<a>nada para «'+inp.value+'»</a>';
+  res.style.display='block';
+});
+document.addEventListener('click',e=>{if(!e.target.closest('.buscar'))res.style.display='none'});
+document.addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement!==inp){e.preventDefault();inp.focus()}
+  if(e.key==='Escape'){res.style.display='none';inp.blur()}
+  // Enter: la pregunta va al motor de ESTE sitio
+  if(e.key==='Enter'){e.preventDefault();
+    location.href='/motor/'+(inp.value.trim()?'?q='+encodeURIComponent(inp.value.trim()):'')}});
+const rag=document.getElementById('rag');
+if(rag)rag.addEventListener('click',()=>{if(inp.value.trim())
+  rag.href='/motor/'+(inp.value.trim()?'?q='+encodeURIComponent(inp.value.trim()):'')});
+</script>
+</body></html>

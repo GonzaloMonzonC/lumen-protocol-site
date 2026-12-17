@@ -1,7 +1,7 @@
 # lumen-protocol-site
 
 **Web de documentación de [`lumen-protocol`](https://github.com/GonzaloMonzonC/lumen-protocol).**
-128 documentos en 9 carpetas, con árbol de navegación, buscador estático y parejas
+136 documentos en 9 carpetas, con árbol de navegación, buscador estático y parejas
 EN/ES.
 
 - **Web:** [lumen-protocol.cadences.app](https://lumen-protocol.cadences.app)
@@ -22,7 +22,7 @@ Decisiones que no son de estilo:
 |---|---|
 | **El árbol sale del sistema de ficheros** | una lista hecha a mano se queda vieja en silencio (ya pasó con los índices de los otros dos sitios) |
 | **La portada es `docs/INDEX.md`** | el mapa canónico ya existe; la web no inventa otro |
-| **Buscador estático** (`search.json`) | 128 documentos sin buscar no se navegan; sin dependencias ni servidor |
+| **Buscador estático** (`search.json`) | 136 documentos sin buscar no se navegan; sin dependencias ni servidor |
 | **Enlaces que salen de `docs/` van a GitHub** | `../QUICKSTART.md` no puede ser un enlace muerto en la web |
 | **Parejas `X.md` / `X_EN.md`** | se detectan y se ofrece el cambio de idioma |
 | **`history/` y `archive/` se publican con aviso** | se conservan por trazabilidad, pero la página dice que no son guía actual |

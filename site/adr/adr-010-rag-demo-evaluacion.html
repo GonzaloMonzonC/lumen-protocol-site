@@ -232,32 +232,13 @@ llevan banco determinista (no gastan cuota) y las de voz, medida de latencia.</p
 <td>host (Rust) + <code>_t_recupera</code></td>
 <td>lista ADR = 9/9; filtro <code>adr/</code> correcto; banco 13/13</td>
 </tr>
-<tr>
-<td>F2</td>
-<td>D3 banco con métricas + página pública</td>
-<td><code>_t_bench.mjs</code></td>
-<td>recall@4, MRR y controles con número; &lt; 30 s</td>
-</tr>
-<tr>
-<td>F3</td>
-<td>D4 híbrido embeddings + re-rank fecha</td>
-<td><code>_t_bench.mjs</code></td>
-<td>gana o empata en recall@4/MRR; <code>corpus.json</code> ≤ 1,5 MB</td>
-</tr>
-<tr>
-<td>F4</td>
-<td>D5 voz (continuación, panel p50/p90, half-duplex)</td>
-<td><code>_t_pregunta</code> + banco voz</td>
-<td>lista completa y cerrada; p50/p90 publicados</td>
-</tr>
-<tr>
-<td>F5</td>
-<td>D6 cadena + cron + hash_docs</td>
-<td>prueba de un cambio doc→prod</td>
-<td>sin manos; banco rojo bloquea deploy</td>
-</tr>
 </tbody>
 </table></div>
+<p><em>(19-dic-2026: k y filtro <strong>hechos y medidos</strong> — <code>.clamp(1, 20)</code> → <code>clamp(1, 100)</code> en los tres sitios del host; <code>rag:query("ADR","",k,"adr/","0")</code> devuelve solo docs de <code>adr/</code>; la rama LISTA de <code>voz.m</code> pasa el filtro por el tema y trae <strong>los 10 ADR + el índice</strong>. El wasm no compilaba: <code>llm_call_stream_json</code> re-exportado sin <code>#[cfg(feature = "minreq")]</code> en <code>lib.rs</code> → corregido. Pendiente: <code>rag:docs</code>.)</em>
+| F2 | D3 banco con métricas + página pública | <code>_t_bench.mjs</code> | recall@4, MRR y controles con número; &lt; 30 s |
+| F3 | D4 híbrido embeddings + re-rank fecha | <code>_t_bench.mjs</code> | gana o empata en recall@4/MRR; <code>corpus.json</code> ≤ 1,5 MB |
+| F4 | D5 voz (continuación, panel p50/p90, half-duplex) | <code>_t_pregunta</code> + banco voz | lista completa y cerrada; p50/p90 publicados |
+| F5 | D6 cadena + cron + hash_docs | prueba de un cambio doc→prod | sin manos; banco rojo bloquea deploy |</p>
 <h2 id="referencias">Referencias</h2>
 <ul>
 <li><code>lumen-wasm/tools/corpus_rag.py</code> (índices por carpeta, fechas/estado, exclusiones)</li>

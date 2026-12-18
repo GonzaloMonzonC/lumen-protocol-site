@@ -47,8 +47,12 @@ CSS = """
 --tx2:#d1d5db;--dim:#9ca3af;--faint:#6b7280;--cyan:#22d3ee;--amber:#fbbf24}
 *{box-sizing:border-box}
 html{scrollbar-color:#2b2b3b var(--bg);scrollbar-width:thin}
-body{margin:0;background:var(--bg);color:var(--tx2);
- font:15px/1.65 Inter,system-ui,-apple-system,sans-serif}
+body{margin:0;background:var(--bg);color:var(--tx2);min-height:100vh;
+ font:15px/1.65 Inter,system-ui,-apple-system,sans-serif;
+ background-image:radial-gradient(ellipse 80% 50% at 50% -20%,rgba(34,211,238,.05),transparent 70%),
+  linear-gradient(to right,rgba(26,26,36,.55) 1px,transparent 1px),
+  linear-gradient(to bottom,rgba(26,26,36,.55) 1px,transparent 1px);
+ background-size:100% 100%,64px 64px,64px 64px;background-attachment:fixed}
 a{color:var(--cyan);text-decoration:none}
 a:hover{text-decoration:underline}
 code{font:13px ui-monospace,Consolas,monospace;background:#16161f;padding:1px 5px;
@@ -197,6 +201,9 @@ def main() -> int:
     ficheros = []
     for f in sorted(docs.rglob("*.md")):
         rel = f.relative_to(docs).as_posix()
+        # 19-dic-2026: la nota de sesion nov23 y el libro de retiradas no salen en el sitio
+        if rel in ("history/ESTADO-sesion-nov23.md", "history/HISTORIAL.md"):
+            continue
         if any(part in SKIP_DIRS for part in rel.split("/")):
             continue
         ficheros.append((rel, f))

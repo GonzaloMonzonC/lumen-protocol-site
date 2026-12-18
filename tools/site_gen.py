@@ -285,9 +285,6 @@ def main() -> int:
         md = resolver_enlaces(cuerpo_md, rel)
         cuerpo = markdown.markdown(md, extensions=["tables", "fenced_code", "toc", "sane_lists"])
         cuerpo = cuerpo.replace("<table>", '<div class="tabla"><table>').replace("</table>", "</table></div>")
-        if rel == "INDEX_ES.md":
-            cuerpo = re.sub(r"<h1[^>]*>.*?</h1>", "", cuerpo, count=1, flags=re.S)
-
         titulo = titulo_de(cuerpo_md, rel)
         url = mapa[rel]
         pagina = PLANTILLA.format(
@@ -318,7 +315,6 @@ def main() -> int:
         home_rel = "INDEX.md"
         md = resolver_enlaces(textos[home_rel], home_rel)
         cuerpo = markdown.markdown(md, extensions=["tables", "fenced_code", "sane_lists"])
-        cuerpo = re.sub(r"<h1[^>]*>.*?</h1>", "", cuerpo, count=1, flags=re.S)
     else:
         cuerpo = "<h1>Documentación de LUMEN Protocol</h1>" + "".join(
             '<p><a href="%s">%s</a></p>' % (mapa[items[0][0]], html.escape(c))

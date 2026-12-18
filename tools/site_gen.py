@@ -269,6 +269,10 @@ def main() -> int:
         if carpeta:
             migas += " / " + html.escape(carpeta)
         migas += "</div>"
+        # 19-dic-2026: INDEX_ES es la portada en español, no una pagina hija:
+        # sin migas y sin h1 (igual que se hace con INDEX.md en la portada inglesa)
+        if rel == "INDEX_ES.md":
+            migas = ""
 
         aviso = ""
         for clave, texto in AVISO.items():
@@ -281,6 +285,8 @@ def main() -> int:
         md = resolver_enlaces(cuerpo_md, rel)
         cuerpo = markdown.markdown(md, extensions=["tables", "fenced_code", "toc", "sane_lists"])
         cuerpo = cuerpo.replace("<table>", '<div class="tabla"><table>').replace("</table>", "</table></div>")
+        if rel == "INDEX_ES.md":
+            cuerpo = re.sub(r"<h1[^>]*>.*?</h1>", "", cuerpo, count=1, flags=re.S)
 
         titulo = titulo_de(cuerpo_md, rel)
         url = mapa[rel]

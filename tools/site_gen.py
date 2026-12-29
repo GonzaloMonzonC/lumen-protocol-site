@@ -107,6 +107,10 @@ hr{border:none;border-top:1px solid var(--line);margin:2em 0}
  font-size:12.5px;display:flex;gap:14px;flex-wrap:wrap}
 .idioma{font-size:12px;color:var(--dim);border:1px solid var(--line);border-radius:6px;
  padding:3px 8px}
+.lang{display:inline-flex;gap:2px;border:1px solid var(--line);border-radius:8px;padding:3px}
+.lang button{background:transparent;border:none;color:var(--dim);font:600 11.5px inherit;
+ padding:5px 9px;cursor:pointer;border-radius:6px}
+.lang button.on{background:var(--cyan);color:#06121a}
 @media(max-width:900px){.wrap{grid-template-columns:1fr}
  nav.arbol{position:static;max-height:none;border-right:none;border-bottom:1px solid var(--line)}
  main{padding:20px 16px 60px}}
@@ -221,7 +225,7 @@ def main() -> int:
         for carpeta in sorted(arbol):
             items = arbol[carpeta]
             if carpeta == ".":
-                etiqueta = "General"
+                etiqueta = '<span data-en="General" data-es="General">General</span>'
             else:
                 ultimo = carpeta.split("/")[-1]
                 etiqueta = {"adr": "ADR", "papers": "Papers"}.get(ultimo, ultimo.capitalize())
@@ -278,6 +282,17 @@ def main() -> int:
         for clave, texto in AVISO.items():
             if rel.startswith(clave + "/"):
                 aviso = '<div class="aviso">%s</div>' % texto
+        # 29-dic-2026: si el documento NO esta en el idioma de la interfaz y no
+        # tiene pareja, decirlo (no fingir que esta traducido)
+        _lang_doc = "en" if rel.endswith("_EN.md") else "es"
+        if pareja:
+            aviso += ('<div class="aviso"><span data-en="This document is also available in Spanish." '
+                      'data-es="Este documento también está disponible en español."></span> '
+                      '<a class="idioma" href="%s">%s</a></div>' % (pareja, "ES" if rel.endswith("_EN.md") else "EN"))
+        else:
+            aviso += ('<div class="aviso"><span data-en="This document is written in Spanish (no English translation yet)." '
+                      'data-es="Este documento está en español (sin traducción al inglés todavía)."></span></div>'
+                      if _lang_doc == "es" else "")
 
         idioma = ('<a class="idioma" href="%s">%s</a>'
                   % (pareja, "ES" if rel.endswith("_EN.md") else "EN")) if pareja else ""
@@ -292,9 +307,10 @@ def main() -> int:
             ndocs=len(ficheros), titulo=html.escape(titulo), css=CSS, js=JS_BUSCAR,
             nav=nav_html(rel), migas=migas, aviso=aviso, idioma=idioma,
             cuerpo=cuerpo,
-            pie=('<a href="%s">Repositorio</a> · <a href="https://lumen-mvm.cadences.app">lumen-mvm</a>'
+            pie=('<a href="%s" data-en="Repository" data-es="Repositorio">Repository</a>'
+                 ' · <a href="https://lumen-mvm.cadences.app">lumen-mvm</a>'
                  ' · <a href="https://lumen-wasm.cadences.app">lumen-wasm</a>'
-                 ' · <a href="%s">Editar esta página</a>' % (REPO, BLOB + rel)))
+                 ' · <a href="%s" data-en="Edit this page" data-es="Editar esta página">Edit this page</a>' % (REPO, BLOB + rel)))
         destino = out / url.lstrip("/")
         destino.parent.mkdir(parents=True, exist_ok=True)
         destino.write_text(pagina, encoding="utf-8", newline="\n")
@@ -340,6 +356,10 @@ def main() -> int:
     (out / "robots.txt").write_text(
         "User-agent: *\nAllow: /\nSitemap: %s/sitemap.xml\n" % BASE, encoding="utf-8", newline="\n")
     (out / "_headers").write_text("/*\n  X-Content-Type-Options: nosniff\n", encoding="utf-8")
+    # 29-dic-2026: i18n.js (boton EN/ES de la interfaz) - vive en tools/ y se copia
+    _i = pathlib.Path(__file__).resolve().parent / "i18n.js"
+    if _i.exists():
+        (out / "i18n.js").write_text(_i.read_text(encoding="utf-8"), encoding="utf-8", newline="\n")
 
     generar_motor(docs, textos, mapa, out, pathlib.Path(a.pkg), CSS)
     print("sitio: %d documentos en %d carpetas -> %s" % (len(ficheros), len(arbol), out))
@@ -353,13 +373,14 @@ PLANTILLA = """<!doctype html>
 <style>{css}</style></head><body>
 <header class="top">
   <a class="brand" href="/">LUMEN <span>PROTOCOL</span></a>
-  <div class="buscar"><input id="q" placeholder="Buscar en {ndocs} documentos… ( / )" autocomplete="off"><div id="res"></div></div>
+  <div class="buscar"><input id="q" placeholder="Search {ndocs} documents… ( / )" data-ph-en="Search {ndocs} documents… ( / )" data-ph-es="Buscar en {ndocs} documentos… ( / )" autocomplete="off"><div id="res"></div></div>
   <a id="rag" href="/motor/"
-     title="Buscar con el motor (RAG), en tu navegador"
-     style="font-size:12.5px;border:1px solid var(--line);border-radius:8px;padding:7px 11px;color:var(--dim)">buscar con el motor ↗</a>
+     title="Search with the engine (RAG), in your browser" data-en="search with the engine ↗" data-es="buscar con el motor ↗"
+     style="font-size:12.5px;border:1px solid var(--line);border-radius:8px;padding:7px 11px;color:var(--dim)">search with the engine ↗</a>
   <a href="https://lumen-wasm.cadences.app/demo/voz/" target="_blank" rel="noopener"
-     title="Preguntar a la documentación hablando (demo de voz)"
-     style="font-size:12.5px;border:1px solid var(--line);border-radius:8px;padding:7px 11px;color:var(--dim)">preguntar hablando ↗</a>
+     title="Ask the docs by voice (voice demo)" data-en="ask by voice ↗" data-es="preguntar hablando ↗"
+     style="font-size:12.5px;border:1px solid var(--line);border-radius:8px;padding:7px 11px;color:var(--dim)">ask by voice ↗</a>
+  <span class="lang"><button id="len" class="on">EN</button><button id="les">ES</button></span>
   {idioma}
 </header>
 <div class="wrap">
@@ -372,6 +393,7 @@ PLANTILLA = """<!doctype html>
   </main>
 </div>
 <script>{js}</script>
+<script src="/i18n.js"></script>
 </body></html>
 """
 

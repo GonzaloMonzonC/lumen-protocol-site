@@ -1,7 +1,7 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8">
+<html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Arquitectura revisada — capas reales, política única, autoridad de escritura · LUMEN Protocol</title>
+<title>Revised architecture — real layers, single policy, write authority · LUMEN Protocol</title>
 <style>
 :root{--bg:#0a0a0f;--panel:#0e0e15;--card:#111118;--line:#1e1e2a;--tx:#f3f4f6;
 --tx2:#d1d5db;--dim:#9ca3af;--faint:#6b7280;--cyan:#22d3ee;--amber:#fbbf24}
@@ -77,7 +77,7 @@ hr{border:none;border-top:1px solid var(--line);margin:2em 0}
 </style></head><body>
 <header class="top">
   <a class="brand" href="/">LUMEN <span>PROTOCOL</span></a>
-  <div class="buscar"><input id="q" placeholder="Search 150 documents… ( / )" data-ph-en="Search 150 documents… ( / )" data-ph-es="Buscar en 150 documentos… ( / )" autocomplete="off"><div id="res"></div></div>
+  <div class="buscar"><input id="q" placeholder="Search 151 documents… ( / )" data-ph-en="Search 151 documents… ( / )" data-ph-es="Buscar en 151 documentos… ( / )" autocomplete="off"><div id="res"></div></div>
   <a id="rag" href="/motor/"
      title="Search with the engine (RAG), in your browser" data-en="search with the engine ↗" data-es="buscar con el motor ↗"
      style="font-size:12.5px;border:1px solid var(--line);border-radius:8px;padding:7px 11px;color:var(--dim)">search with the engine ↗</a>
@@ -85,253 +85,254 @@ hr{border:none;border-top:1px solid var(--line);margin:2em 0}
      title="Ask the docs by voice (voice demo)" data-en="ask by voice ↗" data-es="preguntar hablando ↗"
      style="font-size:12.5px;border:1px solid var(--line);border-radius:8px;padding:7px 11px;color:var(--dim)">ask by voice ↗</a>
   <span class="lang"><button id="len" class="on">EN</button><button id="les">ES</button></span>
-  
+  <a class="idioma" href="/architecture/arquitectura-capas-politica-autoridad_es.html">EN</a>
 </header>
 <div class="wrap">
-  <nav class="arbol"><details><summary>General <span style='color:#4b5563'>(3)</span></summary><a class="" href="/index.html">LUMEN documentation</a><a class="" href="/index_es.html">Documentación de LUMEN</a><a class="" href="/translations.html">Translation status</a></details><details><summary>ADR <span style='color:#4b5563'>(13)</span></summary><a class="" href="/adr/adr-001-lumen-tasks-proyeccion.html">ADR-001 — lumentasks como proyección separada de tasks</a><a class="" href="/adr/adr-002-perfil-de-nodo.html">ADR-002 — Perfil de nodo: un binario, varias filas</a><a class="" href="/adr/adr-003-identidad-de-flota.html">ADR-003 — Identidad de flota y prueba de bitácora</a><a class="" href="/adr/adr-004-descubrimiento.html">ADR-004 — Descubrimiento de nodos: un protocolo, firmado y con capacidades</a><a class="" href="/adr/adr-005-salto-de-nat.html">ADR-005 — Saltar el NAT entre nodos</a><a class="" href="/adr/adr-006-faro-foro.html">ADR-006 — El faro como foro de nodos</a><a class="" href="/adr/adr-007-cifrado-extremo-a-extremo.html">ADR-007 — Cifrado de extremo a extremo: el que lee el faro</a><a class="" href="/adr/adr-008-rutas-dinamicas.html">ADR-008 — Rutas dinámicas: un endpoint es una fila</a><a class="" href="/adr/adr-009-interfaz-del-nodo.html">ADR-009 — La interfaz del nodo: un árbol de nodos sobre WASM</a><a class="" href="/adr/adr-010-rag-demo-evaluacion.html">ADR-010 — El RAG de la demo de voz: enumerar, medir y no degradar</a><a class="" href="/adr/adr-011-rag-cambios-trazabilidad.html">ADR-011 — RAG de cambios: trazabilidad del repo (índice aparte, enrutado por intención)</a><a class="" href="/adr/index.html">Architecture decisions</a><a class="" href="/adr/readme_es.html">Decisiones de arquitectura</a></details><details open><summary>Architecture <span style='color:#4b5563'>(38)</span></summary><a class="" href="/architecture/agent_use_cases.html">A2A use cases: agents that share Namespaces across nodes</a><a class="" href="/architecture/agent_use_cases_es.html">Casos de uso A2A: agentes que comparten Namespaces entre nodos</a><a class="act" href="/architecture/arquitectura-capas-politica-autoridad.html">Arquitectura revisada — capas reales, política única, autoridad de escritura</a><a class="" href="/architecture/arquitectura-sitios.html">Site architecture — the three layers</a><a class="" href="/architecture/arquitectura-sitios_es.html">Arquitectura de sitios — las tres capas</a><a class="" href="/architecture/cognitive_os.html">LUMEN Cognitive OS — Complete Architecture</a><a class="" href="/architecture/cognitive_os_es.html">LUMEN Cognitive OS — Arquitectura Completa</a><a class="" href="/architecture/demo-de-voz.html">Demo de voz: el bucle cognitivo hablando</a><a class="" href="/architecture/device-gpu-mvm.html">DEVICE gpu: — GPU compute from M-Light</a><a class="" href="/architecture/device-gpu-mvm_es.html">DEVICE gpu: — cómputo en GPU desde M-Light</a><a class="" href="/architecture/extensibilidad-mvm.html">EXTENSIBILITY — MVM (Lumen M-Light) — Internet Access (F1)</a><a class="" href="/architecture/extensibilidad-mvm_es.html">EXTENSIBILIDAD — MVM (Lumen M-Light) — Acceso a Internet (F1)</a><a class="" href="/architecture/faq-evaluadores.html">Frequently asked questions from someone evaluating LUMEN</a><a class="" href="/architecture/faq-evaluadores_es.html">Preguntas frecuentes de quien evalúa LUMEN</a><a class="" href="/architecture/m-light-wasm-js.html">M-Light in JavaScript/WASM: the engine API in the browser</a><a class="" href="/architecture/m-light-wasm-js_es.html">M-Light en JavaScript/WASM: la API del motor en el navegador</a><a class="" href="/architecture/m-light.html">M-Light (MVM) — the engine that decides</a><a class="" href="/architecture/m-light_es.html">M-Light (MVM) — el motor que decide</a><a class="" href="/architecture/map-full-diagnostico.html">The &quot;flow control&quot; was not flow control: it was MDBMAPFULL</a><a class="" href="/architecture/map-full-diagnostico_es.html">El &quot;control de flujo&quot; no era control de flujo: era MDBMAPFULL</a><a class="" href="/architecture/pdb-first-architecture.html">PDB-First Persistence Architecture</a><a class="" href="/architecture/pdb_primer.html">PDB — Process Database (MUMPS-style Hierarchical Key-Value Store) — not the Protein Data Bank</a><a class="" href="/architecture/plan_evolucion.html">Evolution plan: PDB + M-Light + MVM</a><a class="" href="/architecture/plan_evolucion_es.html">Plan de evolución: PDB + M-Light + MVM</a><a class="" href="/architecture/propuesta-mvm-host-agentico.html">Propuesta — la MVM como host agéntico (familia del stack)</a><a class="" href="/architecture/que-es-lumen.html">What is LUMEN</a><a class="" href="/architecture/que-es-lumen_es.html">Qué es LUMEN</a><a class="" href="/architecture/rag-embeddings.html">RAG in M-Light: from TF-IDF to vector search</a><a class="" href="/architecture/rag-embeddings_es.html">RAG en M-Light: de TF-IDF a búsqueda vectorial</a><a class="" href="/architecture/rag-mvm-nativa.html">Native MVM: the M-Light engine on Linux</a><a class="" href="/architecture/rag-mvm-nativa_es.html">MVM nativa: el motor M-Light en Linux</a><a class="" href="/architecture/rag-rendimiento.html">RAG performance — what is measured, with figures</a><a class="" href="/architecture/rag-rendimiento_es.html">Rendimiento del RAG — lo medido, con cifras</a><a class="" href="/architecture/index.html">Architecture</a><a class="" href="/architecture/readme_es.html">Arquitectura</a><a class="" href="/architecture/roadmap_mlight.html">ROADMAP_MLIGHT</a><a class="" href="/architecture/roadmap_mlight_es.html">ROADMAP_MLIGHT_ES</a><a class="" href="/architecture/spec-m-agent.html">Spec M-Agent v0.3 — lenguaje M + modelo de ejecución LUMEN</a></details><details><summary>History <span style='color:#4b5563'>(4)</span></summary><a class="" href="/history/ajustes.html">Ajustes al plan de evolución PDB + M-Light + MVM</a><a class="" href="/history/doc-map-2026-06-20.html">LUMEN Documentation Map</a><a class="" href="/history/index.html">History</a><a class="" href="/history/readme_es.html">Histórico</a></details><details><summary>Operations <span style='color:#4b5563'>(25)</span></summary><a class="" href="/operations/asus-llm-puerta-nodos.html">Puerta de los nodos para la demo: asus-llm</a><a class="" href="/operations/bug-contar-serie.html">El bug de contarserie / leerserie — cerrado de raíz</a><a class="" href="/operations/bug-func-yield-return.html">RESUELTO — una $$FUNC que cede perdía su valor de retorno</a><a class="" href="/operations/build-i686-so-verificado.html">Compilación .SO verificada (2026-10-01) - paso a paso</a><a class="" href="/operations/build-wasm.html">Build de WASM</a><a class="" href="/operations/coste-verificacion-medido.html">Coste real de verificar — el cuello de un ledger</a><a class="" href="/operations/coste-verificacion-nas-vs-pc.html">Coste de verificar — PC frente a NAS (ARMv7)</a><a class="" href="/operations/ddp-durabilidad-configurable.html">Durabilidad configurable — sync / nosync / lote</a><a class="" href="/operations/ddp-durabilidad-medida-nas.html">Durabilidad unificada — medida real en la NAS</a><a class="" href="/operations/ddp-sync-vs-nosync-nas-pc.html">Sync vs nosync — NAS frente a PC, medido</a><a class="" href="/operations/guia_vm_api.html">🚀 GUIDE: MVM Web Engine + DDP Server (vmapi.py)</a><a class="" href="/operations/guia_vm_api_es.html">🚀 GUÍA: MVM Web Engine + DDP Server (vmapi.py)</a><a class="" href="/operations/lumen-ws-dashboard.html">LUMEN WebSocket Transport — Dashboard Protocol Extension</a><a class="" href="/operations/lumen_thinking_usage.html">Lumen Thinking Tools — Usage Guide</a><a class="" href="/operations/mapsize-en-el-perfil.html">MAPSIZE en el perfil — una sola fuente de verdad</a><a class="" href="/operations/mapsize-por-ambito.html">MAPSIZE — por qué un número fijo no sirve</a><a class="" href="/operations/nas-lote-y-quic-medido.html">Lote y QUIC medidos en la NAS</a><a class="" href="/operations/nodos-experto-diseno.html">Nodos de conocimiento: un experto por dominio</a><a class="" href="/operations/procedimiento-nodo-asus.html">PROCEDIMIENTO — conectar el Asus como nodo a cadences.app</a><a class="" href="/operations/pump-estado.html">pumpestado() — cierra la ambigüedad también en el ciclo completo</a><a class="" href="/operations/quic-servidor-paralelo.html">Servidor QUIC paralelo — de 10 a 40 barcos</a><a class="" href="/operations/ram-hub-medida.html">RAM del hub — medida, y la conclusión no era la esperada</a><a class="" href="/operations/index.html">Operations</a><a class="" href="/operations/readme_es.html">Operaciones</a><a class="" href="/operations/verificacion-por-lotes-nas.html">Verificación por lotes en la NAS — y por qué los sellos la hacen innecesaria</a></details><details><summary>Protocol <span style='color:#4b5563'>(33)</span></summary><a class="" href="/protocol/cableado-reconvergencia.html">Cableado — las cuatro piezas ahora se llaman</a><a class="" href="/protocol/cierre-reconvergencia.html">Cierre de la reconvergencia — y el bug que apareció al cerrarla</a><a class="" href="/protocol/consulta-zalo-lisa-transporte.html">Consulta a Zalo y Lisa — formato canónico y transporte entre nodos</a><a class="" href="/protocol/cota-de-epoch.html">Cota de epoch — lo que la custodia sola no puede parar</a><a class="" href="/protocol/ddp-barco-codigo-real.html">Replicación de hechos — perfil de barco en código real</a><a class="" href="/protocol/ddp-configurable-perfiles.html">DDP configurable — perfiles y banco de escenarios</a><a class="" href="/protocol/ddp-epoch-custodia.html">Cadena de custodia del epoch</a><a class="" href="/protocol/ddp-flota-e2e.html">DDP de punta a punta — verificación de flota</a><a class="" href="/protocol/ddp-indice.html">DDP of facts — index</a><a class="" href="/protocol/ddp-indice_es.html">DDP de hechos — índice</a><a class="" href="/protocol/ddp-lumen-spec.html">DDP de LUMEN — especificación</a><a class="" href="/protocol/ddp-quic-e2e.html">DDP sobre QUIC real — verificado</a><a class="" href="/protocol/ddp-split-brain-diseno.html">Split-brain — diseño</a><a class="" href="/protocol/ddp_llm_access.html">DDP API — Routines + Data Access for LLMs</a><a class="" href="/protocol/device-mcp-run.html">$DEVICE(&quot;mcp:run&quot;) — ejecutar una rutina en otro nodo, con prueba</a><a class="" href="/protocol/devices-catalogo.html">Catálogo de devices del motor</a><a class="" href="/protocol/devices-nuevos-2026-12.html">Devices nuevos (diciembre 2026)</a><a class="" href="/protocol/devices-plantilla.html">Plantilla de documentación de un device</a><a class="" href="/protocol/digest-recalculable.html">Digest recalculable — detectar que dos réplicas materializaron distinto</a><a class="" href="/protocol/flota-en-recepcion.html">Verificación de flota en la recepción del hub</a><a class="" href="/protocol/flota-replicando.html">Flota replicando — barcos que escriben y convergen en un hub</a><a class="" href="/protocol/hecho-de-conflicto.html">Hecho de conflicto — de detección en memoria a evidencia persistente</a><a class="" href="/protocol/ledger.html">The LUMEN ledger — facts that can be proven</a><a class="" href="/protocol/lumen-universal-protocol-strategy.html">LUMEN Universal Protocol Strategy</a><a class="" href="/protocol/merkle-prueba-inclusion.html">Prueba de inclusión (Merkle) — demostrar un hecho sin entregar el registro</a><a class="" href="/protocol/nodo-real-flota-e2e.html">El nodo real verifica flota de punta a punta</a><a class="" href="/protocol/particion-diagnostico.html">Partición y reconvergencia: estado real</a><a class="" href="/protocol/propuesta-transporte-entre-nodos.html">Propuesta — transporte entre nodos LUMEN (no HTTP pelado)</a><a class="" href="/protocol/index.html">Protocol &amp; ledger</a><a class="" href="/protocol/readme_es.html">Protocolo y ledger</a><a class="" href="/protocol/reconvergencia-diseno.html">Reconvergencia del split-brain — diseño</a><a class="" href="/protocol/revision-cadena-decisiones.html">Revisión de la cadena de decisiones — Poli, Astrid, Smith y Zalo</a><a class="" href="/protocol/tipado-de-hechos.html">Tipado de hechos — la pieza que hace real la reconvergencia</a></details><details><summary>Research <span style='color:#4b5563'>(24)</span></summary><a class="" href="/research/benchmarks.html">LUMEN — Performance Benchmarks</a><a class="" href="/research/brief-web-oss.html">Brief — Rediseño de lumen.cadences.app como sitio oficial OSS de lumen-protocol</a><a class="" href="/research/ddp-escenarios-estudio.html">Escenarios DDP — estudio</a><a class="" href="/research/ddp-escenarios-papers.html">DDP para los escenarios de los papers — qué hay, qué falta</a><a class="" href="/research/ddp-prototipos-a-vs-b.html">Prototipos A vs B — resultado con las manos</a><a class="" href="/research/democratizacion-lumen-home-radio.html">LUMEN para la democratización de la IA</a><a class="" href="/research/diseno-p0-2-telemetria.html">P0-2 — Telemetría por tool: diseño y plan</a><a class="" href="/research/enterprise-stress-test-2026-06-20-ref.html">Enterprise Stress Test Results — Token-Efficient Tools (June 20, 2026)</a><a class="" href="/research/enterprise-stress-testing-2026-06-20.html">Enterprise Stress Testing — LUMEN MCP Servers</a><a class="" href="/research/estado-real-por-afirmacion.html">Real status by claim — LUMEN</a><a class="" href="/research/estado-real-por-afirmacion_es.html">Estado real por afirmación — LUMEN</a><a class="" href="/research/estudio-kanban-compartido-nodos.html">Estudio — Kanban compartido entre nodos LUMEN y Hermes (punto único de verdad)</a><a class="" href="/research/estudio-lumen-puente-saas-nodos.html">Estudio — LUMEN como puente entre SaaS organizacional y nodos autónomos</a><a class="" href="/research/idea-extensiones-c.html">Extensiones nativas C/C++ en el MVM — diseño (28-dic-2026)</a><a class="" href="/research/ideas-librerias-protocolo-y-wasm.html">IDEAS — bibliotecas del protocolo y LUMEN en el navegador</a><a class="" href="/research/p0-1-vs-estudio-juego.html">P0-1 visto desde el estudio del juego — y un hallazgo que lo amplía</a><a class="" href="/research/p0-2-resultado.html">P0-2 — Resultado: telemetría por tool</a><a class="" href="/research/poll-sin-ambiguedad.html">poll() sin ambigüedad — Vacio | Cerrado</a><a class="" href="/research/propuesta-p0-1-perfiles-catalogo.html">P0-1 — Perfiles de catálogo: propuesta basada en el código real</a><a class="" href="/research/index.html">Research &amp; benchmarks</a><a class="" href="/research/readme_es.html">Investigación y benchmarks</a><a class="" href="/research/simulacion-flota-20-nodos.html">Simulación de flota — 20 nodos reales</a><a class="" href="/research/token-efficient-tools-2026-06-20.html">Token-Efficient Tools — LUMEN Cognitive OS</a><a class="" href="/research/validacion-puente-saas-nodos.html">Validación con Zalo y Poli — LUMEN como puente SaaS ↔ nodos</a></details><details><summary>Papers <span style='color:#4b5563'>(3)</span></summary><a class="" href="/research/papers/paper-curacion-distribuida-llm-free.html">Curación distribuida de modelos LLM gratuitos: arquitectura y evaluación empírica de un tejido de inferencia d</a><a class="" href="/research/papers/index.html">Papers</a><a class="" href="/research/papers/readme_es.html">Papers</a></details><details><summary>Security <span style='color:#4b5563'>(7)</span></summary><a class="" href="/security/ed25519-en-arm-diagnostico.html">Por qué Ed25519 es 45× más lento en la NAS — y qué implica para Raspberry</a><a class="" href="/security/flota-con-defensas.html">La flota con las defensas conectadas — y probadas</a><a class="" href="/security/post-quantum.html">Post-quantum cryptography in LUMEN</a><a class="" href="/security/index.html">Security</a><a class="" href="/security/readme_es.html">Seguridad</a><a class="" href="/security/tls-ml-dsa.html">TLS with ML-DSA certificate — spike and status</a><a class="" href="/security/tls-ml-dsa_es.html">TLS con certificado ML-DSA — spike y estado</a></details></nav>
+  <nav class="arbol"><details><summary>General <span style='color:#4b5563'>(3)</span></summary><a class="" href="/index.html">LUMEN documentation</a><a class="" href="/index_es.html">Documentación de LUMEN</a><a class="" href="/translations.html">Translation status</a></details><details><summary>ADR <span style='color:#4b5563'>(13)</span></summary><a class="" href="/adr/adr-001-lumen-tasks-proyeccion.html">ADR-001 — lumentasks como proyección separada de tasks</a><a class="" href="/adr/adr-002-perfil-de-nodo.html">ADR-002 — Perfil de nodo: un binario, varias filas</a><a class="" href="/adr/adr-003-identidad-de-flota.html">ADR-003 — Identidad de flota y prueba de bitácora</a><a class="" href="/adr/adr-004-descubrimiento.html">ADR-004 — Descubrimiento de nodos: un protocolo, firmado y con capacidades</a><a class="" href="/adr/adr-005-salto-de-nat.html">ADR-005 — Saltar el NAT entre nodos</a><a class="" href="/adr/adr-006-faro-foro.html">ADR-006 — El faro como foro de nodos</a><a class="" href="/adr/adr-007-cifrado-extremo-a-extremo.html">ADR-007 — Cifrado de extremo a extremo: el que lee el faro</a><a class="" href="/adr/adr-008-rutas-dinamicas.html">ADR-008 — Rutas dinámicas: un endpoint es una fila</a><a class="" href="/adr/adr-009-interfaz-del-nodo.html">ADR-009 — La interfaz del nodo: un árbol de nodos sobre WASM</a><a class="" href="/adr/adr-010-rag-demo-evaluacion.html">ADR-010 — El RAG de la demo de voz: enumerar, medir y no degradar</a><a class="" href="/adr/adr-011-rag-cambios-trazabilidad.html">ADR-011 — RAG de cambios: trazabilidad del repo (índice aparte, enrutado por intención)</a><a class="" href="/adr/index.html">Architecture decisions</a><a class="" href="/adr/readme_es.html">Decisiones de arquitectura</a></details><details open><summary>Architecture <span style='color:#4b5563'>(39)</span></summary><a class="" href="/architecture/agent_use_cases.html">A2A use cases: agents that share Namespaces across nodes</a><a class="" href="/architecture/agent_use_cases_es.html">Casos de uso A2A: agentes que comparten Namespaces entre nodos</a><a class="act" href="/architecture/arquitectura-capas-politica-autoridad.html">Revised architecture — real layers, single policy, write authority</a><a class="" href="/architecture/arquitectura-capas-politica-autoridad_es.html">Arquitectura revisada — capas reales, política única, autoridad de escritura</a><a class="" href="/architecture/arquitectura-sitios.html">Site architecture — the three layers</a><a class="" href="/architecture/arquitectura-sitios_es.html">Arquitectura de sitios — las tres capas</a><a class="" href="/architecture/cognitive_os.html">LUMEN Cognitive OS — Complete Architecture</a><a class="" href="/architecture/cognitive_os_es.html">LUMEN Cognitive OS — Arquitectura Completa</a><a class="" href="/architecture/demo-de-voz.html">Demo de voz: el bucle cognitivo hablando</a><a class="" href="/architecture/device-gpu-mvm.html">DEVICE gpu: — GPU compute from M-Light</a><a class="" href="/architecture/device-gpu-mvm_es.html">DEVICE gpu: — cómputo en GPU desde M-Light</a><a class="" href="/architecture/extensibilidad-mvm.html">EXTENSIBILITY — MVM (Lumen M-Light) — Internet Access (F1)</a><a class="" href="/architecture/extensibilidad-mvm_es.html">EXTENSIBILIDAD — MVM (Lumen M-Light) — Acceso a Internet (F1)</a><a class="" href="/architecture/faq-evaluadores.html">Frequently asked questions from someone evaluating LUMEN</a><a class="" href="/architecture/faq-evaluadores_es.html">Preguntas frecuentes de quien evalúa LUMEN</a><a class="" href="/architecture/m-light-wasm-js.html">M-Light in JavaScript/WASM: the engine API in the browser</a><a class="" href="/architecture/m-light-wasm-js_es.html">M-Light en JavaScript/WASM: la API del motor en el navegador</a><a class="" href="/architecture/m-light.html">M-Light (MVM) — the engine that decides</a><a class="" href="/architecture/m-light_es.html">M-Light (MVM) — el motor que decide</a><a class="" href="/architecture/map-full-diagnostico.html">The &quot;flow control&quot; was not flow control: it was MDBMAPFULL</a><a class="" href="/architecture/map-full-diagnostico_es.html">El &quot;control de flujo&quot; no era control de flujo: era MDBMAPFULL</a><a class="" href="/architecture/pdb-first-architecture.html">PDB-First Persistence Architecture</a><a class="" href="/architecture/pdb_primer.html">PDB — Process Database (MUMPS-style Hierarchical Key-Value Store) — not the Protein Data Bank</a><a class="" href="/architecture/plan_evolucion.html">Evolution plan: PDB + M-Light + MVM</a><a class="" href="/architecture/plan_evolucion_es.html">Plan de evolución: PDB + M-Light + MVM</a><a class="" href="/architecture/propuesta-mvm-host-agentico.html">Propuesta — la MVM como host agéntico (familia del stack)</a><a class="" href="/architecture/que-es-lumen.html">What is LUMEN</a><a class="" href="/architecture/que-es-lumen_es.html">Qué es LUMEN</a><a class="" href="/architecture/rag-embeddings.html">RAG in M-Light: from TF-IDF to vector search</a><a class="" href="/architecture/rag-embeddings_es.html">RAG en M-Light: de TF-IDF a búsqueda vectorial</a><a class="" href="/architecture/rag-mvm-nativa.html">Native MVM: the M-Light engine on Linux</a><a class="" href="/architecture/rag-mvm-nativa_es.html">MVM nativa: el motor M-Light en Linux</a><a class="" href="/architecture/rag-rendimiento.html">RAG performance — what is measured, with figures</a><a class="" href="/architecture/rag-rendimiento_es.html">Rendimiento del RAG — lo medido, con cifras</a><a class="" href="/architecture/index.html">Architecture</a><a class="" href="/architecture/readme_es.html">Arquitectura</a><a class="" href="/architecture/roadmap_mlight.html">ROADMAP_MLIGHT</a><a class="" href="/architecture/roadmap_mlight_es.html">ROADMAP_MLIGHT_ES</a><a class="" href="/architecture/spec-m-agent.html">Spec M-Agent v0.3 — lenguaje M + modelo de ejecución LUMEN</a></details><details><summary>History <span style='color:#4b5563'>(4)</span></summary><a class="" href="/history/ajustes.html">Ajustes al plan de evolución PDB + M-Light + MVM</a><a class="" href="/history/doc-map-2026-06-20.html">LUMEN Documentation Map</a><a class="" href="/history/index.html">History</a><a class="" href="/history/readme_es.html">Histórico</a></details><details><summary>Operations <span style='color:#4b5563'>(25)</span></summary><a class="" href="/operations/asus-llm-puerta-nodos.html">Puerta de los nodos para la demo: asus-llm</a><a class="" href="/operations/bug-contar-serie.html">El bug de contarserie / leerserie — cerrado de raíz</a><a class="" href="/operations/bug-func-yield-return.html">RESUELTO — una $$FUNC que cede perdía su valor de retorno</a><a class="" href="/operations/build-i686-so-verificado.html">Compilación .SO verificada (2026-10-01) - paso a paso</a><a class="" href="/operations/build-wasm.html">Build de WASM</a><a class="" href="/operations/coste-verificacion-medido.html">Coste real de verificar — el cuello de un ledger</a><a class="" href="/operations/coste-verificacion-nas-vs-pc.html">Coste de verificar — PC frente a NAS (ARMv7)</a><a class="" href="/operations/ddp-durabilidad-configurable.html">Durabilidad configurable — sync / nosync / lote</a><a class="" href="/operations/ddp-durabilidad-medida-nas.html">Durabilidad unificada — medida real en la NAS</a><a class="" href="/operations/ddp-sync-vs-nosync-nas-pc.html">Sync vs nosync — NAS frente a PC, medido</a><a class="" href="/operations/guia_vm_api.html">🚀 GUIDE: MVM Web Engine + DDP Server (vmapi.py)</a><a class="" href="/operations/guia_vm_api_es.html">🚀 GUÍA: MVM Web Engine + DDP Server (vmapi.py)</a><a class="" href="/operations/lumen-ws-dashboard.html">LUMEN WebSocket Transport — Dashboard Protocol Extension</a><a class="" href="/operations/lumen_thinking_usage.html">Lumen Thinking Tools — Usage Guide</a><a class="" href="/operations/mapsize-en-el-perfil.html">MAPSIZE en el perfil — una sola fuente de verdad</a><a class="" href="/operations/mapsize-por-ambito.html">MAPSIZE — por qué un número fijo no sirve</a><a class="" href="/operations/nas-lote-y-quic-medido.html">Lote y QUIC medidos en la NAS</a><a class="" href="/operations/nodos-experto-diseno.html">Nodos de conocimiento: un experto por dominio</a><a class="" href="/operations/procedimiento-nodo-asus.html">PROCEDIMIENTO — conectar el Asus como nodo a cadences.app</a><a class="" href="/operations/pump-estado.html">pumpestado() — cierra la ambigüedad también en el ciclo completo</a><a class="" href="/operations/quic-servidor-paralelo.html">Servidor QUIC paralelo — de 10 a 40 barcos</a><a class="" href="/operations/ram-hub-medida.html">RAM del hub — medida, y la conclusión no era la esperada</a><a class="" href="/operations/index.html">Operations</a><a class="" href="/operations/readme_es.html">Operaciones</a><a class="" href="/operations/verificacion-por-lotes-nas.html">Verificación por lotes en la NAS — y por qué los sellos la hacen innecesaria</a></details><details><summary>Protocol <span style='color:#4b5563'>(33)</span></summary><a class="" href="/protocol/cableado-reconvergencia.html">Cableado — las cuatro piezas ahora se llaman</a><a class="" href="/protocol/cierre-reconvergencia.html">Cierre de la reconvergencia — y el bug que apareció al cerrarla</a><a class="" href="/protocol/consulta-zalo-lisa-transporte.html">Consulta a Zalo y Lisa — formato canónico y transporte entre nodos</a><a class="" href="/protocol/cota-de-epoch.html">Cota de epoch — lo que la custodia sola no puede parar</a><a class="" href="/protocol/ddp-barco-codigo-real.html">Replicación de hechos — perfil de barco en código real</a><a class="" href="/protocol/ddp-configurable-perfiles.html">DDP configurable — perfiles y banco de escenarios</a><a class="" href="/protocol/ddp-epoch-custodia.html">Cadena de custodia del epoch</a><a class="" href="/protocol/ddp-flota-e2e.html">DDP de punta a punta — verificación de flota</a><a class="" href="/protocol/ddp-indice.html">DDP of facts — index</a><a class="" href="/protocol/ddp-indice_es.html">DDP de hechos — índice</a><a class="" href="/protocol/ddp-lumen-spec.html">DDP de LUMEN — especificación</a><a class="" href="/protocol/ddp-quic-e2e.html">DDP sobre QUIC real — verificado</a><a class="" href="/protocol/ddp-split-brain-diseno.html">Split-brain — diseño</a><a class="" href="/protocol/ddp_llm_access.html">DDP API — Routines + Data Access for LLMs</a><a class="" href="/protocol/device-mcp-run.html">$DEVICE(&quot;mcp:run&quot;) — ejecutar una rutina en otro nodo, con prueba</a><a class="" href="/protocol/devices-catalogo.html">Catálogo de devices del motor</a><a class="" href="/protocol/devices-nuevos-2026-12.html">Devices nuevos (diciembre 2026)</a><a class="" href="/protocol/devices-plantilla.html">Plantilla de documentación de un device</a><a class="" href="/protocol/digest-recalculable.html">Digest recalculable — detectar que dos réplicas materializaron distinto</a><a class="" href="/protocol/flota-en-recepcion.html">Verificación de flota en la recepción del hub</a><a class="" href="/protocol/flota-replicando.html">Flota replicando — barcos que escriben y convergen en un hub</a><a class="" href="/protocol/hecho-de-conflicto.html">Hecho de conflicto — de detección en memoria a evidencia persistente</a><a class="" href="/protocol/ledger.html">The LUMEN ledger — facts that can be proven</a><a class="" href="/protocol/lumen-universal-protocol-strategy.html">LUMEN Universal Protocol Strategy</a><a class="" href="/protocol/merkle-prueba-inclusion.html">Prueba de inclusión (Merkle) — demostrar un hecho sin entregar el registro</a><a class="" href="/protocol/nodo-real-flota-e2e.html">El nodo real verifica flota de punta a punta</a><a class="" href="/protocol/particion-diagnostico.html">Partición y reconvergencia: estado real</a><a class="" href="/protocol/propuesta-transporte-entre-nodos.html">Propuesta — transporte entre nodos LUMEN (no HTTP pelado)</a><a class="" href="/protocol/index.html">Protocol &amp; ledger</a><a class="" href="/protocol/readme_es.html">Protocolo y ledger</a><a class="" href="/protocol/reconvergencia-diseno.html">Reconvergencia del split-brain — diseño</a><a class="" href="/protocol/revision-cadena-decisiones.html">Revisión de la cadena de decisiones — Poli, Astrid, Smith y Zalo</a><a class="" href="/protocol/tipado-de-hechos.html">Tipado de hechos — la pieza que hace real la reconvergencia</a></details><details><summary>Research <span style='color:#4b5563'>(24)</span></summary><a class="" href="/research/benchmarks.html">LUMEN — Performance Benchmarks</a><a class="" href="/research/brief-web-oss.html">Brief — Rediseño de lumen.cadences.app como sitio oficial OSS de lumen-protocol</a><a class="" href="/research/ddp-escenarios-estudio.html">Escenarios DDP — estudio</a><a class="" href="/research/ddp-escenarios-papers.html">DDP para los escenarios de los papers — qué hay, qué falta</a><a class="" href="/research/ddp-prototipos-a-vs-b.html">Prototipos A vs B — resultado con las manos</a><a class="" href="/research/democratizacion-lumen-home-radio.html">LUMEN para la democratización de la IA</a><a class="" href="/research/diseno-p0-2-telemetria.html">P0-2 — Telemetría por tool: diseño y plan</a><a class="" href="/research/enterprise-stress-test-2026-06-20-ref.html">Enterprise Stress Test Results — Token-Efficient Tools (June 20, 2026)</a><a class="" href="/research/enterprise-stress-testing-2026-06-20.html">Enterprise Stress Testing — LUMEN MCP Servers</a><a class="" href="/research/estado-real-por-afirmacion.html">Real status by claim — LUMEN</a><a class="" href="/research/estado-real-por-afirmacion_es.html">Estado real por afirmación — LUMEN</a><a class="" href="/research/estudio-kanban-compartido-nodos.html">Estudio — Kanban compartido entre nodos LUMEN y Hermes (punto único de verdad)</a><a class="" href="/research/estudio-lumen-puente-saas-nodos.html">Estudio — LUMEN como puente entre SaaS organizacional y nodos autónomos</a><a class="" href="/research/idea-extensiones-c.html">Extensiones nativas C/C++ en el MVM — diseño (28-dic-2026)</a><a class="" href="/research/ideas-librerias-protocolo-y-wasm.html">IDEAS — bibliotecas del protocolo y LUMEN en el navegador</a><a class="" href="/research/p0-1-vs-estudio-juego.html">P0-1 visto desde el estudio del juego — y un hallazgo que lo amplía</a><a class="" href="/research/p0-2-resultado.html">P0-2 — Resultado: telemetría por tool</a><a class="" href="/research/poll-sin-ambiguedad.html">poll() sin ambigüedad — Vacio | Cerrado</a><a class="" href="/research/propuesta-p0-1-perfiles-catalogo.html">P0-1 — Perfiles de catálogo: propuesta basada en el código real</a><a class="" href="/research/index.html">Research &amp; benchmarks</a><a class="" href="/research/readme_es.html">Investigación y benchmarks</a><a class="" href="/research/simulacion-flota-20-nodos.html">Simulación de flota — 20 nodos reales</a><a class="" href="/research/token-efficient-tools-2026-06-20.html">Token-Efficient Tools — LUMEN Cognitive OS</a><a class="" href="/research/validacion-puente-saas-nodos.html">Validación con Zalo y Poli — LUMEN como puente SaaS ↔ nodos</a></details><details><summary>Papers <span style='color:#4b5563'>(3)</span></summary><a class="" href="/research/papers/paper-curacion-distribuida-llm-free.html">Curación distribuida de modelos LLM gratuitos: arquitectura y evaluación empírica de un tejido de inferencia d</a><a class="" href="/research/papers/index.html">Papers</a><a class="" href="/research/papers/readme_es.html">Papers</a></details><details><summary>Security <span style='color:#4b5563'>(7)</span></summary><a class="" href="/security/ed25519-en-arm-diagnostico.html">Por qué Ed25519 es 45× más lento en la NAS — y qué implica para Raspberry</a><a class="" href="/security/flota-con-defensas.html">La flota con las defensas conectadas — y probadas</a><a class="" href="/security/post-quantum.html">Post-quantum cryptography in LUMEN</a><a class="" href="/security/index.html">Security</a><a class="" href="/security/readme_es.html">Seguridad</a><a class="" href="/security/tls-ml-dsa.html">TLS with ML-DSA certificate — spike and status</a><a class="" href="/security/tls-ml-dsa_es.html">TLS con certificado ML-DSA — spike y estado</a></details></nav>
   <main>
     <div class="migas"><a href="/">Documentación</a> / architecture</div>
-    <div class="aviso"><span data-en="This document is written in Spanish (no English translation yet)." data-es="Este documento está en español (sin traducción al inglés todavía)."></span></div>
-    <h1 id="arquitectura-revisada-capas-reales-politica-unica-autoridad-de-escritura">Arquitectura revisada — capas reales, política única, autoridad de escritura</h1>
-<p><strong>Fecha:</strong> 2026-10-19 · <strong>Estado:</strong> diseño, sin código
-<strong>Origen:</strong> corrección de Gonzalo + validación con Zalo y Smith (Poli)</p>
+    <div class="aviso"><span data-en="This document is also available in Spanish." data-es="Este documento también está disponible en español."></span> <a class="idioma" href="/architecture/arquitectura-capas-politica-autoridad_es.html">EN</a></div>
+    <h1 id="revised-architecture-real-layers-single-policy-write-authority">Revised architecture — real layers, single policy, write authority</h1>
+<p><strong>Date:</strong> 2026-10-19 · <strong>Status:</strong> design, no code
+<strong>Origin:</strong> correction from Gonzalo + validation with Zalo and Smith (Poli)</p>
+<p><a href="/architecture/arquitectura-capas-politica-autoridad_es.html">Español</a></p>
 <hr />
-<h2 id="la-correccion-de-gonzalo-y-por-que-mi-modelo-anterior-estaba-mal">La corrección de Gonzalo (y por qué mi modelo anterior estaba mal)</h2>
+<h2 id="gonzalos-correction-and-why-my-previous-model-was-wrong">Gonzalo's correction (and why my previous model was wrong)</h2>
 <blockquote>
-<p><em>"Lumen local PDB. Luego nodos LUMEN entre redes etc compartido según namespaces. Pero </em><em>Hermes no está ahí
-entre medio</em><em> — él está usando tools de LUMEN que tiran de esas herramientas LUMEN PDB. Luego el siguiente
-paso es unificarlo todo en un fondo cadences.app puro, de forma que podamos tener diferentes usuarios
-trabajando en una organización o varias, poniendo tareas en marcha y revisando toda la información generada
-en cada tarea. Volcar todo el contenido </em><em>si aceptas esta parte de diseño</em><em>."</em></p>
+<p><em>"Lumen local PDB. Then LUMEN nodes between networks etc, shared by namespaces. But </em><em>Hermes is not in
+there in the middle</em><em> — it is using LUMEN tools that pull from those LUMEN PDB tools. Then the next
+step is to unify everything into a pure cadences.app backend, so that we can have different users
+working in one organization or several, starting tasks and reviewing all the information generated
+in each task. Dump all the content </em><em>if you accept this design part</em><em>."</em></p>
 </blockquote>
-<p><strong>Mi error:</strong> modelé una federación de 3 niveles con Hermes como nodo intermediario. <strong>Hermes no es un nodo de
-datos: es un cliente de tools.</strong> Y el volcado completo no es una decisión mía: <strong>es del cliente.</strong></p>
+<p><strong>My mistake:</strong> I modelled a 3-level federation with Hermes as an intermediary node. <strong>Hermes is not a data
+node: it is a tools client.</strong> And the full dump is not my decision: <strong>it is the client's.</strong></p>
 <hr />
-<h2 id="las-cuatro-capas-reales">Las cuatro capas reales</h2>
+<h2 id="the-four-real-layers">The four real layers</h2>
 <pre><code>┌──────────────────────────────────────────────────────────────────┐
-│ CAPA 4 · CADENCES.APP — backend de tools + actuación sobre nodos │
+│ LAYER 4 · CADENCES.APP — tools backend + acting on nodes         │
 │   organizations · users · tasks · billing                        │
-│   ★ PDP: authz, cuotas, auditoría (punto único de política)      │
+│   ★ PDP: authz, quotas, audit (single policy point)              │
 └───────────────────────────┬──────────────────────────────────────┘
-                            │  tools + token de decisión
+                            │  tools + decision token
 ┌───────────────────────────▼──────────────────────────────────────┐
-│ CAPA 3 · HERMES — CLIENTE de tools, NO intermediario de datos    │
-│   invoca tools LUMEN · no transporta contenido                   │
-│   recibe intención + token firmado por el PDP                    │
+│ LAYER 3 · HERMES — tools CLIENT, NOT a data intermediary         │
+│   invokes LUMEN tools · does not carry content                   │
+│   receives intent + token signed by the PDP                      │
 └───────────────────────────┬──────────────────────────────────────┘
-                            │  mcp:call / tools LUMEN
+                            │  mcp:call / LUMEN tools
 ┌───────────────────────────▼──────────────────────────────────────┐
-│ CAPA 2 · NODOS LUMEN — comparten por NAMESPACE                    │
-│   ★ ACL por namespace + capacidad (macaroon con scope)           │
-│   el nombre del namespace NO es la frontera                      │
+│ LAYER 2 · LUMEN NODES — share by NAMESPACE                       │
+│   ★ ACL per namespace + capability (macaroon with scope)         │
+│   the namespace name is NOT the boundary                         │
 └───────────────────────────┬──────────────────────────────────────┘
                             │
 ┌───────────────────────────▼──────────────────────────────────────┐
-│ CAPA 1 · PDB LOCAL — autoridad de escritura de sus namespaces     │
-│   export completo solo si el CLIENTE lo pide                     │
+│ LAYER 1 · LOCAL PDB — write authority over its namespaces        │
+│   full export only if the CLIENT asks for it                     │
 └──────────────────────────────────────────────────────────────────┘
 </code></pre>
 <hr />
-<h2 id="los-tres-errores-que-zalo-cazo-en-este-modelo">Los tres errores que Zalo cazó en este modelo</h2>
+<h2 id="the-three-mistakes-zalo-caught-in-this-model">The three mistakes Zalo caught in this model</h2>
 <blockquote>
-<p><em>"</em><em>1. Tratas el namespace como frontera de seguridad.</em><em> Un namespace es lógico, no criptográfico: si un nodo
-comparte 2 namespaces, el receptor ya tiene todo lo que haya dentro. Necesitas ACL por namespace +
-capacidad/macaroon con scope, </em><em>no nombres</em><em>.</em></p>
-<p><strong><em>2. "Hermes no es intermediario" → te quedas sin punto de política.</em>* Si cada tool habla directo con la PDB
-del nodo, la authz, cuotas y auditoría se duplican en cada tool, y el cliente se acopla a N versiones de nodo
-(N×M). </strong>Hermes no debe ser cuello de botella de datos, pero sí punto único de autorización y
-contrato/versión.**</p>
-<p><strong><em>3. El opt-in del volcado completo no te libera de nada.</em>* Quien decide es el cliente, pero el tratamiento
-sigue siendo tuyo: DPA, cifrado por nodo y borrado verificable. Y te deja </strong>dos semánticas<strong> (index-only vs
-full-content) que la UI y las búsquedas deben distinguir… sin definir </strong>quién tiene autoridad de escritura*<em>
-sobre la tarea cuando org y nodo discrepan."</em></p>
+<p><em>"</em><em>1. You treat the namespace as a security boundary.</em><em> A namespace is logical, not cryptographic: if a node
+shares 2 namespaces, the receiver already has everything inside. You need ACL per namespace +
+capability/macaroon with scope, </em><em>not names</em><em>.</em></p>
+<p><strong><em>2. "Hermes is not an intermediary" → you are left without a policy point.</em>* If each tool talks directly to the node's
+PDB, authz, quotas and audit get duplicated in every tool, and the client is coupled to N node versions
+(N×M). </strong>Hermes must not be a data bottleneck, but it should be the single point of authorization and
+contract/version.**</p>
+<p><strong><em>3. Opt-in for the full dump frees you from nothing.</em>* The client decides, but the processing is still yours:
+DPA, per-node encryption and verifiable deletion. And it leaves you </strong>two semantics<strong> (index-only vs
+full-content) that the UI and searches must distinguish… without defining </strong>who has write authority*<em>
+over the task when org and node disagree."</em></p>
 </blockquote>
-<p><strong>El punto 2 es el que cambia el diseño</strong>: yo había quitado a Hermes del medio <em>como datos</em> (correcto) pero
-también <em>como política</em> (incorrecto). <strong>Datos y política son ejes distintos.</strong></p>
+<p><strong>Point 2 is the one that changes the design</strong>: I had removed Hermes from the middle <em>as data</em> (correct) but
+also <em>as policy</em> (incorrect). <strong>Data and policy are different axes.</strong></p>
 <hr />
-<h2 id="la-arquitectura-correcta-smith-sobre-las-capas-de-gonzalo">La arquitectura correcta (Smith, sobre las capas de Gonzalo)</h2>
+<h2 id="the-correct-architecture-smith-on-gonzalos-layers">The correct architecture (Smith, on Gonzalo's layers)</h2>
 <blockquote>
-<p><em>1. </em><em>Capa 1</em><em>: PDB local por nodo = </em><em>autoridad de escritura de sus namespaces locales</em><em>; export completo
-solo si el cliente lo pide.
-2. </em><em>Capa 2</em><em>: LUMEN expone </em><em>namespaces</em><em> (no nombres); </em><em>ACL se evalúa por namespace + rol</em><em>, nunca por
-nombre de recurso.
-3. </em><em>Capa 3</em><em>: Hermes solo invoca tools LUMEN; </em><em>no transporta datos, solo intención + token de decisión</em><em>.
-4. </em><em>Capa 4</em><em>: cadences.app = backend de tools + actuación sobre nodos; ahí vive el </em><em>PDP</em><em>
-(authz/cuotas/auditoría).
-5. </em><em>Punto de política único</em><em>: toda tool→nodo pasa por PDP; sin token válido el nodo rechaza; auditoría se
-emite en el PDP, no en Hermes.
-6. </em><em>Autoridad de escritura</em><em>: cada namespace declara </em><em>owner</em><em> (nodo u org). Owner=nodo → nodo gana, org
-solo lee/propone; owner=org → org escribe y el nodo aplica o rechaza por política local.
-7. </em><em>Discrepancia org↔nodo</em><em>: se resuelve por </em><em>owner del namespace</em><em>, no por jerarquía; conflicto = write
-rechazado + evento de auditoría, </em><em>nunca merge silencioso</em><em>.
-8. </em><em>Usuarios/orgs/tareas</em><em>: membership de org da roles sobre namespaces org-owned; </em><em>las tareas son objetos
-de cadences con ACL de namespace, no de nodo</em><em>.</em>"</p>
+<p><em>1. </em><em>Layer 1</em><em>: local PDB per node = </em><em>write authority over its local namespaces</em><em>; full export
+only if the client asks.
+2. </em><em>Layer 2</em><em>: LUMEN exposes </em><em>namespaces</em><em> (not names); </em><em>ACL is evaluated per namespace + role</em><em>, never by
+resource name.
+3. </em><em>Layer 3</em><em>: Hermes only invokes LUMEN tools; </em><em>it does not carry data, only intent + decision token</em><em>.
+4. </em><em>Layer 4</em><em>: cadences.app = tools backend + acting on nodes; there lives the </em><em>PDP</em><em>
+(authz/quotas/audit).
+5. </em><em>Single policy point</em><em>: every tool→node goes through the PDP; without a valid token the node rejects; audit is
+emitted at the PDP, not in Hermes.
+6. </em><em>Write authority</em><em>: each namespace declares an </em><em>owner</em><em> (node or org). Owner=node → node wins, org
+only reads/proposes; owner=org → org writes and the node applies or rejects by local policy.
+7. </em><em>Org↔node discrepancy</em><em>: resolved by the </em><em>namespace owner</em><em>, not by hierarchy; conflict = write
+rejected + audit event, </em><em>never a silent merge</em><em>.
+8. </em><em>Users/orgs/tasks</em><em>: org membership gives roles over org-owned namespaces; </em><em>tasks are cadences objects
+with a namespace ACL, not a node ACL</em><em>.</em></p>
 </blockquote>
-<p><strong>El concepto que resuelve todo es el #6: <code>owner</code> del namespace.</strong> No una jerarquía, no un LWW, no un
-"cadences manda". <strong>Cada namespace declara quién manda en él.</strong></p>
+<p><strong>The concept that resolves everything is #6: the namespace <code>owner</code>.</strong> Not a hierarchy, not an LWW, not a
+"cadences rules". <strong>Each namespace declares who is in charge of it.</strong></p>
 <hr />
-<h2 id="lo-que-hay-hoy-medido">Lo que hay hoy (medido)</h2>
+<h2 id="what-exists-today-measured">What exists today (measured)</h2>
 <div class="tabla"><table>
 <thead>
 <tr>
-<th>Pieza</th>
-<th>Estado</th>
+<th>Piece</th>
+<th>Status</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>PDB con namespaces</td>
-<td>✅ <code>_globals(ns, subkey, value)</code> — el <code>ns</code> es un string</td>
+<td>PDB with namespaces</td>
+<td>✅ <code>_globals(ns, subkey, value)</code> — the <code>ns</code> is a string</td>
 </tr>
 <tr>
-<td><strong>Owner de namespace</strong></td>
-<td>❌ <strong>no existe</strong></td>
+<td><strong>Namespace owner</strong></td>
+<td>❌ <strong>does not exist</strong></td>
 </tr>
 <tr>
-<td><strong>ACL por namespace</strong></td>
-<td>❌ <strong>no existe</strong></td>
+<td><strong>ACL per namespace</strong></td>
+<td>❌ <strong>does not exist</strong></td>
 </tr>
 <tr>
-<td><strong>PDP / token de decisión</strong></td>
-<td>❌ <strong>no existe</strong></td>
+<td><strong>PDP / decision token</strong></td>
+<td>❌ <strong>does not exist</strong></td>
 </tr>
 <tr>
-<td>Macaroons (capacidad con scope)</td>
-<td>✅ <code>macaroon.rs</code>, 16 funciones</td>
+<td>Macaroons (capability with scope)</td>
+<td>✅ <code>macaroon.rs</code>, 16 functions</td>
 </tr>
 <tr>
-<td><code>organizationId</code> en projects</td>
+<td><code>organizationId</code> in projects</td>
 <td>✅ <code>migrations/0010:125</code></td>
 </tr>
 <tr>
-<td><code>permissions</code> (JSON, sin ACL)</td>
-<td>⚠️ existe, pero no normalizado</td>
+<td><code>permissions</code> (JSON, no ACL)</td>
+<td>⚠️ exists, but not normalised</td>
 </tr>
 </tbody>
 </table></div>
-<p>Verificado ejecutando <code>PRAGMA table_info</code> sobre <code>~/pdb-data/lumen-pdb.db</code>: las tablas son <code>_globals</code>,
-<code>_event_routes</code>, <code>_fts*</code>, <code>_vec_embeddings*</code>. <strong>No hay tabla de namespaces, ni owner, ni ACL.</strong></p>
+<p>Verified by running <code>PRAGMA table_info</code> on <code>~/pdb-data/lumen-pdb.db</code>: the tables are <code>_globals</code>,
+<code>_event_routes</code>, <code>_fts*</code>, <code>_vec_embeddings*</code>. <strong>There is no namespaces table, no owner, no ACL.</strong></p>
 <hr />
-<h2 id="lo-que-hay-que-construir-en-orden">Lo que hay que construir, en orden</h2>
+<h2 id="what-has-to-be-built-in-order">What has to be built, in order</h2>
 <div class="tabla"><table>
 <thead>
 <tr>
 <th>#</th>
-<th>pieza</th>
-<th>capa</th>
-<th>coste</th>
-<th>por qué primero</th>
+<th>piece</th>
+<th>layer</th>
+<th>cost</th>
+<th>why first</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><strong>1</strong></td>
-<td><strong><code>owner</code> por namespace</strong> en la PDB (<code>^NS_META(ns, "owner") = "node" \| "org:&lt;id&gt;"</code>)</td>
+<td><strong><code>owner</code> per namespace</strong> in the PDB (<code>^NS_META(ns, "owner") = "node" \| "org:&lt;id&gt;"</code>)</td>
 <td>1</td>
-<td><strong>bajo</strong></td>
-<td>sin esto no hay autoridad de escritura</td>
+<td><strong>low</strong></td>
+<td>without this there is no write authority</td>
 </tr>
 <tr>
 <td><strong>2</strong></td>
-<td><strong>ACL por namespace + rol</strong> (tabla ACL, no JSON)</td>
-<td>2 y 4</td>
-<td>medio</td>
-<td>la frontera real</td>
+<td><strong>ACL per namespace + role</strong> (ACL table, not JSON)</td>
+<td>2 and 4</td>
+<td>medium</td>
+<td>the real boundary</td>
 </tr>
 <tr>
 <td><strong>3</strong></td>
-<td><strong>PDP en cadences.app</strong>: authz + cuotas + auditoría</td>
+<td><strong>PDP in cadences.app</strong>: authz + quotas + audit</td>
 <td>4</td>
-<td>medio</td>
-<td>punto único de política</td>
+<td>medium</td>
+<td>single policy point</td>
 </tr>
 <tr>
 <td><strong>4</strong></td>
-<td><strong>Token de decisión</strong> firmado (macaroon con scope <code>ns × rol × epoch</code>)</td>
+<td><strong>Signed decision token</strong> (macaroon with scope <code>ns × role × epoch</code>)</td>
 <td>3-4</td>
-<td>bajo (macaroon.rs ya existe)</td>
-<td>Hermes pasa intención, no datos</td>
+<td>low (<code>macaroon.rs</code> already exists)</td>
+<td>Hermes passes intent, not data</td>
 </tr>
 <tr>
 <td><strong>5</strong></td>
-<td><strong><code>org_nodes</code></strong> con <code>pubkey</code>, <code>epoch</code>, <code>revoked_at</code></td>
+<td><strong><code>org_nodes</code></strong> with <code>pubkey</code>, <code>epoch</code>, <code>revoked_at</code></td>
 <td>4</td>
-<td>bajo</td>
-<td>identidad + revocación</td>
+<td>low</td>
+<td>identity + revocation</td>
 </tr>
 <tr>
 <td><strong>6</strong></td>
-<td><strong>Volcado full-content opcional</strong> con DPA, cifrado por nodo, borrado verificable</td>
+<td><strong>Optional full-content dump</strong> with DPA, per-node encryption, verifiable deletion</td>
 <td>1→4</td>
-<td><strong>alto</strong></td>
-<td>es del cliente, pero el tratamiento es tuyo</td>
+<td><strong>high</strong></td>
+<td>it is the client's, but the processing is yours</td>
 </tr>
 </tbody>
 </table></div>
-<p><strong>El 6 es el único caro</strong>, y es precisamente el que Gonzalo quiere poder ofrecer. Los cinco primeros son
-cimiento barato.</p>
+<p><strong>The 6th is the only expensive one</strong>, and it is precisely the one Gonzalo wants to be able to offer. The
+first five are cheap foundation.</p>
 <hr />
-<h2 id="las-dos-semanticas-que-hay-que-distinguir-en-la-ui">Las dos semánticas que hay que distinguir en la UI</h2>
-<p>Zalo: <em>"te deja dos semánticas (index-only vs full-content) que la UI y las búsquedas deben distinguir."</em></p>
+<h2 id="the-two-semantics-that-must-be-distinguished-in-the-ui">The two semantics that must be distinguished in the UI</h2>
+<p>Zalo: <em>"it leaves you two semantics (index-only vs full-content) that the UI and the searches must distinguish."</em></p>
 <div class="tabla"><table>
 <thead>
 <tr>
-<th>Modo</th>
-<th>Qué sube a cadences</th>
-<th>Qué se puede hacer en la UI</th>
+<th>Mode</th>
+<th>What goes up to cadences</th>
+<th>What can be done in the UI</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><strong><code>index-only</code></strong></td>
-<td>metadatos + índice</td>
-<td>buscar, ver que existe, <strong>no ver contenido</strong></td>
+<td>metadata + index</td>
+<td>search, see that it exists, <strong>not see the content</strong></td>
 </tr>
 <tr>
-<td><strong><code>full-content</code></strong> (opt-in del cliente)</td>
-<td>contenido completo</td>
-<td>buscar, leer, revisar la tarea entera</td>
+<td><strong><code>full-content</code></strong> (client opt-in)</td>
+<td>full content</td>
+<td>search, read, review the whole task</td>
 </tr>
 </tbody>
 </table></div>
-<p><strong>La UI tiene que decir en cuál está cada tarea.</strong> Si no, el usuario no sabe si lo que ve está completo o es
-solo una referencia. Y la búsqueda devuelve resultados distintos en cada modo.</p>
+<p><strong>The UI must say which one each task is in.</strong> Otherwise the user does not know whether what they see is
+complete or just a reference. And search returns different results in each mode.</p>
 <hr />
-<h2 id="la-decision-que-sigue-abierta">La decisión que sigue abierta</h2>
-<p><strong>¿Quién es <code>owner</code> de <code>^KANBAN</code>?</strong></p>
+<h2 id="the-decision-still-open">The decision still open</h2>
+<p><strong>Who is the <code>owner</code> of <code>^KANBAN</code>?</strong></p>
 <div class="tabla"><table>
 <thead>
 <tr>
-<th>Si owner = <strong>nodo</strong></th>
-<th>Si owner = <strong>org</strong></th>
+<th>If owner = <strong>node</strong></th>
+<th>If owner = <strong>org</strong></th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>El nodo manda; la org lee y propone</td>
-<td>La org manda; el nodo aplica o rechaza</td>
+<td>The node rules; the org reads and proposes</td>
+<td>The org rules; the node applies or rejects</td>
 </tr>
 <tr>
-<td>Kanban autónomo, offline pleno</td>
-<td>Gobernanza central, multi-usuario</td>
+<td>Autonomous kanban, full offline</td>
+<td>Central governance, multi-user</td>
 </tr>
 <tr>
-<td>Dos usuarios no pueden editar la misma tarea</td>
-<td>Los usuarios de la org trabajan juntos</td>
+<td>Two users cannot edit the same task</td>
+<td>Org users work together</td>
 </tr>
 </tbody>
 </table></div>
-<p><strong>Para lo que Gonzalo quiere al final</strong> (usuarios en orgs poniendo tareas y <strong>revisando la información de cada
-tarea</strong>) → <strong>owner = org</strong> en las tareas.</p>
-<p>Pero los namespaces <strong>de trabajo del nodo</strong> (memoria, patrones, trazas) → <strong>owner = nodo</strong>.</p>
-<p><strong>No es una decisión global: es por namespace.</strong> Y ahí está la elegancia del modelo.</p>
+<p><strong>For what Gonzalo wants in the end</strong> (users in orgs setting tasks and <strong>reviewing the information of each
+task</strong>) → <strong>owner = org</strong> on the tasks.</p>
+<p>But the node's <strong>working</strong> namespaces (memory, patterns, traces) → <strong>owner = node</strong>.</p>
+<p><strong>It is not a global decision: it is per namespace.</strong> And there lies the elegance of the model.</p>
 <hr />
-<h2 id="lo-que-no-cambia">Lo que no cambia</h2>
+<h2 id="what-does-not-change">What does not change</h2>
 <ul>
-<li><strong>La infraestructura SaaS ya existe</strong> (orgs, members, billing, api_keys, agents).</li>
-<li><strong>El nodo como miembro de primera clase</strong> sigue siendo el concepto.</li>
-<li><strong>Hermes no es nodo de datos</strong> — Gonzalo tiene razón y Zalo lo confirma: solo intención + token.</li>
-<li><strong>Macaroons ya están</strong> en el repo: la capa de capacidad no hay que inventarla.</li>
+<li><strong>The SaaS infrastructure already exists</strong> (orgs, members, billing, api_keys, agents).</li>
+<li><strong>The node as a first-class member</strong> remains the concept.</li>
+<li><strong>Hermes is not a data node</strong> — Gonzalo is right and Zalo confirms it: only intent + token.</li>
+<li><strong>Macaroons already exist</strong> in the repo: the capability layer does not have to be invented.</li>
 </ul>
     <div class="pie"><a href="https://github.com/GonzaloMonzonC/lumen-protocol" data-en="Repository" data-es="Repositorio">Repository</a> · <a href="https://lumen-mvm.cadences.app">lumen-mvm</a> · <a href="https://lumen-wasm.cadences.app">lumen-wasm</a> · <a href="https://github.com/GonzaloMonzonC/lumen-protocol/blob/main/architecture/ARQUITECTURA-capas-politica-autoridad.md" data-en="Edit this page" data-es="Editar esta página">Edit this page</a></div>
   </main>

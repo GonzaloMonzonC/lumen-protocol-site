@@ -1,7 +1,7 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8">
+<html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Reconvergencia del split-brain — diseño · LUMEN Protocol</title>
+<title>Split-brain reconvergence — design · LUMEN Protocol</title>
 <style>
 :root{--bg:#0a0a0f;--panel:#0e0e15;--card:#111118;--line:#1e1e2a;--tx:#f3f4f6;
 --tx2:#d1d5db;--dim:#9ca3af;--faint:#6b7280;--cyan:#22d3ee;--amber:#fbbf24}
@@ -81,7 +81,7 @@ hr{border:none;border-top:1px solid var(--line);margin:2em 0}
 </style></head><body>
 <header class="top">
   <a class="brand" href="/">LUMEN <span>PROTOCOL</span></a>
-  <div class="buscar"><input id="q" placeholder="Search 172 documents… ( / )" data-ph-en="Search 172 documents… ( / )" data-ph-es="Buscar en 172 documentos… ( / )" autocomplete="off"><div id="res"></div></div>
+  <div class="buscar"><input id="q" placeholder="Search 173 documents… ( / )" data-ph-en="Search 173 documents… ( / )" data-ph-es="Buscar en 173 documentos… ( / )" autocomplete="off"><div id="res"></div></div>
   <a id="rag" href="/motor/"
      title="Search with the engine (RAG), in your browser" data-en="search with the engine ↗" data-es="buscar con el motor ↗"
      style="font-size:12.5px;border:1px solid var(--line);border-radius:8px;padding:7px 11px;color:var(--dim)">search with the engine ↗</a>
@@ -89,296 +89,297 @@ hr{border:none;border-top:1px solid var(--line);margin:2em 0}
      title="Ask the docs by voice (voice demo)" data-en="ask by voice ↗" data-es="preguntar hablando ↗"
      style="font-size:12.5px;border:1px solid var(--line);border-radius:8px;padding:7px 11px;color:var(--dim)">ask by voice ↗</a>
   <span class="lang"><button id="len" class="on">EN</button><button id="les">ES</button></span>
-  
+  <a class="idioma" href="/protocol/reconvergencia-diseno_es.html">EN</a>
 </header>
 <div class="wrap">
-  <nav class="arbol"><details><summary>General <span style='color:#4b5563'>(3)</span></summary><details class="lg"><summary><b>EN</b> (1)</summary><a class="" href="/index.html">LUMEN documentation</a></details><details class="lg"><summary><b>ES</b> (2)</summary><a class="" href="/index_es.html">Documentación de LUMEN</a><a class="" href="/translations.html">Translation status</a></details></details><details><summary>ADR <span style='color:#4b5563'>(13)</span></summary><details class="lg"><summary><b>ES</b> (13)</summary><a class="" href="/adr/adr-001-lumen-tasks-proyeccion.html">ADR-001 — lumentasks como proyección separada de tasks</a><a class="" href="/adr/adr-002-perfil-de-nodo.html">ADR-002 — Perfil de nodo: un binario, varias filas</a><a class="" href="/adr/adr-003-identidad-de-flota.html">ADR-003 — Identidad de flota y prueba de bitácora</a><a class="" href="/adr/adr-004-descubrimiento.html">ADR-004 — Descubrimiento de nodos: un protocolo, firmado y con capacidades</a><a class="" href="/adr/adr-005-salto-de-nat.html">ADR-005 — Saltar el NAT entre nodos</a><a class="" href="/adr/adr-006-faro-foro.html">ADR-006 — El faro como foro de nodos</a><a class="" href="/adr/adr-007-cifrado-extremo-a-extremo.html">ADR-007 — Cifrado de extremo a extremo: el que lee el faro</a><a class="" href="/adr/adr-008-rutas-dinamicas.html">ADR-008 — Rutas dinámicas: un endpoint es una fila</a><a class="" href="/adr/adr-009-interfaz-del-nodo.html">ADR-009 — La interfaz del nodo: un árbol de nodos sobre WASM</a><a class="" href="/adr/adr-010-rag-demo-evaluacion.html">ADR-010 — El RAG de la demo de voz: enumerar, medir y no degradar</a><a class="" href="/adr/adr-011-rag-cambios-trazabilidad.html">ADR-011 — RAG de cambios: trazabilidad del repo (índice aparte, enrutado por intención)</a><a class="" href="/adr/index.html">Architecture decisions</a><a class="" href="/adr/readme_es.html">Decisiones de arquitectura</a></details></details><details><summary>Architecture <span style='color:#4b5563'>(41)</span></summary><details class="lg"><summary><b>EN</b> (18)</summary><a class="" href="/architecture/agent_use_cases.html">A2A use cases: agents that share Namespaces across nodes</a><a class="" href="/architecture/arquitectura-capas-politica-autoridad.html">Revised architecture — real layers, single policy, write authority</a><a class="" href="/architecture/arquitectura-sitios.html">Site architecture — the three layers</a><a class="" href="/architecture/cognitive_os.html">LUMEN Cognitive OS — Complete Architecture</a><a class="" href="/architecture/demo-de-voz.html">Voice demo: the cognitive loop, speaking</a><a class="" href="/architecture/device-gpu-mvm.html">DEVICE gpu: — GPU compute from M-Light</a><a class="" href="/architecture/extensibilidad-mvm.html">EXTENSIBILITY — MVM (Lumen M-Light) — Internet Access (F1)</a><a class="" href="/architecture/faq-evaluadores.html">Frequently asked questions from someone evaluating LUMEN</a><a class="" href="/architecture/m-light-wasm-js.html">M-Light in JavaScript/WASM: the engine API in the browser</a><a class="" href="/architecture/m-light.html">M-Light (MVM) — the engine that decides</a><a class="" href="/architecture/map-full-diagnostico.html">The &quot;flow control&quot; was not flow control: it was MDBMAPFULL</a><a class="" href="/architecture/plan_evolucion.html">Evolution plan: PDB + M-Light + MVM</a><a class="" href="/architecture/propuesta-mvm-host-agentico.html">Proposal — the MVM as an agentic host (stack family)</a><a class="" href="/architecture/que-es-lumen.html">What is LUMEN</a><a class="" href="/architecture/rag-embeddings.html">RAG in M-Light: from TF-IDF to vector search</a><a class="" href="/architecture/rag-mvm-nativa.html">Native MVM: the M-Light engine on Linux</a><a class="" href="/architecture/rag-rendimiento.html">RAG performance — what is measured, with figures</a><a class="" href="/architecture/roadmap_mlight.html">ROADMAP_MLIGHT</a></details><details class="lg"><summary><b>ES</b> (23)</summary><a class="" href="/architecture/agent_use_cases_es.html">Casos de uso A2A: agentes que comparten Namespaces entre nodos</a><a class="" href="/architecture/arquitectura-capas-politica-autoridad_es.html">Arquitectura revisada — capas reales, política única, autoridad de escritura</a><a class="" href="/architecture/arquitectura-sitios_es.html">Arquitectura de sitios — las tres capas</a><a class="" href="/architecture/cognitive_os_es.html">LUMEN Cognitive OS — Arquitectura Completa</a><a class="" href="/architecture/demo-de-voz_es.html">Demo de voz: el bucle cognitivo hablando</a><a class="" href="/architecture/device-gpu-mvm_es.html">DEVICE gpu: — cómputo en GPU desde M-Light</a><a class="" href="/architecture/extensibilidad-mvm_es.html">EXTENSIBILIDAD — MVM (Lumen M-Light) — Acceso a Internet (F1)</a><a class="" href="/architecture/faq-evaluadores_es.html">Preguntas frecuentes de quien evalúa LUMEN</a><a class="" href="/architecture/m-light-wasm-js_es.html">M-Light en JavaScript/WASM: la API del motor en el navegador</a><a class="" href="/architecture/m-light_es.html">M-Light (MVM) — el motor que decide</a><a class="" href="/architecture/map-full-diagnostico_es.html">El &quot;control de flujo&quot; no era control de flujo: era MDBMAPFULL</a><a class="" href="/architecture/pdb-first-architecture.html">PDB-First Persistence Architecture</a><a class="" href="/architecture/pdb_primer.html">PDB — Process Database (MUMPS-style Hierarchical Key-Value Store) — not the Protein Data Bank</a><a class="" href="/architecture/plan_evolucion_es.html">Plan de evolución: PDB + M-Light + MVM</a><a class="" href="/architecture/propuesta-mvm-host-agentico_es.html">Propuesta — la MVM como host agéntico (familia del stack)</a><a class="" href="/architecture/que-es-lumen_es.html">Qué es LUMEN</a><a class="" href="/architecture/rag-embeddings_es.html">RAG en M-Light: de TF-IDF a búsqueda vectorial</a><a class="" href="/architecture/rag-mvm-nativa_es.html">MVM nativa: el motor M-Light en Linux</a><a class="" href="/architecture/rag-rendimiento_es.html">Rendimiento del RAG — lo medido, con cifras</a><a class="" href="/architecture/index.html">Architecture</a><a class="" href="/architecture/readme_es.html">Arquitectura</a><a class="" href="/architecture/roadmap_mlight_es.html">ROADMAP_MLIGHT_ES</a><a class="" href="/architecture/spec-m-agent.html">Spec M-Agent v0.3 — lenguaje M + modelo de ejecución LUMEN</a></details></details><details><summary>History <span style='color:#4b5563'>(4)</span></summary><details class="lg"><summary><b>ES</b> (4)</summary><a class="" href="/history/ajustes.html">Ajustes al plan de evolución PDB + M-Light + MVM</a><a class="" href="/history/doc-map-2026-06-20.html">LUMEN Documentation Map</a><a class="" href="/history/index.html">History</a><a class="" href="/history/readme_es.html">Histórico</a></details></details><details><summary>Operations <span style='color:#4b5563'>(25)</span></summary><details class="lg"><summary><b>EN</b> (1)</summary><a class="" href="/operations/guia_vm_api.html">🚀 GUIDE: MVM Web Engine + DDP Server (vmapi.py)</a></details><details class="lg"><summary><b>ES</b> (24)</summary><a class="" href="/operations/asus-llm-puerta-nodos.html">Puerta de los nodos para la demo: asus-llm</a><a class="" href="/operations/bug-contar-serie.html">El bug de contarserie / leerserie — cerrado de raíz</a><a class="" href="/operations/bug-func-yield-return.html">RESUELTO — una $$FUNC que cede perdía su valor de retorno</a><a class="" href="/operations/build-i686-so-verificado.html">Compilación .SO verificada (2026-10-01) - paso a paso</a><a class="" href="/operations/build-wasm.html">Build de WASM</a><a class="" href="/operations/coste-verificacion-medido.html">Coste real de verificar — el cuello de un ledger</a><a class="" href="/operations/coste-verificacion-nas-vs-pc.html">Coste de verificar — PC frente a NAS (ARMv7)</a><a class="" href="/operations/ddp-durabilidad-configurable.html">Durabilidad configurable — sync / nosync / lote</a><a class="" href="/operations/ddp-durabilidad-medida-nas.html">Durabilidad unificada — medida real en la NAS</a><a class="" href="/operations/ddp-sync-vs-nosync-nas-pc.html">Sync vs nosync — NAS frente a PC, medido</a><a class="" href="/operations/guia_vm_api_es.html">🚀 GUÍA: MVM Web Engine + DDP Server (vmapi.py)</a><a class="" href="/operations/lumen-ws-dashboard.html">LUMEN WebSocket Transport — Dashboard Protocol Extension</a><a class="" href="/operations/lumen_thinking_usage.html">Lumen Thinking Tools — Usage Guide</a><a class="" href="/operations/mapsize-en-el-perfil.html">MAPSIZE en el perfil — una sola fuente de verdad</a><a class="" href="/operations/mapsize-por-ambito.html">MAPSIZE — por qué un número fijo no sirve</a><a class="" href="/operations/nas-lote-y-quic-medido.html">Lote y QUIC medidos en la NAS</a><a class="" href="/operations/nodos-experto-diseno.html">Nodos de conocimiento: un experto por dominio</a><a class="" href="/operations/procedimiento-nodo-asus.html">PROCEDIMIENTO — conectar el Asus como nodo a cadences.app</a><a class="" href="/operations/pump-estado.html">pumpestado() — cierra la ambigüedad también en el ciclo completo</a><a class="" href="/operations/quic-servidor-paralelo.html">Servidor QUIC paralelo — de 10 a 40 barcos</a><a class="" href="/operations/ram-hub-medida.html">RAM del hub — medida, y la conclusión no era la esperada</a><a class="" href="/operations/index.html">Operations</a><a class="" href="/operations/readme_es.html">Operaciones</a><a class="" href="/operations/verificacion-por-lotes-nas.html">Verificación por lotes en la NAS — y por qué los sellos la hacen innecesaria</a></details></details><details open><summary>Protocol <span style='color:#4b5563'>(52)</span></summary><details class="lg"><summary><b>EN</b> (20)</summary><a class="" href="/protocol/cota-de-epoch.html">Epoch quota — what custody alone cannot stop</a><a class="" href="/protocol/ddp-barco-codigo-real.html">Fact replication — boat profile in real code</a><a class="" href="/protocol/ddp-configurable-perfiles.html">Configurable DDP — profiles and scenario bench</a><a class="" href="/protocol/ddp-epoch-custodia.html">Chain of custody of the epoch</a><a class="" href="/protocol/ddp-flota-e2e.html">DDP end to end — fleet verification</a><a class="" href="/protocol/ddp-indice.html">DDP of facts — index</a><a class="" href="/protocol/ddp-quic-e2e.html">DDP over real QUIC — verified</a><a class="" href="/protocol/ddp-split-brain-diseno.html">Split-brain — design</a><a class="" href="/protocol/device-mcp-run.html">$DEVICE(&quot;mcp:run&quot;) — running a routine on another node, with proof</a><a class="" href="/protocol/devices-catalogo.html">Device catalogue of the engine</a><a class="" href="/protocol/devices-nuevos-2026-12.html">New devices (December 2026)</a><a class="" href="/protocol/devices-plantilla.html">Template for documenting a device</a><a class="" href="/protocol/digest-recalculable.html">Recalculable digest — detecting that two replicas materialised differently</a><a class="" href="/protocol/flota-en-recepcion.html">Fleet verification at the hub reception</a><a class="" href="/protocol/flota-replicando.html">Fleet replicating — boats that write and converge on a hub</a><a class="" href="/protocol/hecho-de-conflicto.html">Conflict fact — from in-memory detection to persistent evidence</a><a class="" href="/protocol/merkle-prueba-inclusion.html">Inclusion proof (Merkle) — proving a fact without handing over the record</a><a class="" href="/protocol/nodo-real-flota-e2e.html">The real node verifies the fleet end to end</a><a class="" href="/protocol/particion-diagnostico.html">Partition and reconvergence: real state</a><a class="" href="/protocol/tipado-de-hechos.html">Typed facts — the piece that makes reconvergence real</a></details><details class="lg" open><summary><b>ES</b> (32)</summary><a class="" href="/protocol/cableado-reconvergencia.html">Cableado — las cuatro piezas ahora se llaman</a><a class="" href="/protocol/cierre-reconvergencia.html">Cierre de la reconvergencia — y el bug que apareció al cerrarla</a><a class="" href="/protocol/consulta-zalo-lisa-transporte.html">Consulta a Zalo y Lisa — formato canónico y transporte entre nodos</a><a class="" href="/protocol/cota-de-epoch_es.html">Cota de epoch — lo que la custodia sola no puede parar</a><a class="" href="/protocol/ddp-barco-codigo-real_es.html">Replicación de hechos — perfil de barco en código real</a><a class="" href="/protocol/ddp-configurable-perfiles_es.html">DDP configurable — perfiles y banco de escenarios</a><a class="" href="/protocol/ddp-epoch-custodia_es.html">Cadena de custodia del epoch</a><a class="" href="/protocol/ddp-flota-e2e_es.html">DDP de punta a punta — verificación de flota</a><a class="" href="/protocol/ddp-indice_es.html">DDP de hechos — índice</a><a class="" href="/protocol/ddp-lumen-spec.html">DDP de LUMEN — especificación</a><a class="" href="/protocol/ddp-quic-e2e_es.html">DDP sobre QUIC real — verificado</a><a class="" href="/protocol/ddp-split-brain-diseno_es.html">Split-brain — diseño</a><a class="" href="/protocol/ddp_llm_access.html">DDP API — Routines + Data Access for LLMs</a><a class="" href="/protocol/device-mcp-run_es.html">$DEVICE(&quot;mcp:run&quot;) — ejecutar una rutina en otro nodo, con prueba</a><a class="" href="/protocol/devices-catalogo_es.html">Catálogo de devices del motor</a><a class="" href="/protocol/devices-nuevos-2026-12_es.html">Devices nuevos (diciembre 2026)</a><a class="" href="/protocol/devices-plantilla_es.html">Plantilla de documentación de un device</a><a class="" href="/protocol/digest-recalculable_es.html">Digest recalculable — detectar que dos réplicas materializaron distinto</a><a class="" href="/protocol/flota-en-recepcion_es.html">Verificación de flota en la recepción del hub</a><a class="" href="/protocol/flota-replicando_es.html">Flota replicando — barcos que escriben y convergen en un hub</a><a class="" href="/protocol/hecho-de-conflicto_es.html">Hecho de conflicto — de detección en memoria a evidencia persistente</a><a class="" href="/protocol/ledger.html">The LUMEN ledger — facts that can be proven</a><a class="" href="/protocol/lumen-universal-protocol-strategy.html">LUMEN Universal Protocol Strategy</a><a class="" href="/protocol/merkle-prueba-inclusion_es.html">Prueba de inclusión (Merkle) — demostrar un hecho sin entregar el registro</a><a class="" href="/protocol/nodo-real-flota-e2e_es.html">El nodo real verifica flota de punta a punta</a><a class="" href="/protocol/particion-diagnostico_es.html">Partición y reconvergencia: estado real</a><a class="" href="/protocol/propuesta-transporte-entre-nodos.html">Propuesta — transporte entre nodos LUMEN (no HTTP pelado)</a><a class="" href="/protocol/index.html">Protocol &amp; ledger</a><a class="" href="/protocol/readme_es.html">Protocolo y ledger</a><a class="act" href="/protocol/reconvergencia-diseno.html">Reconvergencia del split-brain — diseño</a><a class="" href="/protocol/revision-cadena-decisiones.html">Revisión de la cadena de decisiones — Poli, Astrid, Smith y Zalo</a><a class="" href="/protocol/tipado-de-hechos_es.html">Tipado de hechos — la pieza que hace real la reconvergencia</a></details></details><details><summary>Research <span style='color:#4b5563'>(24)</span></summary><details class="lg"><summary><b>EN</b> (1)</summary><a class="" href="/research/estado-real-por-afirmacion.html">Real status by claim — LUMEN</a></details><details class="lg"><summary><b>ES</b> (23)</summary><a class="" href="/research/benchmarks.html">LUMEN — Performance Benchmarks</a><a class="" href="/research/brief-web-oss.html">Brief — Rediseño de lumen.cadences.app como sitio oficial OSS de lumen-protocol</a><a class="" href="/research/ddp-escenarios-estudio.html">Escenarios DDP — estudio</a><a class="" href="/research/ddp-escenarios-papers.html">DDP para los escenarios de los papers — qué hay, qué falta</a><a class="" href="/research/ddp-prototipos-a-vs-b.html">Prototipos A vs B — resultado con las manos</a><a class="" href="/research/democratizacion-lumen-home-radio.html">LUMEN para la democratización de la IA</a><a class="" href="/research/diseno-p0-2-telemetria.html">P0-2 — Telemetría por tool: diseño y plan</a><a class="" href="/research/enterprise-stress-test-2026-06-20-ref.html">Enterprise Stress Test Results — Token-Efficient Tools (June 20, 2026)</a><a class="" href="/research/enterprise-stress-testing-2026-06-20.html">Enterprise Stress Testing — LUMEN MCP Servers</a><a class="" href="/research/estado-real-por-afirmacion_es.html">Estado real por afirmación — LUMEN</a><a class="" href="/research/estudio-kanban-compartido-nodos.html">Estudio — Kanban compartido entre nodos LUMEN y Hermes (punto único de verdad)</a><a class="" href="/research/estudio-lumen-puente-saas-nodos.html">Estudio — LUMEN como puente entre SaaS organizacional y nodos autónomos</a><a class="" href="/research/idea-extensiones-c.html">Extensiones nativas C/C++ en el MVM — diseño (28-dic-2026)</a><a class="" href="/research/ideas-librerias-protocolo-y-wasm.html">IDEAS — bibliotecas del protocolo y LUMEN en el navegador</a><a class="" href="/research/p0-1-vs-estudio-juego.html">P0-1 visto desde el estudio del juego — y un hallazgo que lo amplía</a><a class="" href="/research/p0-2-resultado.html">P0-2 — Resultado: telemetría por tool</a><a class="" href="/research/poll-sin-ambiguedad.html">poll() sin ambigüedad — Vacio | Cerrado</a><a class="" href="/research/propuesta-p0-1-perfiles-catalogo.html">P0-1 — Perfiles de catálogo: propuesta basada en el código real</a><a class="" href="/research/index.html">Research &amp; benchmarks</a><a class="" href="/research/readme_es.html">Investigación y benchmarks</a><a class="" href="/research/simulacion-flota-20-nodos.html">Simulación de flota — 20 nodos reales</a><a class="" href="/research/token-efficient-tools-2026-06-20.html">Token-Efficient Tools — LUMEN Cognitive OS</a><a class="" href="/research/validacion-puente-saas-nodos.html">Validación con Zalo y Poli — LUMEN como puente SaaS ↔ nodos</a></details></details><details><summary>Papers <span style='color:#4b5563'>(3)</span></summary><details class="lg"><summary><b>ES</b> (3)</summary><a class="" href="/research/papers/paper-curacion-distribuida-llm-free.html">Curación distribuida de modelos LLM gratuitos: arquitectura y evaluación empírica de un tejido de inferencia d</a><a class="" href="/research/papers/index.html">Papers</a><a class="" href="/research/papers/readme_es.html">Papers</a></details></details><details><summary>Security <span style='color:#4b5563'>(7)</span></summary><details class="lg"><summary><b>EN</b> (1)</summary><a class="" href="/security/tls-ml-dsa.html">TLS with ML-DSA certificate — spike and status</a></details><details class="lg"><summary><b>ES</b> (6)</summary><a class="" href="/security/ed25519-en-arm-diagnostico.html">Por qué Ed25519 es 45× más lento en la NAS — y qué implica para Raspberry</a><a class="" href="/security/flota-con-defensas.html">La flota con las defensas conectadas — y probadas</a><a class="" href="/security/post-quantum.html">Post-quantum cryptography in LUMEN</a><a class="" href="/security/index.html">Security</a><a class="" href="/security/readme_es.html">Seguridad</a><a class="" href="/security/tls-ml-dsa_es.html">TLS con certificado ML-DSA — spike y estado</a></details></details></nav>
+  <nav class="arbol"><details><summary>General <span style='color:#4b5563'>(3)</span></summary><details class="lg"><summary><b>EN</b> (1)</summary><a class="" href="/index.html">LUMEN documentation</a></details><details class="lg"><summary><b>ES</b> (2)</summary><a class="" href="/index_es.html">Documentación de LUMEN</a><a class="" href="/translations.html">Translation status</a></details></details><details><summary>ADR <span style='color:#4b5563'>(13)</span></summary><details class="lg"><summary><b>ES</b> (13)</summary><a class="" href="/adr/adr-001-lumen-tasks-proyeccion.html">ADR-001 — lumentasks como proyección separada de tasks</a><a class="" href="/adr/adr-002-perfil-de-nodo.html">ADR-002 — Perfil de nodo: un binario, varias filas</a><a class="" href="/adr/adr-003-identidad-de-flota.html">ADR-003 — Identidad de flota y prueba de bitácora</a><a class="" href="/adr/adr-004-descubrimiento.html">ADR-004 — Descubrimiento de nodos: un protocolo, firmado y con capacidades</a><a class="" href="/adr/adr-005-salto-de-nat.html">ADR-005 — Saltar el NAT entre nodos</a><a class="" href="/adr/adr-006-faro-foro.html">ADR-006 — El faro como foro de nodos</a><a class="" href="/adr/adr-007-cifrado-extremo-a-extremo.html">ADR-007 — Cifrado de extremo a extremo: el que lee el faro</a><a class="" href="/adr/adr-008-rutas-dinamicas.html">ADR-008 — Rutas dinámicas: un endpoint es una fila</a><a class="" href="/adr/adr-009-interfaz-del-nodo.html">ADR-009 — La interfaz del nodo: un árbol de nodos sobre WASM</a><a class="" href="/adr/adr-010-rag-demo-evaluacion.html">ADR-010 — El RAG de la demo de voz: enumerar, medir y no degradar</a><a class="" href="/adr/adr-011-rag-cambios-trazabilidad.html">ADR-011 — RAG de cambios: trazabilidad del repo (índice aparte, enrutado por intención)</a><a class="" href="/adr/index.html">Architecture decisions</a><a class="" href="/adr/readme_es.html">Decisiones de arquitectura</a></details></details><details><summary>Architecture <span style='color:#4b5563'>(41)</span></summary><details class="lg"><summary><b>EN</b> (18)</summary><a class="" href="/architecture/agent_use_cases.html">A2A use cases: agents that share Namespaces across nodes</a><a class="" href="/architecture/arquitectura-capas-politica-autoridad.html">Revised architecture — real layers, single policy, write authority</a><a class="" href="/architecture/arquitectura-sitios.html">Site architecture — the three layers</a><a class="" href="/architecture/cognitive_os.html">LUMEN Cognitive OS — Complete Architecture</a><a class="" href="/architecture/demo-de-voz.html">Voice demo: the cognitive loop, speaking</a><a class="" href="/architecture/device-gpu-mvm.html">DEVICE gpu: — GPU compute from M-Light</a><a class="" href="/architecture/extensibilidad-mvm.html">EXTENSIBILITY — MVM (Lumen M-Light) — Internet Access (F1)</a><a class="" href="/architecture/faq-evaluadores.html">Frequently asked questions from someone evaluating LUMEN</a><a class="" href="/architecture/m-light-wasm-js.html">M-Light in JavaScript/WASM: the engine API in the browser</a><a class="" href="/architecture/m-light.html">M-Light (MVM) — the engine that decides</a><a class="" href="/architecture/map-full-diagnostico.html">The &quot;flow control&quot; was not flow control: it was MDBMAPFULL</a><a class="" href="/architecture/plan_evolucion.html">Evolution plan: PDB + M-Light + MVM</a><a class="" href="/architecture/propuesta-mvm-host-agentico.html">Proposal — the MVM as an agentic host (stack family)</a><a class="" href="/architecture/que-es-lumen.html">What is LUMEN</a><a class="" href="/architecture/rag-embeddings.html">RAG in M-Light: from TF-IDF to vector search</a><a class="" href="/architecture/rag-mvm-nativa.html">Native MVM: the M-Light engine on Linux</a><a class="" href="/architecture/rag-rendimiento.html">RAG performance — what is measured, with figures</a><a class="" href="/architecture/roadmap_mlight.html">ROADMAP_MLIGHT</a></details><details class="lg"><summary><b>ES</b> (23)</summary><a class="" href="/architecture/agent_use_cases_es.html">Casos de uso A2A: agentes que comparten Namespaces entre nodos</a><a class="" href="/architecture/arquitectura-capas-politica-autoridad_es.html">Arquitectura revisada — capas reales, política única, autoridad de escritura</a><a class="" href="/architecture/arquitectura-sitios_es.html">Arquitectura de sitios — las tres capas</a><a class="" href="/architecture/cognitive_os_es.html">LUMEN Cognitive OS — Arquitectura Completa</a><a class="" href="/architecture/demo-de-voz_es.html">Demo de voz: el bucle cognitivo hablando</a><a class="" href="/architecture/device-gpu-mvm_es.html">DEVICE gpu: — cómputo en GPU desde M-Light</a><a class="" href="/architecture/extensibilidad-mvm_es.html">EXTENSIBILIDAD — MVM (Lumen M-Light) — Acceso a Internet (F1)</a><a class="" href="/architecture/faq-evaluadores_es.html">Preguntas frecuentes de quien evalúa LUMEN</a><a class="" href="/architecture/m-light-wasm-js_es.html">M-Light en JavaScript/WASM: la API del motor en el navegador</a><a class="" href="/architecture/m-light_es.html">M-Light (MVM) — el motor que decide</a><a class="" href="/architecture/map-full-diagnostico_es.html">El &quot;control de flujo&quot; no era control de flujo: era MDBMAPFULL</a><a class="" href="/architecture/pdb-first-architecture.html">PDB-First Persistence Architecture</a><a class="" href="/architecture/pdb_primer.html">PDB — Process Database (MUMPS-style Hierarchical Key-Value Store) — not the Protein Data Bank</a><a class="" href="/architecture/plan_evolucion_es.html">Plan de evolución: PDB + M-Light + MVM</a><a class="" href="/architecture/propuesta-mvm-host-agentico_es.html">Propuesta — la MVM como host agéntico (familia del stack)</a><a class="" href="/architecture/que-es-lumen_es.html">Qué es LUMEN</a><a class="" href="/architecture/rag-embeddings_es.html">RAG en M-Light: de TF-IDF a búsqueda vectorial</a><a class="" href="/architecture/rag-mvm-nativa_es.html">MVM nativa: el motor M-Light en Linux</a><a class="" href="/architecture/rag-rendimiento_es.html">Rendimiento del RAG — lo medido, con cifras</a><a class="" href="/architecture/index.html">Architecture</a><a class="" href="/architecture/readme_es.html">Arquitectura</a><a class="" href="/architecture/roadmap_mlight_es.html">ROADMAP_MLIGHT_ES</a><a class="" href="/architecture/spec-m-agent.html">Spec M-Agent v0.3 — lenguaje M + modelo de ejecución LUMEN</a></details></details><details><summary>History <span style='color:#4b5563'>(4)</span></summary><details class="lg"><summary><b>ES</b> (4)</summary><a class="" href="/history/ajustes.html">Ajustes al plan de evolución PDB + M-Light + MVM</a><a class="" href="/history/doc-map-2026-06-20.html">LUMEN Documentation Map</a><a class="" href="/history/index.html">History</a><a class="" href="/history/readme_es.html">Histórico</a></details></details><details><summary>Operations <span style='color:#4b5563'>(25)</span></summary><details class="lg"><summary><b>EN</b> (1)</summary><a class="" href="/operations/guia_vm_api.html">🚀 GUIDE: MVM Web Engine + DDP Server (vmapi.py)</a></details><details class="lg"><summary><b>ES</b> (24)</summary><a class="" href="/operations/asus-llm-puerta-nodos.html">Puerta de los nodos para la demo: asus-llm</a><a class="" href="/operations/bug-contar-serie.html">El bug de contarserie / leerserie — cerrado de raíz</a><a class="" href="/operations/bug-func-yield-return.html">RESUELTO — una $$FUNC que cede perdía su valor de retorno</a><a class="" href="/operations/build-i686-so-verificado.html">Compilación .SO verificada (2026-10-01) - paso a paso</a><a class="" href="/operations/build-wasm.html">Build de WASM</a><a class="" href="/operations/coste-verificacion-medido.html">Coste real de verificar — el cuello de un ledger</a><a class="" href="/operations/coste-verificacion-nas-vs-pc.html">Coste de verificar — PC frente a NAS (ARMv7)</a><a class="" href="/operations/ddp-durabilidad-configurable.html">Durabilidad configurable — sync / nosync / lote</a><a class="" href="/operations/ddp-durabilidad-medida-nas.html">Durabilidad unificada — medida real en la NAS</a><a class="" href="/operations/ddp-sync-vs-nosync-nas-pc.html">Sync vs nosync — NAS frente a PC, medido</a><a class="" href="/operations/guia_vm_api_es.html">🚀 GUÍA: MVM Web Engine + DDP Server (vmapi.py)</a><a class="" href="/operations/lumen-ws-dashboard.html">LUMEN WebSocket Transport — Dashboard Protocol Extension</a><a class="" href="/operations/lumen_thinking_usage.html">Lumen Thinking Tools — Usage Guide</a><a class="" href="/operations/mapsize-en-el-perfil.html">MAPSIZE en el perfil — una sola fuente de verdad</a><a class="" href="/operations/mapsize-por-ambito.html">MAPSIZE — por qué un número fijo no sirve</a><a class="" href="/operations/nas-lote-y-quic-medido.html">Lote y QUIC medidos en la NAS</a><a class="" href="/operations/nodos-experto-diseno.html">Nodos de conocimiento: un experto por dominio</a><a class="" href="/operations/procedimiento-nodo-asus.html">PROCEDIMIENTO — conectar el Asus como nodo a cadences.app</a><a class="" href="/operations/pump-estado.html">pumpestado() — cierra la ambigüedad también en el ciclo completo</a><a class="" href="/operations/quic-servidor-paralelo.html">Servidor QUIC paralelo — de 10 a 40 barcos</a><a class="" href="/operations/ram-hub-medida.html">RAM del hub — medida, y la conclusión no era la esperada</a><a class="" href="/operations/index.html">Operations</a><a class="" href="/operations/readme_es.html">Operaciones</a><a class="" href="/operations/verificacion-por-lotes-nas.html">Verificación por lotes en la NAS — y por qué los sellos la hacen innecesaria</a></details></details><details open><summary>Protocol <span style='color:#4b5563'>(53)</span></summary><details class="lg" open><summary><b>EN</b> (21)</summary><a class="" href="/protocol/cota-de-epoch.html">Epoch quota — what custody alone cannot stop</a><a class="" href="/protocol/ddp-barco-codigo-real.html">Fact replication — boat profile in real code</a><a class="" href="/protocol/ddp-configurable-perfiles.html">Configurable DDP — profiles and scenario bench</a><a class="" href="/protocol/ddp-epoch-custodia.html">Chain of custody of the epoch</a><a class="" href="/protocol/ddp-flota-e2e.html">DDP end to end — fleet verification</a><a class="" href="/protocol/ddp-indice.html">DDP of facts — index</a><a class="" href="/protocol/ddp-quic-e2e.html">DDP over real QUIC — verified</a><a class="" href="/protocol/ddp-split-brain-diseno.html">Split-brain — design</a><a class="" href="/protocol/device-mcp-run.html">$DEVICE(&quot;mcp:run&quot;) — running a routine on another node, with proof</a><a class="" href="/protocol/devices-catalogo.html">Device catalogue of the engine</a><a class="" href="/protocol/devices-nuevos-2026-12.html">New devices (December 2026)</a><a class="" href="/protocol/devices-plantilla.html">Template for documenting a device</a><a class="" href="/protocol/digest-recalculable.html">Recalculable digest — detecting that two replicas materialised differently</a><a class="" href="/protocol/flota-en-recepcion.html">Fleet verification at the hub reception</a><a class="" href="/protocol/flota-replicando.html">Fleet replicating — boats that write and converge on a hub</a><a class="" href="/protocol/hecho-de-conflicto.html">Conflict fact — from in-memory detection to persistent evidence</a><a class="" href="/protocol/merkle-prueba-inclusion.html">Inclusion proof (Merkle) — proving a fact without handing over the record</a><a class="" href="/protocol/nodo-real-flota-e2e.html">The real node verifies the fleet end to end</a><a class="" href="/protocol/particion-diagnostico.html">Partition and reconvergence: real state</a><a class="act" href="/protocol/reconvergencia-diseno.html">Split-brain reconvergence — design</a><a class="" href="/protocol/tipado-de-hechos.html">Typed facts — the piece that makes reconvergence real</a></details><details class="lg"><summary><b>ES</b> (32)</summary><a class="" href="/protocol/cableado-reconvergencia.html">Cableado — las cuatro piezas ahora se llaman</a><a class="" href="/protocol/cierre-reconvergencia.html">Cierre de la reconvergencia — y el bug que apareció al cerrarla</a><a class="" href="/protocol/consulta-zalo-lisa-transporte.html">Consulta a Zalo y Lisa — formato canónico y transporte entre nodos</a><a class="" href="/protocol/cota-de-epoch_es.html">Cota de epoch — lo que la custodia sola no puede parar</a><a class="" href="/protocol/ddp-barco-codigo-real_es.html">Replicación de hechos — perfil de barco en código real</a><a class="" href="/protocol/ddp-configurable-perfiles_es.html">DDP configurable — perfiles y banco de escenarios</a><a class="" href="/protocol/ddp-epoch-custodia_es.html">Cadena de custodia del epoch</a><a class="" href="/protocol/ddp-flota-e2e_es.html">DDP de punta a punta — verificación de flota</a><a class="" href="/protocol/ddp-indice_es.html">DDP de hechos — índice</a><a class="" href="/protocol/ddp-lumen-spec.html">DDP de LUMEN — especificación</a><a class="" href="/protocol/ddp-quic-e2e_es.html">DDP sobre QUIC real — verificado</a><a class="" href="/protocol/ddp-split-brain-diseno_es.html">Split-brain — diseño</a><a class="" href="/protocol/ddp_llm_access.html">DDP API — Routines + Data Access for LLMs</a><a class="" href="/protocol/device-mcp-run_es.html">$DEVICE(&quot;mcp:run&quot;) — ejecutar una rutina en otro nodo, con prueba</a><a class="" href="/protocol/devices-catalogo_es.html">Catálogo de devices del motor</a><a class="" href="/protocol/devices-nuevos-2026-12_es.html">Devices nuevos (diciembre 2026)</a><a class="" href="/protocol/devices-plantilla_es.html">Plantilla de documentación de un device</a><a class="" href="/protocol/digest-recalculable_es.html">Digest recalculable — detectar que dos réplicas materializaron distinto</a><a class="" href="/protocol/flota-en-recepcion_es.html">Verificación de flota en la recepción del hub</a><a class="" href="/protocol/flota-replicando_es.html">Flota replicando — barcos que escriben y convergen en un hub</a><a class="" href="/protocol/hecho-de-conflicto_es.html">Hecho de conflicto — de detección en memoria a evidencia persistente</a><a class="" href="/protocol/ledger.html">The LUMEN ledger — facts that can be proven</a><a class="" href="/protocol/lumen-universal-protocol-strategy.html">LUMEN Universal Protocol Strategy</a><a class="" href="/protocol/merkle-prueba-inclusion_es.html">Prueba de inclusión (Merkle) — demostrar un hecho sin entregar el registro</a><a class="" href="/protocol/nodo-real-flota-e2e_es.html">El nodo real verifica flota de punta a punta</a><a class="" href="/protocol/particion-diagnostico_es.html">Partición y reconvergencia: estado real</a><a class="" href="/protocol/propuesta-transporte-entre-nodos.html">Propuesta — transporte entre nodos LUMEN (no HTTP pelado)</a><a class="" href="/protocol/index.html">Protocol &amp; ledger</a><a class="" href="/protocol/readme_es.html">Protocolo y ledger</a><a class="" href="/protocol/reconvergencia-diseno_es.html">Reconvergencia del split-brain — diseño</a><a class="" href="/protocol/revision-cadena-decisiones.html">Revisión de la cadena de decisiones — Poli, Astrid, Smith y Zalo</a><a class="" href="/protocol/tipado-de-hechos_es.html">Tipado de hechos — la pieza que hace real la reconvergencia</a></details></details><details><summary>Research <span style='color:#4b5563'>(24)</span></summary><details class="lg"><summary><b>EN</b> (1)</summary><a class="" href="/research/estado-real-por-afirmacion.html">Real status by claim — LUMEN</a></details><details class="lg"><summary><b>ES</b> (23)</summary><a class="" href="/research/benchmarks.html">LUMEN — Performance Benchmarks</a><a class="" href="/research/brief-web-oss.html">Brief — Rediseño de lumen.cadences.app como sitio oficial OSS de lumen-protocol</a><a class="" href="/research/ddp-escenarios-estudio.html">Escenarios DDP — estudio</a><a class="" href="/research/ddp-escenarios-papers.html">DDP para los escenarios de los papers — qué hay, qué falta</a><a class="" href="/research/ddp-prototipos-a-vs-b.html">Prototipos A vs B — resultado con las manos</a><a class="" href="/research/democratizacion-lumen-home-radio.html">LUMEN para la democratización de la IA</a><a class="" href="/research/diseno-p0-2-telemetria.html">P0-2 — Telemetría por tool: diseño y plan</a><a class="" href="/research/enterprise-stress-test-2026-06-20-ref.html">Enterprise Stress Test Results — Token-Efficient Tools (June 20, 2026)</a><a class="" href="/research/enterprise-stress-testing-2026-06-20.html">Enterprise Stress Testing — LUMEN MCP Servers</a><a class="" href="/research/estado-real-por-afirmacion_es.html">Estado real por afirmación — LUMEN</a><a class="" href="/research/estudio-kanban-compartido-nodos.html">Estudio — Kanban compartido entre nodos LUMEN y Hermes (punto único de verdad)</a><a class="" href="/research/estudio-lumen-puente-saas-nodos.html">Estudio — LUMEN como puente entre SaaS organizacional y nodos autónomos</a><a class="" href="/research/idea-extensiones-c.html">Extensiones nativas C/C++ en el MVM — diseño (28-dic-2026)</a><a class="" href="/research/ideas-librerias-protocolo-y-wasm.html">IDEAS — bibliotecas del protocolo y LUMEN en el navegador</a><a class="" href="/research/p0-1-vs-estudio-juego.html">P0-1 visto desde el estudio del juego — y un hallazgo que lo amplía</a><a class="" href="/research/p0-2-resultado.html">P0-2 — Resultado: telemetría por tool</a><a class="" href="/research/poll-sin-ambiguedad.html">poll() sin ambigüedad — Vacio | Cerrado</a><a class="" href="/research/propuesta-p0-1-perfiles-catalogo.html">P0-1 — Perfiles de catálogo: propuesta basada en el código real</a><a class="" href="/research/index.html">Research &amp; benchmarks</a><a class="" href="/research/readme_es.html">Investigación y benchmarks</a><a class="" href="/research/simulacion-flota-20-nodos.html">Simulación de flota — 20 nodos reales</a><a class="" href="/research/token-efficient-tools-2026-06-20.html">Token-Efficient Tools — LUMEN Cognitive OS</a><a class="" href="/research/validacion-puente-saas-nodos.html">Validación con Zalo y Poli — LUMEN como puente SaaS ↔ nodos</a></details></details><details><summary>Papers <span style='color:#4b5563'>(3)</span></summary><details class="lg"><summary><b>ES</b> (3)</summary><a class="" href="/research/papers/paper-curacion-distribuida-llm-free.html">Curación distribuida de modelos LLM gratuitos: arquitectura y evaluación empírica de un tejido de inferencia d</a><a class="" href="/research/papers/index.html">Papers</a><a class="" href="/research/papers/readme_es.html">Papers</a></details></details><details><summary>Security <span style='color:#4b5563'>(7)</span></summary><details class="lg"><summary><b>EN</b> (1)</summary><a class="" href="/security/tls-ml-dsa.html">TLS with ML-DSA certificate — spike and status</a></details><details class="lg"><summary><b>ES</b> (6)</summary><a class="" href="/security/ed25519-en-arm-diagnostico.html">Por qué Ed25519 es 45× más lento en la NAS — y qué implica para Raspberry</a><a class="" href="/security/flota-con-defensas.html">La flota con las defensas conectadas — y probadas</a><a class="" href="/security/post-quantum.html">Post-quantum cryptography in LUMEN</a><a class="" href="/security/index.html">Security</a><a class="" href="/security/readme_es.html">Seguridad</a><a class="" href="/security/tls-ml-dsa_es.html">TLS con certificado ML-DSA — spike y estado</a></details></details></nav>
   <main>
     <div class="migas"><a href="/">Documentación</a> / protocol</div>
-    <div class="aviso"><span data-en="This document is written in Spanish (no English translation yet)." data-es="Este documento está en español (sin traducción al inglés todavía)."></span></div>
-    <h1 id="reconvergencia-del-split-brain-diseno">Reconvergencia del split-brain — diseño</h1>
+    <div class="aviso"><span data-en="This document is also available in Spanish." data-es="Este documento también está disponible en español."></span> <a class="idioma" href="/protocol/reconvergencia-diseno_es.html">EN</a></div>
+    <h1 id="split-brain-reconvergence-design">Split-brain reconvergence — design</h1>
 <blockquote>
-<p>2026-11-26. Revisado por <strong>Poli</strong>, <strong>Smith</strong> y <strong>Zalo</strong> por separado.
-Los tres encontraron fallos de fondo en el planteamiento inicial.
-Este documento recoge el diseño corregido <strong>y los fallos que se descartaron</strong>.</p>
+<p>2026-11-26. Reviewed by <strong>Poli</strong>, <strong>Smith</strong> and <strong>Zalo</strong> separately.
+All three found deep faults in the initial approach.
+This document collects the corrected design <strong>and the faults that were discarded</strong>.</p>
 </blockquote>
+<p><a href="/protocol/reconvergencia-diseno_es.html">Español</a></p>
 <hr />
-<h2 id="0-que-pide-el-paper-y-que-tenemos">0 · Qué pide el paper y qué tenemos</h2>
-<p><strong>El paper</strong> (los dos papers del enjambre) pide:</p>
+<h2 id="0-what-the-paper-asks-for-and-what-we-have">0 · What the paper asks for and what we have</h2>
+<p><strong>The paper</strong> (the two swarm papers) asks for:</p>
 <blockquote>
-<p><em>"reconciliando los árboles de estado </em><em>sin conflictos</em><em> mediante marcas
-temporales de </em><em>orden total</em><em> e inmutables"</em></p>
+<p><em>"reconciling the state trees </em><em>without conflicts</em><em> through temporal marks of
+</em><em>total order</em><em> and immutable"</em></p>
 </blockquote>
-<p><strong>Lo que tenemos:</strong> cuando la red se parte, las dos ramas coexisten con su cadena
-intacta y el conflicto se registra <strong>con evidencia de los dos hashes</strong>. Nunca se
-descarta nada.</p>
-<p><strong>Lo que falta:</strong> que al reencontrarse, el enjambre vuelva a operar como uno.</p>
+<p><strong>What we have:</strong> when the network splits, the two branches coexist with their chain
+intact and the conflict is recorded <strong>with evidence of both hashes</strong>. Nothing is ever
+discarded.</p>
+<p><strong>What is missing:</strong> that upon meeting again, the swarm operates as one again.</p>
 <hr />
-<h2 id="1-el-error-de-planteamiento-inicial-y-quien-lo-destapo">1 · El error de planteamiento inicial (y quién lo destapó)</h2>
-<p>Mi primera idea fue:</p>
+<h2 id="1-the-initial-approach-error-and-who-uncovered-it">1 · The initial approach error (and who uncovered it)</h2>
+<p>My first idea was:</p>
 <blockquote>
-<p><em>"Separo hechos de estado: los hechos nunca se descartan, el estado converge a
-uno. Así el enjambre vuelve a volar como uno, pero la caja negra conserva la
-partición."</em></p>
+<p><em>"I separate facts from state: facts are never discarded, the state converges to
+one. Thus the swarm flies as one again, but the black box keeps the partition."</em></p>
 </blockquote>
-<p><strong>Poli lo aceptó con una condición, y Smith lo destrozó por otra vía.</strong></p>
-<h3 id="fallo-1-convergencia-correccion-smith">Fallo 1 — "convergencia ≠ corrección" (Smith)</h3>
+<p><strong>Poli accepted it with one condition, and Smith destroyed it another way.</strong></p>
+<h3 id="fault-1-convergence-correctness-smith">Fault 1 — "convergence ≠ correctness" (Smith)</h3>
 <blockquote>
-<p><em>"Dos ramas reservan el mismo volumen de aire → converge perfectamente a un
-estado con doble asignación. </em><em>No has diseñado un fallo de divergencia, has
-diseñado una divergencia exitosa.</em><em>"</em></p>
+<p><em>"Two branches reserve the same volume of air → it converges perfectly to a state
+with double assignment. </em><em>You have not designed a divergence failure, you have
+designed a successful divergence.</em><em>"</em></p>
 </blockquote>
-<p><strong>Esto hunde la idea ingenua de "unir todo y ya converge".</strong> Un conjunto que
-converge a un estado <strong>incorrecto</strong> es peor que uno que diverge, porque el fallo
-pasa desapercibido.</p>
-<h3 id="fallo-2-elegir-no-borra-pero-si-borra-del-estado-poli">Fallo 2 — "elegir no borra, pero sí borra del estado" (Poli)</h3>
+<p><strong>This sinks the naive idea of "union everything and it converges".</strong> A set that
+converges to an <strong>incorrect</strong> state is worse than one that diverges, because the
+failure goes unnoticed.</p>
+<h3 id="fault-2-choosing-does-not-erase-but-it-does-erase-from-the-state-poli">Fault 2 — "choosing does not erase, but it does erase from the state" (Poli)</h3>
 <blockquote>
-<p><em>"Si un hecho de la rama perdedora cambiaba el estado, ese cambio </em><em>sí
-desaparece</em><em> del estado vigente. No del log, pero operativamente es como si no
-hubiera ocurrido. La diferencia con el bug anterior es que ahora es </em><em>auditable
-y reversible</em><em>, no silencioso."</em></p>
+<p><em>"If a fact of the losing branch changed the state, that change </em><em>does disappear</em><em>
+from the current state. Not from the log, but operationally it is as if it had
+never happened. The difference from the previous bug is that now it is </em><em>auditable
+and reversible</em><em>, not silent."</em></p>
 </blockquote>
-<p><strong>Es una mejora, no magia.</strong> Y hay que decirlo así.</p>
-<h3 id="fallo-3-lww-sobre-seguridad-es-un-error-de-categoria-smith">Fallo 3 — "LWW sobre seguridad es un error de categoría" (Smith)</h3>
+<p><strong>It is an improvement, not magic.</strong> And it has to be said that way.</p>
+<h3 id="fault-3-lww-over-security-is-a-category-error-smith">Fault 3 — "LWW over security is a category error" (Smith)</h3>
 <blockquote>
-<p><em>"Si un hecho nuevo puede revocar una asignación ya actuada, eso no es estado:
-es historia que crece, y la acción antigua debe seguir justificada para
-siempre."</em></p>
+<p><em>"If a new fact can revoke an assignment already acted upon, that is not state: it
+is history that grows, and the old action must remain justified forever."</em></p>
 </blockquote>
-<p><strong>No se puede aplicar "el último gana" a decisiones de seguridad.</strong> Un dron que
-ya ejecutó un viraje evasivo lo hizo; no se puede reescribir que no lo hizo.</p>
-<h3 id="fallo-4-el-veneno-es-ahora-smith">Fallo 4 — "el veneno es AHORA" (Smith)</h3>
-<p>Si <code>f</code> consulta <em>"el epoch máximo que conozco localmente"</em>, dos réplicas con
-conocimiento parcial calculan cosas distintas. <strong>Llamar pureza a eso es un
-accidente</strong>, no un diseño.</p>
-<h3 id="fallo-5-un-dron-comprometido-fabrica-epoch-263-smith">Fallo 5 — "un dron comprometido fabrica epoch 2^63" (Smith)</h3>
-<p>Con orden total por epoch, <strong>quien tenga la clave de un dron gana siempre</strong>, y
-como el merge es monótono, es un <strong>estado absorbente irreversible</strong>.</p>
-<p><strong>Sin consenso no se previene. Solo se detecta.</strong> Y eso hay que decirlo en voz alta.</p>
+<p><strong>"Last wins" cannot be applied to security decisions.</strong> A drone that already
+executed an evasive turn did it; it cannot be rewritten that it did not.</p>
+<h3 id="fault-4-the-poison-is-now-smith">Fault 4 — "the poison is NOW" (Smith)</h3>
+<p>If <code>f</code> queries <em>"the maximum epoch I know locally"</em>, two replicas with partial
+knowledge compute different things. <strong>Calling that purity is an accident</strong>, not a
+design.</p>
+<h3 id="fault-5-a-compromised-drone-manufactures-epoch-263-smith">Fault 5 — "a compromised drone manufactures epoch 2^63" (Smith)</h3>
+<p>With total order by epoch, <strong>whoever has a drone's key always wins</strong>, and since the
+merge is monotonic, it is an <strong>irreversible absorbing state</strong>.</p>
+<p><strong>Without consensus it is not prevented. It is only detected.</strong> And that has to be
+said out loud.</p>
 <hr />
-<h2 id="2-el-diseno-corregido">2 · El diseño corregido</h2>
-<h3 id="21-los-tres-planos-separados">2.1 Los tres planos, separados</h3>
-<p>Zalo lo zanjó:</p>
+<h2 id="2-the-corrected-design">2 · The corrected design</h2>
+<h3 id="21-the-three-planes-separated">2.1 The three planes, separated</h3>
+<p>Zalo settled it:</p>
 <blockquote>
-<p><em>"A 1 kHz es inviable y además es el plano equivocado. Separa planos: control
-(1 kHz, local, </em><em>no toca escrow</em><em>) vs gobernanza (1–10 Hz, escrow solo para
-recursos exclusivos)."</em></p>
+<p><em>"At 1 kHz it is unviable and it is also the wrong plane. Separate planes: control
+(1 kHz, local, </em><em>does not touch escrow</em><em>) vs governance (1–10 Hz, escrow only for
+exclusive resources)."</em></p>
 </blockquote>
 <div class="tabla"><table>
 <thead>
 <tr>
-<th>Plano</th>
-<th>Frecuencia</th>
-<th>Toca escrow</th>
-<th>Replica</th>
+<th>Plane</th>
+<th>Frequency</th>
+<th>Touches escrow</th>
+<th>Replicates</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><strong>Control</strong></td>
 <td>1 kHz</td>
-<td>❌ nunca</td>
-<td>El estado local de vuelo</td>
+<td>❌ never</td>
+<td>The local flight state</td>
 </tr>
 <tr>
-<td><strong>Telemetría</strong></td>
+<td><strong>Telemetry</strong></td>
 <td>1–50 Hz</td>
 <td>❌</td>
-<td>Hechos, unión simple</td>
+<td>Facts, simple union</td>
 </tr>
 <tr>
-<td><strong>Gobernanza</strong></td>
+<td><strong>Governance</strong></td>
 <td>1–10 Hz</td>
 <td>✅</td>
-<td>Escrow de recursos exclusivos</td>
+<td>Escrow of exclusive resources</td>
 </tr>
 </tbody>
 </table></div>
-<p><strong>El vuelo normal no transfiere propiedad.</strong> Si hiciera falta escrow por ciclo de
-control, el diseño estaría mal.</p>
-<h3 id="22-hechos-tipados-sin-esto-no-hay-nada-poli">2.2 Hechos tipados — sin esto no hay nada (Poli)</h3>
+<p><strong>Normal flight does not transfer ownership.</strong> If escrow were needed per control
+cycle, the design would be wrong.</p>
+<h3 id="22-typed-facts-without-this-there-is-nothing-poli">2.2 Typed facts — without this there is nothing (Poli)</h3>
 <blockquote>
-<p><em>"Si tratas todos los hechos como iguales, tendrás hechos huérfanos que nadie
-sabe si importan. Sin tipado, la separación es cosmética."</em></p>
+<p><em>"If you treat all facts as equal, you will have orphan facts that nobody knows
+whether they matter. Without typing, the separation is cosmetic."</em></p>
 </blockquote>
 <div class="tabla"><table>
 <thead>
 <tr>
-<th>Tipo</th>
-<th>Convergencia</th>
-<th>Ejemplo</th>
+<th>Type</th>
+<th>Convergence</th>
+<th>Example</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong>Idempotente</strong></td>
-<td>unión</td>
-<td>"el dron X está en (lat, lon, alt)"</td>
+<td><strong>Idempotent</strong></td>
+<td>union</td>
+<td>"drone X is at (lat, lon, alt)"</td>
 </tr>
 <tr>
-<td><strong>Conmutativo</strong></td>
-<td>unión</td>
-<td>"la batería está al 47%"</td>
+<td><strong>Commutative</strong></td>
+<td>union</td>
+<td>"the battery is at 47%"</td>
 </tr>
 <tr>
-<td><strong>Con revisor</strong></td>
-<td><strong>conflicto explícito</strong></td>
-<td>"el dron X reserva este volumen"</td>
+<td><strong>With reviewer</strong></td>
+<td><strong>explicit conflict</strong></td>
+<td>"drone X reserves this volume"</td>
 </tr>
 <tr>
-<td><strong>Nunca LWW</strong></td>
-<td><strong>commit + revocación</strong></td>
-<td>"el dron X cambia a modo RTH"</td>
+<td><strong>Never LWW</strong></td>
+<td><strong>commit + revocation</strong></td>
+<td>"drone X switches to RTH mode"</td>
 </tr>
 </tbody>
 </table></div>
-<p><strong>Un hecho de seguridad no se sustituye: se revoca con otro hecho que lo dice.</strong></p>
-<h3 id="23-propiedad-por-recurso-no-por-tiempo-smith-zalo">2.3 Propiedad por recurso, no por tiempo (Smith + Zalo)</h3>
+<p><strong>A security fact is not replaced: it is revoked with another fact that says so.</strong></p>
+<h3 id="23-ownership-by-resource-not-by-time-smith-zalo">2.3 Ownership by resource, not by time (Smith + Zalo)</h3>
 <blockquote>
-<p>Smith: <em>"No consensúes el tiempo. </em><em>Particiona la propiedad.</em><em> Celdas con dueño
-único; propiedad = cadena firmada de escrow."</em></p>
-<p>Zalo: <em>"La celda no es territorio, es </em><em>quién puede emitir hechos sobre el
-recurso X</em><em>. No hay propiedad de zona móvil; hay escrow sobre recursos
-exclusivos. Un dron al cruzar no hereda zona: suelta escrow, entra, pide uno
-nuevo."</em></p>
+<p>Smith: <em>"Do not consensus time. </em><em>Partition ownership.</em><em> Cells with a single owner;
+ownership = signed chain of escrow."</em></p>
+<p>Zalo: <em>"The cell is not territory, it is </em><em>who can emit facts about resource X</em><em>.
+There is no ownership of a moving zone; there is escrow over exclusive resources. A
+drone crossing does not inherit a zone: it releases escrow, enters, asks for a new
+one."</em></p>
 </blockquote>
-<p><strong>Un recurso exclusivo</strong> (volumen de aire, carril, ventana de aterrizaje) tiene
-<strong>un solo emisor</strong> en cada momento. Solo él puede emitir hechos sobre él.</p>
-<p>Eso elimina el doble uso <strong>por construcción</strong>, no por regla de desempate.</p>
-<h3 id="24-conflictos-explicitos-o-nada-smith">2.4 Conflictos: explícitos o nada (Smith)</h3>
+<p><strong>An exclusive resource</strong> (volume of air, lane, landing window) has <strong>a single
+emitter</strong> at any moment. Only it can emit facts about it.</p>
+<p>That eliminates double use <strong>by construction</strong>, not by a tie-break rule.</p>
+<h3 id="24-conflicts-explicit-or-nothing-smith">2.4 Conflicts: explicit or nothing (Smith)</h3>
 <blockquote>
-<p><em>"Sin hecho de conflicto explícito, la unión es una pérdida silenciosa."</em></p>
+<p><em>"Without an explicit conflict fact, the union is a silent loss."</em></p>
 </blockquote>
-<p>Cuando dos ramas tienen hechos incompatibles sobre el mismo recurso:</p>
+<p>When two branches have incompatible facts about the same resource:</p>
 <ol>
-<li>Se emite un <strong>hecho de conflicto</strong> firmado</li>
-<li>El recurso entra en <strong>cuarentena</strong></li>
-<li>Decide un <strong>operador humano</strong> (o una política declarada)</li>
+<li>A signed <strong>conflict fact</strong> is emitted</li>
+<li>The resource enters <strong>quarantine</strong></li>
+<li>A <strong>human operator</strong> (or a declared policy) decides</li>
 </ol>
-<p><strong>No se resuelve implícitamente por <code>max</code>.</strong> Nunca.</p>
-<h3 id="25-epoch-acotado-no-libre-smith-zalo">2.5 Epoch acotado, no libre (Smith + Zalo)</h3>
+<p><strong>It is not resolved implicitly by <code>max</code>.</strong> Never.</p>
+<h3 id="25-bounded-epoch-not-free-smith-zalo">2.5 Bounded epoch, not free (Smith + Zalo)</h3>
 <blockquote>
-<p>Smith: <em>"Epoch causalmente justificado: <code>epoch = 1 + max(epoch de los sellos
-padre que cita)</code>. Mata el salto arbitrario."</em></p>
+<p>Smith: <em>"Causally justified epoch: <code>epoch = 1 + max(epoch of the parent seals it
+cites)</code>. It kills the arbitrary jump."</em></p>
 </blockquote>
-<p>Y una cota adicional:</p>
+<p>And an additional quota:</p>
 <blockquote>
-<p>Zalo: <em>"epoch &gt; local + drift → no absorbes, marcas cuarentena."</em></p>
+<p>Zalo: <em>"epoch &gt; local + drift → you do not absorb, you mark quarantine."</em></p>
 </blockquote>
-<p><strong>Un salto imposible no se acepta: se pone en cuarentena y se avisa.</strong> Es
-detectar, no prevenir — que es lo único honesto sin consenso.</p>
-<h3 id="26-digest-recalculable-la-obligacion-que-no-se-puede-saltar">2.6 Digest recalculable — la obligación que no se puede saltar</h3>
+<p><strong>An impossible jump is not accepted: it is put in quarantine and flagged.</strong> It is
+detecting, not preventing — which is the only honest thing without consensus.</p>
+<h3 id="26-recalculable-digest-the-obligation-that-cannot-be-skipped">2.6 Recalculable digest — the obligation that cannot be skipped</h3>
 <blockquote>
-<p>Smith: <em>"Poder recalcular desde cero y comparar digest entre réplicas. </em><em>Si no
-puedes recalcular, no tienes CRDT, tienes gossip con esperanza.</em><em>"</em></p>
+<p>Smith: <em>"Being able to recalculate from scratch and compare the digest between
+replicas. </em><em>If you cannot recalculate, you do not have a CRDT, you have gossip with
+hope.</em><em>"</em></p>
 </blockquote>
-<p>Cada nodo debe poder:
-1. Recalcular el estado desde los hechos, desde cero
-2. Publicar el digest del resultado
-3. Otro nodo compara: si difieren, hay un bug del aplicador</p>
-<p><strong>Sin esto, un bug de materialización es divergencia permanente</strong> aunque la
-función sea pura.</p>
+<p>Every node must be able to:
+1. Recalculate the state from the facts, from scratch
+2. Publish the digest of the result
+3. Another node compares: if they differ, there is an applier bug</p>
+<p><strong>Without this, a materialisation bug is permanent divergence</strong> even if the function
+is pure.</p>
 <hr />
-<h2 id="3-que-es-convergencia-y-que-no">3 · Qué es "convergencia" y qué no</h2>
-<p><strong>Convergencia</strong> = todas las réplicas calculan el mismo estado desde los mismos
-hechos. Es matemática y se puede probar.</p>
-<p><strong>Corrección</strong> = el estado es el adecuado. <strong>No es lo mismo</strong>, y Smith fue claro:
-un enjambre puede converger perfectamente a un estado donde dos drones creen ser
-dueños del mismo aire.</p>
+<h2 id="3-what-convergence-is-and-what-it-is-not">3 · What "convergence" is and what it is not</h2>
+<p><strong>Convergence</strong> = all replicas compute the same state from the same facts. It is
+mathematics and can be proven.</p>
+<p><strong>Correctness</strong> = the state is the right one. <strong>It is not the same</strong>, and Smith was
+clear: a swarm can converge perfectly to a state where two drones believe they own the
+same air.</p>
 <div class="tabla"><table>
 <thead>
 <tr>
 <th></th>
-<th>Se prueba</th>
-<th>Cómo</th>
+<th>Proven</th>
+<th>How</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong>Convergencia</strong></td>
-<td>sí</td>
-<td>digest igual en todas las réplicas</td>
+<td><strong>Convergence</strong></td>
+<td>yes</td>
+<td>same digest in all replicas</td>
 </tr>
 <tr>
-<td><strong>Corrección</strong></td>
+<td><strong>Correctness</strong></td>
 <td>no</td>
-<td>requiere política + operador</td>
+<td>requires policy + operator</td>
 </tr>
 </tbody>
 </table></div>
-<p><strong>El diseño garantiza la primera. La segunda es decisión de producto.</strong></p>
+<p><strong>The design guarantees the first. The second is a product decision.</strong></p>
 <hr />
-<h2 id="4-que-se-puede-construir-en-semanas-y-que-no">4 · Qué se puede construir en semanas y qué no</h2>
+<h2 id="4-what-can-be-built-in-weeks-and-what-cannot">4 · What can be built in weeks and what cannot</h2>
 <div class="tabla"><table>
 <thead>
 <tr>
 <th></th>
-<th>Esfuerzo</th>
+<th>Effort</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Tipado de hechos</td>
-<td><strong>semanas</strong></td>
+<td>Typed facts</td>
+<td><strong>weeks</strong></td>
 </tr>
 <tr>
-<td>Digest recalculable entre réplicas</td>
-<td><strong>semanas</strong></td>
+<td>Recalculable digest between replicas</td>
+<td><strong>weeks</strong></td>
 </tr>
 <tr>
-<td>Hecho de conflicto explícito</td>
-<td><strong>semanas</strong></td>
+<td>Explicit conflict fact</td>
+<td><strong>weeks</strong></td>
 </tr>
 <tr>
-<td>Cota de epoch (cuarentena)</td>
-<td><strong>semanas</strong></td>
+<td>Epoch quota (quarantine)</td>
+<td><strong>weeks</strong></td>
 </tr>
 <tr>
-<td>Escrow de recursos exclusivos</td>
-<td>meses</td>
+<td>Escrow of exclusive resources</td>
+<td>months</td>
 </tr>
 <tr>
-<td>Escrow <strong>móvil</strong> completo</td>
-<td>años</td>
+<td>Full <strong>mobile</strong> escrow</td>
+<td>years</td>
 </tr>
 <tr>
-<td>BFT real / consenso</td>
-<td><strong>años</strong></td>
+<td>Real BFT / consensus</td>
+<td><strong>years</strong></td>
 </tr>
 <tr>
-<td>Verificación formal</td>
-<td>años</td>
+<td>Formal verification</td>
+<td>years</td>
 </tr>
 </tbody>
 </table></div>
-<p><strong>Lo de "semanas" es lo que da valor inmediato.</strong> Lo de años no se toca.</p>
+<p><strong>The "weeks" ones are what gives immediate value.</strong> The years ones are not touched.</p>
 <hr />
-<h2 id="5-la-salida-honesta-que-planteo-zalo">5 · La salida honesta que planteó Zalo</h2>
+<h2 id="5-the-honest-way-out-that-zalo-proposed">5 · The honest way out that Zalo proposed</h2>
 <blockquote>
-<p><em>"Si el split-brain ya funciona y la reconvergencia es tan difícil, quizá no hay
-que hacerla. Quizá basta con detectar el conflicto y dejar que el operador
-humano decida. ¿Es una salida honesta o es cobarde?"</em></p>
+<p><em>"If split-brain already works and reconvergence is so hard, perhaps it should not
+be done. Perhaps it is enough to detect the conflict and let the human operator
+decide. Is that an honest way out or is it cowardly?"</em></p>
 </blockquote>
-<p>Su respuesta:</p>
+<p>His answer:</p>
 <blockquote>
-<p><em>"Híbrido: </em><em>recursos idempotentes convergen solos</em><em>; conflictos de seguridad →
-hecho explícito, cuarentena, decisión humana. Detectar+parar+operador es
-correcto para lo segundo, </em><em>cobarde si lo aplicas a todo</em><em>."</em></p>
+<p><em>"Hybrid: </em><em>idempotent resources converge on their own</em><em>; security conflicts →
+explicit fact, quarantine, human decision. Detecting+stopping+operator is correct
+for the second, </em><em>cowardly if you apply it to everything</em><em>."</em></p>
 </blockquote>
-<p><strong>Ese es el diseño.</strong> Y es mucho más honesto que prometer convergencia total.</p>
+<p><strong>That is the design.</strong> And it is much more honest than promising total convergence.</p>
 <hr />
-<h2 id="6-lo-que-ningun-test-da-smith">6 · Lo que ningún test da (Smith)</h2>
+<h2 id="6-what-no-test-gives-smith">6 · What no test gives (Smith)</h2>
 <blockquote>
-<p><em>"Partición </em><em>asimétrica</em><em> y larga (los tests usan simétricas); tormenta de merge
-al curar (40 drones sincronizando a la vez, backpressure QUIC); LMDB con
-escritor único → free list creciendo y disco llenándose; operador </em><em>bizantino</em><em>
-con build tocado; crecimiento real a 30 días; corrupción de hardware sobre la
-evidencia. </em><em>Solo el soak de semanas lo dice.</em><em>"</em></p>
+<p><em>"</em><em>Asymmetric</em><em> and long partition (tests use symmetric ones); merge storm on
+healing (40 drones syncing at once, QUIC backpressure); LMDB with a single writer →
+free list growing and disk filling; </em><em>Byzantine</em><em> operator with a tampered build;
+real growth to 30 days; hardware corruption over the evidence. </em><em>Only the soak of
+weeks says it.</em><em>"</em></p>
 </blockquote>
-<p>Nada de esto se puede demostrar hoy con lo que tengo en local. <strong>Decirlo es parte
-del diseño.</strong></p>
+<p>None of this can be demonstrated today with what I have locally. <strong>Saying it is part
+of the design.</strong></p>
 <hr />
-<h2 id="7-resumen-en-cinco-lineas-zalo">7 · Resumen en cinco líneas (Zalo)</h2>
+<h2 id="7-summary-in-five-lines-zalo">7 · Summary in five lines (Zalo)</h2>
 <pre><code>- Hechos firmados grow-only, unión; estado = f(hechos, contexto citado), nunca &quot;ahora&quot;.
 - Tipar: idempotente / conmutativo / LWW-solo-no-seguridad / requiere revisión.
 - Propiedad por recurso, no por tiempo; escrow firmado, un solo emisor.
@@ -386,14 +387,15 @@ del diseño.</strong></p>
 - Epoch acotado y digest recalculable; convergencia ≠ corrección.
 </code></pre>
 <hr />
-<h2 id="8-lo-que-este-documento-no-dice">8 · Lo que este documento NO dice</h2>
+<h2 id="8-what-this-document-does-not-say">8 · What this document does NOT say</h2>
 <ul>
-<li><strong>No promete consenso.</strong> No lo hay y no es necesario para lo que se construye.</li>
-<li><strong>No promete corrección.</strong> Solo convergencia.</li>
-<li><strong>No hay soak de 40 drones.</strong> Las particiones que se prueban son las que yo
-  invento, y Smith avisa que las simétricas son las fáciles.</li>
-<li><strong>El escrow móvil no está diseñado.</strong> Solo el escrow de recursos exclusivos, y
-  ni eso está construido todavía.</li>
+<li><strong>It does not promise consensus.</strong> There is none and it is not necessary for what
+  is built.</li>
+<li><strong>It does not promise correctness.</strong> Only convergence.</li>
+<li><strong>There is no soak of 40 drones.</strong> The partitions tested are the ones I invent, and
+  Smith warns that symmetric ones are the easy ones.</li>
+<li><strong>Mobile escrow is not designed.</strong> Only escrow of exclusive resources, and not even
+  that is built yet.</li>
 </ul>
     <div class="pie"><a href="https://github.com/GonzaloMonzonC/lumen-protocol" data-en="Repository" data-es="Repositorio">Repository</a> · <a href="https://lumen-mvm.cadences.app">lumen-mvm</a> · <a href="https://lumen-wasm.cadences.app">lumen-wasm</a> · <a href="https://github.com/GonzaloMonzonC/lumen-protocol/blob/main/protocol/RECONVERGENCIA-DISENO.md" data-en="Edit this page" data-es="Editar esta página">Edit this page</a></div>
   </main>

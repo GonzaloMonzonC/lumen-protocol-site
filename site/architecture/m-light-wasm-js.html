@@ -1,7 +1,7 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8">
+<html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>M-Light en JavaScript/WASM: la API del motor en el navegador · LUMEN Protocol</title>
+<title>M-Light in JavaScript/WASM: the engine API in the browser · LUMEN Protocol</title>
 <style>
 :root{--bg:#0a0a0f;--panel:#0e0e15;--card:#111118;--line:#1e1e2a;--tx:#f3f4f6;
 --tx2:#d1d5db;--dim:#9ca3af;--faint:#6b7280;--cyan:#22d3ee;--amber:#fbbf24}
@@ -77,7 +77,7 @@ hr{border:none;border-top:1px solid var(--line);margin:2em 0}
 </style></head><body>
 <header class="top">
   <a class="brand" href="/">LUMEN <span>PROTOCOL</span></a>
-  <div class="buscar"><input id="q" placeholder="Search 141 documents… ( / )" data-ph-en="Search 141 documents… ( / )" data-ph-es="Buscar en 141 documentos… ( / )" autocomplete="off"><div id="res"></div></div>
+  <div class="buscar"><input id="q" placeholder="Search 143 documents… ( / )" data-ph-en="Search 143 documents… ( / )" data-ph-es="Buscar en 143 documentos… ( / )" autocomplete="off"><div id="res"></div></div>
   <a id="rag" href="/motor/"
      title="Search with the engine (RAG), in your browser" data-en="search with the engine ↗" data-es="buscar con el motor ↗"
      style="font-size:12.5px;border:1px solid var(--line);border-radius:8px;padding:7px 11px;color:var(--dim)">search with the engine ↗</a>
@@ -85,173 +85,173 @@ hr{border:none;border-top:1px solid var(--line);margin:2em 0}
      title="Ask the docs by voice (voice demo)" data-en="ask by voice ↗" data-es="preguntar hablando ↗"
      style="font-size:12.5px;border:1px solid var(--line);border-radius:8px;padding:7px 11px;color:var(--dim)">ask by voice ↗</a>
   <span class="lang"><button id="len" class="on">EN</button><button id="les">ES</button></span>
-  
+  <a class="idioma" href="/architecture/m-light-wasm-js_es.html">EN</a>
 </header>
 <div class="wrap">
-  <nav class="arbol"><details><summary>General <span style='color:#4b5563'>(3)</span></summary><a class="" href="/index.html">LUMEN documentation</a><a class="" href="/index_es.html">Documentación de LUMEN</a><a class="" href="/translations.html">Translation status</a></details><details><summary>ADR <span style='color:#4b5563'>(13)</span></summary><a class="" href="/adr/adr-001-lumen-tasks-proyeccion.html">ADR-001 — lumentasks como proyección separada de tasks</a><a class="" href="/adr/adr-002-perfil-de-nodo.html">ADR-002 — Perfil de nodo: un binario, varias filas</a><a class="" href="/adr/adr-003-identidad-de-flota.html">ADR-003 — Identidad de flota y prueba de bitácora</a><a class="" href="/adr/adr-004-descubrimiento.html">ADR-004 — Descubrimiento de nodos: un protocolo, firmado y con capacidades</a><a class="" href="/adr/adr-005-salto-de-nat.html">ADR-005 — Saltar el NAT entre nodos</a><a class="" href="/adr/adr-006-faro-foro.html">ADR-006 — El faro como foro de nodos</a><a class="" href="/adr/adr-007-cifrado-extremo-a-extremo.html">ADR-007 — Cifrado de extremo a extremo: el que lee el faro</a><a class="" href="/adr/adr-008-rutas-dinamicas.html">ADR-008 — Rutas dinámicas: un endpoint es una fila</a><a class="" href="/adr/adr-009-interfaz-del-nodo.html">ADR-009 — La interfaz del nodo: un árbol de nodos sobre WASM</a><a class="" href="/adr/adr-010-rag-demo-evaluacion.html">ADR-010 — El RAG de la demo de voz: enumerar, medir y no degradar</a><a class="" href="/adr/adr-011-rag-cambios-trazabilidad.html">ADR-011 — RAG de cambios: trazabilidad del repo (índice aparte, enrutado por intención)</a><a class="" href="/adr/index.html">Architecture decisions</a><a class="" href="/adr/readme_es.html">Decisiones de arquitectura</a></details><details open><summary>Architecture <span style='color:#4b5563'>(29)</span></summary><a class="" href="/architecture/agent_use_cases.html">A2A use cases: agents that share Namespaces across nodes</a><a class="" href="/architecture/agent_use_cases_es.html">Casos de uso A2A: agentes que comparten Namespaces entre nodos</a><a class="" href="/architecture/arquitectura-capas-politica-autoridad.html">Arquitectura revisada — capas reales, política única, autoridad de escritura</a><a class="" href="/architecture/arquitectura-sitios.html">Arquitectura de sitios — las tres capas</a><a class="" href="/architecture/cognitive_os.html">LUMEN Cognitive OS — Complete Architecture</a><a class="" href="/architecture/cognitive_os_es.html">LUMEN Cognitive OS — Arquitectura Completa</a><a class="" href="/architecture/demo-de-voz.html">Demo de voz: el bucle cognitivo hablando</a><a class="" href="/architecture/device-gpu-mvm.html">DEVICE gpu: — cómputo en GPU desde M-Light</a><a class="" href="/architecture/extensibilidad-mvm.html">EXTENSIBILIDAD — MVM (Lumen M-Light) — Acceso a Internet (F1)</a><a class="" href="/architecture/faq-evaluadores.html">Preguntas frecuentes de quien evalúa LUMEN</a><a class="act" href="/architecture/m-light-wasm-js.html">M-Light en JavaScript/WASM: la API del motor en el navegador</a><a class="" href="/architecture/m-light.html">M-Light (MVM) — el motor que decide</a><a class="" href="/architecture/map-full-diagnostico.html">El &quot;control de flujo&quot; no era control de flujo: era MDBMAPFULL</a><a class="" href="/architecture/pdb-first-architecture.html">PDB-First Persistence Architecture</a><a class="" href="/architecture/pdb_primer.html">PDB — Process Database (MUMPS-style Hierarchical Key-Value Store) — not the Protein Data Bank</a><a class="" href="/architecture/plan_evolucion.html">Evolution plan: PDB + M-Light + MVM</a><a class="" href="/architecture/plan_evolucion_es.html">Plan de evolución: PDB + M-Light + MVM</a><a class="" href="/architecture/propuesta-mvm-host-agentico.html">Propuesta — la MVM como host agéntico (familia del stack)</a><a class="" href="/architecture/que-es-lumen.html">Qué es LUMEN</a><a class="" href="/architecture/rag-embeddings.html">RAG in M-Light: from TF-IDF to vector search</a><a class="" href="/architecture/rag-embeddings_es.html">RAG en M-Light: de TF-IDF a búsqueda vectorial</a><a class="" href="/architecture/rag-mvm-nativa.html">Native MVM: the M-Light engine on Linux</a><a class="" href="/architecture/rag-mvm-nativa_es.html">MVM nativa: el motor M-Light en Linux</a><a class="" href="/architecture/rag-rendimiento.html">Rendimiento del RAG — lo medido, con cifras</a><a class="" href="/architecture/index.html">Architecture</a><a class="" href="/architecture/readme_es.html">Arquitectura</a><a class="" href="/architecture/roadmap_mlight.html">ROADMAP_MLIGHT</a><a class="" href="/architecture/roadmap_mlight_es.html">ROADMAP_MLIGHT_ES</a><a class="" href="/architecture/spec-m-agent.html">Spec M-Agent v0.3 — lenguaje M + modelo de ejecución LUMEN</a></details><details><summary>History <span style='color:#4b5563'>(4)</span></summary><a class="" href="/history/ajustes.html">Ajustes al plan de evolución PDB + M-Light + MVM</a><a class="" href="/history/doc-map-2026-06-20.html">LUMEN Documentation Map</a><a class="" href="/history/index.html">History</a><a class="" href="/history/readme_es.html">Histórico</a></details><details><summary>Operations <span style='color:#4b5563'>(25)</span></summary><a class="" href="/operations/asus-llm-puerta-nodos.html">Puerta de los nodos para la demo: asus-llm</a><a class="" href="/operations/bug-contar-serie.html">El bug de contarserie / leerserie — cerrado de raíz</a><a class="" href="/operations/bug-func-yield-return.html">RESUELTO — una $$FUNC que cede perdía su valor de retorno</a><a class="" href="/operations/build-i686-so-verificado.html">Compilación .SO verificada (2026-10-01) - paso a paso</a><a class="" href="/operations/build-wasm.html">Build de WASM</a><a class="" href="/operations/coste-verificacion-medido.html">Coste real de verificar — el cuello de un ledger</a><a class="" href="/operations/coste-verificacion-nas-vs-pc.html">Coste de verificar — PC frente a NAS (ARMv7)</a><a class="" href="/operations/ddp-durabilidad-configurable.html">Durabilidad configurable — sync / nosync / lote</a><a class="" href="/operations/ddp-durabilidad-medida-nas.html">Durabilidad unificada — medida real en la NAS</a><a class="" href="/operations/ddp-sync-vs-nosync-nas-pc.html">Sync vs nosync — NAS frente a PC, medido</a><a class="" href="/operations/guia_vm_api.html">🚀 GUIDE: MVM Web Engine + DDP Server (vmapi.py)</a><a class="" href="/operations/guia_vm_api_es.html">🚀 GUÍA: MVM Web Engine + DDP Server (vmapi.py)</a><a class="" href="/operations/lumen-ws-dashboard.html">LUMEN WebSocket Transport — Dashboard Protocol Extension</a><a class="" href="/operations/lumen_thinking_usage.html">Lumen Thinking Tools — Usage Guide</a><a class="" href="/operations/mapsize-en-el-perfil.html">MAPSIZE en el perfil — una sola fuente de verdad</a><a class="" href="/operations/mapsize-por-ambito.html">MAPSIZE — por qué un número fijo no sirve</a><a class="" href="/operations/nas-lote-y-quic-medido.html">Lote y QUIC medidos en la NAS</a><a class="" href="/operations/nodos-experto-diseno.html">Nodos de conocimiento: un experto por dominio</a><a class="" href="/operations/procedimiento-nodo-asus.html">PROCEDIMIENTO — conectar el Asus como nodo a cadences.app</a><a class="" href="/operations/pump-estado.html">pumpestado() — cierra la ambigüedad también en el ciclo completo</a><a class="" href="/operations/quic-servidor-paralelo.html">Servidor QUIC paralelo — de 10 a 40 barcos</a><a class="" href="/operations/ram-hub-medida.html">RAM del hub — medida, y la conclusión no era la esperada</a><a class="" href="/operations/index.html">Operations</a><a class="" href="/operations/readme_es.html">Operaciones</a><a class="" href="/operations/verificacion-por-lotes-nas.html">Verificación por lotes en la NAS — y por qué los sellos la hacen innecesaria</a></details><details><summary>Protocol <span style='color:#4b5563'>(33)</span></summary><a class="" href="/protocol/cableado-reconvergencia.html">Cableado — las cuatro piezas ahora se llaman</a><a class="" href="/protocol/cierre-reconvergencia.html">Cierre de la reconvergencia — y el bug que apareció al cerrarla</a><a class="" href="/protocol/consulta-zalo-lisa-transporte.html">Consulta a Zalo y Lisa — formato canónico y transporte entre nodos</a><a class="" href="/protocol/cota-de-epoch.html">Cota de epoch — lo que la custodia sola no puede parar</a><a class="" href="/protocol/ddp-barco-codigo-real.html">Replicación de hechos — perfil de barco en código real</a><a class="" href="/protocol/ddp-configurable-perfiles.html">DDP configurable — perfiles y banco de escenarios</a><a class="" href="/protocol/ddp-epoch-custodia.html">Cadena de custodia del epoch</a><a class="" href="/protocol/ddp-flota-e2e.html">DDP de punta a punta — verificación de flota</a><a class="" href="/protocol/ddp-indice.html">DDP of facts — index</a><a class="" href="/protocol/ddp-indice_es.html">DDP de hechos — índice</a><a class="" href="/protocol/ddp-lumen-spec.html">DDP de LUMEN — especificación</a><a class="" href="/protocol/ddp-quic-e2e.html">DDP sobre QUIC real — verificado</a><a class="" href="/protocol/ddp-split-brain-diseno.html">Split-brain — diseño</a><a class="" href="/protocol/ddp_llm_access.html">DDP API — Routines + Data Access for LLMs</a><a class="" href="/protocol/device-mcp-run.html">$DEVICE(&quot;mcp:run&quot;) — ejecutar una rutina en otro nodo, con prueba</a><a class="" href="/protocol/devices-catalogo.html">Catálogo de devices del motor</a><a class="" href="/protocol/devices-nuevos-2026-12.html">Devices nuevos (diciembre 2026)</a><a class="" href="/protocol/devices-plantilla.html">Plantilla de documentación de un device</a><a class="" href="/protocol/digest-recalculable.html">Digest recalculable — detectar que dos réplicas materializaron distinto</a><a class="" href="/protocol/flota-en-recepcion.html">Verificación de flota en la recepción del hub</a><a class="" href="/protocol/flota-replicando.html">Flota replicando — barcos que escriben y convergen en un hub</a><a class="" href="/protocol/hecho-de-conflicto.html">Hecho de conflicto — de detección en memoria a evidencia persistente</a><a class="" href="/protocol/ledger.html">The LUMEN ledger — facts that can be proven</a><a class="" href="/protocol/lumen-universal-protocol-strategy.html">LUMEN Universal Protocol Strategy</a><a class="" href="/protocol/merkle-prueba-inclusion.html">Prueba de inclusión (Merkle) — demostrar un hecho sin entregar el registro</a><a class="" href="/protocol/nodo-real-flota-e2e.html">El nodo real verifica flota de punta a punta</a><a class="" href="/protocol/particion-diagnostico.html">Partición y reconvergencia: estado real</a><a class="" href="/protocol/propuesta-transporte-entre-nodos.html">Propuesta — transporte entre nodos LUMEN (no HTTP pelado)</a><a class="" href="/protocol/index.html">Protocol &amp; ledger</a><a class="" href="/protocol/readme_es.html">Protocolo y ledger</a><a class="" href="/protocol/reconvergencia-diseno.html">Reconvergencia del split-brain — diseño</a><a class="" href="/protocol/revision-cadena-decisiones.html">Revisión de la cadena de decisiones — Poli, Astrid, Smith y Zalo</a><a class="" href="/protocol/tipado-de-hechos.html">Tipado de hechos — la pieza que hace real la reconvergencia</a></details><details><summary>Research <span style='color:#4b5563'>(24)</span></summary><a class="" href="/research/benchmarks.html">LUMEN — Performance Benchmarks</a><a class="" href="/research/brief-web-oss.html">Brief — Rediseño de lumen.cadences.app como sitio oficial OSS de lumen-protocol</a><a class="" href="/research/ddp-escenarios-estudio.html">Escenarios DDP — estudio</a><a class="" href="/research/ddp-escenarios-papers.html">DDP para los escenarios de los papers — qué hay, qué falta</a><a class="" href="/research/ddp-prototipos-a-vs-b.html">Prototipos A vs B — resultado con las manos</a><a class="" href="/research/democratizacion-lumen-home-radio.html">LUMEN para la democratización de la IA</a><a class="" href="/research/diseno-p0-2-telemetria.html">P0-2 — Telemetría por tool: diseño y plan</a><a class="" href="/research/enterprise-stress-test-2026-06-20-ref.html">Enterprise Stress Test Results — Token-Efficient Tools (June 20, 2026)</a><a class="" href="/research/enterprise-stress-testing-2026-06-20.html">Enterprise Stress Testing — LUMEN MCP Servers</a><a class="" href="/research/estado-real-por-afirmacion.html">Real status by claim — LUMEN</a><a class="" href="/research/estado-real-por-afirmacion_es.html">Estado real por afirmación — LUMEN</a><a class="" href="/research/estudio-kanban-compartido-nodos.html">Estudio — Kanban compartido entre nodos LUMEN y Hermes (punto único de verdad)</a><a class="" href="/research/estudio-lumen-puente-saas-nodos.html">Estudio — LUMEN como puente entre SaaS organizacional y nodos autónomos</a><a class="" href="/research/idea-extensiones-c.html">Extensiones nativas C/C++ en el MVM — diseño (28-dic-2026)</a><a class="" href="/research/ideas-librerias-protocolo-y-wasm.html">IDEAS — bibliotecas del protocolo y LUMEN en el navegador</a><a class="" href="/research/p0-1-vs-estudio-juego.html">P0-1 visto desde el estudio del juego — y un hallazgo que lo amplía</a><a class="" href="/research/p0-2-resultado.html">P0-2 — Resultado: telemetría por tool</a><a class="" href="/research/poll-sin-ambiguedad.html">poll() sin ambigüedad — Vacio | Cerrado</a><a class="" href="/research/propuesta-p0-1-perfiles-catalogo.html">P0-1 — Perfiles de catálogo: propuesta basada en el código real</a><a class="" href="/research/index.html">Research &amp; benchmarks</a><a class="" href="/research/readme_es.html">Investigación y benchmarks</a><a class="" href="/research/simulacion-flota-20-nodos.html">Simulación de flota — 20 nodos reales</a><a class="" href="/research/token-efficient-tools-2026-06-20.html">Token-Efficient Tools — LUMEN Cognitive OS</a><a class="" href="/research/validacion-puente-saas-nodos.html">Validación con Zalo y Poli — LUMEN como puente SaaS ↔ nodos</a></details><details><summary>Papers <span style='color:#4b5563'>(3)</span></summary><a class="" href="/research/papers/paper-curacion-distribuida-llm-free.html">Curación distribuida de modelos LLM gratuitos: arquitectura y evaluación empírica de un tejido de inferencia d</a><a class="" href="/research/papers/index.html">Papers</a><a class="" href="/research/papers/readme_es.html">Papers</a></details><details><summary>Security <span style='color:#4b5563'>(7)</span></summary><a class="" href="/security/ed25519-en-arm-diagnostico.html">Por qué Ed25519 es 45× más lento en la NAS — y qué implica para Raspberry</a><a class="" href="/security/flota-con-defensas.html">La flota con las defensas conectadas — y probadas</a><a class="" href="/security/post-quantum.html">Post-quantum cryptography in LUMEN</a><a class="" href="/security/index.html">Security</a><a class="" href="/security/readme_es.html">Seguridad</a><a class="" href="/security/tls-ml-dsa.html">TLS with ML-DSA certificate — spike and status</a><a class="" href="/security/tls-ml-dsa_es.html">TLS con certificado ML-DSA — spike y estado</a></details></nav>
+  <nav class="arbol"><details><summary>General <span style='color:#4b5563'>(3)</span></summary><a class="" href="/index.html">LUMEN documentation</a><a class="" href="/index_es.html">Documentación de LUMEN</a><a class="" href="/translations.html">Translation status</a></details><details><summary>ADR <span style='color:#4b5563'>(13)</span></summary><a class="" href="/adr/adr-001-lumen-tasks-proyeccion.html">ADR-001 — lumentasks como proyección separada de tasks</a><a class="" href="/adr/adr-002-perfil-de-nodo.html">ADR-002 — Perfil de nodo: un binario, varias filas</a><a class="" href="/adr/adr-003-identidad-de-flota.html">ADR-003 — Identidad de flota y prueba de bitácora</a><a class="" href="/adr/adr-004-descubrimiento.html">ADR-004 — Descubrimiento de nodos: un protocolo, firmado y con capacidades</a><a class="" href="/adr/adr-005-salto-de-nat.html">ADR-005 — Saltar el NAT entre nodos</a><a class="" href="/adr/adr-006-faro-foro.html">ADR-006 — El faro como foro de nodos</a><a class="" href="/adr/adr-007-cifrado-extremo-a-extremo.html">ADR-007 — Cifrado de extremo a extremo: el que lee el faro</a><a class="" href="/adr/adr-008-rutas-dinamicas.html">ADR-008 — Rutas dinámicas: un endpoint es una fila</a><a class="" href="/adr/adr-009-interfaz-del-nodo.html">ADR-009 — La interfaz del nodo: un árbol de nodos sobre WASM</a><a class="" href="/adr/adr-010-rag-demo-evaluacion.html">ADR-010 — El RAG de la demo de voz: enumerar, medir y no degradar</a><a class="" href="/adr/adr-011-rag-cambios-trazabilidad.html">ADR-011 — RAG de cambios: trazabilidad del repo (índice aparte, enrutado por intención)</a><a class="" href="/adr/index.html">Architecture decisions</a><a class="" href="/adr/readme_es.html">Decisiones de arquitectura</a></details><details open><summary>Architecture <span style='color:#4b5563'>(31)</span></summary><a class="" href="/architecture/agent_use_cases.html">A2A use cases: agents that share Namespaces across nodes</a><a class="" href="/architecture/agent_use_cases_es.html">Casos de uso A2A: agentes que comparten Namespaces entre nodos</a><a class="" href="/architecture/arquitectura-capas-politica-autoridad.html">Arquitectura revisada — capas reales, política única, autoridad de escritura</a><a class="" href="/architecture/arquitectura-sitios.html">Arquitectura de sitios — las tres capas</a><a class="" href="/architecture/cognitive_os.html">LUMEN Cognitive OS — Complete Architecture</a><a class="" href="/architecture/cognitive_os_es.html">LUMEN Cognitive OS — Arquitectura Completa</a><a class="" href="/architecture/demo-de-voz.html">Demo de voz: el bucle cognitivo hablando</a><a class="" href="/architecture/device-gpu-mvm.html">DEVICE gpu: — cómputo en GPU desde M-Light</a><a class="" href="/architecture/extensibilidad-mvm.html">EXTENSIBILIDAD — MVM (Lumen M-Light) — Acceso a Internet (F1)</a><a class="" href="/architecture/faq-evaluadores.html">Preguntas frecuentes de quien evalúa LUMEN</a><a class="act" href="/architecture/m-light-wasm-js.html">M-Light in JavaScript/WASM: the engine API in the browser</a><a class="" href="/architecture/m-light-wasm-js_es.html">M-Light en JavaScript/WASM: la API del motor en el navegador</a><a class="" href="/architecture/m-light.html">M-Light (MVM) — the engine that decides</a><a class="" href="/architecture/m-light_es.html">M-Light (MVM) — el motor que decide</a><a class="" href="/architecture/map-full-diagnostico.html">El &quot;control de flujo&quot; no era control de flujo: era MDBMAPFULL</a><a class="" href="/architecture/pdb-first-architecture.html">PDB-First Persistence Architecture</a><a class="" href="/architecture/pdb_primer.html">PDB — Process Database (MUMPS-style Hierarchical Key-Value Store) — not the Protein Data Bank</a><a class="" href="/architecture/plan_evolucion.html">Evolution plan: PDB + M-Light + MVM</a><a class="" href="/architecture/plan_evolucion_es.html">Plan de evolución: PDB + M-Light + MVM</a><a class="" href="/architecture/propuesta-mvm-host-agentico.html">Propuesta — la MVM como host agéntico (familia del stack)</a><a class="" href="/architecture/que-es-lumen.html">Qué es LUMEN</a><a class="" href="/architecture/rag-embeddings.html">RAG in M-Light: from TF-IDF to vector search</a><a class="" href="/architecture/rag-embeddings_es.html">RAG en M-Light: de TF-IDF a búsqueda vectorial</a><a class="" href="/architecture/rag-mvm-nativa.html">Native MVM: the M-Light engine on Linux</a><a class="" href="/architecture/rag-mvm-nativa_es.html">MVM nativa: el motor M-Light en Linux</a><a class="" href="/architecture/rag-rendimiento.html">Rendimiento del RAG — lo medido, con cifras</a><a class="" href="/architecture/index.html">Architecture</a><a class="" href="/architecture/readme_es.html">Arquitectura</a><a class="" href="/architecture/roadmap_mlight.html">ROADMAP_MLIGHT</a><a class="" href="/architecture/roadmap_mlight_es.html">ROADMAP_MLIGHT_ES</a><a class="" href="/architecture/spec-m-agent.html">Spec M-Agent v0.3 — lenguaje M + modelo de ejecución LUMEN</a></details><details><summary>History <span style='color:#4b5563'>(4)</span></summary><a class="" href="/history/ajustes.html">Ajustes al plan de evolución PDB + M-Light + MVM</a><a class="" href="/history/doc-map-2026-06-20.html">LUMEN Documentation Map</a><a class="" href="/history/index.html">History</a><a class="" href="/history/readme_es.html">Histórico</a></details><details><summary>Operations <span style='color:#4b5563'>(25)</span></summary><a class="" href="/operations/asus-llm-puerta-nodos.html">Puerta de los nodos para la demo: asus-llm</a><a class="" href="/operations/bug-contar-serie.html">El bug de contarserie / leerserie — cerrado de raíz</a><a class="" href="/operations/bug-func-yield-return.html">RESUELTO — una $$FUNC que cede perdía su valor de retorno</a><a class="" href="/operations/build-i686-so-verificado.html">Compilación .SO verificada (2026-10-01) - paso a paso</a><a class="" href="/operations/build-wasm.html">Build de WASM</a><a class="" href="/operations/coste-verificacion-medido.html">Coste real de verificar — el cuello de un ledger</a><a class="" href="/operations/coste-verificacion-nas-vs-pc.html">Coste de verificar — PC frente a NAS (ARMv7)</a><a class="" href="/operations/ddp-durabilidad-configurable.html">Durabilidad configurable — sync / nosync / lote</a><a class="" href="/operations/ddp-durabilidad-medida-nas.html">Durabilidad unificada — medida real en la NAS</a><a class="" href="/operations/ddp-sync-vs-nosync-nas-pc.html">Sync vs nosync — NAS frente a PC, medido</a><a class="" href="/operations/guia_vm_api.html">🚀 GUIDE: MVM Web Engine + DDP Server (vmapi.py)</a><a class="" href="/operations/guia_vm_api_es.html">🚀 GUÍA: MVM Web Engine + DDP Server (vmapi.py)</a><a class="" href="/operations/lumen-ws-dashboard.html">LUMEN WebSocket Transport — Dashboard Protocol Extension</a><a class="" href="/operations/lumen_thinking_usage.html">Lumen Thinking Tools — Usage Guide</a><a class="" href="/operations/mapsize-en-el-perfil.html">MAPSIZE en el perfil — una sola fuente de verdad</a><a class="" href="/operations/mapsize-por-ambito.html">MAPSIZE — por qué un número fijo no sirve</a><a class="" href="/operations/nas-lote-y-quic-medido.html">Lote y QUIC medidos en la NAS</a><a class="" href="/operations/nodos-experto-diseno.html">Nodos de conocimiento: un experto por dominio</a><a class="" href="/operations/procedimiento-nodo-asus.html">PROCEDIMIENTO — conectar el Asus como nodo a cadences.app</a><a class="" href="/operations/pump-estado.html">pumpestado() — cierra la ambigüedad también en el ciclo completo</a><a class="" href="/operations/quic-servidor-paralelo.html">Servidor QUIC paralelo — de 10 a 40 barcos</a><a class="" href="/operations/ram-hub-medida.html">RAM del hub — medida, y la conclusión no era la esperada</a><a class="" href="/operations/index.html">Operations</a><a class="" href="/operations/readme_es.html">Operaciones</a><a class="" href="/operations/verificacion-por-lotes-nas.html">Verificación por lotes en la NAS — y por qué los sellos la hacen innecesaria</a></details><details><summary>Protocol <span style='color:#4b5563'>(33)</span></summary><a class="" href="/protocol/cableado-reconvergencia.html">Cableado — las cuatro piezas ahora se llaman</a><a class="" href="/protocol/cierre-reconvergencia.html">Cierre de la reconvergencia — y el bug que apareció al cerrarla</a><a class="" href="/protocol/consulta-zalo-lisa-transporte.html">Consulta a Zalo y Lisa — formato canónico y transporte entre nodos</a><a class="" href="/protocol/cota-de-epoch.html">Cota de epoch — lo que la custodia sola no puede parar</a><a class="" href="/protocol/ddp-barco-codigo-real.html">Replicación de hechos — perfil de barco en código real</a><a class="" href="/protocol/ddp-configurable-perfiles.html">DDP configurable — perfiles y banco de escenarios</a><a class="" href="/protocol/ddp-epoch-custodia.html">Cadena de custodia del epoch</a><a class="" href="/protocol/ddp-flota-e2e.html">DDP de punta a punta — verificación de flota</a><a class="" href="/protocol/ddp-indice.html">DDP of facts — index</a><a class="" href="/protocol/ddp-indice_es.html">DDP de hechos — índice</a><a class="" href="/protocol/ddp-lumen-spec.html">DDP de LUMEN — especificación</a><a class="" href="/protocol/ddp-quic-e2e.html">DDP sobre QUIC real — verificado</a><a class="" href="/protocol/ddp-split-brain-diseno.html">Split-brain — diseño</a><a class="" href="/protocol/ddp_llm_access.html">DDP API — Routines + Data Access for LLMs</a><a class="" href="/protocol/device-mcp-run.html">$DEVICE(&quot;mcp:run&quot;) — ejecutar una rutina en otro nodo, con prueba</a><a class="" href="/protocol/devices-catalogo.html">Catálogo de devices del motor</a><a class="" href="/protocol/devices-nuevos-2026-12.html">Devices nuevos (diciembre 2026)</a><a class="" href="/protocol/devices-plantilla.html">Plantilla de documentación de un device</a><a class="" href="/protocol/digest-recalculable.html">Digest recalculable — detectar que dos réplicas materializaron distinto</a><a class="" href="/protocol/flota-en-recepcion.html">Verificación de flota en la recepción del hub</a><a class="" href="/protocol/flota-replicando.html">Flota replicando — barcos que escriben y convergen en un hub</a><a class="" href="/protocol/hecho-de-conflicto.html">Hecho de conflicto — de detección en memoria a evidencia persistente</a><a class="" href="/protocol/ledger.html">The LUMEN ledger — facts that can be proven</a><a class="" href="/protocol/lumen-universal-protocol-strategy.html">LUMEN Universal Protocol Strategy</a><a class="" href="/protocol/merkle-prueba-inclusion.html">Prueba de inclusión (Merkle) — demostrar un hecho sin entregar el registro</a><a class="" href="/protocol/nodo-real-flota-e2e.html">El nodo real verifica flota de punta a punta</a><a class="" href="/protocol/particion-diagnostico.html">Partición y reconvergencia: estado real</a><a class="" href="/protocol/propuesta-transporte-entre-nodos.html">Propuesta — transporte entre nodos LUMEN (no HTTP pelado)</a><a class="" href="/protocol/index.html">Protocol &amp; ledger</a><a class="" href="/protocol/readme_es.html">Protocolo y ledger</a><a class="" href="/protocol/reconvergencia-diseno.html">Reconvergencia del split-brain — diseño</a><a class="" href="/protocol/revision-cadena-decisiones.html">Revisión de la cadena de decisiones — Poli, Astrid, Smith y Zalo</a><a class="" href="/protocol/tipado-de-hechos.html">Tipado de hechos — la pieza que hace real la reconvergencia</a></details><details><summary>Research <span style='color:#4b5563'>(24)</span></summary><a class="" href="/research/benchmarks.html">LUMEN — Performance Benchmarks</a><a class="" href="/research/brief-web-oss.html">Brief — Rediseño de lumen.cadences.app como sitio oficial OSS de lumen-protocol</a><a class="" href="/research/ddp-escenarios-estudio.html">Escenarios DDP — estudio</a><a class="" href="/research/ddp-escenarios-papers.html">DDP para los escenarios de los papers — qué hay, qué falta</a><a class="" href="/research/ddp-prototipos-a-vs-b.html">Prototipos A vs B — resultado con las manos</a><a class="" href="/research/democratizacion-lumen-home-radio.html">LUMEN para la democratización de la IA</a><a class="" href="/research/diseno-p0-2-telemetria.html">P0-2 — Telemetría por tool: diseño y plan</a><a class="" href="/research/enterprise-stress-test-2026-06-20-ref.html">Enterprise Stress Test Results — Token-Efficient Tools (June 20, 2026)</a><a class="" href="/research/enterprise-stress-testing-2026-06-20.html">Enterprise Stress Testing — LUMEN MCP Servers</a><a class="" href="/research/estado-real-por-afirmacion.html">Real status by claim — LUMEN</a><a class="" href="/research/estado-real-por-afirmacion_es.html">Estado real por afirmación — LUMEN</a><a class="" href="/research/estudio-kanban-compartido-nodos.html">Estudio — Kanban compartido entre nodos LUMEN y Hermes (punto único de verdad)</a><a class="" href="/research/estudio-lumen-puente-saas-nodos.html">Estudio — LUMEN como puente entre SaaS organizacional y nodos autónomos</a><a class="" href="/research/idea-extensiones-c.html">Extensiones nativas C/C++ en el MVM — diseño (28-dic-2026)</a><a class="" href="/research/ideas-librerias-protocolo-y-wasm.html">IDEAS — bibliotecas del protocolo y LUMEN en el navegador</a><a class="" href="/research/p0-1-vs-estudio-juego.html">P0-1 visto desde el estudio del juego — y un hallazgo que lo amplía</a><a class="" href="/research/p0-2-resultado.html">P0-2 — Resultado: telemetría por tool</a><a class="" href="/research/poll-sin-ambiguedad.html">poll() sin ambigüedad — Vacio | Cerrado</a><a class="" href="/research/propuesta-p0-1-perfiles-catalogo.html">P0-1 — Perfiles de catálogo: propuesta basada en el código real</a><a class="" href="/research/index.html">Research &amp; benchmarks</a><a class="" href="/research/readme_es.html">Investigación y benchmarks</a><a class="" href="/research/simulacion-flota-20-nodos.html">Simulación de flota — 20 nodos reales</a><a class="" href="/research/token-efficient-tools-2026-06-20.html">Token-Efficient Tools — LUMEN Cognitive OS</a><a class="" href="/research/validacion-puente-saas-nodos.html">Validación con Zalo y Poli — LUMEN como puente SaaS ↔ nodos</a></details><details><summary>Papers <span style='color:#4b5563'>(3)</span></summary><a class="" href="/research/papers/paper-curacion-distribuida-llm-free.html">Curación distribuida de modelos LLM gratuitos: arquitectura y evaluación empírica de un tejido de inferencia d</a><a class="" href="/research/papers/index.html">Papers</a><a class="" href="/research/papers/readme_es.html">Papers</a></details><details><summary>Security <span style='color:#4b5563'>(7)</span></summary><a class="" href="/security/ed25519-en-arm-diagnostico.html">Por qué Ed25519 es 45× más lento en la NAS — y qué implica para Raspberry</a><a class="" href="/security/flota-con-defensas.html">La flota con las defensas conectadas — y probadas</a><a class="" href="/security/post-quantum.html">Post-quantum cryptography in LUMEN</a><a class="" href="/security/index.html">Security</a><a class="" href="/security/readme_es.html">Seguridad</a><a class="" href="/security/tls-ml-dsa.html">TLS with ML-DSA certificate — spike and status</a><a class="" href="/security/tls-ml-dsa_es.html">TLS con certificado ML-DSA — spike y estado</a></details></nav>
   <main>
     <div class="migas"><a href="/">Documentación</a> / architecture</div>
-    <div class="aviso"><span data-en="This document is written in Spanish (no English translation yet)." data-es="Este documento está en español (sin traducción al inglés todavía)."></span></div>
-    <h1 id="m-light-en-javascriptwasm-la-api-del-motor-en-el-navegador">M-Light en JavaScript/WASM: la API del motor en el navegador</h1>
+    <div class="aviso"><span data-en="This document is also available in Spanish." data-es="Este documento también está disponible en español."></span> <a class="idioma" href="/architecture/m-light-wasm-js_es.html">EN</a></div>
+    <h1 id="m-light-in-javascriptwasm-the-engine-api-in-the-browser">M-Light in JavaScript/WASM: the engine API in the browser</h1>
 <blockquote>
-<p>El mismo intérprete <code>lumen-m-light</code> compilado a <code>wasm32-unknown-unknown</code>, con su
-envoltorio JavaScript. Es lo que usan <strong>lumen-wasm</strong> (la consola, el
-laboratorio, el RAG y la demo de voz) y cualquier página que quiera ejecutar M
-en la pestaña del usuario.</p>
+<p>The same <code>lumen-m-light</code> interpreter compiled to <code>wasm32-unknown-unknown</code>, with its
+JavaScript wrapper. It is what <strong>lumen-wasm</strong> uses (the console, the lab, the RAG
+and the voice demo) and what any page that wants to run M in the user's tab uses.</p>
 </blockquote>
-<p><strong>Documentación completa y viva:</strong> <a href="https://lumen-wasm.cadences.app">lumen-wasm.cadences.app</a>
-(código: <a href="https://github.com/GonzaloMonzonC/lumen-wasm">github.com/GonzaloMonzonC/lumen-wasm</a>, MIT).</p>
-<p>Este documento es el <strong>mapa</strong>: qué exporta el módulo, cómo se ejecuta una rutina,
-qué se puede y qué no. El detalle medido (tamaños, benchmarks, trampas) vive en
-lumen-wasm y se enlaza abajo.</p>
-<h2 id="que-es">Qué es</h2>
+<p><a href="/architecture/m-light-wasm-js_es.html">Español</a></p>
+<p><strong>Full, live documentation:</strong> <a href="https://lumen-wasm.cadences.app">lumen-wasm.cadences.app</a>
+(code: <a href="https://github.com/GonzaloMonzonC/lumen-wasm">github.com/GonzaloMonzonC/lumen-wasm</a>, MIT).</p>
+<p>This document is the <strong>map</strong>: what the module exports, how a routine is executed,
+what it can and cannot do. The measured detail (sizes, benchmarks, pitfalls) lives
+in lumen-wasm and is linked below.</p>
+<h2 id="what-it-is">What it is</h2>
 <ul>
-<li><strong>El motor, no una reimplementación.</strong> Es el <code>lumen-m-light</code> de
-  <code>lumen-protocol/implementations/rust/lumen-m-light</code>, compilado con
+<li><strong>The engine, not a reimplementation.</strong> It is the <code>lumen-m-light</code> from
+  <code>lumen-protocol/implementations/rust/lumen-m-light</code>, compiled with
   <code>--no-default-features --features wasm</code>.</li>
-<li><strong>~1,4 MB de wasm</strong> + glue JS (<code>lumen_mlight.js</code>) + tipos (<code>.d.ts</code>).</li>
-<li><strong>Sin backend</strong>: no hay petición de red para ejecutar M. Los <em>devices</em> que
-  necesitan red o modelo <strong>ceden el turno</strong> y los resuelve el host (la página).</li>
-<li><strong>Mismo resultado que el nativo</strong>: el test de determinismo compara <em>digests</em>
-  (ver <a href="https://lumen-wasm.cadences.app/05-determinismo">Determinismo</a>).</li>
+<li><strong>~1.4 MB of wasm</strong> + JS glue (<code>lumen_mlight.js</code>) + types (<code>.d.ts</code>).</li>
+<li><strong>No backend</strong>: no network request to run M. <em>Devices</em> that need network or a
+  model <strong>yield the turn</strong> and the host (the page) resolves them.</li>
+<li><strong>Same result as native</strong>: the determinism test compares <em>digests</em>
+  (see <a href="https://lumen-wasm.cadences.app/05-determinismo">Determinism</a>).</li>
 </ul>
-<h2 id="la-api-lo-que-exporta-el-modulo">La API (lo que exporta el módulo)</h2>
+<h2 id="the-api-what-the-module-exports">The API (what the module exports)</h2>
 <div class="tabla"><table>
 <thead>
 <tr>
-<th>Función</th>
-<th>Firma</th>
-<th>Qué hace</th>
+<th>Function</th>
+<th>Signature</th>
+<th>What it does</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>m_version</code></td>
 <td><code>() -&gt; string</code></td>
-<td>versión del motor</td>
+<td>engine version</td>
 </tr>
 <tr>
 <td><code>m_compile</code></td>
-<td><code>(codigo: string) -&gt; Uint8Array</code></td>
-<td>compila M a bytecode; lanza si no compila</td>
+<td><code>(code: string) -&gt; Uint8Array</code></td>
+<td>compiles M to bytecode; throws if it does not compile</td>
 </tr>
 <tr>
 <td><code>m_execute</code></td>
-<td><code>(compilado, globals_json) -&gt; string</code></td>
-<td>ejecuta y devuelve <strong>la salida</strong></td>
+<td><code>(compiled, globals_json) -&gt; string</code></td>
+<td>runs and returns <strong>the output</strong></td>
 </tr>
 <tr>
 <td><code>m_execute_raw</code></td>
-<td><code>(compilado, globals_json) -&gt; string</code></td>
-<td>igual, sin las ayudas del modo normal</td>
+<td><code>(compiled, globals_json) -&gt; string</code></td>
+<td>same, without the normal-mode helpers</td>
 </tr>
 <tr>
 <td><code>m_execute_ddp</code></td>
-<td><code>(compilado, globals_json, ns_escribible) -&gt; string</code></td>
-<td>ejecuta y devuelve <strong>las escrituras</strong> (⊃ DDP)</td>
+<td><code>(compiled, globals_json, writable_ns) -&gt; string</code></td>
+<td>runs and returns <strong>the writes</strong> (⊃ DDP)</td>
 </tr>
 <tr>
 <td><code>m_execute_routines</code></td>
-<td><code>(compilado, globals_json, rutinas_json) -&gt; string</code></td>
-<td>añade rutinas para <code>D ^RUTINA</code></td>
+<td><code>(compiled, globals_json, routines_json) -&gt; string</code></td>
+<td>adds routines for <code>D ^ROUTINE</code></td>
 </tr>
 <tr>
 <td><code>m_execute_routines_out</code></td>
-<td><code>(compilado, globals_json, rutinas_json) -&gt; string</code></td>
-<td>igual, devolviendo también la salida</td>
+<td><code>(compiled, globals_json, routines_json) -&gt; string</code></td>
+<td>same, also returning the output</td>
 </tr>
 <tr>
 <td><code>m_execute_async</code></td>
-<td><code>(compilado, globals_json, rutinas_json, llm_cb?, user_cb?) -&gt; Promise</code></td>
-<td>variante con callbacks para LLM y usuario</td>
+<td><code>(compiled, globals_json, routines_json, llm_cb?, user_cb?) -&gt; Promise</code></td>
+<td>variant with callbacks for LLM and user</td>
 </tr>
 <tr>
 <td><code>m_execute_resume</code></td>
-<td><code>(compilado, globals_json, state_json?) -&gt; string</code></td>
-<td>reanuda tras inyectar una respuesta</td>
+<td><code>(compiled, globals_json, state_json?) -&gt; string</code></td>
+<td>resumes after injecting an answer</td>
 </tr>
 </tbody>
 </table></div>
-<h3 id="el-estado-un-array-no-un-mapa">El estado: un array, no un mapa</h3>
-<p><code>globals_json</code> es una <strong>lista</strong> de entradas <code>{ns, subs, value}</code>:</p>
+<h3 id="state-an-array-not-a-map">State: an array, not a map</h3>
+<p><code>globals_json</code> is a <strong>list</strong> of entries <code>{ns, subs, value}</code>:</p>
 <pre><code class="language-json">[{&quot;ns&quot;: &quot;Q&quot;, &quot;subs&quot;: [&quot;a&quot;], &quot;value&quot;: &quot;7&quot;}]
 </code></pre>
-<p>Eso es <code>^Q("a")=7</code>. Una global sin subíndices es <code>{"ns":"a","subs":[],"value":1}</code>.
-Pasar un objeto <code>{...}</code> en vez de una lista da
-<code>Parse globals JSON: invalid type: map, expected a sequence</code> (el primer tropiezo
-de cualquiera que use la API).</p>
-<h3 id="leer-un-device-desde-m">Leer un device desde M</h3>
-<pre><code class="language-js">const comp = wasm.m_compile('W $DEVICE(&quot;rag:query&quot;,&quot;mi pregunta&quot;,,6,,0),!');
-wasm.m_execute(comp, JSON.stringify(globals));   // globals = docs como ^RAG(&quot;doc&quot;,id,&quot;texto&quot;)
+<p>That is <code>^Q("a")=7</code>. A global with no subscripts is <code>{"ns":"a","subs":[],"value":1}</code>.
+Passing an object <code>{...}</code> instead of a list gives
+<code>Parse globals JSON: invalid type: map, expected a sequence</code> (the first stumble
+for anyone using the API).</p>
+<h3 id="reading-a-device-from-m">Reading a device from M</h3>
+<pre><code class="language-js">const comp = wasm.m_compile('W $DEVICE(&quot;rag:query&quot;,&quot;my question&quot;,,6,,0),!');
+wasm.m_execute(comp, JSON.stringify(globals));   // globals = docs as ^RAG(&quot;doc&quot;,id,&quot;texto&quot;)
 </code></pre>
-<h3 id="ceder-el-turno-yield">Ceder el turno (<code>yield</code>)</h3>
-<p>Si la rutina llama a un device que pide red o modelo (<code>llm:call</code>, <code>http:get</code>,
-<code>user:ask</code>), <strong>el motor cede</strong> y el host hace la llamada. Con
-<code>m_execute_async</code> se pasan callbacks; con <code>m_execute_resume</code> se inyecta la
-respuesta. Es lo que permite que la lógica sea determinista y la red no bloquee
-el intérprete.</p>
-<h2 id="rag-en-el-navegador">RAG en el navegador</h2>
-<p><code>rag:query</code> <strong>está en el wasm y responde</strong>. El corpus es una global por trozo
-(<code>S ^RAG("doc", id, "texto")=texto</code>) y se pasa como <code>globals</code>. <strong>No hay índice</strong>:
-<code>rag:index:build</code> responde <code>sin LMDB: el índice no tiene dónde vivir</code> — el índice
-vive en LMDB (disco). Consecuencia: en el navegador <code>rag:query</code> <strong>recorre el
-corpus</strong> y puntúa con BM25. Para un corpus de unos cientos de trozos eso es más
-rápido que montar un índice; con ~30 000 trozos la diferencia es de 283× y ahí
-hace falta el nodo (<code>lumen-mvm</code>).</p>
-<h2 id="limites-medidos">Límites (medidos)</h2>
-<p>Ver <a href="https://lumen-wasm.cadences.app/06-limites">Límites</a>. Lo esencial:</p>
+<h3 id="yielding-the-turn-yield">Yielding the turn (<code>yield</code>)</h3>
+<p>If the routine calls a device that needs network or a model (<code>llm:call</code>, <code>http:get</code>,
+<code>user:ask</code>), <strong>the engine yields</strong> and the host makes the call. With
+<code>m_execute_async</code> you pass callbacks; with <code>m_execute_resume</code> the answer is
+injected. That is what lets the logic be deterministic and the network not block
+the interpreter.</p>
+<h2 id="rag-in-the-browser">RAG in the browser</h2>
+<p><code>rag:query</code> <strong>is in the wasm and answers</strong>. The corpus is one global per chunk
+(<code>S ^RAG("doc", id, "texto")=texto</code>) passed as <code>globals</code>. <strong>There is no index</strong>:
+<code>rag:index:build</code> answers <code>sin LMDB: el índice no tiene dónde vivir</code> — the index
+lives in LMDB (disk). Consequence: in the browser <code>rag:query</code> <strong>walks the corpus</strong>
+and scores with BM25. For a corpus of a few hundred chunks that is faster than
+building an index; at ~30,000 chunks the difference is 283× and there you need the
+node (<code>lumen-mvm</code>).</p>
+<h2 id="limits-measured">Limits (measured)</h2>
+<p>See <a href="https://lumen-wasm.cadences.app/06-limites">Limits</a>. The essentials:</p>
 <ul>
-<li>No compila / no existe en wasm: LMDB, hilos nativos, red en el motor (se hace
-  en el host), ficheros del sistema.</li>
-<li><strong>Saltos (<code>G</code> a etiqueta) no hay</strong>: usar bloques <code>D</code>. <code>F ... S ...</code> en la misma
-  línea itera una sola vez. <code>[</code> (contiene) no existe → <code>$FIND</code>. <code>I</code>, <code>D</code>, <code>K</code>
-  como nombres de variable están reservados.</li>
-<li>Tras reanudar de una cesión <strong>se re-ejecuta el prólogo</strong>: nada de contadores
-  antes del <code>llm:call</code>.</li>
+<li>Does not compile / does not exist in wasm: LMDB, native threads, network in the
+  engine (done in the host), system files.</li>
+<li><strong>No jumps (<code>G</code> to label)</strong>: use <code>D</code> blocks. <code>F ... S ...</code> on the same line
+  iterates once. <code>[</code> (contains) does not exist → <code>$FIND</code>. <code>I</code>, <code>D</code>, <code>K</code> as
+  variable names are reserved.</li>
+<li>After resuming from a yield <strong>the prologue is re-executed</strong>: no counters before
+  the <code>llm:call</code>.</li>
 </ul>
-<h2 id="donde-esta-cada-cosa">Dónde está cada cosa</h2>
+<h2 id="where-is-what">Where is what</h2>
 <div class="tabla"><table>
 <thead>
 <tr>
-<th>Tema</th>
-<th>Dónde</th>
+<th>Topic</th>
+<th>Where</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>La API del módulo, con ejemplos ejecutados</td>
+<td>The module API, with executed examples</td>
 <td><a href="https://lumen-wasm.cadences.app/03-api">lumen-wasm / 03-api</a></td>
 </tr>
 <tr>
-<td>Construirlo (<code>cargo … --features wasm</code>, trampas de build)</td>
+<td>Building it (<code>cargo … --features wasm</code>, build pitfalls)</td>
 <td><a href="https://lumen-wasm.cadences.app/04-construir">lumen-wasm / 04-construir</a></td>
 </tr>
 <tr>
-<td>Determinismo (wasm vs nativo, digests)</td>
+<td>Determinism (wasm vs native, digests)</td>
 <td><a href="https://lumen-wasm.cadences.app/05-determinismo">lumen-wasm / 05-determinismo</a></td>
 </tr>
 <tr>
-<td>Límites y tamaños</td>
+<td>Limits and sizes</td>
 <td><a href="https://lumen-wasm.cadences.app/06-limites">lumen-wasm / 06-limites</a></td>
 </tr>
 <tr>
-<td>La consola, el voicebot, el RAG y los perfiles en el navegador</td>
+<td>The console, the voicebot, the RAG and the profiles in the browser</td>
 <td><a href="https://lumen-wasm.cadences.app/02-en-el-navegador">lumen-wasm / 02-en-el-navegador</a></td>
 </tr>
 <tr>
-<td>Qué es M-Light y dónde corre</td>
+<td>What M-Light is and where it runs</td>
 <td><a href="/architecture/m-light.html">M-Light (MVM)</a></td>
 </tr>
 <tr>
-<td>El motor en Rust</td>
-<td><code>implementations/rust/lumen-m-light</code> (este repo)</td>
+<td>The engine in Rust</td>
+<td><code>implementations/rust/lumen-m-light</code> (this repo)</td>
 </tr>
 </tbody>
 </table></div>
 <h2 id="related">Related</h2>
 <ul>
 <li><a href="/architecture/m-light.html">M-Light (MVM) — el motor que decide</a></li>
-<li><a href="/architecture/rag-embeddings_es.html">RAG en M-Light: de TF-IDF a búsqueda vectorial</a></li>
+<li><a href="/architecture/rag-embeddings.html">RAG in M-Light: from TF-IDF to vector search</a></li>
 <li><a href="/architecture/demo-de-voz.html">Demo de voz — el bucle cognitivo hablando</a></li>
 </ul>
     <div class="pie"><a href="https://github.com/GonzaloMonzonC/lumen-protocol" data-en="Repository" data-es="Repositorio">Repository</a> · <a href="https://lumen-mvm.cadences.app">lumen-mvm</a> · <a href="https://lumen-wasm.cadences.app">lumen-wasm</a> · <a href="https://github.com/GonzaloMonzonC/lumen-protocol/blob/main/architecture/M-LIGHT-WASM-JS.md" data-en="Edit this page" data-es="Editar esta página">Edit this page</a></div>

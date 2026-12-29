@@ -103,9 +103,12 @@ hr{border:none;border-top:1px solid var(--line);margin:2em 0}
 - Generate M code that follows real patterns</p>
 <h2 id="endpoints">Endpoints</h2>
 <h3 id="routines">Routines</h3>
-<pre><code>GET /ddp/routine              → List all available routines (max 2000)
+<pre><code>GET /ddp/routine              → List all available routines (max 2000) -&gt; {&quot;success&quot;:true,&quot;routines&quot;:[…],&quot;count&quot;:N}
 GET /ddp/routine?name=AB01L   → Get full source code of a routine
 </code></pre>
+<p>[Updated 2026-12-29: verified in <code>implementations/python/pdb-sync/vm_api.py</code>. The
+list form returns <code>{"success":true,"routines":[…],"count":N}</code>; with <code>?name=</code> it
+returns <code>{"success":true,"name":…,"code":…}</code>, or 404 <code>{"error":"Routine X not found"}</code>.]</p>
 <p><strong>Example — LLM requests a pattern:</strong></p>
 <pre><code class="language-bash">curl http://localhost:8081/ddp/routine?name=AB01L
 </code></pre>
@@ -122,10 +125,15 @@ GET /ddp/routine?name=AB01L   → Get full source code of a routine
 | <code>name</code> | string | Routine name (uppercase) |
 | <code>code</code> | string | Full M source code (newline-separated lines) |</p>
 <h3 id="data-namespaces">Data (Namespaces)</h3>
-<pre><code>GET /ddp/pull?ns=X            → Pull all entries from namespace X
-GET /ddp/pull?ns=X&amp;prefix=A   → Pull entries under prefix A (sub-tree)
-GET /ddp/pull?ns=_all_        → Pull all namespaces (may be slow)
+<pre><code>GET /ddp/pull?ns=X                  → Pull entries from namespace X
+GET /ddp/pull?ns=X&amp;prefix=A         → Pull entries under prefix A (sub-tree; comma-separated for several)
+GET /ddp/pull?ns=_all_              → Pull all namespaces (may be slow)
+GET /ddp/pull?ns=X&amp;limit=500        → Max entries (default 500)
+GET /ddp/pull?ns=X&amp;offset=500       → Pagination
+GET /ddp/pull?ns=X&amp;depth=1          → Depth of subscripts returned (default 0)
 </code></pre>
+<p>[Updated 2026-12-29: <code>limit</code> (default 500), <code>offset</code> and <code>depth</code> (default 0) exist and
+were not documented.]</p>
 <p><strong>Example — LLM explores clinical data structure:</strong></p>
 <pre><code class="language-bash">curl http://localhost:8081/ddp/pull?ns=clinica
 # Returns top-level folders: asi, clinico, dmf, gowin

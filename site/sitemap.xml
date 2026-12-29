@@ -14,11 +14,11 @@
   <url><loc>https://lumen-protocol.cadences.app/adr/index.html</loc></url>
   <url><loc>https://lumen-protocol.cadences.app/adr/readme_es.html</loc></url>
   <url><loc>https://lumen-protocol.cadences.app/architecture/agent_use_cases.html</loc></url>
+  <url><loc>https://lumen-protocol.cadences.app/architecture/agent_use_cases_es.html</loc></url>
   <url><loc>https://lumen-protocol.cadences.app/architecture/arquitectura-capas-politica-autoridad.html</loc></url>
   <url><loc>https://lumen-protocol.cadences.app/architecture/arquitectura-sitios.html</loc></url>
-  <url><loc>https://lumen-protocol.cadences.app/architecture/casos_uso_agentes.html</loc></url>
   <url><loc>https://lumen-protocol.cadences.app/architecture/cognitive_os.html</loc></url>
-  <url><loc>https://lumen-protocol.cadences.app/architecture/cognitive_os_en.html</loc></url>
+  <url><loc>https://lumen-protocol.cadences.app/architecture/cognitive_os_es.html</loc></url>
   <url><loc>https://lumen-protocol.cadences.app/architecture/demo-de-voz.html</loc></url>
   <url><loc>https://lumen-protocol.cadences.app/architecture/device-gpu-mvm.html</loc></url>
   <url><loc>https://lumen-protocol.cadences.app/architecture/extensibilidad-mvm.html</loc></url>
@@ -29,18 +29,18 @@
   <url><loc>https://lumen-protocol.cadences.app/architecture/pdb-first-architecture.html</loc></url>
   <url><loc>https://lumen-protocol.cadences.app/architecture/pdb_primer.html</loc></url>
   <url><loc>https://lumen-protocol.cadences.app/architecture/plan_evolucion.html</loc></url>
-  <url><loc>https://lumen-protocol.cadences.app/architecture/plan_evolucion_en.html</loc></url>
+  <url><loc>https://lumen-protocol.cadences.app/architecture/plan_evolucion_es.html</loc></url>
   <url><loc>https://lumen-protocol.cadences.app/architecture/propuesta-mvm-host-agentico.html</loc></url>
   <url><loc>https://lumen-protocol.cadences.app/architecture/que-es-lumen.html</loc></url>
   <url><loc>https://lumen-protocol.cadences.app/architecture/rag-embeddings.html</loc></url>
-  <url><loc>https://lumen-protocol.cadences.app/architecture/rag-embeddings_en.html</loc></url>
+  <url><loc>https://lumen-protocol.cadences.app/architecture/rag-embeddings_es.html</loc></url>
   <url><loc>https://lumen-protocol.cadences.app/architecture/rag-mvm-nativa.html</loc></url>
-  <url><loc>https://lumen-protocol.cadences.app/architecture/rag-mvm-nativa_en.html</loc></url>
+  <url><loc>https://lumen-protocol.cadences.app/architecture/rag-mvm-nativa_es.html</loc></url>
   <url><loc>https://lumen-protocol.cadences.app/architecture/rag-rendimiento.html</loc></url>
   <url><loc>https://lumen-protocol.cadences.app/architecture/index.html</loc></url>
   <url><loc>https://lumen-protocol.cadences.app/architecture/readme_es.html</loc></url>
   <url><loc>https://lumen-protocol.cadences.app/architecture/roadmap_mlight.html</loc></url>
-  <url><loc>https://lumen-protocol.cadences.app/architecture/roadmap_mlight_en.html</loc></url>
+  <url><loc>https://lumen-protocol.cadences.app/architecture/roadmap_mlight_es.html</loc></url>
   <url><loc>https://lumen-protocol.cadences.app/architecture/spec-m-agent.html</loc></url>
   <url><loc>https://lumen-protocol.cadences.app/history/ajustes.html</loc></url>
   <url><loc>https://lumen-protocol.cadences.app/history/doc-map-2026-06-20.html</loc></url>
@@ -59,7 +59,7 @@
   <url><loc>https://lumen-protocol.cadences.app/operations/ddp-durabilidad-medida-nas.html</loc></url>
   <url><loc>https://lumen-protocol.cadences.app/operations/ddp-sync-vs-nosync-nas-pc.html</loc></url>
   <url><loc>https://lumen-protocol.cadences.app/operations/guia_vm_api.html</loc></url>
-  <url><loc>https://lumen-protocol.cadences.app/operations/guia_vm_api_en.html</loc></url>
+  <url><loc>https://lumen-protocol.cadences.app/operations/guia_vm_api_es.html</loc></url>
   <url><loc>https://lumen-protocol.cadences.app/operations/lumen-ws-dashboard.html</loc></url>
   <url><loc>https://lumen-protocol.cadences.app/operations/lumen_thinking_usage.html</loc></url>
   <url><loc>https://lumen-protocol.cadences.app/operations/mapsize-en-el-perfil.html</loc></url>
@@ -82,7 +82,7 @@
   <url><loc>https://lumen-protocol.cadences.app/protocol/ddp-epoch-custodia.html</loc></url>
   <url><loc>https://lumen-protocol.cadences.app/protocol/ddp-flota-e2e.html</loc></url>
   <url><loc>https://lumen-protocol.cadences.app/protocol/ddp-indice.html</loc></url>
-  <url><loc>https://lumen-protocol.cadences.app/protocol/ddp-indice_en.html</loc></url>
+  <url><loc>https://lumen-protocol.cadences.app/protocol/ddp-indice_es.html</loc></url>
   <url><loc>https://lumen-protocol.cadences.app/protocol/ddp-lumen-spec.html</loc></url>
   <url><loc>https://lumen-protocol.cadences.app/protocol/ddp-quic-e2e.html</loc></url>
   <url><loc>https://lumen-protocol.cadences.app/protocol/ddp-split-brain-diseno.html</loc></url>
@@ -116,7 +116,7 @@
   <url><loc>https://lumen-protocol.cadences.app/research/enterprise-stress-test-2026-06-20-ref.html</loc></url>
   <url><loc>https://lumen-protocol.cadences.app/research/enterprise-stress-testing-2026-06-20.html</loc></url>
   <url><loc>https://lumen-protocol.cadences.app/research/estado-real-por-afirmacion.html</loc></url>
-  <url><loc>https://lumen-protocol.cadences.app/research/estado-real-por-afirmacion_en.html</loc></url>
+  <url><loc>https://lumen-protocol.cadences.app/research/estado-real-por-afirmacion_es.html</loc></url>
   <url><loc>https://lumen-protocol.cadences.app/research/estudio-kanban-compartido-nodos.html</loc></url>
   <url><loc>https://lumen-protocol.cadences.app/research/estudio-lumen-puente-saas-nodos.html</loc></url>
   <url><loc>https://lumen-protocol.cadences.app/research/idea-extensiones-c.html</loc></url>
@@ -139,6 +139,6 @@
   <url><loc>https://lumen-protocol.cadences.app/security/index.html</loc></url>
   <url><loc>https://lumen-protocol.cadences.app/security/readme_es.html</loc></url>
   <url><loc>https://lumen-protocol.cadences.app/security/tls-ml-dsa.html</loc></url>
-  <url><loc>https://lumen-protocol.cadences.app/security/tls-ml-dsa_en.html</loc></url>
+  <url><loc>https://lumen-protocol.cadences.app/security/tls-ml-dsa_es.html</loc></url>
   <url><loc>https://lumen-protocol.cadences.app/translations.html</loc></url>
 </urlset>

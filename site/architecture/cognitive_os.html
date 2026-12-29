@@ -1,7 +1,7 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8">
+<html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>LUMEN Cognitive OS — Arquitectura Completa · LUMEN Protocol</title>
+<title>LUMEN Cognitive OS — Complete Architecture · LUMEN Protocol</title>
 <style>
 :root{--bg:#0a0a0f;--panel:#0e0e15;--card:#111118;--line:#1e1e2a;--tx:#f3f4f6;
 --tx2:#d1d5db;--dim:#9ca3af;--faint:#6b7280;--cyan:#22d3ee;--amber:#fbbf24}
@@ -85,63 +85,64 @@ hr{border:none;border-top:1px solid var(--line);margin:2em 0}
      title="Ask the docs by voice (voice demo)" data-en="ask by voice ↗" data-es="preguntar hablando ↗"
      style="font-size:12.5px;border:1px solid var(--line);border-radius:8px;padding:7px 11px;color:var(--dim)">ask by voice ↗</a>
   <span class="lang"><button id="len" class="on">EN</button><button id="les">ES</button></span>
-  <a class="idioma" href="/architecture/cognitive_os_en.html">EN</a>
+  <a class="idioma" href="/architecture/cognitive_os_es.html">EN</a>
 </header>
 <div class="wrap">
-  <nav class="arbol"><details><summary>General <span style='color:#4b5563'>(3)</span></summary><a class="" href="/index.html">LUMEN documentation</a><a class="" href="/index_es.html">Documentación de LUMEN</a><a class="" href="/translations.html">Translation status</a></details><details><summary>ADR <span style='color:#4b5563'>(13)</span></summary><a class="" href="/adr/adr-001-lumen-tasks-proyeccion.html">ADR-001 — lumentasks como proyección separada de tasks</a><a class="" href="/adr/adr-002-perfil-de-nodo.html">ADR-002 — Perfil de nodo: un binario, varias filas</a><a class="" href="/adr/adr-003-identidad-de-flota.html">ADR-003 — Identidad de flota y prueba de bitácora</a><a class="" href="/adr/adr-004-descubrimiento.html">ADR-004 — Descubrimiento de nodos: un protocolo, firmado y con capacidades</a><a class="" href="/adr/adr-005-salto-de-nat.html">ADR-005 — Saltar el NAT entre nodos</a><a class="" href="/adr/adr-006-faro-foro.html">ADR-006 — El faro como foro de nodos</a><a class="" href="/adr/adr-007-cifrado-extremo-a-extremo.html">ADR-007 — Cifrado de extremo a extremo: el que lee el faro</a><a class="" href="/adr/adr-008-rutas-dinamicas.html">ADR-008 — Rutas dinámicas: un endpoint es una fila</a><a class="" href="/adr/adr-009-interfaz-del-nodo.html">ADR-009 — La interfaz del nodo: un árbol de nodos sobre WASM</a><a class="" href="/adr/adr-010-rag-demo-evaluacion.html">ADR-010 — El RAG de la demo de voz: enumerar, medir y no degradar</a><a class="" href="/adr/adr-011-rag-cambios-trazabilidad.html">ADR-011 — RAG de cambios: trazabilidad del repo (índice aparte, enrutado por intención)</a><a class="" href="/adr/index.html">Architecture decisions</a><a class="" href="/adr/readme_es.html">Decisiones de arquitectura</a></details><details open><summary>Architecture <span style='color:#4b5563'>(29)</span></summary><a class="" href="/architecture/agent_use_cases.html">A2A use cases: agents that share Namespaces across nodes</a><a class="" href="/architecture/arquitectura-capas-politica-autoridad.html">Arquitectura revisada — capas reales, política única, autoridad de escritura</a><a class="" href="/architecture/arquitectura-sitios.html">Arquitectura de sitios — las tres capas</a><a class="" href="/architecture/casos_uso_agentes.html">Casos de uso A2A: agentes que comparten Namespaces entre nodos</a><a class="act" href="/architecture/cognitive_os.html">LUMEN Cognitive OS — Arquitectura Completa</a><a class="" href="/architecture/cognitive_os_en.html">LUMEN Cognitive OS — Complete Architecture</a><a class="" href="/architecture/demo-de-voz.html">Demo de voz: el bucle cognitivo hablando</a><a class="" href="/architecture/device-gpu-mvm.html">DEVICE gpu: — cómputo en GPU desde M-Light</a><a class="" href="/architecture/extensibilidad-mvm.html">EXTENSIBILIDAD — MVM (Lumen M-Light) — Acceso a Internet (F1)</a><a class="" href="/architecture/faq-evaluadores.html">Preguntas frecuentes de quien evalúa LUMEN</a><a class="" href="/architecture/m-light-wasm-js.html">M-Light en JavaScript/WASM: la API del motor en el navegador</a><a class="" href="/architecture/m-light.html">M-Light (MVM) — el motor que decide</a><a class="" href="/architecture/map-full-diagnostico.html">El &quot;control de flujo&quot; no era control de flujo: era MDBMAPFULL</a><a class="" href="/architecture/pdb-first-architecture.html">PDB-First Persistence Architecture</a><a class="" href="/architecture/pdb_primer.html">PDB — Process Database (MUMPS-style Hierarchical Key-Value Store) — not the Protein Data Bank</a><a class="" href="/architecture/plan_evolucion.html">Plan de evolución: PDB + M-Light + MVM</a><a class="" href="/architecture/plan_evolucion_en.html">Evolution plan: PDB + M-Light + MVM</a><a class="" href="/architecture/propuesta-mvm-host-agentico.html">Propuesta — la MVM como host agéntico (familia del stack)</a><a class="" href="/architecture/que-es-lumen.html">Qué es LUMEN</a><a class="" href="/architecture/rag-embeddings.html">RAG en M-Light: de TF-IDF a búsqueda vectorial</a><a class="" href="/architecture/rag-embeddings_en.html">RAG in M-Light: from TF-IDF to vector search</a><a class="" href="/architecture/rag-mvm-nativa.html">MVM nativa: el motor M-Light en Linux</a><a class="" href="/architecture/rag-mvm-nativa_en.html">Native MVM: the M-Light engine on Linux</a><a class="" href="/architecture/rag-rendimiento.html">Rendimiento del RAG — lo medido, con cifras</a><a class="" href="/architecture/index.html">Architecture</a><a class="" href="/architecture/readme_es.html">Arquitectura</a><a class="" href="/architecture/roadmap_mlight.html">ROADMAP_MLIGHT</a><a class="" href="/architecture/roadmap_mlight_en.html">ROADMAP_MLIGHT_EN</a><a class="" href="/architecture/spec-m-agent.html">Spec M-Agent v0.3 — lenguaje M + modelo de ejecución LUMEN</a></details><details><summary>History <span style='color:#4b5563'>(4)</span></summary><a class="" href="/history/ajustes.html">Ajustes al plan de evolución PDB + M-Light + MVM</a><a class="" href="/history/doc-map-2026-06-20.html">LUMEN Documentation Map</a><a class="" href="/history/index.html">History</a><a class="" href="/history/readme_es.html">Histórico</a></details><details><summary>Operations <span style='color:#4b5563'>(25)</span></summary><a class="" href="/operations/asus-llm-puerta-nodos.html">Puerta de los nodos para la demo: asus-llm</a><a class="" href="/operations/bug-contar-serie.html">El bug de contarserie / leerserie — cerrado de raíz</a><a class="" href="/operations/bug-func-yield-return.html">RESUELTO — una $$FUNC que cede perdía su valor de retorno</a><a class="" href="/operations/build-i686-so-verificado.html">Compilación .SO verificada (2026-10-01) - paso a paso</a><a class="" href="/operations/build-wasm.html">Build de WASM</a><a class="" href="/operations/coste-verificacion-medido.html">Coste real de verificar — el cuello de un ledger</a><a class="" href="/operations/coste-verificacion-nas-vs-pc.html">Coste de verificar — PC frente a NAS (ARMv7)</a><a class="" href="/operations/ddp-durabilidad-configurable.html">Durabilidad configurable — sync / nosync / lote</a><a class="" href="/operations/ddp-durabilidad-medida-nas.html">Durabilidad unificada — medida real en la NAS</a><a class="" href="/operations/ddp-sync-vs-nosync-nas-pc.html">Sync vs nosync — NAS frente a PC, medido</a><a class="" href="/operations/guia_vm_api.html">🚀 GUÍA: MVM Web Engine + DDP Server (vmapi.py)</a><a class="" href="/operations/guia_vm_api_en.html">🚀 GUIDE: MVM Web Engine + DDP Server (vmapi.py)</a><a class="" href="/operations/lumen-ws-dashboard.html">LUMEN WebSocket Transport — Dashboard Protocol Extension</a><a class="" href="/operations/lumen_thinking_usage.html">Lumen Thinking Tools — Usage Guide</a><a class="" href="/operations/mapsize-en-el-perfil.html">MAPSIZE en el perfil — una sola fuente de verdad</a><a class="" href="/operations/mapsize-por-ambito.html">MAPSIZE — por qué un número fijo no sirve</a><a class="" href="/operations/nas-lote-y-quic-medido.html">Lote y QUIC medidos en la NAS</a><a class="" href="/operations/nodos-experto-diseno.html">Nodos de conocimiento: un experto por dominio</a><a class="" href="/operations/procedimiento-nodo-asus.html">PROCEDIMIENTO — conectar el Asus como nodo a cadences.app</a><a class="" href="/operations/pump-estado.html">pumpestado() — cierra la ambigüedad también en el ciclo completo</a><a class="" href="/operations/quic-servidor-paralelo.html">Servidor QUIC paralelo — de 10 a 40 barcos</a><a class="" href="/operations/ram-hub-medida.html">RAM del hub — medida, y la conclusión no era la esperada</a><a class="" href="/operations/index.html">Operations</a><a class="" href="/operations/readme_es.html">Operaciones</a><a class="" href="/operations/verificacion-por-lotes-nas.html">Verificación por lotes en la NAS — y por qué los sellos la hacen innecesaria</a></details><details><summary>Protocol <span style='color:#4b5563'>(33)</span></summary><a class="" href="/protocol/cableado-reconvergencia.html">Cableado — las cuatro piezas ahora se llaman</a><a class="" href="/protocol/cierre-reconvergencia.html">Cierre de la reconvergencia — y el bug que apareció al cerrarla</a><a class="" href="/protocol/consulta-zalo-lisa-transporte.html">Consulta a Zalo y Lisa — formato canónico y transporte entre nodos</a><a class="" href="/protocol/cota-de-epoch.html">Cota de epoch — lo que la custodia sola no puede parar</a><a class="" href="/protocol/ddp-barco-codigo-real.html">Replicación de hechos — perfil de barco en código real</a><a class="" href="/protocol/ddp-configurable-perfiles.html">DDP configurable — perfiles y banco de escenarios</a><a class="" href="/protocol/ddp-epoch-custodia.html">Cadena de custodia del epoch</a><a class="" href="/protocol/ddp-flota-e2e.html">DDP de punta a punta — verificación de flota</a><a class="" href="/protocol/ddp-indice.html">DDP de hechos — índice</a><a class="" href="/protocol/ddp-indice_en.html">DDP of facts — index</a><a class="" href="/protocol/ddp-lumen-spec.html">DDP de LUMEN — especificación</a><a class="" href="/protocol/ddp-quic-e2e.html">DDP sobre QUIC real — verificado</a><a class="" href="/protocol/ddp-split-brain-diseno.html">Split-brain — diseño</a><a class="" href="/protocol/ddp_llm_access.html">DDP API — Routines + Data Access for LLMs</a><a class="" href="/protocol/device-mcp-run.html">$DEVICE(&quot;mcp:run&quot;) — ejecutar una rutina en otro nodo, con prueba</a><a class="" href="/protocol/devices-catalogo.html">Catálogo de devices del motor</a><a class="" href="/protocol/devices-nuevos-2026-12.html">Devices nuevos (diciembre 2026)</a><a class="" href="/protocol/devices-plantilla.html">Plantilla de documentación de un device</a><a class="" href="/protocol/digest-recalculable.html">Digest recalculable — detectar que dos réplicas materializaron distinto</a><a class="" href="/protocol/flota-en-recepcion.html">Verificación de flota en la recepción del hub</a><a class="" href="/protocol/flota-replicando.html">Flota replicando — barcos que escriben y convergen en un hub</a><a class="" href="/protocol/hecho-de-conflicto.html">Hecho de conflicto — de detección en memoria a evidencia persistente</a><a class="" href="/protocol/ledger.html">The LUMEN ledger — facts that can be proven</a><a class="" href="/protocol/lumen-universal-protocol-strategy.html">LUMEN Universal Protocol Strategy</a><a class="" href="/protocol/merkle-prueba-inclusion.html">Prueba de inclusión (Merkle) — demostrar un hecho sin entregar el registro</a><a class="" href="/protocol/nodo-real-flota-e2e.html">El nodo real verifica flota de punta a punta</a><a class="" href="/protocol/particion-diagnostico.html">Partición y reconvergencia: estado real</a><a class="" href="/protocol/propuesta-transporte-entre-nodos.html">Propuesta — transporte entre nodos LUMEN (no HTTP pelado)</a><a class="" href="/protocol/index.html">Protocol &amp; ledger</a><a class="" href="/protocol/readme_es.html">Protocolo y ledger</a><a class="" href="/protocol/reconvergencia-diseno.html">Reconvergencia del split-brain — diseño</a><a class="" href="/protocol/revision-cadena-decisiones.html">Revisión de la cadena de decisiones — Poli, Astrid, Smith y Zalo</a><a class="" href="/protocol/tipado-de-hechos.html">Tipado de hechos — la pieza que hace real la reconvergencia</a></details><details><summary>Research <span style='color:#4b5563'>(24)</span></summary><a class="" href="/research/benchmarks.html">LUMEN — Performance Benchmarks</a><a class="" href="/research/brief-web-oss.html">Brief — Rediseño de lumen.cadences.app como sitio oficial OSS de lumen-protocol</a><a class="" href="/research/ddp-escenarios-estudio.html">Escenarios DDP — estudio</a><a class="" href="/research/ddp-escenarios-papers.html">DDP para los escenarios de los papers — qué hay, qué falta</a><a class="" href="/research/ddp-prototipos-a-vs-b.html">Prototipos A vs B — resultado con las manos</a><a class="" href="/research/democratizacion-lumen-home-radio.html">LUMEN para la democratización de la IA</a><a class="" href="/research/diseno-p0-2-telemetria.html">P0-2 — Telemetría por tool: diseño y plan</a><a class="" href="/research/enterprise-stress-test-2026-06-20-ref.html">Enterprise Stress Test Results — Token-Efficient Tools (June 20, 2026)</a><a class="" href="/research/enterprise-stress-testing-2026-06-20.html">Enterprise Stress Testing — LUMEN MCP Servers</a><a class="" href="/research/estado-real-por-afirmacion.html">Estado real por afirmación — LUMEN</a><a class="" href="/research/estado-real-por-afirmacion_en.html">Real status by claim — LUMEN</a><a class="" href="/research/estudio-kanban-compartido-nodos.html">Estudio — Kanban compartido entre nodos LUMEN y Hermes (punto único de verdad)</a><a class="" href="/research/estudio-lumen-puente-saas-nodos.html">Estudio — LUMEN como puente entre SaaS organizacional y nodos autónomos</a><a class="" href="/research/idea-extensiones-c.html">Extensiones nativas C/C++ en el MVM — diseño (28-dic-2026)</a><a class="" href="/research/ideas-librerias-protocolo-y-wasm.html">IDEAS — bibliotecas del protocolo y LUMEN en el navegador</a><a class="" href="/research/p0-1-vs-estudio-juego.html">P0-1 visto desde el estudio del juego — y un hallazgo que lo amplía</a><a class="" href="/research/p0-2-resultado.html">P0-2 — Resultado: telemetría por tool</a><a class="" href="/research/poll-sin-ambiguedad.html">poll() sin ambigüedad — Vacio | Cerrado</a><a class="" href="/research/propuesta-p0-1-perfiles-catalogo.html">P0-1 — Perfiles de catálogo: propuesta basada en el código real</a><a class="" href="/research/index.html">Research &amp; benchmarks</a><a class="" href="/research/readme_es.html">Investigación y benchmarks</a><a class="" href="/research/simulacion-flota-20-nodos.html">Simulación de flota — 20 nodos reales</a><a class="" href="/research/token-efficient-tools-2026-06-20.html">Token-Efficient Tools — LUMEN Cognitive OS</a><a class="" href="/research/validacion-puente-saas-nodos.html">Validación con Zalo y Poli — LUMEN como puente SaaS ↔ nodos</a></details><details><summary>Papers <span style='color:#4b5563'>(3)</span></summary><a class="" href="/research/papers/paper-curacion-distribuida-llm-free.html">Curación distribuida de modelos LLM gratuitos: arquitectura y evaluación empírica de un tejido de inferencia d</a><a class="" href="/research/papers/index.html">Papers</a><a class="" href="/research/papers/readme_es.html">Papers</a></details><details><summary>Security <span style='color:#4b5563'>(7)</span></summary><a class="" href="/security/ed25519-en-arm-diagnostico.html">Por qué Ed25519 es 45× más lento en la NAS — y qué implica para Raspberry</a><a class="" href="/security/flota-con-defensas.html">La flota con las defensas conectadas — y probadas</a><a class="" href="/security/post-quantum.html">Post-quantum cryptography in LUMEN</a><a class="" href="/security/index.html">Security</a><a class="" href="/security/readme_es.html">Seguridad</a><a class="" href="/security/tls-ml-dsa.html">TLS con certificado ML-DSA — spike y estado</a><a class="" href="/security/tls-ml-dsa_en.html">TLS with ML-DSA certificate — spike and status</a></details></nav>
+  <nav class="arbol"><details><summary>General <span style='color:#4b5563'>(3)</span></summary><a class="" href="/index.html">LUMEN documentation</a><a class="" href="/index_es.html">Documentación de LUMEN</a><a class="" href="/translations.html">Translation status</a></details><details><summary>ADR <span style='color:#4b5563'>(13)</span></summary><a class="" href="/adr/adr-001-lumen-tasks-proyeccion.html">ADR-001 — lumentasks como proyección separada de tasks</a><a class="" href="/adr/adr-002-perfil-de-nodo.html">ADR-002 — Perfil de nodo: un binario, varias filas</a><a class="" href="/adr/adr-003-identidad-de-flota.html">ADR-003 — Identidad de flota y prueba de bitácora</a><a class="" href="/adr/adr-004-descubrimiento.html">ADR-004 — Descubrimiento de nodos: un protocolo, firmado y con capacidades</a><a class="" href="/adr/adr-005-salto-de-nat.html">ADR-005 — Saltar el NAT entre nodos</a><a class="" href="/adr/adr-006-faro-foro.html">ADR-006 — El faro como foro de nodos</a><a class="" href="/adr/adr-007-cifrado-extremo-a-extremo.html">ADR-007 — Cifrado de extremo a extremo: el que lee el faro</a><a class="" href="/adr/adr-008-rutas-dinamicas.html">ADR-008 — Rutas dinámicas: un endpoint es una fila</a><a class="" href="/adr/adr-009-interfaz-del-nodo.html">ADR-009 — La interfaz del nodo: un árbol de nodos sobre WASM</a><a class="" href="/adr/adr-010-rag-demo-evaluacion.html">ADR-010 — El RAG de la demo de voz: enumerar, medir y no degradar</a><a class="" href="/adr/adr-011-rag-cambios-trazabilidad.html">ADR-011 — RAG de cambios: trazabilidad del repo (índice aparte, enrutado por intención)</a><a class="" href="/adr/index.html">Architecture decisions</a><a class="" href="/adr/readme_es.html">Decisiones de arquitectura</a></details><details open><summary>Architecture <span style='color:#4b5563'>(29)</span></summary><a class="" href="/architecture/agent_use_cases.html">A2A use cases: agents that share Namespaces across nodes</a><a class="" href="/architecture/agent_use_cases_es.html">Casos de uso A2A: agentes que comparten Namespaces entre nodos</a><a class="" href="/architecture/arquitectura-capas-politica-autoridad.html">Arquitectura revisada — capas reales, política única, autoridad de escritura</a><a class="" href="/architecture/arquitectura-sitios.html">Arquitectura de sitios — las tres capas</a><a class="act" href="/architecture/cognitive_os.html">LUMEN Cognitive OS — Complete Architecture</a><a class="" href="/architecture/cognitive_os_es.html">LUMEN Cognitive OS — Arquitectura Completa</a><a class="" href="/architecture/demo-de-voz.html">Demo de voz: el bucle cognitivo hablando</a><a class="" href="/architecture/device-gpu-mvm.html">DEVICE gpu: — cómputo en GPU desde M-Light</a><a class="" href="/architecture/extensibilidad-mvm.html">EXTENSIBILIDAD — MVM (Lumen M-Light) — Acceso a Internet (F1)</a><a class="" href="/architecture/faq-evaluadores.html">Preguntas frecuentes de quien evalúa LUMEN</a><a class="" href="/architecture/m-light-wasm-js.html">M-Light en JavaScript/WASM: la API del motor en el navegador</a><a class="" href="/architecture/m-light.html">M-Light (MVM) — el motor que decide</a><a class="" href="/architecture/map-full-diagnostico.html">El &quot;control de flujo&quot; no era control de flujo: era MDBMAPFULL</a><a class="" href="/architecture/pdb-first-architecture.html">PDB-First Persistence Architecture</a><a class="" href="/architecture/pdb_primer.html">PDB — Process Database (MUMPS-style Hierarchical Key-Value Store) — not the Protein Data Bank</a><a class="" href="/architecture/plan_evolucion.html">Evolution plan: PDB + M-Light + MVM</a><a class="" href="/architecture/plan_evolucion_es.html">Plan de evolución: PDB + M-Light + MVM</a><a class="" href="/architecture/propuesta-mvm-host-agentico.html">Propuesta — la MVM como host agéntico (familia del stack)</a><a class="" href="/architecture/que-es-lumen.html">Qué es LUMEN</a><a class="" href="/architecture/rag-embeddings.html">RAG in M-Light: from TF-IDF to vector search</a><a class="" href="/architecture/rag-embeddings_es.html">RAG en M-Light: de TF-IDF a búsqueda vectorial</a><a class="" href="/architecture/rag-mvm-nativa.html">Native MVM: the M-Light engine on Linux</a><a class="" href="/architecture/rag-mvm-nativa_es.html">MVM nativa: el motor M-Light en Linux</a><a class="" href="/architecture/rag-rendimiento.html">Rendimiento del RAG — lo medido, con cifras</a><a class="" href="/architecture/index.html">Architecture</a><a class="" href="/architecture/readme_es.html">Arquitectura</a><a class="" href="/architecture/roadmap_mlight.html">ROADMAP_MLIGHT</a><a class="" href="/architecture/roadmap_mlight_es.html">ROADMAP_MLIGHT_ES</a><a class="" href="/architecture/spec-m-agent.html">Spec M-Agent v0.3 — lenguaje M + modelo de ejecución LUMEN</a></details><details><summary>History <span style='color:#4b5563'>(4)</span></summary><a class="" href="/history/ajustes.html">Ajustes al plan de evolución PDB + M-Light + MVM</a><a class="" href="/history/doc-map-2026-06-20.html">LUMEN Documentation Map</a><a class="" href="/history/index.html">History</a><a class="" href="/history/readme_es.html">Histórico</a></details><details><summary>Operations <span style='color:#4b5563'>(25)</span></summary><a class="" href="/operations/asus-llm-puerta-nodos.html">Puerta de los nodos para la demo: asus-llm</a><a class="" href="/operations/bug-contar-serie.html">El bug de contarserie / leerserie — cerrado de raíz</a><a class="" href="/operations/bug-func-yield-return.html">RESUELTO — una $$FUNC que cede perdía su valor de retorno</a><a class="" href="/operations/build-i686-so-verificado.html">Compilación .SO verificada (2026-10-01) - paso a paso</a><a class="" href="/operations/build-wasm.html">Build de WASM</a><a class="" href="/operations/coste-verificacion-medido.html">Coste real de verificar — el cuello de un ledger</a><a class="" href="/operations/coste-verificacion-nas-vs-pc.html">Coste de verificar — PC frente a NAS (ARMv7)</a><a class="" href="/operations/ddp-durabilidad-configurable.html">Durabilidad configurable — sync / nosync / lote</a><a class="" href="/operations/ddp-durabilidad-medida-nas.html">Durabilidad unificada — medida real en la NAS</a><a class="" href="/operations/ddp-sync-vs-nosync-nas-pc.html">Sync vs nosync — NAS frente a PC, medido</a><a class="" href="/operations/guia_vm_api.html">🚀 GUIDE: MVM Web Engine + DDP Server (vmapi.py)</a><a class="" href="/operations/guia_vm_api_es.html">🚀 GUÍA: MVM Web Engine + DDP Server (vmapi.py)</a><a class="" href="/operations/lumen-ws-dashboard.html">LUMEN WebSocket Transport — Dashboard Protocol Extension</a><a class="" href="/operations/lumen_thinking_usage.html">Lumen Thinking Tools — Usage Guide</a><a class="" href="/operations/mapsize-en-el-perfil.html">MAPSIZE en el perfil — una sola fuente de verdad</a><a class="" href="/operations/mapsize-por-ambito.html">MAPSIZE — por qué un número fijo no sirve</a><a class="" href="/operations/nas-lote-y-quic-medido.html">Lote y QUIC medidos en la NAS</a><a class="" href="/operations/nodos-experto-diseno.html">Nodos de conocimiento: un experto por dominio</a><a class="" href="/operations/procedimiento-nodo-asus.html">PROCEDIMIENTO — conectar el Asus como nodo a cadences.app</a><a class="" href="/operations/pump-estado.html">pumpestado() — cierra la ambigüedad también en el ciclo completo</a><a class="" href="/operations/quic-servidor-paralelo.html">Servidor QUIC paralelo — de 10 a 40 barcos</a><a class="" href="/operations/ram-hub-medida.html">RAM del hub — medida, y la conclusión no era la esperada</a><a class="" href="/operations/index.html">Operations</a><a class="" href="/operations/readme_es.html">Operaciones</a><a class="" href="/operations/verificacion-por-lotes-nas.html">Verificación por lotes en la NAS — y por qué los sellos la hacen innecesaria</a></details><details><summary>Protocol <span style='color:#4b5563'>(33)</span></summary><a class="" href="/protocol/cableado-reconvergencia.html">Cableado — las cuatro piezas ahora se llaman</a><a class="" href="/protocol/cierre-reconvergencia.html">Cierre de la reconvergencia — y el bug que apareció al cerrarla</a><a class="" href="/protocol/consulta-zalo-lisa-transporte.html">Consulta a Zalo y Lisa — formato canónico y transporte entre nodos</a><a class="" href="/protocol/cota-de-epoch.html">Cota de epoch — lo que la custodia sola no puede parar</a><a class="" href="/protocol/ddp-barco-codigo-real.html">Replicación de hechos — perfil de barco en código real</a><a class="" href="/protocol/ddp-configurable-perfiles.html">DDP configurable — perfiles y banco de escenarios</a><a class="" href="/protocol/ddp-epoch-custodia.html">Cadena de custodia del epoch</a><a class="" href="/protocol/ddp-flota-e2e.html">DDP de punta a punta — verificación de flota</a><a class="" href="/protocol/ddp-indice.html">DDP of facts — index</a><a class="" href="/protocol/ddp-indice_es.html">DDP de hechos — índice</a><a class="" href="/protocol/ddp-lumen-spec.html">DDP de LUMEN — especificación</a><a class="" href="/protocol/ddp-quic-e2e.html">DDP sobre QUIC real — verificado</a><a class="" href="/protocol/ddp-split-brain-diseno.html">Split-brain — diseño</a><a class="" href="/protocol/ddp_llm_access.html">DDP API — Routines + Data Access for LLMs</a><a class="" href="/protocol/device-mcp-run.html">$DEVICE(&quot;mcp:run&quot;) — ejecutar una rutina en otro nodo, con prueba</a><a class="" href="/protocol/devices-catalogo.html">Catálogo de devices del motor</a><a class="" href="/protocol/devices-nuevos-2026-12.html">Devices nuevos (diciembre 2026)</a><a class="" href="/protocol/devices-plantilla.html">Plantilla de documentación de un device</a><a class="" href="/protocol/digest-recalculable.html">Digest recalculable — detectar que dos réplicas materializaron distinto</a><a class="" href="/protocol/flota-en-recepcion.html">Verificación de flota en la recepción del hub</a><a class="" href="/protocol/flota-replicando.html">Flota replicando — barcos que escriben y convergen en un hub</a><a class="" href="/protocol/hecho-de-conflicto.html">Hecho de conflicto — de detección en memoria a evidencia persistente</a><a class="" href="/protocol/ledger.html">The LUMEN ledger — facts that can be proven</a><a class="" href="/protocol/lumen-universal-protocol-strategy.html">LUMEN Universal Protocol Strategy</a><a class="" href="/protocol/merkle-prueba-inclusion.html">Prueba de inclusión (Merkle) — demostrar un hecho sin entregar el registro</a><a class="" href="/protocol/nodo-real-flota-e2e.html">El nodo real verifica flota de punta a punta</a><a class="" href="/protocol/particion-diagnostico.html">Partición y reconvergencia: estado real</a><a class="" href="/protocol/propuesta-transporte-entre-nodos.html">Propuesta — transporte entre nodos LUMEN (no HTTP pelado)</a><a class="" href="/protocol/index.html">Protocol &amp; ledger</a><a class="" href="/protocol/readme_es.html">Protocolo y ledger</a><a class="" href="/protocol/reconvergencia-diseno.html">Reconvergencia del split-brain — diseño</a><a class="" href="/protocol/revision-cadena-decisiones.html">Revisión de la cadena de decisiones — Poli, Astrid, Smith y Zalo</a><a class="" href="/protocol/tipado-de-hechos.html">Tipado de hechos — la pieza que hace real la reconvergencia</a></details><details><summary>Research <span style='color:#4b5563'>(24)</span></summary><a class="" href="/research/benchmarks.html">LUMEN — Performance Benchmarks</a><a class="" href="/research/brief-web-oss.html">Brief — Rediseño de lumen.cadences.app como sitio oficial OSS de lumen-protocol</a><a class="" href="/research/ddp-escenarios-estudio.html">Escenarios DDP — estudio</a><a class="" href="/research/ddp-escenarios-papers.html">DDP para los escenarios de los papers — qué hay, qué falta</a><a class="" href="/research/ddp-prototipos-a-vs-b.html">Prototipos A vs B — resultado con las manos</a><a class="" href="/research/democratizacion-lumen-home-radio.html">LUMEN para la democratización de la IA</a><a class="" href="/research/diseno-p0-2-telemetria.html">P0-2 — Telemetría por tool: diseño y plan</a><a class="" href="/research/enterprise-stress-test-2026-06-20-ref.html">Enterprise Stress Test Results — Token-Efficient Tools (June 20, 2026)</a><a class="" href="/research/enterprise-stress-testing-2026-06-20.html">Enterprise Stress Testing — LUMEN MCP Servers</a><a class="" href="/research/estado-real-por-afirmacion.html">Real status by claim — LUMEN</a><a class="" href="/research/estado-real-por-afirmacion_es.html">Estado real por afirmación — LUMEN</a><a class="" href="/research/estudio-kanban-compartido-nodos.html">Estudio — Kanban compartido entre nodos LUMEN y Hermes (punto único de verdad)</a><a class="" href="/research/estudio-lumen-puente-saas-nodos.html">Estudio — LUMEN como puente entre SaaS organizacional y nodos autónomos</a><a class="" href="/research/idea-extensiones-c.html">Extensiones nativas C/C++ en el MVM — diseño (28-dic-2026)</a><a class="" href="/research/ideas-librerias-protocolo-y-wasm.html">IDEAS — bibliotecas del protocolo y LUMEN en el navegador</a><a class="" href="/research/p0-1-vs-estudio-juego.html">P0-1 visto desde el estudio del juego — y un hallazgo que lo amplía</a><a class="" href="/research/p0-2-resultado.html">P0-2 — Resultado: telemetría por tool</a><a class="" href="/research/poll-sin-ambiguedad.html">poll() sin ambigüedad — Vacio | Cerrado</a><a class="" href="/research/propuesta-p0-1-perfiles-catalogo.html">P0-1 — Perfiles de catálogo: propuesta basada en el código real</a><a class="" href="/research/index.html">Research &amp; benchmarks</a><a class="" href="/research/readme_es.html">Investigación y benchmarks</a><a class="" href="/research/simulacion-flota-20-nodos.html">Simulación de flota — 20 nodos reales</a><a class="" href="/research/token-efficient-tools-2026-06-20.html">Token-Efficient Tools — LUMEN Cognitive OS</a><a class="" href="/research/validacion-puente-saas-nodos.html">Validación con Zalo y Poli — LUMEN como puente SaaS ↔ nodos</a></details><details><summary>Papers <span style='color:#4b5563'>(3)</span></summary><a class="" href="/research/papers/paper-curacion-distribuida-llm-free.html">Curación distribuida de modelos LLM gratuitos: arquitectura y evaluación empírica de un tejido de inferencia d</a><a class="" href="/research/papers/index.html">Papers</a><a class="" href="/research/papers/readme_es.html">Papers</a></details><details><summary>Security <span style='color:#4b5563'>(7)</span></summary><a class="" href="/security/ed25519-en-arm-diagnostico.html">Por qué Ed25519 es 45× más lento en la NAS — y qué implica para Raspberry</a><a class="" href="/security/flota-con-defensas.html">La flota con las defensas conectadas — y probadas</a><a class="" href="/security/post-quantum.html">Post-quantum cryptography in LUMEN</a><a class="" href="/security/index.html">Security</a><a class="" href="/security/readme_es.html">Seguridad</a><a class="" href="/security/tls-ml-dsa.html">TLS with ML-DSA certificate — spike and status</a><a class="" href="/security/tls-ml-dsa_es.html">TLS con certificado ML-DSA — spike y estado</a></details></nav>
   <main>
     <div class="migas"><a href="/">Documentación</a> / architecture</div>
-    <div class="aviso"><span data-en="This document is also available in Spanish." data-es="Este documento también está disponible en español."></span> <a class="idioma" href="/architecture/cognitive_os_en.html">EN</a></div>
-    <h1 id="lumen-cognitive-os-arquitectura-completa">LUMEN Cognitive OS — Arquitectura Completa</h1>
+    <div class="aviso"><span data-en="This document is also available in Spanish." data-es="Este documento también está disponible en español."></span> <a class="idioma" href="/architecture/cognitive_os_es.html">EN</a></div>
+    <h1 id="lumen-cognitive-os-complete-architecture">LUMEN Cognitive OS — Complete Architecture</h1>
 <blockquote>
-<p><strong>Versión</strong>: 3.0 | <strong>Fecha</strong>: 2026-06-19
+<p>English translation of <a href="/architecture/cognitive_os_es.html">COGNITIVE_OS_ES.md</a>.</p>
+<p><strong>Version</strong>: 3.0 | <strong>Date</strong>: 2026-06-19
 <strong>Transport</strong>: LUMEN Level 2 — Shared Memory (mmap ring buffers, zero-copy)
-<strong>Tools (MCP, verificado contra <code>TOOLS = [...]</code> del código)</strong>: 49 thinking + 13 filesystem + 2 web + 23 PDB + 11 Poli = <strong>98 tools total</strong>
-<strong>Plugin</strong>: <code>lumen-shm-bridge</code> (Hermes Agent) — subconjunto vía SHM (49 thinking + 13 filesystem + 2 web = 64)</p>
+<strong>Tools (MCP, verified against <code>TOOLS = [...]</code> in the code)</strong>: 49 thinking + 13 filesystem + 2 web + 23 PDB + 11 Poli = <strong>98 tools total</strong>
+<strong>Plugin</strong>: <code>lumen-shm-bridge</code> (Hermes Agent) — subset via SHM (49 thinking + 13 filesystem + 2 web = 64)</p>
 </blockquote>
 <hr />
-<h2 id="vision-general">🧠 Visión General</h2>
-<p>LUMEN Cognitive OS transforma Hermes Agent de un "chatbot con herramientas" a un <strong>sistema operativo cognitivo multi-agente</strong> con:</p>
+<h2 id="overview">🧠 Overview</h2>
+<p>LUMEN Cognitive OS transforms Hermes Agent from a "chatbot with tools" into a <strong>multi-agent cognitive operating system</strong> with:</p>
 <ol>
-<li><strong>Wiki Mental</strong> — conocimiento persistente editable vía dashboard</li>
-<li><strong>Cross-Session Awareness</strong> — agentes conscientes entre sí, mensajería, detección de colisiones</li>
-<li><strong>Institutional Memory</strong> — patrones globales, decisiones, assumptions que sobreviven sesiones</li>
-<li><strong>Zero-Copy Transport</strong> — SHM Level 2, 0 kernel copies, latencia sub-ms</li>
+<li><strong>Mental Wiki</strong> — persistent knowledge editable via dashboard</li>
+<li><strong>Cross-Session Awareness</strong> — agents aware of each other, messaging, collision detection</li>
+<li><strong>Institutional Memory</strong> — global patterns, decisions, assumptions that survive sessions</li>
+<li><strong>Zero-Copy Transport</strong> — SHM Level 2, 0 kernel copies, sub-ms latency</li>
 </ol>
 <hr />
-<h2 id="shm-transport-la-base-de-todo">⚡ SHM Transport — La Base de Todo</h2>
-<p>LUMEN reemplaza JSON-RPC stdio con <strong>Level 2 Shared Memory (mmap ring buffers)</strong>:</p>
+<h2 id="shm-transport-the-foundation-of-everything">⚡ SHM Transport — The Foundation of Everything</h2>
+<p>LUMEN replaces JSON-RPC stdio with <strong>Level 2 Shared Memory (mmap ring buffers)</strong>:</p>
 <div class="tabla"><table>
 <thead>
 <tr>
-<th>Métrica</th>
+<th>Metric</th>
 <th>JSON-RPC (Hermes built-in)</th>
 <th>LUMEN SHM</th>
-<th>Ventaja</th>
+<th>Advantage</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong>Latencia por tool call</strong></td>
+<td><strong>Latency per tool call</strong></td>
 <td>30-43ms</td>
 <td>0.3-4.2ms</td>
-<td><strong>9× más rápido</strong></td>
+<td><strong>9× faster</strong></td>
 </tr>
 <tr>
-<td><strong>Throughput thinking</strong></td>
+<td><strong>Thinking throughput</strong></td>
 <td>~100 calls/sec</td>
 <td><strong>3,407 calls/sec</strong></td>
-<td><strong>34× mayor</strong></td>
+<td><strong>34× higher</strong></td>
 </tr>
 <tr>
-<td><strong>Throughput filesystem</strong></td>
+<td><strong>Filesystem throughput</strong></td>
 <td>~100 calls/sec</td>
 <td><strong>525 calls/sec</strong></td>
-<td><strong>5× mayor</strong></td>
+<td><strong>5× higher</strong></td>
 </tr>
 <tr>
 <td><strong>Kernel copies</strong></td>
-<td>2 por mensaje</td>
+<td>2 per message</td>
 <td><strong>0</strong> (zero-copy mmap)</td>
 <td>∞</td>
 </tr>
@@ -149,17 +150,17 @@ hr{border:none;border-top:1px solid var(--line);margin:2em 0}
 <td><strong>Wire savings</strong></td>
 <td>0%</td>
 <td><strong>5-59%</strong> (avg 29%)</td>
-<td>Menos tokens</td>
+<td>Fewer tokens</td>
 </tr>
 <tr>
-<td><strong>Errores</strong></td>
+<td><strong>Errors</strong></td>
 <td>—</td>
-<td><strong>0 en 530+ calls</strong></td>
+<td><strong>0 in 530+ calls</strong></td>
 <td>100% reliability</td>
 </tr>
 </tbody>
 </table></div>
-<h3 id="como-funciona">Cómo funciona</h3>
+<h3 id="how-it-works">How it works</h3>
 <pre><code>Hermes Agent                    LUMEN MCP Server
     │                                │
     │  read_file(&quot;doc.txt&quot;)         │
@@ -174,91 +175,91 @@ hr{border:none;border-top:1px solid var(--line);margin:2em 0}
     Total kernel copies: 0
     Total memcpy operations: 1 (ring → agent buffer)
 </code></pre>
-<p><strong>Sin SHM (Hermes built-in)</strong>:</p>
+<p><strong>Without SHM (Hermes built-in)</strong>:</p>
 <pre><code>Hermes Agent ──► kernel ──► bash ──► kernel ──► file
                                      (2 copies + fork + exec)
 </code></pre>
 <hr />
-<h2 id="arquitectura-de-98-tools">🗺️ Arquitectura de 98 Tools</h2>
+<h2 id="architecture-of-98-tools">🗺️ Architecture of 98 Tools</h2>
 <h3 id="thinking-server-49-tools">Thinking Server — 49 tools</h3>
 <div class="tabla"><table>
 <thead>
 <tr>
-<th>Subsistema</th>
+<th>Subsystem</th>
 <th>Tools</th>
-<th>Propósito</th>
+<th>Purpose</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><strong>Reasoning Chain Engine</strong> (9)</td>
 <td><code>sequential_thinking</code>, <code>thought_similarity</code>, <code>thought_contradiction</code>, <code>thought_summarize</code>, <code>thought_to_plan</code>, <code>thought_evaluate</code>, <code>thought_bridge</code></td>
-<td>Razonamiento estructurado externo</td>
+<td>External structured reasoning</td>
 </tr>
 <tr>
 <td><strong>Assumption Tracker</strong> (3)</td>
 <td><code>assume</code>, <code>list_assumptions</code>, <code>check_assumption</code></td>
-<td>Superficie de premisas ocultas</td>
+<td>Surface for hidden premises</td>
 </tr>
 <tr>
 <td><strong>Mental Model Builder</strong> (6)</td>
 <td><code>model_add</code>, <code>model_query</code>, <code>model_stats</code>, <code>model_map</code>, <code>model_remove</code>, <code>model_scan</code></td>
-<td>Grafo de conocimiento persistente</td>
+<td>Persistent knowledge graph</td>
 </tr>
 <tr>
 <td><strong>Context Preservation</strong> (3)</td>
 <td><code>context_preserve</code>, <code>context_check</code>, <code>context_estimate</code></td>
-<td>Anclaje cross-session</td>
+<td>Cross-session anchoring</td>
 </tr>
 <tr>
 <td><strong>Work Tracking</strong> (4)</td>
 <td><code>work_start</code>, <code>work_block</code>, <code>work_done</code>, <code>work_log</code></td>
-<td>Tareas multi-sesión</td>
+<td>Multi-session tasks</td>
 </tr>
 <tr>
 <td><strong>Session Management</strong> (2)</td>
 <td><code>session_init</code>, <code>session_list</code></td>
-<td>Aislamiento multi-agente</td>
+<td>Multi-agent isolation</td>
 </tr>
 <tr>
 <td><strong>Pattern Memory</strong> (2)</td>
 <td><code>pattern_record</code>, <code>pattern_match</code></td>
-<td>Memoria institucional + global store</td>
+<td>Institutional memory + global store</td>
 </tr>
 <tr>
 <td><strong>Decision Log</strong> (2)</td>
 <td><code>decision_log</code>, <code>decision_list</code></td>
-<td>Decisiones con triggers de revisita</td>
+<td>Decisions with revisit triggers</td>
 </tr>
 <tr>
 <td><strong>Kanban Cognitive</strong> (7)</td>
 <td><code>niche_create</code>, <code>niche_list</code>, <code>niche_update</code>, <code>task_create</code>, <code>task_move</code>, <code>task_list</code>, <code>task_link</code></td>
-<td>Organización por nichos cognitivos</td>
+<td>Organization by cognitive niches</td>
 </tr>
 <tr>
 <td><strong>Agent Loop</strong> (5)</td>
 <td><code>objective_create</code>, <code>objective_judge</code>, <code>objective_plan</code>, <code>objective_status</code>, <code>objective_task_done</code></td>
-<td>Mini-agentes autónomos de objetivos</td>
+<td>Autonomous mini-agents for objectives</td>
 </tr>
 <tr>
 <td><strong>Web Snapshots</strong> (2)</td>
 <td><code>web_snapshot</code>, <code>web_snapshots_list</code></td>
-<td>Captura persistente de páginas web</td>
+<td>Persistent capture of web pages</td>
 </tr>
 <tr>
 <td><strong>Q&amp;A</strong> (3)</td>
 <td><code>qa_ask</code>, <code>qa_list</code>, <code>qa_link</code></td>
-<td>Pares pregunta-respuesta persistentes</td>
+<td>Persistent question-answer pairs</td>
 </tr>
 <tr>
 <td><strong>Token-Efficient</strong> (5)</td>
 <td><code>state_snapshot</code>, <code>thought_compress</code>, <code>chain_diff</code>, <code>tool_cache</code>, <code>batch_call</code></td>
-<td>Operaciones con 90-95% menos tokens</td>
+<td>Operations with 90-95% fewer tokens</td>
 </tr>
 <tr>
 <td><strong>Cross-Session Comms</strong> (3)</td>
 <td><code>agent_message</code>, <code>agent_inbox</code>, <code>collision_check</code></td>
-<td>🆕 Mensajería entre agentes + detección de conflictos</td>
+<td>🆕 Messaging between agents + conflict detection</td>
 </tr>
 </tbody>
 </table></div>
@@ -270,41 +271,41 @@ hr{border:none;border-top:1px solid var(--line);margin:2em 0}
 <p>MUMPS-compatible process database with SQLite backend. Full CRUD: pdb_get, pdb_set, pdb_kill, pdb_order, pdb_data, pdb_incr, pdb_merge, pdb_query, pdb_schema, pdb_fts_search, pdb_backup, pdb_batch_set.</p>
 <hr />
 <h2 id="cross-session-cognition">🔗 Cross-Session Cognition</h2>
-<h3 id="agentes-que-se-comunican">Agentes que se comunican</h3>
-<pre><code class="language-python"># Agente A (default)
-agent_message(to_session=&quot;agent-b&quot;, content=&quot;Revisé el PR, ¿tienes objeciones?&quot;)
+<h3 id="agents-that-communicate">Agents that communicate</h3>
+<pre><code class="language-python"># Agent A (default)
+agent_message(to_session=&quot;agent-b&quot;, content=&quot;I reviewed the PR, do you have any objections?&quot;)
 
-# Agente B (session de agent-b)
+# Agent B (agent-b session)
 agent_inbox()
-# → 📨 default: &quot;Revisé el PR, ¿tienes objeciones?&quot;
+# → 📨 default: &quot;I reviewed the PR, do you have any objections?&quot;
 
-# Agente B responde
-agent_message(to_session=&quot;default&quot;, content=&quot;Ninguna objeción. Merge approved.&quot;)
+# Agent B replies
+agent_message(to_session=&quot;default&quot;, content=&quot;No objections. Merge approved.&quot;)
 </code></pre>
-<h3 id="deteccion-de-colisiones">Detección de colisiones</h3>
-<pre><code class="language-python"># Agente A toca un archivo model_add con deps=[&quot;repo-file-x&quot;]
-# Agente B toca el mismo archivo
+<h3 id="collision-detection">Collision detection</h3>
+<pre><code class="language-python"># Agent A touches a file with model_add with deps=[&quot;repo-file-x&quot;]
+# Agent B touches the same file
 collision_check()
 # → ⚠️ repo-file-x: default, agent-b
 # 💡 Use agent_message to coordinate
 </code></pre>
-<h3 id="memoria-institucional-global">Memoria institucional global</h3>
-<pre><code class="language-python"># Agente A registra un patrón
-pattern_record(pattern_name=&quot;null-check-async&quot;, description=&quot;Bug en callbacks...&quot;)
+<h3 id="global-institutional-memory">Global institutional memory</h3>
+<pre><code class="language-python"># Agent A records a pattern
+pattern_record(pattern_name=&quot;null-check-async&quot;, description=&quot;Bug in callbacks...&quot;)
 
-# Días después, Agente B encuentra el mismo bug
+# Days later, Agent B encounters the same bug
 pattern_match(description=&quot;null pointer in async callback&quot;)
 # → 42% match: null-check-async → fix: &quot;add null guard before await&quot;
 </code></pre>
-<p>Los patrones se almacenan en <code>_global_patterns</code> (compartido entre todas las sesiones) y se persisten en disco cada 10 tool calls.</p>
+<p>Patterns are stored in <code>_global_patterns</code> (shared across all sessions) and persisted to disk every 10 tool calls.</p>
 <hr />
-<h2 id="benchmarks-completos">📊 Benchmarks Completos</h2>
-<h3 id="thinking-server-29-tools-originales">Thinking Server (29 tools originales)</h3>
+<h2 id="complete-benchmarks">📊 Complete Benchmarks</h2>
+<h3 id="thinking-server-29-original-tools">Thinking Server (29 original tools)</h3>
 <div class="tabla"><table>
 <thead>
 <tr>
-<th>Métrica</th>
-<th>Valor</th>
+<th>Metric</th>
+<th>Value</th>
 </tr>
 </thead>
 <tbody>
@@ -313,7 +314,7 @@ pattern_match(description=&quot;null pointer in async callback&quot;)
 <td>250</td>
 </tr>
 <tr>
-<td>Errores</td>
+<td>Errors</td>
 <td>0</td>
 </tr>
 <tr>
@@ -321,16 +322,16 @@ pattern_match(description=&quot;null pointer in async callback&quot;)
 <td><strong>3,407 calls/sec</strong></td>
 </tr>
 <tr>
-<td>Latencia avg</td>
+<td>Avg latency</td>
 <td><strong>0.29ms</strong></td>
 </tr>
 <tr>
-<td>Latencia p99</td>
+<td>p99 latency</td>
 <td>&lt;1ms</td>
 </tr>
 <tr>
 <td>Cross-chain ops</td>
-<td>6/6 funcional</td>
+<td>6/6 functional</td>
 </tr>
 <tr>
 <td>Pattern match (Jaccard)</td>
@@ -382,19 +383,19 @@ pattern_match(description=&quot;null pointer in async callback&quot;)
 <td><strong>19.8×</strong></td>
 </tr>
 <tr>
-<td><strong>PROMEDIO</strong></td>
+<td><strong>AVERAGE</strong></td>
 <td><strong>4.1ms</strong></td>
 <td><strong>33ms</strong></td>
 <td><strong>9×</strong></td>
 </tr>
 </tbody>
 </table></div>
-<h3 id="cognitive-burst-200-ops-mixtas">Cognitive Burst (200 ops mixtas)</h3>
+<h3 id="cognitive-burst-200-mixed-ops">Cognitive Burst (200 mixed ops)</h3>
 <div class="tabla"><table>
 <thead>
 <tr>
-<th>Operación</th>
-<th>Resultado</th>
+<th>Operation</th>
+<th>Result</th>
 </tr>
 </thead>
 <tbody>
@@ -417,54 +418,54 @@ pattern_match(description=&quot;null pointer in async callback&quot;)
 </tbody>
 </table></div>
 <hr />
-<h2 id="herramientas-cross-session-api-reference">🔧 Herramientas Cross-Session — API Reference</h2>
+<h2 id="cross-session-tools-api-reference">🔧 Cross-Session Tools — API Reference</h2>
 <h3 id="agent_message"><code>agent_message</code></h3>
-<p>Envía un mensaje a otra sesión de Hermes.</p>
+<p>Sends a message to another Hermes session.</p>
 <pre><code class="language-json">{
   &quot;to_session&quot;: &quot;agent-b&quot;,
-  &quot;content&quot;: &quot;Mensaje&quot;,
+  &quot;content&quot;: &quot;Message&quot;,
   &quot;priority&quot;: &quot;normal|high|urgent&quot;
 }
 </code></pre>
 <h3 id="agent_inbox"><code>agent_inbox</code></h3>
-<p>Lee mensajes recibidos.</p>
+<p>Reads received messages.</p>
 <pre><code class="language-json">{
   &quot;limit&quot;: 20,
   &quot;unread_only&quot;: false
 }
 </code></pre>
 <h3 id="collision_check"><code>collision_check</code></h3>
-<p>Detecta archivos modificados por múltiples sesiones en los últimos 5 minutos.</p>
+<p>Detects files modified by multiple sessions in the last 5 minutes.</p>
 <pre><code class="language-json">{
   &quot;window_seconds&quot;: 300
 }
 </code></pre>
 <hr />
-<h2 id="pdb-process-database-la-memoria-del-agente">🧠 PDB — Process Database (La Memoria del Agente)</h2>
+<h2 id="pdb-process-database-the-agents-memory">🧠 PDB — Process Database (The Agent's Memory)</h2>
 <blockquote>
-<p><strong>23 tools</strong> · SQLite B-tree · Dual KV+SQL · Herencia MUMPS (1966)
-15.5 μs GET · 30.8 μs SET · 81 MB de memoria persistente en este repo</p>
+<p><strong>23 tools</strong> · SQLite B-tree · Dual KV+SQL · MUMPS heritage (1966)
+15.5 μs GET · 30.8 μs SET · 81 MB of persistent memory in this repo</p>
 </blockquote>
-<h3 id="que-es">¿Qué es?</h3>
-<p>Una base de datos jerárquica clave-valor con superpoderes de SQL. Sin esquemas, sin migraciones, sin DDL. El agente guarda datos como árboles:</p>
-<pre><code>^STATE(&quot;session:abc&quot;,&quot;chain:42&quot;,&quot;thought&quot;)     = &quot;...&quot;    ← cadenas de razonamiento
+<h3 id="what-is-it">What is it?</h3>
+<p>A hierarchical key-value database with SQL superpowers. No schemas, no migrations, no DDL. The agent stores data as trees:</p>
+<pre><code>^STATE(&quot;session:abc&quot;,&quot;chain:42&quot;,&quot;thought&quot;)     = &quot;...&quot;    ← reasoning chains
 ^STATE(&quot;global:objective:6&quot;)                     = {...}    ← agent loop objectives
-^STATE(&quot;global:task:99&quot;)                         = {...}    ← tareas kanban
-^CASITY(&quot;consent&quot;,&quot;device&quot;,&quot;AA:BB:CC:DD:EE:02&quot;) = true     ← escaneos WiFi
-^SCRATCH(&quot;current_project&quot;)                      = &quot;Casity&quot; ← memoria efímera
+^STATE(&quot;global:task:99&quot;)                         = {...}    ← kanban tasks
+^CASITY(&quot;consent&quot;,&quot;device&quot;,&quot;AA:BB:CC:DD:EE:02&quot;) = true     ← WiFi scans
+^SCRATCH(&quot;current_project&quot;)                      = &quot;Casity&quot; ← ephemeral memory
 </code></pre>
-<p>Cada <code>^NS(sub1,sub2,...)=value</code> es un nodo en un B-tree. La primary key <code>(ns, subkey)</code> <strong>es</strong> el índice.</p>
-<h3 id="por-que-existe">¿Por qué existe?</h3>
-<p><strong>1966 — MUMPS en el Massachusetts General Hospital.</strong> Inventaron los "globals": árboles jerárquicos persistente sin esquemas. Con <code>SET</code>, <code>GET</code>, <code>ORDER</code> (next/prev hermano), <code>DATA</code> (¿existe? ¿tiene hijos?), <code>KILL</code> (borra subárbol). Las mismas 7 operaciones que tenemos hoy.</p>
-<p>MUMPS se adelantó 30 años: jerárquico antes que MongoDB, atómico antes que Redis, sin esquemas antes que cualquier NoSQL. <strong>Epic, el sistema de salud de EEUU, aún corre en MUMPS.</strong> La VA, Kaiser, NHS — todos.</p>
-<p>Pero MUMPS tenía sintaxis críptica, era propietario y no tenía SQL.</p>
-<p><strong>2026 — PDB sobre SQLite.</strong> Cogemos el modelo MUMPS y lo ejecutamos sobre SQLite. La tabla <code>_globals(ns, subkey, value)</code> es un B-tree puro. Las tools KV navegan el árbol (<code>$ORDER</code>, <code>$DATA</code>), el SQL lo consulta plano (<code>SELECT</code>, <code>GROUP BY</code>, <code>JOIN</code>). El LLM elige.</p>
-<h3 id="metricas-en-vivo">Métricas en vivo</h3>
+<p>Each <code>^NS(sub1,sub2,...)=value</code> is a node in a B-tree. The primary key <code>(ns, subkey)</code> <strong>is</strong> the index.</p>
+<h3 id="why-does-it-exist">Why does it exist?</h3>
+<p><strong>1966 — MUMPS at Massachusetts General Hospital.</strong> They invented "globals": persistent hierarchical trees with no schemas. With <code>SET</code>, <code>GET</code>, <code>ORDER</code> (next/previous sibling), <code>DATA</code> (does it exist? does it have children?), <code>KILL</code> (deletes a subtree). The same 7 operations we have today.</p>
+<p>MUMPS was 30 years ahead of its time: hierarchical before MongoDB, atomic before Redis, schema-less before any NoSQL. <strong>Epic, the US healthcare system, still runs on MUMPS.</strong> The VA, Kaiser, NHS — all of them.</p>
+<p>But MUMPS had cryptic syntax, was proprietary, and had no SQL.</p>
+<p><strong>2026 — PDB on top of SQLite.</strong> We take the MUMPS model and run it on top of SQLite. The <code>_globals(ns, subkey, value)</code> table is a pure B-tree. The KV tools navigate the tree (<code>$ORDER</code>, <code>$DATA</code>), SQL queries it flat (<code>SELECT</code>, <code>GROUP BY</code>, <code>JOIN</code>). The LLM chooses.</p>
+<h3 id="live-metrics">Live metrics</h3>
 <div class="tabla"><table>
 <thead>
 <tr>
-<th>Operación</th>
-<th style="text-align: center;">Latencia</th>
+<th>Operation</th>
+<th style="text-align: center;">Latency</th>
 <th style="text-align: center;">Throughput</th>
 </tr>
 </thead>
@@ -472,37 +473,37 @@ pattern_match(description=&quot;null pointer in async callback&quot;)
 <tr>
 <td>GET (exact key)</td>
 <td style="text-align: center;"><strong>15.5 μs</strong></td>
-<td style="text-align: center;">64,700/seg</td>
+<td style="text-align: center;">64,700/sec</td>
 </tr>
 <tr>
-<td>SET (1 nivel)</td>
+<td>SET (1 level)</td>
 <td style="text-align: center;"><strong>30.8 μs</strong></td>
-<td style="text-align: center;">32,500/seg</td>
+<td style="text-align: center;">32,500/sec</td>
 </tr>
 <tr>
-<td>SET (3 niveles)</td>
+<td>SET (3 levels)</td>
 <td style="text-align: center;"><strong>56.2 μs</strong></td>
-<td style="text-align: center;">17,800/seg</td>
+<td style="text-align: center;">17,800/sec</td>
 </tr>
 <tr>
-<td>$DATA (existe)</td>
+<td>$DATA (exists)</td>
 <td style="text-align: center;"><strong>33.9 μs</strong></td>
-<td style="text-align: center;">29,500/seg</td>
+<td style="text-align: center;">29,500/sec</td>
 </tr>
 <tr>
 <td>$INCREMENT</td>
 <td style="text-align: center;"><strong>96.0 μs</strong></td>
-<td style="text-align: center;">10,400/seg</td>
+<td style="text-align: center;">10,400/sec</td>
 </tr>
 <tr>
-<td>KILL (subárbol)</td>
+<td>KILL (subtree)</td>
 <td style="text-align: center;"><strong>26.7 μs</strong></td>
-<td style="text-align: center;">37,500/seg</td>
+<td style="text-align: center;">37,500/sec</td>
 </tr>
 <tr>
 <td>$ORDER (next sibling)</td>
 <td style="text-align: center;"><strong>~5 μs</strong></td>
-<td style="text-align: center;">~200,000/seg</td>
+<td style="text-align: center;">~200,000/sec</td>
 </tr>
 <tr>
 <td>Batch (2,476 records)</td>
@@ -516,26 +517,26 @@ pattern_match(description=&quot;null pointer in async callback&quot;)
 </tr>
 </tbody>
 </table></div>
-<p>Benchmark: 100K iteraciones, SQLite WAL, stdio JSON-RPC (SHM es 20× más lento para KV).</p>
+<p>Benchmark: 100K iterations, SQLite WAL, stdio JSON-RPC (SHM is 20× slower for KV).</p>
 <h3 id="dual-interface">Dual Interface</h3>
-<pre><code class="language-python"># KV — navegación jerárquica (MUMPS-style)
+<pre><code class="language-python"># KV — hierarchical navigation (MUMPS-style)
 pdb_order(ns=&quot;STATE&quot;, subs=[&quot;session:abc&quot;,&quot;chain&quot;])   → next chain ID
-pdb_data(ns=&quot;STATE&quot;, subs=[&quot;session:abc&quot;])             → 10 (tiene hijos, sin valor)
+pdb_data(ns=&quot;STATE&quot;, subs=[&quot;session:abc&quot;])             → 10 (has children, no value)
 
-# SQL — análisis plano
+# SQL — flat analytics
 pdb_query(&quot;SELECT ns, COUNT(*) as n FROM _globals GROUP BY ns&quot;)
 pdb_query(&quot;SELECT value FROM _globals WHERE value LIKE '%error%'&quot;)
 </code></pre>
-<h3 id="por-que-no-usar-redis-mongodb-postgresql">¿Por qué no usar Redis / MongoDB / PostgreSQL?</h3>
+<h3 id="why-not-use-redis-mongodb-postgresql">Why not use Redis / MongoDB / PostgreSQL?</h3>
 <div class="tabla"><table>
 <thead>
 <tr>
-<th>Sistema</th>
-<th style="text-align: center;">Sin esquema</th>
-<th style="text-align: center;">Jerárquico</th>
+<th>System</th>
+<th style="text-align: center;">Schema-less</th>
+<th style="text-align: center;">Hierarchical</th>
 <th style="text-align: center;">ACID</th>
 <th style="text-align: center;">SQL</th>
-<th style="text-align: center;">Latencia GET</th>
+<th style="text-align: center;">GET latency</th>
 </tr>
 </thead>
 <tbody>
@@ -572,7 +573,7 @@ pdb_query(&quot;SELECT value FROM _globals WHERE value LIKE '%error%'&quot;)
 <td style="text-align: center;">~100 μs</td>
 </tr>
 <tr>
-<td>SQLite plano</td>
+<td>Plain SQLite</td>
 <td style="text-align: center;">❌</td>
 <td style="text-align: center;">❌</td>
 <td style="text-align: center;">✅</td>
@@ -581,14 +582,14 @@ pdb_query(&quot;SELECT value FROM _globals WHERE value LIKE '%error%'&quot;)
 </tr>
 </tbody>
 </table></div>
-<p>PDB es el único que junta los cuatro: sin esquemas + jerárquico + ACID + SQL.</p>
-<h3 id="en-una-linea">En una línea</h3>
+<p>PDB is the only one that combines all four: schema-less + hierarchical + ACID + SQL.</p>
+<h3 id="in-one-line">In one line</h3>
 <blockquote>
-<p><em>SQLite's B-tree es el mismo concepto que los globals de MUMPS — solo que 60 años más barato, más rápido, y con SQL.</em></p>
+<p><em>SQLite's B-tree is the same concept as MUMPS globals — just 60 years cheaper, faster, and with SQL.</em></p>
 </blockquote>
-<p>Ver también: <a href="https://github.com/GonzaloMonzonC/lumen-protocol/blob/main/implementations/mcp-servers/pdb/README.md"><code>implementations/mcp-servers/pdb/</code></a> | <a href="https://github.com/GonzaloMonzonC/lumen-protocol/blob/main/implementations/mcp-servers/docs/TOOLS_GUIDE.md#pdb-database">TOOLS_GUIDE → PDB section</a></p>
+<p>See also: <a href="https://github.com/GonzaloMonzonC/lumen-protocol/blob/main/implementations/mcp-servers/pdb/README.md"><code>implementations/mcp-servers/pdb/</code></a> | <a href="https://github.com/GonzaloMonzonC/lumen-protocol/blob/main/implementations/mcp-servers/docs/TOOLS_GUIDE.md#pdb-database">TOOLS_GUIDE → PDB section</a></p>
 <hr />
-<h2 id="flujo-de-trabajo-multi-agente">🏗️ Flujo de Trabajo Multi-Agente</h2>
+<h2 id="multi-agent-workflow">🏗️ Multi-Agent Workflow</h2>
 <pre><code>┌──────────────────────────────────────────────────────────┐
 │                 LUMEN Cognitive OS Dashboard              │
 │  ┌─────────┐ ┌──────────┐ ┌───────────┐ ┌────────────┐ │
@@ -603,7 +604,7 @@ pdb_query(&quot;SELECT value FROM _globals WHERE value LIKE '%error%'&quot;)
 │  └─────────────────────┬──────────────────────────────┘  │
 │         │              │              │                    │
 │    ┌────▼───┐    ┌─────▼────┐    ┌───▼─────┐           │
-│    │ Agente │    │  Agente  │    │ Agente  │           │
+│    │ Agent  │    │  Agent   │    │ Agent   │           │
 │    │   A    │◄──►│    B     │◄──►│    N    │           │
 │    └────────┘    └──────────┘    └─────────┘           │
 └──────────────────────────────────────────────────────────┘
@@ -613,16 +614,16 @@ pdb_query(&quot;SELECT value FROM _globals WHERE value LIKE '%error%'&quot;)
 <div class="tabla"><table>
 <thead>
 <tr>
-<th>Fase</th>
-<th>Estado</th>
+<th>Phase</th>
+<th>Status</th>
 <th>Features</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong>A — Wiki Mental</strong></td>
+<td><strong>A — Mental Wiki</strong></td>
 <td>✅</td>
-<td>HTTP CRUD <code>/model</code>, <code>properties</code> en model_add, dashboard editor</td>
+<td>HTTP CRUD <code>/model</code>, <code>properties</code> in model_add, dashboard editor</td>
 </tr>
 <tr>
 <td><strong>B — Cross-Session</strong></td>
@@ -632,17 +633,17 @@ pdb_query(&quot;SELECT value FROM _globals WHERE value LIKE '%error%'&quot;)
 <tr>
 <td><strong>C — Cognitive OS</strong></td>
 <td>✅</td>
-<td><code>_global_patterns</code>, <code>collision_check</code>, <code>session_list</code> warnings, persistencia</td>
+<td><code>_global_patterns</code>, <code>collision_check</code>, <code>session_list</code> warnings, persistence</td>
 </tr>
 <tr>
 <td><strong>D — Auto-Negotiation</strong></td>
 <td>🔮</td>
-<td>Agentes negocian automáticamente al detectar colisiones</td>
+<td>Agents negotiate automatically when collisions are detected</td>
 </tr>
 <tr>
 <td><strong>E — Distributed</strong></td>
 <td>🔮</td>
-<td>Múltiples instancias de thinking server con sync</td>
+<td>Multiple thinking server instances with sync</td>
 </tr>
 </tbody>
 </table></div>
@@ -650,24 +651,24 @@ pdb_query(&quot;SELECT value FROM _globals WHERE value LIKE '%error%'&quot;)
 <hr />
 <h2 id="rust-native-stack-july-2026">🦀 Rust Native Stack (July 2026)</h2>
 <blockquote>
-<p>El OS cognitivo ya no es solo Python + MCP. Ahora tenemos un runtime completo en Rust puro.</p>
+<p>The cognitive OS is no longer just Python + MCP. We now have a complete runtime in pure Rust.</p>
 </blockquote>
 <h3 id="crates">Crates</h3>
 <div class="tabla"><table>
 <thead>
 <tr>
 <th>Crate</th>
-<th>Propósito</th>
+<th>Purpose</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>lumen-m-light</code></td>
-<td>VM M (1,535 líneas): opcodes, compilador, tipos M</td>
+<td>M VM (1,535 lines): opcodes, compiler, M types</td>
 </tr>
 <tr>
 <td><code>lumen-pdb</code></td>
-<td>Storage nativo (redb): ^GLOBALS en Rust, sin SQLite</td>
+<td>Native storage (redb): ^GLOBALS in Rust, no SQLite</td>
 </tr>
 <tr>
 <td><code>lumen-mvm</code></td>
@@ -675,21 +676,21 @@ pdb_query(&quot;SELECT value FROM _globals WHERE value LIKE '%error%'&quot;)
 </tr>
 </tbody>
 </table></div>
-<h3 id="capacidades-nuevas-no-en-version-python">Capacidades nuevas (no en versión Python)</h3>
+<h3 id="new-capabilities-not-in-the-python-version">New capabilities (not in the Python version)</h3>
 <ul>
-<li><strong>Agent Loop nativo</strong>: código M con CHECK_MAILBOX → THINK → YIELD</li>
-<li><strong>LlmEngine</strong>: POST a cualquier API LLM desde Rust (sin Python)</li>
-<li><strong>PromptBuilder</strong>: construye prompts desde ^GLOBALS con límites ($ORDER)</li>
-<li><strong>ResponseParser</strong>: extrae <code>m /</code>tool / ```msg de respuestas LLM</li>
-<li><strong>ToolDispatch</strong>: tool calls no bloqueantes vía mpsc channel</li>
-<li><strong>Device 8 (HTTP)</strong>: <code>O 8:"GET url"</code> con reqwest async</li>
-<li><strong>Device 9 (Webhook)</strong>: <code>O 9:":8767"</code> con servidor axum</li>
-<li><strong>WAITING state</strong>: back-off 100ms, wake-up por mailbox</li>
-<li><strong>Persistencia</strong>: jobs en ^PROCESSES sobreviven reinicio del nodo</li>
+<li><strong>Native Agent Loop</strong>: M code with CHECK_MAILBOX → THINK → YIELD</li>
+<li><strong>LlmEngine</strong>: POST to any LLM API from Rust (no Python)</li>
+<li><strong>PromptBuilder</strong>: builds prompts from ^GLOBALS with limits ($ORDER)</li>
+<li><strong>ResponseParser</strong>: extracts <code>m /</code>tool / ```msg from LLM responses</li>
+<li><strong>ToolDispatch</strong>: non-blocking tool calls via mpsc channel</li>
+<li><strong>Device 8 (HTTP)</strong>: <code>O 8:"GET url"</code> with async reqwest</li>
+<li><strong>Device 9 (Webhook)</strong>: <code>O 9:":8767"</code> with axum server</li>
+<li><strong>WAITING state</strong>: 100ms back-off, wake-up via mailbox</li>
+<li><strong>Persistence</strong>: jobs in ^PROCESSES survive node restart</li>
 </ul>
-<p>Ver <a href="https://github.com/GonzaloMonzonC/lumen-protocol/blob/main/ARCHITECTURE.md">ARCHITECTURE.md</a> para el detalle completo de capas, módulos y tests.</p>
+<p>See <a href="https://github.com/GonzaloMonzonC/lumen-protocol/blob/main/ARCHITECTURE.md">ARCHITECTURE.md</a> for the complete detail of layers, modules and tests.</p>
 <hr />
-<h2 id="referencias">📚 Referencias</h2>
+<h2 id="references">📚 References</h2>
 <ul>
 <li><a href="https://github.com/GonzaloMonzonC/lumen-protocol/blob/main/implementations/mcp-servers/thinking/README.md">Thinking Server README</a></li>
 <li><a href="https://github.com/GonzaloMonzonC/lumen-protocol/blob/main/implementations/mcp-servers/README.md">MCP Servers README</a></li>

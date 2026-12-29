@@ -383,6 +383,33 @@ def main() -> int:
     (out / "robots.txt").write_text(
         "User-agent: *\nAllow: /\nSitemap: %s/sitemap.xml\n" % BASE, encoding="utf-8", newline="\n")
     (out / "_headers").write_text("/*\n  X-Content-Type-Options: nosniff\n", encoding="utf-8")
+    # 29-dic-2026: _redirects para las URLs que cambiaron al normalizar la
+    # convencion de idioma (X_EN.md -> X.md, CASOS_USO_AGENTES -> AGENT_USE_CASES_ES).
+    _red = [
+        ("/architecture/COGNITIVE_OS_EN", "/architecture/cognitive_os"),
+        ("/architecture/PLAN_EVOLUCION_EN", "/architecture/plan_evolucion"),
+        ("/architecture/RAG-EMBEDDINGS_EN", "/architecture/rag-embeddings"),
+        ("/architecture/RAG-MVM-NATIVA_EN", "/architecture/rag-mvm-nativa"),
+        ("/architecture/ROADMAP_MLIGHT_EN", "/architecture/roadmap_mlight"),
+        ("/operations/GUIA_VM_API_EN", "/operations/guia_vm_api"),
+        ("/protocol/DDP-INDICE_EN", "/protocol/ddp-indice"),
+        ("/research/ESTADO-REAL-POR-AFIRMACION_EN", "/research/estado-real-por-afirmacion"),
+        ("/security/tls-ml-dsa_EN", "/security/tls-ml-dsa"),
+        ("/architecture/casos_uso_agentes", "/architecture/agent_use_cases_es"),
+        ("/architecture/CASOS_USO_AGENTES", "/architecture/agent_use_cases_es"),
+        ("/architecture/cognitive_os_en", "/architecture/cognitive_os"),
+        ("/architecture/plan_evolucion_en", "/architecture/plan_evolucion"),
+        ("/architecture/rag-embeddings_en", "/architecture/rag-embeddings"),
+        ("/architecture/rag-mvm-nativa_en", "/architecture/rag-mvm-nativa"),
+        ("/architecture/roadmap_mlight_en", "/architecture/roadmap_mlight"),
+        ("/operations/guia_vm_api_en", "/operations/guia_vm_api"),
+        ("/protocol/ddp-indice_en", "/protocol/ddp-indice"),
+        ("/research/estado-real-por-afirmacion_en", "/research/estado-real-por-afirmacion"),
+        ("/security/tls-ml-dsa_en", "/security/tls-ml-dsa"),
+    ]
+    (out / "_redirects").write_text(
+        "".join("%s %s 301\n" % (a, b) for a, b in _red), encoding="utf-8", newline="\n")
+
     # 29-dic-2026: i18n.js (boton EN/ES de la interfaz) - vive en tools/ y se copia
     _i = pathlib.Path(__file__).resolve().parent / "i18n.js"
     if _i.exists():

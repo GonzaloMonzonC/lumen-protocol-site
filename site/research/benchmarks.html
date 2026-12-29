@@ -112,6 +112,12 @@ hr{border:none;border-top:1px solid var(--line);margin:2em 0}
 <td>✅ <strong>Current.</strong> Median + range across 5 passes, CPU load measured before/after.</td>
 </tr>
 <tr>
+<td><a href="#diciembre-2026-motor-en-el-asus">Diciembre 2026 — motor en el asus</a></td>
+<td>asus, Windows</td>
+<td><strong>2026-12-29</strong></td>
+<td>✅ Current for M-Light changes of 25–29 Dec.</td>
+</tr>
+<tr>
 <td><a href="#micro-operations-microseconds">Micro-operations</a></td>
 <td>mixed</td>
 <td>2026</td>
@@ -278,6 +284,54 @@ mmap 256MB). BD scratch sin triggers/índices; un commit por SET como hace
 <p>Referencia pre-WAL en producción: ~115-130 SET/s (bloqueo escritor↔lectores).
 El salto real de la API es ~120×. WAL es persistente en el fichero de BD:
 las conexiones que no tocan el pragma lo heredan automáticamente.</p>
+<h2 id="diciembre-2026-motor-en-el-asus">Diciembre 2026 — motor en el asus</h2>
+<p>Medido en el <strong>asus</strong> (Windows, <code>lumen-mvm</code> sobre la PDB del inmo) al aplicar los
+cambios de M-Light del 25–29 de diciembre. No es un banco aislado: son las cifras
+de rutinas reales antes y después del cambio.</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Qué cambió</th>
+<th style="text-align: right;">Antes</th>
+<th style="text-align: right;">Después</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Value::String(Arc&lt;String&gt;)</code> + atajo de concatenación (<code>X = X _ resto</code>) — TW4</td>
+<td style="text-align: right;">491 ms</td>
+<td style="text-align: right;"><strong>243 ms</strong></td>
+</tr>
+<tr>
+<td>igual, antes de los atajos</td>
+<td style="text-align: right;">35,6 s</td>
+<td style="text-align: right;">491 ms</td>
+</tr>
+<tr>
+<td><code>$O</code>: tope de la caché de hijos 32 → 65536</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">scan <strong>1,55–2,3×</strong> más rápido</td>
+</tr>
+<tr>
+<td><code>^HTTP</code> solo en RAM (antes en LMDB) — escribir un cuerpo de respuesta</td>
+<td style="text-align: right;">33 s</td>
+<td style="text-align: right;"><strong>ms</strong></td>
+</tr>
+<tr>
+<td>ruta <code>estado</code></td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">218 ms</td>
+</tr>
+<tr>
+<td>ruta <code>boot</code></td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">5,1 s</td>
+</tr>
+</tbody>
+</table></div>
+<p>Notas: <code>Arc&lt;str&gt;</code> (inmutable) lo empeoró (19,8 s) — por eso <code>Arc&lt;String&gt;</code>. El tope
+65536 y <code>enumerate_children</code> con un cursor (<code>prefix_iter</code>) van en el mismo cambio.
+<code>$JUSTIFY</code> con widths grandes (65536) fue un arreglo de pánico, no de velocidad.</p>
 <h2 id="micro-operations-microseconds">Micro-operations (microseconds)</h2>
 <div class="tabla"><table>
 <thead>

@@ -89,6 +89,10 @@ nav.arbol a{display:block;padding:4px 8px 4px 14px;border-radius:6px;color:var(-
  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 nav.arbol a:hover{background:#14141d;color:var(--tx);text-decoration:none}
 nav.arbol a.act{background:#22d3ee14;color:var(--cyan)}
+nav.arbol details.lg{margin:1px 0 1px 6px;border-left:1px solid #1a1a26;padding-left:4px}
+nav.arbol details.lg summary{font-size:11px;color:#6b7280;padding:3px 6px}
+nav.arbol details.lg summary b{color:#9ca3af;letter-spacing:.5px}
+nav.arbol details.lg a{padding-left:10px;font-size:12.5px}
 main{padding:26px 30px 80px;max-width:900px;min-width:0}
 h1{font-size:1.85rem;line-height:1.2;margin:.2em 0 .7em;color:var(--tx);letter-spacing:-.02em}
 h2{font-size:1.28rem;margin:1.7em 0 .5em;color:var(--tx);border-top:1px solid var(--line);
@@ -253,12 +257,28 @@ def main() -> int:
                 ultimo = carpeta.split("/")[-1]
                 etiqueta = {"adr": "ADR", "papers": "Papers"}.get(ultimo, ultimo.capitalize())
             abierto = " open" if posixpath.dirname(actual) == carpeta else ""
-            enlaces = "".join(
-                '<a class="%s" href="%s">%s</a>'
-                % ("act" if rel == actual else "", mapa[rel], html.escape(t))
-                for rel, t in items)
+            # 29-dic-2026: separar los enlaces por IDIOMA (EN / ES). Antes salian
+            # los pares mezclados (ingles y espanol seguidos) y el indice parecia
+            # un pupurri. Los docs sin pareja van al grupo de su idioma.
+            grupos = {"en": [], "es": []}
+            for rel, titulo in items:
+                lang_doc = "en" if (rel.endswith("_EN.md") or rel in EN_DOCS) else "es"
+                grupos[lang_doc].append((rel, titulo))
+            def _enlaces(ls):
+                return "".join(
+                    '<a class="%s" href="%s">%s</a>'
+                    % ("act" if rel == actual else "", mapa[rel], html.escape(t))
+                    for rel, t in ls)
+            def _grupo(lang, ls):
+                if not ls:
+                    return ""
+                etq = "EN" if lang == "en" else "ES"
+                puede = " open" if any(rel == actual for rel, _ in ls) else ""
+                return "<details class=\"lg\"%s><summary><b>%s</b> (%d)</summary>%s</details>" % (
+                    puede, etq, len(ls), _enlaces(ls))
+            cuerpo_grupos = _grupo("en", grupos["en"]) + _grupo("es", grupos["es"])
             bloques.append("<details%s><summary>%s <span style='color:#4b5563'>(%d)</span></summary>%s</details>"
-                           % (abierto, html.escape(etiqueta), len(items), enlaces))
+                           % (abierto, html.escape(etiqueta), len(items), cuerpo_grupos))
         return "".join(bloques)
 
     def resolver_enlaces(texto: str, rel: str) -> str:

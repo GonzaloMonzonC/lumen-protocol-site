@@ -111,6 +111,19 @@ programa pequeño de gestión —lo que se pide a menudo— el ciclo es despropo
 <pre><code>ENTRADA   ^HTTP(&quot;req&quot;,&quot;metodo&quot;/&quot;ruta&quot;/&quot;query&quot;/&quot;cuerpo&quot;)
 SALIDA    ^HTTP(&quot;res&quot;,&quot;estado&quot;/&quot;tipo&quot;/&quot;cuerpo&quot;)
 </code></pre>
+<blockquote>
+<p><strong>ENMIENDA (28-dic-2026): la global lleva el id de la petición.</strong>
+<code>^HTTP("req", …)</code> era <strong>un solo juego de globales para todo el nodo</strong> y el serve
+atiende cada conexión en su hilo: dos peticiones a la vez <strong>se pisaban</strong> el cuerpo
+y la respuesta (medido: <code>boot</code>+<code>gestiones</code>+<code>cambios</code>+<code>altas</code> en paralelo →
+<code>cambios</code>/<code>altas</code> devolvían 200 con 0 bytes). Ahora:</p>
+<p><code>$1 = id de petición (monótono, por proceso)
+ENTRADA    ^HTTP(&lt;id&gt;,"req","metodo") (…,"ruta") (…,"query") (…,"cuerpo")
+SALIDA     ^HTTP(&lt;id&gt;,"res","estado") ("tipo")   ("cuerpo")</code></p>
+<p>El id entra en la rutina como <code>$1</code> (<code>D ^RUTINA(id)</code>) y en <code>$J</code> (job_id). Además
+cada petición corre en un <strong>host gemelo</strong> (su propio <code>^HTTP</code>, sin mutex), así que
+pueden ir en paralelo de verdad.</p>
+</blockquote>
 <p>Así una ruta la puede escribir cualquiera que sepa M, sin conocer el servidor.</p>
 <h2 id="la-duda-de-seguridad-y-lo-que-la-resolvio">La duda de seguridad, y lo que la resolvió</h2>
 <p>Ejecutar una rutina desde HTTP es <strong>ejecución remota</strong>. El riesgo real no es el

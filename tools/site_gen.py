@@ -376,9 +376,13 @@ def main() -> int:
     (out / "search.json").write_text(json.dumps(indice_busqueda, ensure_ascii=False),
                                      encoding="utf-8")
     rutas = [i["u"] for i in indice_busqueda]
+    # 29-dic-2026: URLs SIN .html A PROPOSITO. Cloudflare Pages hace 308 de
+    # /x.html -> /x, asi que el canonico no lleva extension; un sitemap con
+    # .html apunta a URLs que redirigen. NO añadir .html "para arreglarlo".
     (out / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-        + "".join("  <url><loc>%s%s</loc></url>\n" % (BASE, r) for r in rutas)
+        + "".join("  <url><loc>%s%s</loc></url>\n" % (BASE, r[:-5] if r.endswith(".html") else r)
+                  for r in rutas)
         + "</urlset>\n", encoding="utf-8", newline="\n")
     (out / "robots.txt").write_text(
         "User-agent: *\nAllow: /\nSitemap: %s/sitemap.xml\n" % BASE, encoding="utf-8", newline="\n")

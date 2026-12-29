@@ -94,9 +94,13 @@ hr{border:none;border-top:1px solid var(--line);margin:2em 0}
     <div class="aviso"><span data-en="This document is written in Spanish (no English translation yet)." data-es="Este documento está en español (sin traducción al inglés todavía)."></span></div>
     <h1 id="extensiones-nativas-cc-en-el-mvm-diseno-28-dic-2026">Extensiones nativas C/C++ en el MVM — diseño (28-dic-2026)</h1>
 <blockquote>
-<p><strong>Estado: fases 0 y 1 ✅ hechas</strong> (el device <code>ext:*</code> existe: <code>ext:call</code>,
-<code>ext:list</code>, <code>ext:info</code> en <code>lumen-m-light/src/ext.rs</code>). Pendientes: fase 2 (un
-gap real medible) y fase 3 (<code>ext:info</code> en <code>/estado</code> y el panel). Ver «Plan».</p>
+<p><strong>Estado: implementado (fases 0, 1 y 3 ✅)</strong>. El device <code>ext:*</code> existe
+(<code>ext:call</code>, <code>ext:list</code>, <code>ext:info</code> en <code>lumen-m-light/src/ext.rs</code>), y su
+<code>ext:info</code> se ve en el <code>/health</code> del nodo (campo <code>ext</code>) y en el <code>/panel</code>
+(tarjeta «Librerias nativas (ext)»).</p>
+<p>Queda <strong>fase 2</strong> (usar UN gap real medible: Vulkan/OpenBLAS/numpy…): es
+<em>posible</em>, no requisito — se elige cuando haya una necesidad medida.
+Ver «Plan».</p>
 </blockquote>
 <h2 id="que-es">Qué es</h2>
 <p>Que el MVM pueda <strong>cargar librerías nativas (<code>.dll</code>/<code>.so</code>) y llamar sus funciones
@@ -307,7 +311,11 @@ Si el nodo es ARM y la librería da binario ARM (lo normal), se copia y ya.</p>
   compila en wasm (dlopen) → <code>#[cfg(not(target_arch = "wasm32"))]</code>.</li>
 <li><strong>Fase 2</strong> — UN gap real y medible (sugerencia: OpenBLAS o CUDA para el bucle
   del cruce). <strong>pendiente</strong>.</li>
-<li><strong>Fase 3</strong> — <code>ext:info</code> en el <code>/estado</code> del nodo y en el panel. <strong>pendiente</strong>.</li>
+<li><strong>Fase 3</strong> — <code>ext:info</code> en el <code>/estado</code> del nodo y en el panel. — <strong>✅ hecho
+  (29-dic-2026)</strong>: <code>/health</code> expone <code>"ext"</code> (<code>lumen_mlight::ext::ext_info</code>) y el
+  <code>/panel</code> pinta la tarjeta «Librerias nativas (ext)»; feature <code>dll</code> añadido a
+  <code>lumen-mvm</code> (sin él <code>ext:*</code> no existía en el nodo). Verificado con el binario
+  en :8199: <code>/health</code> → <code>"ext":"{}"</code>, <code>/panel</code> → «ninguna libreria cargada».</li>
 </ul>
 <h2 id="tabla-de-decisiones-28-dic-2026">Tabla de decisiones (28-dic-2026)</h2>
 <div class="tabla"><table>

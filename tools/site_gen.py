@@ -225,7 +225,7 @@ def main() -> int:
         for carpeta in sorted(arbol):
             items = arbol[carpeta]
             if carpeta == ".":
-                etiqueta = '<span data-en="General" data-es="General">General</span>'
+                etiqueta = "General"
             else:
                 ultimo = carpeta.split("/")[-1]
                 etiqueta = {"adr": "ADR", "papers": "Papers"}.get(ultimo, ultimo.capitalize())

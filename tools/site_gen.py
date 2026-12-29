@@ -30,7 +30,7 @@ import sys
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from motor_gen import generar_motor  # noqa: E402
 
-BASE = "https://lumen-protocol.pages.dev"
+BASE = "https://lumen-protocol.cadences.app"
 REPO = "https://github.com/GonzaloMonzonC/lumen-protocol"
 BLOB = REPO + "/blob/main/"
 
@@ -288,6 +288,7 @@ def main() -> int:
         titulo = titulo_de(cuerpo_md, rel)
         url = mapa[rel]
         pagina = PLANTILLA.format(
+            lang=("en" if rel.endswith("_EN.md") else "es"),
             ndocs=len(ficheros), titulo=html.escape(titulo), css=CSS, js=JS_BUSCAR,
             nav=nav_html(rel), migas=migas, aviso=aviso, idioma=idioma,
             cuerpo=cuerpo,
@@ -320,6 +321,7 @@ def main() -> int:
             '<p><a href="%s">%s</a></p>' % (mapa[items[0][0]], html.escape(c))
             for c, items in sorted(arbol.items()) if c != ".")
     (out / "index.html").write_text(PLANTILLA.format(
+        lang="en",
         ndocs=len(ficheros), titulo="LUMEN Protocol — documentación", css=CSS, js=JS_BUSCAR,
         nav=nav_html(home_rel if "INDEX.md" in mapa else ficheros[0][0]),
         migas="", aviso="", idioma="", cuerpo=cuerpo,
@@ -345,7 +347,7 @@ def main() -> int:
 
 
 PLANTILLA = """<!doctype html>
-<html lang="es"><head><meta charset="utf-8">
+<html lang="{lang}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{titulo} · LUMEN Protocol</title>
 <style>{css}</style></head><body>

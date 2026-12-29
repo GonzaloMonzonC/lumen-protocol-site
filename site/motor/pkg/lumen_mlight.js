@@ -7,7 +7,7 @@
  * @param {string} code
  * @returns {Uint8Array}
  */
-function m_compile(code) {
+export function m_compile(code) {
     const ptr0 = passStringToWasm0(code, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
     const len0 = WASM_VECTOR_LEN;
     const ret = wasm.m_compile(ptr0, len0);
@@ -18,7 +18,6 @@ function m_compile(code) {
     wasm.__wbindgen_free(ret[0], ret[1] * 1, 1);
     return v2;
 }
-exports.m_compile = m_compile;
 
 /**
  * Execute compiled bytecode against in-memory ^GLOBALes.
@@ -32,7 +31,7 @@ exports.m_compile = m_compile;
  * @param {string} globals_json
  * @returns {string}
  */
-function m_execute(compiled, globals_json) {
+export function m_execute(compiled, globals_json) {
     let deferred4_0;
     let deferred4_1;
     try {
@@ -61,7 +60,6 @@ function m_execute(compiled, globals_json) {
         wasm.__wbindgen_free(deferred4_0, deferred4_1, 1);
     }
 }
-exports.m_execute = m_execute;
 
 /**
  * Ejecuta M y resuelve todas las esperas (LLM y usuario) por sí sola.
@@ -84,7 +82,7 @@ exports.m_execute = m_execute;
  * @param {Function | null} [user_cb]
  * @returns {Promise<any>}
  */
-function m_execute_async(compiled, globals_json, routines_json, llm_cb, user_cb) {
+export function m_execute_async(compiled, globals_json, routines_json, llm_cb, user_cb) {
     let ptr0, len0, ptr1, len1, ptr2, len2;
     try {
         ptr0 = passArray8ToWasm0(compiled, wasm.__wbindgen_malloc);
@@ -102,7 +100,6 @@ function m_execute_async(compiled, globals_json, routines_json, llm_cb, user_cb)
     const ret = wasm.m_execute_async(ptr0, len0, ptr1, len1, ptr2, len2, isLikeNone(llm_cb) ? 0 : addToExternrefTable0(llm_cb), isLikeNone(user_cb) ? 0 : addToExternrefTable0(user_cb));
     return ret;
 }
-exports.m_execute_async = m_execute_async;
 
 /**
  * Execute M code with preloaded ^GLOBAL data from a DDP server.
@@ -112,7 +109,7 @@ exports.m_execute_async = m_execute_async;
  * @param {string} writable_ns
  * @returns {string}
  */
-function m_execute_ddp(compiled, globals_json, writable_ns) {
+export function m_execute_ddp(compiled, globals_json, writable_ns) {
     let deferred5_0;
     let deferred5_1;
     try {
@@ -144,7 +141,6 @@ function m_execute_ddp(compiled, globals_json, writable_ns) {
         wasm.__wbindgen_free(deferred5_0, deferred5_1, 1);
     }
 }
-exports.m_execute_ddp = m_execute_ddp;
 
 /**
  * Execute and return full result: output + all variables + ^GLOBAL state.
@@ -153,7 +149,7 @@ exports.m_execute_ddp = m_execute_ddp;
  * @param {string} globals_json
  * @returns {string}
  */
-function m_execute_raw(compiled, globals_json) {
+export function m_execute_raw(compiled, globals_json) {
     let deferred4_0;
     let deferred4_1;
     try {
@@ -182,7 +178,6 @@ function m_execute_raw(compiled, globals_json) {
         wasm.__wbindgen_free(deferred4_0, deferred4_1, 1);
     }
 }
-exports.m_execute_raw = m_execute_raw;
 
 /**
  * Ejecuta (o REANAUDA con `state_json`) hasta yield o fin. Para el device
@@ -195,7 +190,7 @@ exports.m_execute_raw = m_execute_raw;
  * @param {string | null} [state_json]
  * @returns {string}
  */
-function m_execute_resume(compiled, globals_json, state_json) {
+export function m_execute_resume(compiled, globals_json, state_json) {
     let deferred5_0;
     let deferred5_1;
     try {
@@ -227,7 +222,6 @@ function m_execute_resume(compiled, globals_json, state_json) {
         wasm.__wbindgen_free(deferred5_0, deferred5_1, 1);
     }
 }
-exports.m_execute_resume = m_execute_resume;
 
 /**
  * Reanuda una ejecución cedida, con RUTINAS cargadas, y devuelve
@@ -242,7 +236,7 @@ exports.m_execute_resume = m_execute_resume;
  * @param {string} state_json
  * @returns {string}
  */
-function m_execute_resume_routines(compiled, globals_json, routines_json, state_json) {
+export function m_execute_resume_routines(compiled, globals_json, routines_json, state_json) {
     let deferred6_0;
     let deferred6_1;
     try {
@@ -277,7 +271,6 @@ function m_execute_resume_routines(compiled, globals_json, routines_json, state_
         wasm.__wbindgen_free(deferred6_0, deferred6_1, 1);
     }
 }
-exports.m_execute_resume_routines = m_execute_resume_routines;
 
 /**
  * Ejecuta bytecode M con GLOBALS y RUTINAS.
@@ -292,7 +285,7 @@ exports.m_execute_resume_routines = m_execute_resume_routines;
  * @param {string} routines_json
  * @returns {string}
  */
-function m_execute_routines(compiled, globals_json, routines_json) {
+export function m_execute_routines(compiled, globals_json, routines_json) {
     let deferred5_0;
     let deferred5_1;
     try {
@@ -324,7 +317,6 @@ function m_execute_routines(compiled, globals_json, routines_json) {
         wasm.__wbindgen_free(deferred5_0, deferred5_1, 1);
     }
 }
-exports.m_execute_routines = m_execute_routines;
 
 /**
  * Ejecuta bytecode M con GLOBALS + RUTINAS y devuelve `{state, globals}`.
@@ -341,7 +333,7 @@ exports.m_execute_routines = m_execute_routines;
  * @param {string} routines_json
  * @returns {string}
  */
-function m_execute_routines_out(compiled, globals_json, routines_json) {
+export function m_execute_routines_out(compiled, globals_json, routines_json) {
     let deferred5_0;
     let deferred5_1;
     try {
@@ -373,7 +365,6 @@ function m_execute_routines_out(compiled, globals_json, routines_json) {
         wasm.__wbindgen_free(deferred5_0, deferred5_1, 1);
     }
 }
-exports.m_execute_routines_out = m_execute_routines_out;
 
 /**
  * Inyecta el resultado de un job LLM (lo llama el JS tras llamar al gateway).
@@ -381,20 +372,19 @@ exports.m_execute_routines_out = m_execute_routines_out;
  * @param {number} id
  * @param {string} result
  */
-function m_llm_inject(id, result) {
+export function m_llm_inject(id, result) {
     const val2 = +id;
     const ptr0 = passStringToWasm0(result, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
     const len0 = WASM_VECTOR_LEN;
     wasm.m_llm_inject(val2, ptr0, len0);
 }
-exports.m_llm_inject = m_llm_inject;
 
 /**
  * Jobs LLM pendientes que el JS debe procesar (device WASM sin threads).
  * Devuelve JSON: [[id, provider, model, prompt, system], ...] y los marca como enviados.
  * @returns {string}
  */
-function m_llm_pending() {
+export function m_llm_pending() {
     let deferred1_0;
     let deferred1_1;
     try {
@@ -406,27 +396,25 @@ function m_llm_pending() {
         wasm.__wbindgen_free(deferred1_0, deferred1_1, 1);
     }
 }
-exports.m_llm_pending = m_llm_pending;
 
 /**
  * Inyecta la respuesta del humano al job user id.
  * @param {bigint} id
  * @param {string} answer
  */
-function m_user_inject(id, answer) {
+export function m_user_inject(id, answer) {
     const val2 = BigInt.asIntN(64, id);
     const ptr0 = passStringToWasm0(answer, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
     const len0 = WASM_VECTOR_LEN;
     wasm.m_user_inject(val2, ptr0, len0);
 }
-exports.m_user_inject = m_user_inject;
 
 /**
  * Jobs USER pendientes: $DEVICE("user:ask", pregunta) → el JS debe mostrar
  * la pregunta al humano. JSON: [[id, pregunta], ...]
  * @returns {string}
  */
-function m_user_pending() {
+export function m_user_pending() {
     let deferred1_0;
     let deferred1_1;
     try {
@@ -438,13 +426,12 @@ function m_user_pending() {
         wasm.__wbindgen_free(deferred1_0, deferred1_1, 1);
     }
 }
-exports.m_user_pending = m_user_pending;
 
 /**
  * Version string.
  * @returns {string}
  */
-function m_version() {
+export function m_version() {
     let deferred1_0;
     let deferred1_1;
     try {
@@ -456,7 +443,6 @@ function m_version() {
         wasm.__wbindgen_free(deferred1_0, deferred1_1, 1);
     }
 }
-exports.m_version = m_version;
 function __wbg_get_imports() {
     const import0 = {
         __proto__: null,
@@ -794,7 +780,15 @@ function takeFromExternrefTable0(idx) {
 
 let cachedTextDecoder = new TextDecoder('utf-8', { ignoreBOM: true });
 cachedTextDecoder.decode();
+const MAX_SAFARI_DECODE_BYTES = 2146435072;
+let numBytesDecoded = 0;
 function decodeText(bytes) {
+    numBytesDecoded += bytes.length;
+    if (numBytesDecoded >= MAX_SAFARI_DECODE_BYTES) {
+        cachedTextDecoder = new TextDecoder('utf-8', { ignoreBOM: true });
+        cachedTextDecoder.decode();
+        numBytesDecoded = bytes.length;
+    }
     return cachedTextDecoder.decode(bytes);
 }
 
@@ -813,9 +807,108 @@ if (!('encodeInto' in cachedTextEncoder)) {
 
 let WASM_VECTOR_LEN = 0;
 
-const wasmPath = `${__dirname}/lumen_mlight_bg.wasm`;
-const wasmBytes = require('fs').readFileSync(wasmPath);
-const wasmModule = new WebAssembly.Module(wasmBytes);
-let wasmInstance = new WebAssembly.Instance(wasmModule, __wbg_get_imports());
-let wasm = wasmInstance.exports;
-wasm.__wbindgen_start();
+let wasmModule, wasmInstance, wasm;
+function __wbg_finalize_init(instance, module) {
+    wasmInstance = instance;
+    wasm = instance.exports;
+    wasmModule = module;
+    cachedDataViewMemory0 = null;
+    cachedUint8ArrayMemory0 = null;
+    wasm.__wbindgen_start();
+    return wasm;
+}
+
+async function __wbg_load(module, imports) {
+    if (typeof Response === 'function' && module instanceof Response) {
+        if (!module.ok) {
+            throw new Error(`failed to fetch Wasm: ${module.status} ${module.statusText} fetching '${module.url}'`);
+        }
+
+        if (typeof WebAssembly.instantiateStreaming === 'function') {
+            try {
+                return await WebAssembly.instantiateStreaming(module, imports);
+            } catch (e) {
+                const validResponse = expectedResponseType(module.type);
+
+                if (validResponse && module.headers.get('Content-Type') !== 'application/wasm') {
+                    console.warn("`WebAssembly.instantiateStreaming` failed because your server does not serve Wasm with `application/wasm` MIME type. Falling back to `WebAssembly.instantiate` which is slower. Original error:\n", e);
+
+                } else { throw e; }
+            }
+        }
+
+        const bytes = await module.arrayBuffer();
+        return await WebAssembly.instantiate(bytes, imports);
+    } else {
+        const instance = await WebAssembly.instantiate(module, imports);
+
+        if (instance instanceof WebAssembly.Instance) {
+            return { instance, module };
+        } else {
+            return instance;
+        }
+    }
+
+    function expectedResponseType(type) {
+        switch (type) {
+            case 'basic': case 'cors': case 'default': return true;
+        }
+        return false;
+    }
+}
+
+function initSync(module) {
+    if (wasm !== undefined) return wasm;
+
+
+    if (module !== undefined) {
+        if (Object.getPrototypeOf(module) === Object.prototype) {
+            ({module} = module)
+        } else {
+            console.warn('using deprecated parameters for `initSync()`; pass a single object instead')
+        }
+    }
+
+    const imports = __wbg_get_imports();
+    if (!(module instanceof WebAssembly.Module)) {
+        module = new WebAssembly.Module(module);
+    }
+    const instance = new WebAssembly.Instance(module, imports);
+    return __wbg_finalize_init(instance, module);
+}
+
+let __wbg_init_promise;
+async function __wbg_init(module_or_path) {
+    if (wasm !== undefined) return wasm;
+    if (__wbg_init_promise === undefined) {
+        __wbg_init_promise = __wbg_init_once(module_or_path);
+        __wbg_init_promise.catch(() => { __wbg_init_promise = undefined; });
+    }
+    return __wbg_init_promise;
+}
+
+async function __wbg_init_once(module_or_path) {
+
+    if (module_or_path !== undefined) {
+        if (Object.getPrototypeOf(module_or_path) === Object.prototype) {
+            ({module_or_path} = module_or_path)
+        } else {
+            console.warn('using deprecated parameters for the initialization function; pass a single object instead')
+        }
+    }
+
+    if (module_or_path === undefined) {
+        module_or_path = new URL('lumen_mlight_bg.wasm', import.meta.url);
+    }
+    const imports = __wbg_get_imports();
+
+    if (typeof module_or_path === 'string' || (typeof Request === 'function' && module_or_path instanceof Request) || (typeof URL === 'function' && module_or_path instanceof URL)) {
+        module_or_path = fetch(module_or_path);
+    }
+
+    const { instance, module } = await __wbg_load(await module_or_path, imports);
+
+    return __wbg_finalize_init(instance, module);
+}
+
+export { initSync, __wbg_init as default };

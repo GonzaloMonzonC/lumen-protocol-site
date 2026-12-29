@@ -113,9 +113,11 @@ error: failed to run custom build command for `libsqlite3-sys v0.28.0`
 wasm-bindgen.</p>
 <p><strong>La solución NO es añadir <code>getrandom = { features = ["js"] }</code> al
 <code>Cargo.toml</code>.</strong> Basta con excluir <code>minreq</code> del build:</p>
-<pre><code class="language-bash">cargo build --release --target wasm32-unknown-unknown \
+<pre><code class="language-bash">cargo build --release --lib --target wasm32-unknown-unknown \
   --no-default-features --features wasm
 </code></pre>
+<p><code>--lib</code> (29-dic-2026): sin él cargo compila también los binarios del crate
+(<code>mvm-mcp-serve</code> usa <code>rusqlite</code>) y el build falla. <code>scripts/build_wasm.sh</code> ya lo pasa.</p>
 <p>Con eso, <code>minreq</code> (y toda su cadena) sale del grafo y no hace falta tocar
 ninguna dependencia. Verificado: el build limpio pasa sin parches.</p>
 <hr />

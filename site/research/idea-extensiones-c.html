@@ -93,6 +93,11 @@ hr{border:none;border-top:1px solid var(--line);margin:2em 0}
     <div class="migas"><a href="/">Documentación</a> / research</div>
     <div class="aviso"><span data-en="This document is written in Spanish (no English translation yet)." data-es="Este documento está en español (sin traducción al inglés todavía)."></span></div>
     <h1 id="extensiones-nativas-cc-en-el-mvm-diseno-28-dic-2026">Extensiones nativas C/C++ en el MVM — diseño (28-dic-2026)</h1>
+<blockquote>
+<p><strong>Estado: fases 0 y 1 ✅ hechas</strong> (el device <code>ext:*</code> existe: <code>ext:call</code>,
+<code>ext:list</code>, <code>ext:info</code> en <code>lumen-m-light/src/ext.rs</code>). Pendientes: fase 2 (un
+gap real medible) y fase 3 (<code>ext:info</code> en <code>/estado</code> y el panel). Ver «Plan».</p>
+</blockquote>
 <h2 id="que-es">Qué es</h2>
 <p>Que el MVM pueda <strong>cargar librerías nativas (<code>.dll</code>/<code>.so</code>) y llamar sus funciones
 desde M</strong>, con el mismo modelo de seguridad que el resto de devices.</p>
@@ -296,10 +301,13 @@ Si el nodo es ARM y la librería da binario ARM (lo normal), se copia y ya.</p>
 <li><strong>Fase 0</strong> (este documento) — ✅.</li>
 <li><strong>Fase 1</strong> — device mínimo: <code>ext:call</code> + <code>ext:info</code> + <code>ext:list</code> con una
   librería trivial (<code>suma</code>) compilada y una rutina M que la llame. Sin tocar lo
-  existente.</li>
+  existente. — <strong>✅ hecho (28-dic-2026)</strong>: los tres <code>ext:call</code> / <code>ext:list</code> /
+  <code>ext:info</code> están en <code>lumen-m-light/src/ext.rs</code> (device <code>ext</code> en <code>host.rs</code>),
+  con allowlist <code>^CONFIG("ext_allow")</code> y ruta <code>^CONFIG("ext_&lt;lib&gt;")</code>. NO
+  compila en wasm (dlopen) → <code>#[cfg(not(target_arch = "wasm32"))]</code>.</li>
 <li><strong>Fase 2</strong> — UN gap real y medible (sugerencia: OpenBLAS o CUDA para el bucle
-  del cruce).</li>
-<li><strong>Fase 3</strong> — <code>ext:info</code> en el <code>/estado</code> del nodo y en el panel.</li>
+  del cruce). <strong>pendiente</strong>.</li>
+<li><strong>Fase 3</strong> — <code>ext:info</code> en el <code>/estado</code> del nodo y en el panel. <strong>pendiente</strong>.</li>
 </ul>
 <h2 id="tabla-de-decisiones-28-dic-2026">Tabla de decisiones (28-dic-2026)</h2>
 <div class="tabla"><table>

@@ -214,6 +214,29 @@ def main() -> int:
     mapa = {rel: slug_de(rel) for rel, _ in ficheros}
     textos = {rel: f.read_text(encoding="utf-8", errors="replace") for rel, f in ficheros}
 
+    # 29-dic-2026: parejas de idioma desde docs/TRANSLATIONS.md (fuente de verdad).
+    # Cubre los 3 casos: X/X_EN, X/X_ES y nombres distintos (AGENT_USE_CASES/
+    # CASOS_USO_AGENTES). Solo se usan parejas cuyos DOS ficheros estan en el sitio.
+    PARES = {}
+    EN_DOCS = set()   # relativos a docs/ que estan EN INGLES (1a columna de TRANSLATIONS)
+    _tr = docs / "TRANSLATIONS.md"
+    if _tr.exists():
+        import re as _re
+        for _lin in _tr.read_text(encoding="utf-8", errors="replace").splitlines():
+            if not _lin.startswith("|") or "Pair" not in _lin:
+                continue
+            _links = _re.findall(r"\(([^)]+\.md)\)", _lin)
+            if len(_links) != 2:
+                continue
+            _en0 = posixpath.normpath(posixpath.join("docs", _re.sub(r"^\./", "", _links[0])))
+            _es0 = posixpath.normpath(posixpath.join("docs", _re.sub(r"^\./", "", _links[1])))
+            _en = _en0[5:] if _en0.startswith("docs/") else _en0
+            _es = _es0[5:] if _es0.startswith("docs/") else _es0
+            if _en in mapa and _es in mapa:
+                PARES[_en] = _es
+                PARES[_es] = _en
+                EN_DOCS.add(_en)
+
     # 2) árbol de navegación: carpeta -> [docs]
     arbol: dict[str, list[tuple[str, str]]] = {}
     for rel, _ in ficheros:
@@ -260,14 +283,18 @@ def main() -> int:
     for rel, origen in ficheros:
         carpeta = posixpath.dirname(rel)
         cuerpo_md = textos[rel]
-        # pareja de idioma
-        pareja = None
-        if rel.endswith("_EN.md"):
-            cand = rel[:-6] + ".md"
-            pareja = mapa.get(cand)
-        elif "_EN.md" not in rel:
-            cand = rel[:-3] + "_EN.md"
-            pareja = mapa.get(cand)
+        # pareja de idioma (29-dic-2026): NO basta con la convencion _EN.
+        # Hay 3: X.md/X_EN.md, README.md/README_ES.md y nombres distintos
+        # (AGENT_USE_CASES/CASOS_USO_AGENTES). La fuente de verdad es
+        # docs/TRANSLATIONS.md -> ahi estan todas las parejas y su idioma.
+        pareja = PARES.get(rel)
+        if pareja is None:
+            if rel.endswith("_EN.md"):
+                pareja = mapa.get(rel[:-6] + ".md")
+            elif rel.endswith("_ES.md"):
+                pareja = mapa.get(rel[:-6] + ".md")
+            elif "_EN.md" not in rel and "_ES.md" not in rel:
+                pareja = mapa.get(rel[:-3] + "_EN.md")
 
         migas = '<div class="migas"><a href="/">Documentación</a>'
         if carpeta:
@@ -284,18 +311,18 @@ def main() -> int:
                 aviso = '<div class="aviso">%s</div>' % texto
         # 29-dic-2026: si el documento NO esta en el idioma de la interfaz y no
         # tiene pareja, decirlo (no fingir que esta traducido)
-        _lang_doc = "en" if rel.endswith("_EN.md") else "es"
+        _lang_doc = "en" if (rel.endswith("_EN.md") or rel in EN_DOCS) else "es"
         if pareja:
             aviso += ('<div class="aviso"><span data-en="This document is also available in Spanish." '
                       'data-es="Este documento también está disponible en español."></span> '
-                      '<a class="idioma" href="%s">%s</a></div>' % (pareja, "ES" if rel.endswith("_EN.md") else "EN"))
+                      '<a class="idioma" href="%s">%s</a></div>' % (mapa.get(pareja, pareja), "ES" if rel.endswith("_EN.md") else "EN"))
         else:
             aviso += ('<div class="aviso"><span data-en="This document is written in Spanish (no English translation yet)." '
                       'data-es="Este documento está en español (sin traducción al inglés todavía)."></span></div>'
                       if _lang_doc == "es" else "")
 
         idioma = ('<a class="idioma" href="%s">%s</a>'
-                  % (pareja, "ES" if rel.endswith("_EN.md") else "EN")) if pareja else ""
+                  % (mapa.get(pareja, pareja), "ES" if rel.endswith("_EN.md") else "EN")) if pareja else ""
 
         md = resolver_enlaces(cuerpo_md, rel)
         cuerpo = markdown.markdown(md, extensions=["tables", "fenced_code", "toc", "sane_lists"])
@@ -303,7 +330,7 @@ def main() -> int:
         titulo = titulo_de(cuerpo_md, rel)
         url = mapa[rel]
         pagina = PLANTILLA.format(
-            lang=("en" if rel.endswith("_EN.md") else "es"),
+            lang=("en" if (rel.endswith("_EN.md") or rel in EN_DOCS) else "es"),
             ndocs=len(ficheros), titulo=html.escape(titulo), css=CSS, js=JS_BUSCAR,
             nav=nav_html(rel), migas=migas, aviso=aviso, idioma=idioma,
             cuerpo=cuerpo,

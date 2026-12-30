@@ -365,8 +365,12 @@ def main() -> int:
                     # que no significaba nada. Un <div> con el filtro de idioma
                     # (el CSS oculta el del otro idioma igual que un details).
                     return "<div class=\"lgb\" data-lg=\"%s\">%s</div>" % (lang, _enlaces(ls))
-                return "<details class=\"lg\" data-lg=\"%s\"%s><summary>(%d)</summary>%s</details>" % (
-                    lang, puede, len(ls), _cuerpo)
+                # 30-dic-2026: fuera el <details> tambien. Sin <summary> el
+                # navegador INYECTA uno que dice "Details" (se veia en la
+                # captura). Con subcategorias no hace falta desplegar nada:
+                # un <div> con el filtro de idioma, igual que las carpetas
+                # planas (clase lgb = bloque de idioma).
+                return "<div class=\"lgb\" data-lg=\"%s\">%s</div>" % (lang, _cuerpo)
             cuerpo_grupos = _grupo("en", grupos["en"]) + _grupo("es", grupos["es"])
             bloques.append("<details%s><summary>%s <span style='color:#4b5563'>(%d)</span></summary>%s</details>"
                            % (abierto, html.escape(etiqueta), len(items), cuerpo_grupos))

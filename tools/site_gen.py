@@ -90,6 +90,8 @@ nav.arbol a{display:block;padding:4px 8px 4px 14px;border-radius:6px;color:var(-
 nav.arbol a:hover{background:#14141d;color:var(--tx);text-decoration:none}
 nav.arbol a.act{background:#22d3ee14;color:var(--cyan)}
 nav.arbol details.lg{margin:1px 0 1px 6px;border-left:1px solid #1a1a26;padding-left:4px}
+/* 30-dic-2026: subtitulo de subcategoria en el nav (no desplegable) */
+nav.arbol .subcat{font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:#4b5563;padding:7px 8px 2px 14px;font-weight:600}
 nav.arbol details.lg summary{font-size:11px;color:#6b7280;padding:3px 6px}
 nav.arbol details.lg summary b{color:#9ca3af;letter-spacing:.5px}
 nav.arbol details.lg a{padding-left:10px;font-size:12.5px}
@@ -216,7 +218,10 @@ def main() -> int:
     for f in sorted(docs.rglob("*.md")):
         rel = f.relative_to(docs).as_posix()
         # 19-dic-2026: la nota de sesion nov23 y el libro de retiradas no salen en el sitio
-        if rel in ("history/ESTADO-sesion-nov23.md", "history/HISTORIAL.md"):
+        # 30-dic-2026: SUBCATEGORIAS.md es la config del nav, no un documento:
+        # no se publica como pagina (se lee antes de esto, en cargar_...).
+        if rel in ("history/ESTADO-sesion-nov23.md", "history/HISTORIAL.md",
+                   "SUBCATEGORIAS.md"):
             continue
         if any(part in SKIP_DIRS for part in rel.split("/")):
             continue
@@ -229,6 +234,14 @@ def main() -> int:
     # CASOS_USO_AGENTES). Solo se usan parejas cuyos DOS ficheros estan en el sitio.
     PARES = {}
     EN_DOCS = set()   # relativos a docs/ que estan EN INGLES (1a columna de TRANSLATIONS)
+    # 30-dic-2026: los README de carpeta NO estan en TRANSLATIONS.md, asi que
+    # no entraban en EN_DOCS y se clasificaban como espanol: el README_ES
+    # pisaba el README y solo aparecia una copia. Convencion general: un X.md
+    # que tenga su X_ES.md al lado ES el ingles.
+    for _r in list(mapa):
+        if _r.endswith(".md") and not _r.endswith("_ES.md") and not _r.endswith("_EN.md"):
+            if (_r[:-3] + "_ES.md") in mapa:
+                EN_DOCS.add(_r)
     _tr = docs / "TRANSLATIONS.md"
     if _tr.exists():
         import re as _re
@@ -252,6 +265,43 @@ def main() -> int:
     for rel, _ in ficheros:
         carpeta = posixpath.dirname(rel) or "."
         arbol.setdefault(carpeta, []).append((rel, titulo_de(textos[rel], rel)))
+
+    # 30-dic-2026: subcategorias del nav (docs/SUBCATEGORIAS.md -> fnmatch sobre
+    # el nombre sin .md). Si el fichero no esta, _SUBCAT = {} y el nav queda
+    # plano, igual que ayer.
+    _SUBCAT = {}
+    _suf = docs / "SUBCATEGORIAS.md"
+    if _suf.exists():
+        _act = None
+        for _l in _suf.read_text(encoding="utf-8").splitlines():
+            _s = _l.strip()
+            if not _s or _s.startswith(("#", ">")):
+                continue
+            if _s.startswith("[") and _s.endswith("]"):
+                _act = _s[1:-1].strip()
+                _SUBCAT.setdefault(_act, [])
+                continue
+            if _act and "=" in _s:
+                _e, _ps = _s.split("=", 1)
+                _pp = [x.strip().lower() for x in _ps.split(",") if x.strip()]
+                if _pp:
+                    _SUBCAT[_act].append((_e.strip(), _pp))
+
+    def _subcat_de(rel: str, reglas: list) -> str:
+        import fnmatch as _fn
+        _b = posixpath.basename(rel).lower()
+        if _b.endswith(".md"):
+            _b = _b[:-3]
+        # 30-dic-2026: la pareja ES lleva el sufijo _es; las reglas se escriben
+        # sobre el nombre base, asi que se quita antes de comparar (si no, el
+        # doc espanol caia en "Other" aunque su ingles estuviera clasificado).
+        if _b.endswith("_es"):
+            _b = _b[:-3]
+        for _e, _ps in reglas:
+            for _p in _ps:
+                if _fn.fnmatch(_b, _p):
+                    return _e
+        return "Other"
 
     def nav_html(actual: str) -> str:
         bloques = []
@@ -283,8 +333,29 @@ def main() -> int:
                 # poner "ES (13)" debajo de "ADR" sobraba (era el resto del
                 # indice hibrido de antes). El bloque sigue en el DOM, oculto.
                 puede = " open" if any(rel == actual for rel, _ in ls) else ""
+                # 30-dic-2026: si esta carpeta tiene subcategorias en
+                # SUBCATEGORIAS.md, se pintan como subtitulo gris (no
+                # desplegable) con sus enlaces debajo. Lo que no case cae en
+                # "Other": es la senal de que el fichero se quedo viejo.
+                _reglas = _SUBCAT.get(carpeta, [])
+                if _reglas:
+                    # 30-dic-2026: el README de la carpeta es el indice, no un
+                    # documento: va ARRIBA del grupo (no dentro de una
+                    # subcategoria ni en "Other").
+                    _idx = [(r, ti) for r, ti in ls if posixpath.basename(r).lower() in ("readme.md", "readme_es.md")]
+                    _resto = [(r, ti) for r, ti in ls if (r, ti) not in _idx]
+                    _h = {}
+                    for _r, _tit in _resto:
+                        _h.setdefault(_subcat_de(_r, _reglas), []).append((_r, _tit))
+                    _cuerpo = _enlaces(_idx)
+                    for _etq in [e for e, _ in _reglas] + ["Other"]:
+                        _items = _h.get(_etq)
+                        if _items:
+                            _cuerpo += "<div class=\"subcat\">%s</div>%s" % (html.escape(_etq), _enlaces(_items))
+                else:
+                    _cuerpo = _enlaces(ls)
                 return "<details class=\"lg\" data-lg=\"%s\"%s><summary>(%d)</summary>%s</details>" % (
-                    lang, puede, len(ls), _enlaces(ls))
+                    lang, puede, len(ls), _cuerpo)
             cuerpo_grupos = _grupo("en", grupos["en"]) + _grupo("es", grupos["es"])
             bloques.append("<details%s><summary>%s <span style='color:#4b5563'>(%d)</span></summary>%s</details>"
                            % (abierto, html.escape(etiqueta), len(items), cuerpo_grupos))

@@ -49,6 +49,10 @@ nav.arbol details.lg{margin:1px 0 1px 6px;border-left:1px solid #1a1a26;padding-
 nav.arbol details.lg summary{font-size:11px;color:#6b7280;padding:3px 6px}
 nav.arbol details.lg summary b{color:#9ca3af;letter-spacing:.5px}
 nav.arbol details.lg a{padding-left:10px;font-size:12.5px}
+/* 30-dic-2026: cada idioma ve SU indice, no una pagina hibrida.
+   El idioma activo sale de <html data-lang> que pone i18n.js (y del <html lang>). */
+html[data-lang="en"] nav.arbol details.lg[data-lg="es"]{display:none}
+html[data-lang="es"] nav.arbol details.lg[data-lg="en"]{display:none}
 main{padding:26px 30px 80px;max-width:900px;min-width:0}
 h1{font-size:1.85rem;line-height:1.2;margin:.2em 0 .7em;color:var(--tx);letter-spacing:-.02em}
 h2{font-size:1.28rem;margin:1.7em 0 .5em;color:var(--tx);border-top:1px solid var(--line);

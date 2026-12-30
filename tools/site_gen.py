@@ -93,6 +93,10 @@ nav.arbol details.lg{margin:1px 0 1px 6px;border-left:1px solid #1a1a26;padding-
 nav.arbol details.lg summary{font-size:11px;color:#6b7280;padding:3px 6px}
 nav.arbol details.lg summary b{color:#9ca3af;letter-spacing:.5px}
 nav.arbol details.lg a{padding-left:10px;font-size:12.5px}
+/* 30-dic-2026: cada idioma ve SU indice, no una pagina hibrida.
+   El idioma activo sale de <html data-lang> que pone i18n.js (y del <html lang>). */
+html[data-lang="en"] nav.arbol details.lg[data-lg="es"]{display:none}
+html[data-lang="es"] nav.arbol details.lg[data-lg="en"]{display:none}
 main{padding:26px 30px 80px;max-width:900px;min-width:0}
 h1{font-size:1.85rem;line-height:1.2;margin:.2em 0 .7em;color:var(--tx);letter-spacing:-.02em}
 h2{font-size:1.28rem;margin:1.7em 0 .5em;color:var(--tx);border-top:1px solid var(--line);
@@ -134,7 +138,9 @@ inp.addEventListener('input',()=>{
   const q=norm(inp.value.trim());
   if(q.length<2){res.style.display='none';return}
   const hits=[];
+  const idioma=document.documentElement.dataset.lang||'en';
   for(const x of idx){
+    if(x.l && x.l!==idioma) continue;   // 30-dic: el buscador ensena solo el idioma activo
     let p=0;
     if(x.nt.includes(q))p+=100;          // el titulo manda
     else if(x.nh.includes(q))p+=30;      // luego los encabezados
@@ -274,8 +280,8 @@ def main() -> int:
                     return ""
                 etq = "EN" if lang == "en" else "ES"
                 puede = " open" if any(rel == actual for rel, _ in ls) else ""
-                return "<details class=\"lg\"%s><summary><b>%s</b> (%d)</summary>%s</details>" % (
-                    puede, etq, len(ls), _enlaces(ls))
+                return "<details class=\"lg\" data-lg=\"%s\"%s><summary><b>%s</b> (%d)</summary>%s</details>" % (
+                    lang, puede, etq, len(ls), _enlaces(ls))
             cuerpo_grupos = _grupo("en", grupos["en"]) + _grupo("es", grupos["es"])
             bloques.append("<details%s><summary>%s <span style='color:#4b5563'>(%d)</span></summary>%s</details>"
                            % (abierto, html.escape(etiqueta), len(items), cuerpo_grupos))
@@ -351,6 +357,7 @@ def main() -> int:
         url = mapa[rel]
         pagina = PLANTILLA.format(
             lang=("en" if (rel.endswith("_EN.md") or rel in EN_DOCS) else "es"),
+            par=(mapa.get(pareja, "") if pareja else ""),
             ndocs=len(ficheros), titulo=html.escape(titulo), css=CSS, js=JS_BUSCAR,
             nav=nav_html(rel), migas=migas, aviso=aviso, idioma=idioma,
             cuerpo=cuerpo,
@@ -372,6 +379,7 @@ def main() -> int:
             "s": carpeta or "General",
             "h": encabezados(cuerpo_md),
             "x": extracto,
+            "l": _lang_doc,
         })
 
     # 4) portada: docs/INDEX.md si existe; si no, lista de carpetas
@@ -385,6 +393,7 @@ def main() -> int:
             for c, items in sorted(arbol.items()) if c != ".")
     (out / "index.html").write_text(PLANTILLA.format(
         lang="en",
+        par="",
         ndocs=len(ficheros), titulo="LUMEN Protocol — documentación", css=CSS, js=JS_BUSCAR,
         nav=nav_html(home_rel if "INDEX.md" in mapa else ficheros[0][0]),
         migas="", aviso="", idioma="", cuerpo=cuerpo,
@@ -445,7 +454,7 @@ def main() -> int:
 
 
 PLANTILLA = """<!doctype html>
-<html lang="{lang}"><head><meta charset="utf-8">
+<html lang="{lang}" data-par="{par}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{titulo} · LUMEN Protocol</title>
 <style>{css}</style></head><body>

@@ -38,12 +38,22 @@
   function guardar(lang) {
     try { localStorage.setItem(KEY, lang); } catch (e) {}
     aplicar(lang);
+    // 30-dic-2026: al cambiar de idioma, si ESTA pagina existe en el otro,
+    // ir a ella (no dejar al lector en la version espanola pidiendo ingles).
+    var otra = document.documentElement.dataset.par;
+    if (otra && lang !== document.documentElement.lang) {
+      location.href = otra;
+    }
   }
 
   function init() {
     var guardado = null;
     try { guardado = localStorage.getItem(KEY); } catch (e) {}
-    aplicar(guardado || DEFAULT);
+    // 30-dic-2026: sin preferencia guardada, manda el idioma de LA PAGINA
+    // (un doc en espanol se lee con el menu en espanol, no con el en ingles).
+    var delDoc = (document.documentElement.lang || '').slice(0, 2);
+    var inicial = guardado || (delDoc === 'es' ? 'es' : DEFAULT);
+    aplicar(inicial);
 
     var len = document.getElementById('len');
     var les = document.getElementById('les');

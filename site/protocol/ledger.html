@@ -105,6 +105,10 @@ does not tell what it has gets judged by what it appears to be.</p>
 </blockquote>
 <p><strong>Status: verified.</strong> <code>lumen-nodo</code> — <strong>312 tests, 0 failures</strong>. Last full run: 2026-11-27, commit
 <code>e8b31ecb</code>.</p>
+<blockquote>
+<p><strong>Updated 2026-12-29.</strong> Verified against the code: <code>identidad.rs</code> and <code>descubrir.rs</code> live in
+<code>lumen-flota/src/</code> (not <code>lumen-nodo</code>), and the line counts were refreshed.</p>
+</blockquote>
 <hr />
 <h2 id="0-the-problem-in-one-paragraph">0. The problem, in one paragraph</h2>
 <p>A signed datum proves <strong>who</strong> wrote it. It does not prove that <strong>no segment is missing</strong>. A fleet
@@ -168,7 +172,7 @@ works against the <code>Host</code> trait.</p>
 attacker looks like a reinstall. With it, two branches in the same position are <strong>visible</strong>
 instead of one silently overwriting the other.</p>
 </blockquote>
-<p><strong>Module:</strong> <a href="../../implementations/rust/lumen-nodo/src/hechos_store.rs"><code>hechos_store.rs</code></a> (686 lines),
+<p><strong>Module:</strong> <a href="../../implementations/rust/lumen-nodo/src/hechos_store.rs"><code>hechos_store.rs</code></a> (796 lines),
 <a href="../../implementations/rust/lumen-nodo/src/replicacion.rs"><code>replicacion.rs</code></a>.</p>
 <hr />
 <h2 id="2-hash-chain-and-block-seals-cadena">2. Hash chain and block seals (<code>cadena</code>)</h2>
@@ -197,7 +201,7 @@ So every <strong>100 samples</strong> the chain is <strong>sealed</strong>: a si
 </tr>
 </tbody>
 </table></div>
-<p><strong>Module:</strong> <a href="../../implementations/rust/lumen-nodo/src/cadena.rs"><code>cadena.rs</code></a> — 1,197 lines, 35 public
+<p><strong>Module:</strong> <a href="../../implementations/rust/lumen-nodo/src/cadena.rs"><code>cadena.rs</code></a> — 1,470 lines, 35 public
 functions.</p>
 <hr />
 <h2 id="3-merkle-inclusion-proofs-merkle">3. Merkle inclusion proofs (<code>merkle</code>)</h2>
@@ -261,7 +265,7 @@ sent</em><em>. That is half the job: a signature nobody checks protects nothing.
 3. The <strong>fact signature</strong> is valid.
 4. The <strong>fleet certificate</strong> validates against the owner root.
 5. The certificate names <strong>this</strong> node, and the facts are actually its.</p>
-<p><strong>Module:</strong> <a href="../../implementations/rust/lumen-nodo/src/identidad.rs"><code>identidad.rs</code></a> (517 lines),
+<p><strong>Module:</strong> <a href="../../implementations/rust/lumen-flota/src/identidad.rs"><code>identidad.rs</code></a> (1001 lines),
 <a href="../../implementations/rust/lumen-nodo/src/entrada.rs"><code>entrada.rs</code></a>.
 <strong>Tests:</strong> <a href="../../implementations/rust/lumen-nodo/tests/flota_pki.rs"><code>flota_pki.rs</code></a>,
 <a href="../../implementations/rust/lumen-nodo/tests/nodo_certificado.rs"><code>nodo_certificado.rs</code></a>,
@@ -325,7 +329,7 @@ H2: SERIES 2 · BARCO-A:gps 20 · BARCO-B:gps 20 · TOTAL 40
 </code></pre>
 <p>Two hubs, each with half the fleet, disconnected. After the link is restored, both hold the same
 state. <strong>Zero facts lost.</strong></p>
-<p><strong>Module:</strong> <a href="../../implementations/rust/lumen-nodo/src/hechos_wire.rs"><code>hechos_wire.rs</code></a> — 1,130
+<p><strong>Module:</strong> <a href="../../implementations/rust/lumen-nodo/src/hechos_wire.rs"><code>hechos_wire.rs</code></a> — 1,434
 lines, 36 public functions.
 <strong>Tests:</strong> <a href="../../implementations/rust/lumen-nodo/tests/reconvergencia.rs"><code>reconvergencia.rs</code></a>,
 <a href="../../implementations/rust/lumen-nodo/tests/cierre_reconvergencia.rs"><code>cierre_reconvergencia.rs</code></a>,
@@ -438,7 +442,7 @@ With it, discovery is what makes the pin <em>usable</em>: you learn the address 
 pin, in the same message.</p>
 <p>Nine tests cover the announcement round-trip, fingerprint integrity, corrupt payloads, truncated
 messages, version mismatch, self-identification, and address parsing.</p>
-<p><strong>Module:</strong> <a href="../../implementations/rust/lumen-nodo/src/descubrir.rs"><code>descubrir.rs</code></a>.
+<p><strong>Module:</strong> <a href="../../implementations/rust/lumen-flota/src/descubrir.rs"><code>descubrir.rs</code></a>.
 <strong>Tests:</strong> <a href="../../implementations/rust/lumen-nodo/tests/descubrimiento.rs"><code>descubrimiento.rs</code></a>.</p>
 <hr />
 <h2 id="11-the-node-profile-an-agent-is-a-row-profile-carga">11. The node profile — "an agent is a row" (<code>profile</code>, <code>carga</code>)</h2>
@@ -454,7 +458,7 @@ to start</strong>. It does not warn and continue.</p>
 <blockquote>
 <p><em>"That is the whole difference between infrastructure and a banner."</em></p>
 </blockquote>
-<p><strong>Module:</strong> <a href="../../implementations/rust/lumen-nodo/src/profile.rs"><code>profile.rs</code></a> (784 lines),
+<p><strong>Module:</strong> <a href="../../implementations/rust/lumen-nodo/src/profile.rs"><code>profile.rs</code></a> (1,166 lines),
 <a href="../../implementations/rust/lumen-nodo/src/carga.rs"><code>carga.rs</code></a>.
 <strong>Tests:</strong> <a href="../../implementations/rust/lumen-nodo/tests/perfiles_json.rs"><code>perfiles_json.rs</code></a>.</p>
 <hr />

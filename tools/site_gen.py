@@ -35,9 +35,14 @@ REPO = "https://github.com/GonzaloMonzonC/lumen-protocol"
 BLOB = REPO + "/blob/main/"
 
 # Carpetas que se publican con aviso (no son guía vigente).
+# 30-dic-2026: los avisos estaban solo en castellano y salian tal cual en las
+# paginas en ingles. Ahora son un par (en, es) y el HTML lleva data-en/data-es,
+# asi que sale el que toca segun el idioma activo.
 AVISO = {
-    "history": "Notas de sesión y planes superados. Se conserva por trazabilidad: NO es guía actual.",
-    "archive": "Material archivado. Se conserva por trazabilidad: NO es guía actual.",
+    "history": ("Session notes and superseded plans. Kept for traceability: NOT current guidance.",
+                "Notas de sesión y planes superados. Se conserva por trazabilidad: NO es guía actual."),
+    "archive": ("Archived material. Kept for traceability: NOT current guidance.",
+                "Material archivado. Se conserva por trazabilidad: NO es guía actual."),
 }
 
 SKIP_DIRS = {".git", "node_modules", "target"}
@@ -98,6 +103,8 @@ nav.arbol details.lg a{padding-left:10px;font-size:12.5px}
 /* 30-dic-2026: cada idioma ve SU indice, no una pagina hibrida.
    El idioma activo sale de <html data-lang> que pone i18n.js (y del <html lang>). */
 html[data-lang="en"] nav.arbol details.lg[data-lg="es"]{display:none}
+html[data-lang="en"] nav.arbol .lgb[data-lg="es"]{display:none}
+html[data-lang="es"] nav.arbol .lgb[data-lg="en"]{display:none}
 html[data-lang="es"] nav.arbol details.lg[data-lg="en"]{display:none}
 main{padding:26px 30px 80px;max-width:900px;min-width:0}
 h1{font-size:1.85rem;line-height:1.2;margin:.2em 0 .7em;color:var(--tx);letter-spacing:-.02em}
@@ -353,7 +360,11 @@ def main() -> int:
                         if _items:
                             _cuerpo += "<div class=\"subcat\">%s</div>%s" % (html.escape(_etq), _enlaces(_items))
                 else:
-                    _cuerpo = _enlaces(ls)
+                    # 30-dic-2026: sin subcategorias NO lleva summary con (N):
+                    # en History se veia un "(2)" suelto debajo de "History (7)"
+                    # que no significaba nada. Un <div> con el filtro de idioma
+                    # (el CSS oculta el del otro idioma igual que un details).
+                    return "<div class=\"lgb\" data-lg=\"%s\">%s</div>" % (lang, _enlaces(ls))
                 return "<details class=\"lg\" data-lg=\"%s\"%s><summary>(%d)</summary>%s</details>" % (
                     lang, puede, len(ls), _cuerpo)
             cuerpo_grupos = _grupo("en", grupos["en"]) + _grupo("es", grupos["es"])
@@ -406,9 +417,10 @@ def main() -> int:
             migas = ""
 
         aviso = ""
-        for clave, texto in AVISO.items():
+        for clave, _par in AVISO.items():
             if rel.startswith(clave + "/"):
-                aviso = '<div class="aviso">%s</div>' % texto
+                aviso = ('<div class="aviso"><span data-en="%s" data-es="%s"></span></div>'
+                         % (html.escape(_par[0]), html.escape(_par[1])))
         # 30-dic-2026: el aviso decia "tambien esta en espanol" SIEMPRE y el
         # enlace ponia EN en la pagina EN. Ahora: idioma del DOCUMENTO y de su
         # PAREJA; el aviso nombra el otro idioma y la etiqueta es ese otro.
@@ -429,7 +441,13 @@ def main() -> int:
         idioma = ('<a class="idioma" href="%s">%s</a>'
                   % (mapa.get(pareja, pareja), "ES" if _lang_par == "es" else "EN")) if (pareja and _lang_par) else ""
 
-        md = resolver_enlaces(cuerpo_md, rel)
+        # 30-dic-2026: 97 docs llevan un `[Español](X_ES.md)` / `[English](X.md)`
+        # en el cuerpo. En el sitio sobra: el aviso de cabecera ya enlaza a la
+        # pareja con su etiqueta, y en una pagina EN se leia "Español" ahi en
+        # medio (en un <p> suelto). Se quita del cuerpo solo en el SITIO; el
+        # .md del repo lo conserva (es util al leerlo en GitHub).
+        _b_md = re.sub(r"^\s*\[(Español|English|Spanish)\]\([^)]*\.md\)\s*$", "", cuerpo_md, flags=re.M)
+        md = resolver_enlaces(_b_md, rel)
         cuerpo = markdown.markdown(md, extensions=["tables", "fenced_code", "toc", "sane_lists"])
         cuerpo = cuerpo.replace("<table>", '<div class="tabla"><table>').replace("</table>", "</table></div>")
         titulo = titulo_de(cuerpo_md, rel)

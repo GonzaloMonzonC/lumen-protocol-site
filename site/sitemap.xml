@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://lumen-protocol.cadences.app/adr/adr-001-lumen-tasks-proyeccion</loc></url>
+  <url><loc>https://lumen-protocol.cadences.app/adr/adr-001-lumen-tasks-proyeccion_es</loc></url>
   <url><loc>https://lumen-protocol.cadences.app/adr/adr-002-perfil-de-nodo</loc></url>
   <url><loc>https://lumen-protocol.cadences.app/adr/adr-003-identidad-de-flota</loc></url>
   <url><loc>https://lumen-protocol.cadences.app/adr/adr-004-descubrimiento</loc></url>

@@ -278,10 +278,13 @@ def main() -> int:
             def _grupo(lang, ls):
                 if not ls:
                     return ""
-                etq = "EN" if lang == "en" else "ES"
+                # 30-dic-2026: fuera la etiqueta EN/ES del summary. Con el
+                # nav filtrado por idioma activo el grupo que se ve ES el tuyo:
+                # poner "ES (13)" debajo de "ADR" sobraba (era el resto del
+                # indice hibrido de antes). El bloque sigue en el DOM, oculto.
                 puede = " open" if any(rel == actual for rel, _ in ls) else ""
-                return "<details class=\"lg\" data-lg=\"%s\"%s><summary><b>%s</b> (%d)</summary>%s</details>" % (
-                    lang, puede, etq, len(ls), _enlaces(ls))
+                return "<details class=\"lg\" data-lg=\"%s\"%s><summary>(%d)</summary>%s</details>" % (
+                    lang, puede, len(ls), _enlaces(ls))
             cuerpo_grupos = _grupo("en", grupos["en"]) + _grupo("es", grupos["es"])
             bloques.append("<details%s><summary>%s <span style='color:#4b5563'>(%d)</span></summary>%s</details>"
                            % (abierto, html.escape(etiqueta), len(items), cuerpo_grupos))
@@ -335,20 +338,25 @@ def main() -> int:
         for clave, texto in AVISO.items():
             if rel.startswith(clave + "/"):
                 aviso = '<div class="aviso">%s</div>' % texto
-        # 29-dic-2026: si el documento NO esta en el idioma de la interfaz y no
-        # tiene pareja, decirlo (no fingir que esta traducido)
+        # 30-dic-2026: el aviso decia "tambien esta en espanol" SIEMPRE y el
+        # enlace ponia EN en la pagina EN. Ahora: idioma del DOCUMENTO y de su
+        # PAREJA; el aviso nombra el otro idioma y la etiqueta es ese otro.
         _lang_doc = "en" if (rel.endswith("_EN.md") or rel in EN_DOCS) else "es"
+        _lang_par = None
         if pareja:
-            aviso += ('<div class="aviso"><span data-en="This document is also available in Spanish." '
-                      'data-es="Este documento también está disponible en español."></span> '
-                      '<a class="idioma" href="%s">%s</a></div>' % (mapa.get(pareja, pareja), "ES" if rel.endswith("_EN.md") else "EN"))
+            _lang_par = "es" if _lang_doc == "en" else "en"
+            _txt_en = "This document is also available in Spanish." if _lang_par == "es" else "This document is also available in English."
+            _txt_es = "Este documento también está disponible en español." if _lang_par == "es" else "Este documento también está disponible en inglés."
+            _etiq = "ES" if _lang_par == "es" else "EN"
+            aviso += ('<div class="aviso"><span data-en="%s" data-es="%s"></span> '
+                      '<a class="idioma" href="%s">%s</a></div>' % (_txt_en, _txt_es, mapa.get(pareja, pareja), _etiq))
         else:
             aviso += ('<div class="aviso"><span data-en="This document is written in Spanish (no English translation yet)." '
                       'data-es="Este documento está en español (sin traducción al inglés todavía)."></span></div>'
                       if _lang_doc == "es" else "")
 
         idioma = ('<a class="idioma" href="%s">%s</a>'
-                  % (mapa.get(pareja, pareja), "ES" if rel.endswith("_EN.md") else "EN")) if pareja else ""
+                  % (mapa.get(pareja, pareja), "ES" if _lang_par == "es" else "EN")) if (pareja and _lang_par) else ""
 
         md = resolver_enlaces(cuerpo_md, rel)
         cuerpo = markdown.markdown(md, extensions=["tables", "fenced_code", "toc", "sane_lists"])
@@ -454,7 +462,7 @@ def main() -> int:
 
 
 PLANTILLA = """<!doctype html>
-<html lang="{lang}" data-par="{par}"><head><meta charset="utf-8">
+<html lang="{lang}" data-lang="{lang}" data-par="{par}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{titulo} · LUMEN Protocol</title>
 <style>{css}</style></head><body>

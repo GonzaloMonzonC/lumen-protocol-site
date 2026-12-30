@@ -1,7 +1,7 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8">
+<html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>LUMEN para la democratización de la IA · LUMEN Protocol</title>
+<title>LUMEN for the democratisation of AI · LUMEN Protocol</title>
 <style>
 :root{--bg:#0a0a0f;--panel:#0e0e15;--card:#111118;--line:#1e1e2a;--tx:#f3f4f6;
 --tx2:#d1d5db;--dim:#9ca3af;--faint:#6b7280;--cyan:#22d3ee;--amber:#fbbf24}
@@ -81,7 +81,7 @@ hr{border:none;border-top:1px solid var(--line);margin:2em 0}
 </style></head><body>
 <header class="top">
   <a class="brand" href="/">LUMEN <span>PROTOCOL</span></a>
-  <div class="buscar"><input id="q" placeholder="Search 202 documents… ( / )" data-ph-en="Search 202 documents… ( / )" data-ph-es="Buscar en 202 documentos… ( / )" autocomplete="off"><div id="res"></div></div>
+  <div class="buscar"><input id="q" placeholder="Search 203 documents… ( / )" data-ph-en="Search 203 documents… ( / )" data-ph-es="Buscar en 203 documentos… ( / )" autocomplete="off"><div id="res"></div></div>
   <a id="rag" href="/motor/"
      title="Search with the engine (RAG), in your browser" data-en="search with the engine ↗" data-es="buscar con el motor ↗"
      style="font-size:12.5px;border:1px solid var(--line);border-radius:8px;padding:7px 11px;color:var(--dim)">search with the engine ↗</a>
@@ -89,291 +89,302 @@ hr{border:none;border-top:1px solid var(--line);margin:2em 0}
      title="Ask the docs by voice (voice demo)" data-en="ask by voice ↗" data-es="preguntar hablando ↗"
      style="font-size:12.5px;border:1px solid var(--line);border-radius:8px;padding:7px 11px;color:var(--dim)">ask by voice ↗</a>
   <span class="lang"><button id="len" class="on">EN</button><button id="les">ES</button></span>
-  
+  <a class="idioma" href="/research/democratizacion-lumen-home-radio_es.html">EN</a>
 </header>
 <div class="wrap">
-  <nav class="arbol"><details><summary>General <span style='color:#4b5563'>(3)</span></summary><details class="lg"><summary><b>EN</b> (1)</summary><a class="" href="/index.html">LUMEN documentation</a></details><details class="lg"><summary><b>ES</b> (2)</summary><a class="" href="/index_es.html">Documentación de LUMEN</a><a class="" href="/translations.html">Translation status</a></details></details><details><summary>ADR <span style='color:#4b5563'>(13)</span></summary><details class="lg"><summary><b>ES</b> (13)</summary><a class="" href="/adr/adr-001-lumen-tasks-proyeccion.html">ADR-001 — lumentasks como proyección separada de tasks</a><a class="" href="/adr/adr-002-perfil-de-nodo.html">ADR-002 — Perfil de nodo: un binario, varias filas</a><a class="" href="/adr/adr-003-identidad-de-flota.html">ADR-003 — Identidad de flota y prueba de bitácora</a><a class="" href="/adr/adr-004-descubrimiento.html">ADR-004 — Descubrimiento de nodos: un protocolo, firmado y con capacidades</a><a class="" href="/adr/adr-005-salto-de-nat.html">ADR-005 — Saltar el NAT entre nodos</a><a class="" href="/adr/adr-006-faro-foro.html">ADR-006 — El faro como foro de nodos</a><a class="" href="/adr/adr-007-cifrado-extremo-a-extremo.html">ADR-007 — Cifrado de extremo a extremo: el que lee el faro</a><a class="" href="/adr/adr-008-rutas-dinamicas.html">ADR-008 — Rutas dinámicas: un endpoint es una fila</a><a class="" href="/adr/adr-009-interfaz-del-nodo.html">ADR-009 — La interfaz del nodo: un árbol de nodos sobre WASM</a><a class="" href="/adr/adr-010-rag-demo-evaluacion.html">ADR-010 — El RAG de la demo de voz: enumerar, medir y no degradar</a><a class="" href="/adr/adr-011-rag-cambios-trazabilidad.html">ADR-011 — RAG de cambios: trazabilidad del repo (índice aparte, enrutado por intención)</a><a class="" href="/adr/index.html">Architecture decisions</a><a class="" href="/adr/readme_es.html">Decisiones de arquitectura</a></details></details><details><summary>Architecture <span style='color:#4b5563'>(41)</span></summary><details class="lg"><summary><b>EN</b> (18)</summary><a class="" href="/architecture/agent_use_cases.html">A2A use cases: agents that share Namespaces across nodes</a><a class="" href="/architecture/arquitectura-capas-politica-autoridad.html">Revised architecture — real layers, single policy, write authority</a><a class="" href="/architecture/arquitectura-sitios.html">Site architecture — the three layers</a><a class="" href="/architecture/cognitive_os.html">LUMEN Cognitive OS — Complete Architecture</a><a class="" href="/architecture/demo-de-voz.html">Voice demo: the cognitive loop, speaking</a><a class="" href="/architecture/device-gpu-mvm.html">DEVICE gpu: — GPU compute from M-Light</a><a class="" href="/architecture/extensibilidad-mvm.html">EXTENSIBILITY — MVM (Lumen M-Light) — Internet Access (F1)</a><a class="" href="/architecture/faq-evaluadores.html">Frequently asked questions from someone evaluating LUMEN</a><a class="" href="/architecture/m-light-wasm-js.html">M-Light in JavaScript/WASM: the engine API in the browser</a><a class="" href="/architecture/m-light.html">M-Light (MVM) — the engine that decides</a><a class="" href="/architecture/map-full-diagnostico.html">The &quot;flow control&quot; was not flow control: it was MDBMAPFULL</a><a class="" href="/architecture/plan_evolucion.html">Evolution plan: PDB + M-Light + MVM</a><a class="" href="/architecture/propuesta-mvm-host-agentico.html">Proposal — the MVM as an agentic host (stack family)</a><a class="" href="/architecture/que-es-lumen.html">What is LUMEN</a><a class="" href="/architecture/rag-embeddings.html">RAG in M-Light: from TF-IDF to vector search</a><a class="" href="/architecture/rag-mvm-nativa.html">Native MVM: the M-Light engine on Linux</a><a class="" href="/architecture/rag-rendimiento.html">RAG performance — what is measured, with figures</a><a class="" href="/architecture/roadmap_mlight.html">ROADMAP_MLIGHT</a></details><details class="lg"><summary><b>ES</b> (23)</summary><a class="" href="/architecture/agent_use_cases_es.html">Casos de uso A2A: agentes que comparten Namespaces entre nodos</a><a class="" href="/architecture/arquitectura-capas-politica-autoridad_es.html">Arquitectura revisada — capas reales, política única, autoridad de escritura</a><a class="" href="/architecture/arquitectura-sitios_es.html">Arquitectura de sitios — las tres capas</a><a class="" href="/architecture/cognitive_os_es.html">LUMEN Cognitive OS — Arquitectura Completa</a><a class="" href="/architecture/demo-de-voz_es.html">Demo de voz: el bucle cognitivo hablando</a><a class="" href="/architecture/device-gpu-mvm_es.html">DEVICE gpu: — cómputo en GPU desde M-Light</a><a class="" href="/architecture/extensibilidad-mvm_es.html">EXTENSIBILIDAD — MVM (Lumen M-Light) — Acceso a Internet (F1)</a><a class="" href="/architecture/faq-evaluadores_es.html">Preguntas frecuentes de quien evalúa LUMEN</a><a class="" href="/architecture/m-light-wasm-js_es.html">M-Light en JavaScript/WASM: la API del motor en el navegador</a><a class="" href="/architecture/m-light_es.html">M-Light (MVM) — el motor que decide</a><a class="" href="/architecture/map-full-diagnostico_es.html">El &quot;control de flujo&quot; no era control de flujo: era MDBMAPFULL</a><a class="" href="/architecture/pdb-first-architecture.html">PDB-First Persistence Architecture</a><a class="" href="/architecture/pdb_primer.html">PDB — Process Database (MUMPS-style Hierarchical Key-Value Store) — not the Protein Data Bank</a><a class="" href="/architecture/plan_evolucion_es.html">Plan de evolución: PDB + M-Light + MVM</a><a class="" href="/architecture/propuesta-mvm-host-agentico_es.html">Propuesta — la MVM como host agéntico (familia del stack)</a><a class="" href="/architecture/que-es-lumen_es.html">Qué es LUMEN</a><a class="" href="/architecture/rag-embeddings_es.html">RAG en M-Light: de TF-IDF a búsqueda vectorial</a><a class="" href="/architecture/rag-mvm-nativa_es.html">MVM nativa: el motor M-Light en Linux</a><a class="" href="/architecture/rag-rendimiento_es.html">Rendimiento del RAG — lo medido, con cifras</a><a class="" href="/architecture/index.html">Architecture</a><a class="" href="/architecture/readme_es.html">Arquitectura</a><a class="" href="/architecture/roadmap_mlight_es.html">ROADMAP_MLIGHT_ES</a><a class="" href="/architecture/spec-m-agent.html">Spec M-Agent v0.3 — lenguaje M + modelo de ejecución LUMEN</a></details></details><details><summary>History <span style='color:#4b5563'>(4)</span></summary><details class="lg"><summary><b>ES</b> (4)</summary><a class="" href="/history/ajustes.html">Ajustes al plan de evolución PDB + M-Light + MVM</a><a class="" href="/history/doc-map-2026-06-20.html">LUMEN Documentation Map</a><a class="" href="/history/index.html">History</a><a class="" href="/history/readme_es.html">Histórico</a></details></details><details><summary>Operations <span style='color:#4b5563'>(44)</span></summary><details class="lg"><summary><b>EN</b> (20)</summary><a class="" href="/operations/asus-llm-puerta-nodos.html">Node gateway for the demo: asus-llm</a><a class="" href="/operations/bug-contar-serie.html">The contarserie / leerserie bug — closed at the root</a><a class="" href="/operations/bug-func-yield-return.html">RESOLVED — a $$FUNC that yields lost its return value</a><a class="" href="/operations/build-i686-so-verificado.html">.SO build verified (2026-10-01) — step by step</a><a class="" href="/operations/build-wasm.html">WASM build</a><a class="" href="/operations/coste-verificacion-medido.html">Real cost of verifying — the bottleneck of a ledger</a><a class="" href="/operations/coste-verificacion-nas-vs-pc.html">Cost of verifying — PC versus NAS (ARMv7)</a><a class="" href="/operations/ddp-durabilidad-configurable.html">Configurable durability — sync / nosync / batch</a><a class="" href="/operations/ddp-durabilidad-medida-nas.html">Unified durability — real measurement on the NAS</a><a class="" href="/operations/ddp-sync-vs-nosync-nas-pc.html">Sync vs nosync — NAS versus PC, measured</a><a class="" href="/operations/guia_vm_api.html">🚀 GUIDE: MVM Web Engine + DDP Server (vmapi.py)</a><a class="" href="/operations/mapsize-en-el-perfil.html">MAPSIZE in the profile — a single source of truth</a><a class="" href="/operations/mapsize-por-ambito.html">MAPSIZE — why a fixed number does not work</a><a class="" href="/operations/nas-lote-y-quic-medido.html">Batch and QUIC measured on the NAS</a><a class="" href="/operations/nodos-experto-diseno.html">Knowledge nodes: one expert per domain</a><a class="" href="/operations/procedimiento-nodo-asus.html">PROCEDURE — connect the Asus as a node to cadences.app</a><a class="" href="/operations/pump-estado.html">pumpestado() — closes the ambiguity in the full cycle too</a><a class="" href="/operations/quic-servidor-paralelo.html">Parallel QUIC server — from 10 to 40 boats</a><a class="" href="/operations/ram-hub-medida.html">Hub RAM — measured, and the conclusion was not the expected one</a><a class="" href="/operations/verificacion-por-lotes-nas.html">Batch verification on the NAS — and why the seals make it unnecessary</a></details><details class="lg"><summary><b>ES</b> (24)</summary><a class="" href="/operations/asus-llm-puerta-nodos_es.html">Puerta de los nodos para la demo: asus-llm</a><a class="" href="/operations/bug-contar-serie_es.html">El bug de contarserie / leerserie — cerrado de raíz</a><a class="" href="/operations/bug-func-yield-return_es.html">RESUELTO — una $$FUNC que cede perdía su valor de retorno</a><a class="" href="/operations/build-i686-so-verificado_es.html">Compilación .SO verificada (2026-10-01) - paso a paso</a><a class="" href="/operations/build-wasm_es.html">Build de WASM</a><a class="" href="/operations/coste-verificacion-medido_es.html">Coste real de verificar — el cuello de un ledger</a><a class="" href="/operations/coste-verificacion-nas-vs-pc_es.html">Coste de verificar — PC frente a NAS (ARMv7)</a><a class="" href="/operations/ddp-durabilidad-configurable_es.html">Durabilidad configurable — sync / nosync / lote</a><a class="" href="/operations/ddp-durabilidad-medida-nas_es.html">Durabilidad unificada — medida real en la NAS</a><a class="" href="/operations/ddp-sync-vs-nosync-nas-pc_es.html">Sync vs nosync — NAS frente a PC, medido</a><a class="" href="/operations/guia_vm_api_es.html">🚀 GUÍA: MVM Web Engine + DDP Server (vmapi.py)</a><a class="" href="/operations/lumen-ws-dashboard.html">LUMEN WebSocket Transport — Dashboard Protocol Extension</a><a class="" href="/operations/lumen_thinking_usage.html">Lumen Thinking Tools — Usage Guide</a><a class="" href="/operations/mapsize-en-el-perfil_es.html">MAPSIZE en el perfil — una sola fuente de verdad</a><a class="" href="/operations/mapsize-por-ambito_es.html">MAPSIZE — por qué un número fijo no sirve</a><a class="" href="/operations/nas-lote-y-quic-medido_es.html">Lote y QUIC medidos en la NAS</a><a class="" href="/operations/nodos-experto-diseno_es.html">Nodos de conocimiento: un experto por dominio</a><a class="" href="/operations/procedimiento-nodo-asus_es.html">PROCEDIMIENTO — conectar el Asus como nodo a cadences.app</a><a class="" href="/operations/pump-estado_es.html">pumpestado() — cierra la ambigüedad también en el ciclo completo</a><a class="" href="/operations/quic-servidor-paralelo_es.html">Servidor QUIC paralelo — de 10 a 40 barcos</a><a class="" href="/operations/ram-hub-medida_es.html">RAM del hub — medida, y la conclusión no era la esperada</a><a class="" href="/operations/index.html">Operations</a><a class="" href="/operations/readme_es.html">Operaciones</a><a class="" href="/operations/verificacion-por-lotes-nas_es.html">Verificación por lotes en la NAS — y por qué los sellos la hacen innecesaria</a></details></details><details><summary>Protocol <span style='color:#4b5563'>(58)</span></summary><details class="lg"><summary><b>EN</b> (26)</summary><a class="" href="/protocol/cableado-reconvergencia.html">Wiring — the four pieces now talk to each other</a><a class="" href="/protocol/cierre-reconvergencia.html">Closing reconvergence — and the bug that appeared while closing it</a><a class="" href="/protocol/consulta-zalo-lisa-transporte.html">Query to Zalo and Lisa — canonical format and transport between nodes</a><a class="" href="/protocol/cota-de-epoch.html">Epoch quota — what custody alone cannot stop</a><a class="" href="/protocol/ddp-barco-codigo-real.html">Fact replication — boat profile in real code</a><a class="" href="/protocol/ddp-configurable-perfiles.html">Configurable DDP — profiles and scenario bench</a><a class="" href="/protocol/ddp-epoch-custodia.html">Chain of custody of the epoch</a><a class="" href="/protocol/ddp-flota-e2e.html">DDP end to end — fleet verification</a><a class="" href="/protocol/ddp-indice.html">DDP of facts — index</a><a class="" href="/protocol/ddp-quic-e2e.html">DDP over real QUIC — verified</a><a class="" href="/protocol/ddp-split-brain-diseno.html">Split-brain — design</a><a class="" href="/protocol/device-mcp-run.html">$DEVICE(&quot;mcp:run&quot;) — running a routine on another node, with proof</a><a class="" href="/protocol/devices-catalogo.html">Device catalogue of the engine</a><a class="" href="/protocol/devices-nuevos-2026-12.html">New devices (December 2026)</a><a class="" href="/protocol/devices-plantilla.html">Template for documenting a device</a><a class="" href="/protocol/digest-recalculable.html">Recalculable digest — detecting that two replicas materialised differently</a><a class="" href="/protocol/flota-en-recepcion.html">Fleet verification at the hub reception</a><a class="" href="/protocol/flota-replicando.html">Fleet replicating — boats that write and converge on a hub</a><a class="" href="/protocol/hecho-de-conflicto.html">Conflict fact — from in-memory detection to persistent evidence</a><a class="" href="/protocol/merkle-prueba-inclusion.html">Inclusion proof (Merkle) — proving a fact without handing over the record</a><a class="" href="/protocol/nodo-real-flota-e2e.html">The real node verifies the fleet end to end</a><a class="" href="/protocol/particion-diagnostico.html">Partition and reconvergence: real state</a><a class="" href="/protocol/propuesta-transporte-entre-nodos.html">Proposal — transport between LUMEN nodes (not plain HTTP)</a><a class="" href="/protocol/reconvergencia-diseno.html">Split-brain reconvergence — design</a><a class="" href="/protocol/revision-cadena-decisiones.html">Review of the decision chain — Poli, Astrid, Smith and Zalo</a><a class="" href="/protocol/tipado-de-hechos.html">Typed facts — the piece that makes reconvergence real</a></details><details class="lg"><summary><b>ES</b> (32)</summary><a class="" href="/protocol/cableado-reconvergencia_es.html">Cableado — las cuatro piezas ahora se llaman</a><a class="" href="/protocol/cierre-reconvergencia_es.html">Cierre de la reconvergencia — y el bug que apareció al cerrarla</a><a class="" href="/protocol/consulta-zalo-lisa-transporte_es.html">Consulta a Zalo y Lisa — formato canónico y transporte entre nodos</a><a class="" href="/protocol/cota-de-epoch_es.html">Cota de epoch — lo que la custodia sola no puede parar</a><a class="" href="/protocol/ddp-barco-codigo-real_es.html">Replicación de hechos — perfil de barco en código real</a><a class="" href="/protocol/ddp-configurable-perfiles_es.html">DDP configurable — perfiles y banco de escenarios</a><a class="" href="/protocol/ddp-epoch-custodia_es.html">Cadena de custodia del epoch</a><a class="" href="/protocol/ddp-flota-e2e_es.html">DDP de punta a punta — verificación de flota</a><a class="" href="/protocol/ddp-indice_es.html">DDP de hechos — índice</a><a class="" href="/protocol/ddp-lumen-spec.html">DDP de LUMEN — especificación</a><a class="" href="/protocol/ddp-quic-e2e_es.html">DDP sobre QUIC real — verificado</a><a class="" href="/protocol/ddp-split-brain-diseno_es.html">Split-brain — diseño</a><a class="" href="/protocol/ddp_llm_access.html">DDP API — Routines + Data Access for LLMs</a><a class="" href="/protocol/device-mcp-run_es.html">$DEVICE(&quot;mcp:run&quot;) — ejecutar una rutina en otro nodo, con prueba</a><a class="" href="/protocol/devices-catalogo_es.html">Catálogo de devices del motor</a><a class="" href="/protocol/devices-nuevos-2026-12_es.html">Devices nuevos (diciembre 2026)</a><a class="" href="/protocol/devices-plantilla_es.html">Plantilla de documentación de un device</a><a class="" href="/protocol/digest-recalculable_es.html">Digest recalculable — detectar que dos réplicas materializaron distinto</a><a class="" href="/protocol/flota-en-recepcion_es.html">Verificación de flota en la recepción del hub</a><a class="" href="/protocol/flota-replicando_es.html">Flota replicando — barcos que escriben y convergen en un hub</a><a class="" href="/protocol/hecho-de-conflicto_es.html">Hecho de conflicto — de detección en memoria a evidencia persistente</a><a class="" href="/protocol/ledger.html">The LUMEN ledger — facts that can be proven</a><a class="" href="/protocol/lumen-universal-protocol-strategy.html">LUMEN Universal Protocol Strategy</a><a class="" href="/protocol/merkle-prueba-inclusion_es.html">Prueba de inclusión (Merkle) — demostrar un hecho sin entregar el registro</a><a class="" href="/protocol/nodo-real-flota-e2e_es.html">El nodo real verifica flota de punta a punta</a><a class="" href="/protocol/particion-diagnostico_es.html">Partición y reconvergencia: estado real</a><a class="" href="/protocol/propuesta-transporte-entre-nodos_es.html">Propuesta — transporte entre nodos LUMEN (no HTTP pelado)</a><a class="" href="/protocol/index.html">Protocol &amp; ledger</a><a class="" href="/protocol/readme_es.html">Protocolo y ledger</a><a class="" href="/protocol/reconvergencia-diseno_es.html">Reconvergencia del split-brain — diseño</a><a class="" href="/protocol/revision-cadena-decisiones_es.html">Revisión de la cadena de decisiones — Poli, Astrid, Smith y Zalo</a><a class="" href="/protocol/tipado-de-hechos_es.html">Tipado de hechos — la pieza que hace real la reconvergencia</a></details></details><details open><summary>Research <span style='color:#4b5563'>(29)</span></summary><details class="lg"><summary><b>EN</b> (6)</summary><a class="" href="/research/ddp-prototipos-a-vs-b.html">Prototypes A vs B — result with hands in the dirt</a><a class="" href="/research/estado-real-por-afirmacion.html">Real status by claim — LUMEN</a><a class="" href="/research/ideas-librerias-protocolo-y-wasm.html">IDEAS — protocol libraries and LUMEN in the browser</a><a class="" href="/research/poll-sin-ambiguedad.html">poll() without ambiguity — Vacio | Cerrado</a><a class="" href="/research/simulacion-flota-20-nodos.html">Fleet simulation — 20 real nodes</a><a class="" href="/research/validacion-puente-saas-nodos.html">Validation with Zalo and Poli — LUMEN as a bridge SaaS ↔ nodes</a></details><details class="lg" open><summary><b>ES</b> (23)</summary><a class="" href="/research/benchmarks.html">LUMEN — Performance Benchmarks</a><a class="" href="/research/brief-web-oss.html">Brief — Rediseño de lumen.cadences.app como sitio oficial OSS de lumen-protocol</a><a class="" href="/research/ddp-escenarios-estudio.html">Escenarios DDP — estudio</a><a class="" href="/research/ddp-escenarios-papers.html">DDP para los escenarios de los papers — qué hay, qué falta</a><a class="" href="/research/ddp-prototipos-a-vs-b_es.html">Prototipos A vs B — resultado con las manos</a><a class="act" href="/research/democratizacion-lumen-home-radio.html">LUMEN para la democratización de la IA</a><a class="" href="/research/diseno-p0-2-telemetria.html">P0-2 — Telemetría por tool: diseño y plan</a><a class="" href="/research/enterprise-stress-test-2026-06-20-ref.html">Enterprise Stress Test Results — Token-Efficient Tools (June 20, 2026)</a><a class="" href="/research/enterprise-stress-testing-2026-06-20.html">Enterprise Stress Testing — LUMEN MCP Servers</a><a class="" href="/research/estado-real-por-afirmacion_es.html">Estado real por afirmación — LUMEN</a><a class="" href="/research/estudio-kanban-compartido-nodos.html">Estudio — Kanban compartido entre nodos LUMEN y Hermes (punto único de verdad)</a><a class="" href="/research/estudio-lumen-puente-saas-nodos.html">Estudio — LUMEN como puente entre SaaS organizacional y nodos autónomos</a><a class="" href="/research/idea-extensiones-c.html">Extensiones nativas C/C++ en el MVM — diseño (28-dic-2026)</a><a class="" href="/research/ideas-librerias-protocolo-y-wasm_es.html">IDEAS — bibliotecas del protocolo y LUMEN en el navegador</a><a class="" href="/research/p0-1-vs-estudio-juego.html">P0-1 visto desde el estudio del juego — y un hallazgo que lo amplía</a><a class="" href="/research/p0-2-resultado.html">P0-2 — Resultado: telemetría por tool</a><a class="" href="/research/poll-sin-ambiguedad_es.html">poll() sin ambigüedad — Vacio | Cerrado</a><a class="" href="/research/propuesta-p0-1-perfiles-catalogo.html">P0-1 — Perfiles de catálogo: propuesta basada en el código real</a><a class="" href="/research/index.html">Research &amp; benchmarks</a><a class="" href="/research/readme_es.html">Investigación y benchmarks</a><a class="" href="/research/simulacion-flota-20-nodos_es.html">Simulación de flota — 20 nodos reales</a><a class="" href="/research/token-efficient-tools-2026-06-20.html">Token-Efficient Tools — LUMEN Cognitive OS</a><a class="" href="/research/validacion-puente-saas-nodos_es.html">Validación con Zalo y Poli — LUMEN como puente SaaS ↔ nodos</a></details></details><details><summary>Papers <span style='color:#4b5563'>(3)</span></summary><details class="lg"><summary><b>ES</b> (3)</summary><a class="" href="/research/papers/paper-curacion-distribuida-llm-free.html">Curación distribuida de modelos LLM gratuitos: arquitectura y evaluación empírica de un tejido de inferencia d</a><a class="" href="/research/papers/index.html">Papers</a><a class="" href="/research/papers/readme_es.html">Papers</a></details></details><details><summary>Security <span style='color:#4b5563'>(7)</span></summary><details class="lg"><summary><b>EN</b> (1)</summary><a class="" href="/security/tls-ml-dsa.html">TLS with ML-DSA certificate — spike and status</a></details><details class="lg"><summary><b>ES</b> (6)</summary><a class="" href="/security/ed25519-en-arm-diagnostico.html">Por qué Ed25519 es 45× más lento en la NAS — y qué implica para Raspberry</a><a class="" href="/security/flota-con-defensas.html">La flota con las defensas conectadas — y probadas</a><a class="" href="/security/post-quantum.html">Post-quantum cryptography in LUMEN</a><a class="" href="/security/index.html">Security</a><a class="" href="/security/readme_es.html">Seguridad</a><a class="" href="/security/tls-ml-dsa_es.html">TLS con certificado ML-DSA — spike y estado</a></details></details></nav>
+  <nav class="arbol"><details><summary>General <span style='color:#4b5563'>(3)</span></summary><details class="lg"><summary><b>EN</b> (1)</summary><a class="" href="/index.html">LUMEN documentation</a></details><details class="lg"><summary><b>ES</b> (2)</summary><a class="" href="/index_es.html">Documentación de LUMEN</a><a class="" href="/translations.html">Translation status</a></details></details><details><summary>ADR <span style='color:#4b5563'>(13)</span></summary><details class="lg"><summary><b>ES</b> (13)</summary><a class="" href="/adr/adr-001-lumen-tasks-proyeccion.html">ADR-001 — lumentasks como proyección separada de tasks</a><a class="" href="/adr/adr-002-perfil-de-nodo.html">ADR-002 — Perfil de nodo: un binario, varias filas</a><a class="" href="/adr/adr-003-identidad-de-flota.html">ADR-003 — Identidad de flota y prueba de bitácora</a><a class="" href="/adr/adr-004-descubrimiento.html">ADR-004 — Descubrimiento de nodos: un protocolo, firmado y con capacidades</a><a class="" href="/adr/adr-005-salto-de-nat.html">ADR-005 — Saltar el NAT entre nodos</a><a class="" href="/adr/adr-006-faro-foro.html">ADR-006 — El faro como foro de nodos</a><a class="" href="/adr/adr-007-cifrado-extremo-a-extremo.html">ADR-007 — Cifrado de extremo a extremo: el que lee el faro</a><a class="" href="/adr/adr-008-rutas-dinamicas.html">ADR-008 — Rutas dinámicas: un endpoint es una fila</a><a class="" href="/adr/adr-009-interfaz-del-nodo.html">ADR-009 — La interfaz del nodo: un árbol de nodos sobre WASM</a><a class="" href="/adr/adr-010-rag-demo-evaluacion.html">ADR-010 — El RAG de la demo de voz: enumerar, medir y no degradar</a><a class="" href="/adr/adr-011-rag-cambios-trazabilidad.html">ADR-011 — RAG de cambios: trazabilidad del repo (índice aparte, enrutado por intención)</a><a class="" href="/adr/index.html">Architecture decisions</a><a class="" href="/adr/readme_es.html">Decisiones de arquitectura</a></details></details><details><summary>Architecture <span style='color:#4b5563'>(41)</span></summary><details class="lg"><summary><b>EN</b> (18)</summary><a class="" href="/architecture/agent_use_cases.html">A2A use cases: agents that share Namespaces across nodes</a><a class="" href="/architecture/arquitectura-capas-politica-autoridad.html">Revised architecture — real layers, single policy, write authority</a><a class="" href="/architecture/arquitectura-sitios.html">Site architecture — the three layers</a><a class="" href="/architecture/cognitive_os.html">LUMEN Cognitive OS — Complete Architecture</a><a class="" href="/architecture/demo-de-voz.html">Voice demo: the cognitive loop, speaking</a><a class="" href="/architecture/device-gpu-mvm.html">DEVICE gpu: — GPU compute from M-Light</a><a class="" href="/architecture/extensibilidad-mvm.html">EXTENSIBILITY — MVM (Lumen M-Light) — Internet Access (F1)</a><a class="" href="/architecture/faq-evaluadores.html">Frequently asked questions from someone evaluating LUMEN</a><a class="" href="/architecture/m-light-wasm-js.html">M-Light in JavaScript/WASM: the engine API in the browser</a><a class="" href="/architecture/m-light.html">M-Light (MVM) — the engine that decides</a><a class="" href="/architecture/map-full-diagnostico.html">The &quot;flow control&quot; was not flow control: it was MDBMAPFULL</a><a class="" href="/architecture/plan_evolucion.html">Evolution plan: PDB + M-Light + MVM</a><a class="" href="/architecture/propuesta-mvm-host-agentico.html">Proposal — the MVM as an agentic host (stack family)</a><a class="" href="/architecture/que-es-lumen.html">What is LUMEN</a><a class="" href="/architecture/rag-embeddings.html">RAG in M-Light: from TF-IDF to vector search</a><a class="" href="/architecture/rag-mvm-nativa.html">Native MVM: the M-Light engine on Linux</a><a class="" href="/architecture/rag-rendimiento.html">RAG performance — what is measured, with figures</a><a class="" href="/architecture/roadmap_mlight.html">ROADMAP_MLIGHT</a></details><details class="lg"><summary><b>ES</b> (23)</summary><a class="" href="/architecture/agent_use_cases_es.html">Casos de uso A2A: agentes que comparten Namespaces entre nodos</a><a class="" href="/architecture/arquitectura-capas-politica-autoridad_es.html">Arquitectura revisada — capas reales, política única, autoridad de escritura</a><a class="" href="/architecture/arquitectura-sitios_es.html">Arquitectura de sitios — las tres capas</a><a class="" href="/architecture/cognitive_os_es.html">LUMEN Cognitive OS — Arquitectura Completa</a><a class="" href="/architecture/demo-de-voz_es.html">Demo de voz: el bucle cognitivo hablando</a><a class="" href="/architecture/device-gpu-mvm_es.html">DEVICE gpu: — cómputo en GPU desde M-Light</a><a class="" href="/architecture/extensibilidad-mvm_es.html">EXTENSIBILIDAD — MVM (Lumen M-Light) — Acceso a Internet (F1)</a><a class="" href="/architecture/faq-evaluadores_es.html">Preguntas frecuentes de quien evalúa LUMEN</a><a class="" href="/architecture/m-light-wasm-js_es.html">M-Light en JavaScript/WASM: la API del motor en el navegador</a><a class="" href="/architecture/m-light_es.html">M-Light (MVM) — el motor que decide</a><a class="" href="/architecture/map-full-diagnostico_es.html">El &quot;control de flujo&quot; no era control de flujo: era MDBMAPFULL</a><a class="" href="/architecture/pdb-first-architecture.html">PDB-First Persistence Architecture</a><a class="" href="/architecture/pdb_primer.html">PDB — Process Database (MUMPS-style Hierarchical Key-Value Store) — not the Protein Data Bank</a><a class="" href="/architecture/plan_evolucion_es.html">Plan de evolución: PDB + M-Light + MVM</a><a class="" href="/architecture/propuesta-mvm-host-agentico_es.html">Propuesta — la MVM como host agéntico (familia del stack)</a><a class="" href="/architecture/que-es-lumen_es.html">Qué es LUMEN</a><a class="" href="/architecture/rag-embeddings_es.html">RAG en M-Light: de TF-IDF a búsqueda vectorial</a><a class="" href="/architecture/rag-mvm-nativa_es.html">MVM nativa: el motor M-Light en Linux</a><a class="" href="/architecture/rag-rendimiento_es.html">Rendimiento del RAG — lo medido, con cifras</a><a class="" href="/architecture/index.html">Architecture</a><a class="" href="/architecture/readme_es.html">Arquitectura</a><a class="" href="/architecture/roadmap_mlight_es.html">ROADMAP_MLIGHT_ES</a><a class="" href="/architecture/spec-m-agent.html">Spec M-Agent v0.3 — lenguaje M + modelo de ejecución LUMEN</a></details></details><details><summary>History <span style='color:#4b5563'>(4)</span></summary><details class="lg"><summary><b>ES</b> (4)</summary><a class="" href="/history/ajustes.html">Ajustes al plan de evolución PDB + M-Light + MVM</a><a class="" href="/history/doc-map-2026-06-20.html">LUMEN Documentation Map</a><a class="" href="/history/index.html">History</a><a class="" href="/history/readme_es.html">Histórico</a></details></details><details><summary>Operations <span style='color:#4b5563'>(44)</span></summary><details class="lg"><summary><b>EN</b> (20)</summary><a class="" href="/operations/asus-llm-puerta-nodos.html">Node gateway for the demo: asus-llm</a><a class="" href="/operations/bug-contar-serie.html">The contarserie / leerserie bug — closed at the root</a><a class="" href="/operations/bug-func-yield-return.html">RESOLVED — a $$FUNC that yields lost its return value</a><a class="" href="/operations/build-i686-so-verificado.html">.SO build verified (2026-10-01) — step by step</a><a class="" href="/operations/build-wasm.html">WASM build</a><a class="" href="/operations/coste-verificacion-medido.html">Real cost of verifying — the bottleneck of a ledger</a><a class="" href="/operations/coste-verificacion-nas-vs-pc.html">Cost of verifying — PC versus NAS (ARMv7)</a><a class="" href="/operations/ddp-durabilidad-configurable.html">Configurable durability — sync / nosync / batch</a><a class="" href="/operations/ddp-durabilidad-medida-nas.html">Unified durability — real measurement on the NAS</a><a class="" href="/operations/ddp-sync-vs-nosync-nas-pc.html">Sync vs nosync — NAS versus PC, measured</a><a class="" href="/operations/guia_vm_api.html">🚀 GUIDE: MVM Web Engine + DDP Server (vmapi.py)</a><a class="" href="/operations/mapsize-en-el-perfil.html">MAPSIZE in the profile — a single source of truth</a><a class="" href="/operations/mapsize-por-ambito.html">MAPSIZE — why a fixed number does not work</a><a class="" href="/operations/nas-lote-y-quic-medido.html">Batch and QUIC measured on the NAS</a><a class="" href="/operations/nodos-experto-diseno.html">Knowledge nodes: one expert per domain</a><a class="" href="/operations/procedimiento-nodo-asus.html">PROCEDURE — connect the Asus as a node to cadences.app</a><a class="" href="/operations/pump-estado.html">pumpestado() — closes the ambiguity in the full cycle too</a><a class="" href="/operations/quic-servidor-paralelo.html">Parallel QUIC server — from 10 to 40 boats</a><a class="" href="/operations/ram-hub-medida.html">Hub RAM — measured, and the conclusion was not the expected one</a><a class="" href="/operations/verificacion-por-lotes-nas.html">Batch verification on the NAS — and why the seals make it unnecessary</a></details><details class="lg"><summary><b>ES</b> (24)</summary><a class="" href="/operations/asus-llm-puerta-nodos_es.html">Puerta de los nodos para la demo: asus-llm</a><a class="" href="/operations/bug-contar-serie_es.html">El bug de contarserie / leerserie — cerrado de raíz</a><a class="" href="/operations/bug-func-yield-return_es.html">RESUELTO — una $$FUNC que cede perdía su valor de retorno</a><a class="" href="/operations/build-i686-so-verificado_es.html">Compilación .SO verificada (2026-10-01) - paso a paso</a><a class="" href="/operations/build-wasm_es.html">Build de WASM</a><a class="" href="/operations/coste-verificacion-medido_es.html">Coste real de verificar — el cuello de un ledger</a><a class="" href="/operations/coste-verificacion-nas-vs-pc_es.html">Coste de verificar — PC frente a NAS (ARMv7)</a><a class="" href="/operations/ddp-durabilidad-configurable_es.html">Durabilidad configurable — sync / nosync / lote</a><a class="" href="/operations/ddp-durabilidad-medida-nas_es.html">Durabilidad unificada — medida real en la NAS</a><a class="" href="/operations/ddp-sync-vs-nosync-nas-pc_es.html">Sync vs nosync — NAS frente a PC, medido</a><a class="" href="/operations/guia_vm_api_es.html">🚀 GUÍA: MVM Web Engine + DDP Server (vmapi.py)</a><a class="" href="/operations/lumen-ws-dashboard.html">LUMEN WebSocket Transport — Dashboard Protocol Extension</a><a class="" href="/operations/lumen_thinking_usage.html">Lumen Thinking Tools — Usage Guide</a><a class="" href="/operations/mapsize-en-el-perfil_es.html">MAPSIZE en el perfil — una sola fuente de verdad</a><a class="" href="/operations/mapsize-por-ambito_es.html">MAPSIZE — por qué un número fijo no sirve</a><a class="" href="/operations/nas-lote-y-quic-medido_es.html">Lote y QUIC medidos en la NAS</a><a class="" href="/operations/nodos-experto-diseno_es.html">Nodos de conocimiento: un experto por dominio</a><a class="" href="/operations/procedimiento-nodo-asus_es.html">PROCEDIMIENTO — conectar el Asus como nodo a cadences.app</a><a class="" href="/operations/pump-estado_es.html">pumpestado() — cierra la ambigüedad también en el ciclo completo</a><a class="" href="/operations/quic-servidor-paralelo_es.html">Servidor QUIC paralelo — de 10 a 40 barcos</a><a class="" href="/operations/ram-hub-medida_es.html">RAM del hub — medida, y la conclusión no era la esperada</a><a class="" href="/operations/index.html">Operations</a><a class="" href="/operations/readme_es.html">Operaciones</a><a class="" href="/operations/verificacion-por-lotes-nas_es.html">Verificación por lotes en la NAS — y por qué los sellos la hacen innecesaria</a></details></details><details><summary>Protocol <span style='color:#4b5563'>(58)</span></summary><details class="lg"><summary><b>EN</b> (26)</summary><a class="" href="/protocol/cableado-reconvergencia.html">Wiring — the four pieces now talk to each other</a><a class="" href="/protocol/cierre-reconvergencia.html">Closing reconvergence — and the bug that appeared while closing it</a><a class="" href="/protocol/consulta-zalo-lisa-transporte.html">Query to Zalo and Lisa — canonical format and transport between nodes</a><a class="" href="/protocol/cota-de-epoch.html">Epoch quota — what custody alone cannot stop</a><a class="" href="/protocol/ddp-barco-codigo-real.html">Fact replication — boat profile in real code</a><a class="" href="/protocol/ddp-configurable-perfiles.html">Configurable DDP — profiles and scenario bench</a><a class="" href="/protocol/ddp-epoch-custodia.html">Chain of custody of the epoch</a><a class="" href="/protocol/ddp-flota-e2e.html">DDP end to end — fleet verification</a><a class="" href="/protocol/ddp-indice.html">DDP of facts — index</a><a class="" href="/protocol/ddp-quic-e2e.html">DDP over real QUIC — verified</a><a class="" href="/protocol/ddp-split-brain-diseno.html">Split-brain — design</a><a class="" href="/protocol/device-mcp-run.html">$DEVICE(&quot;mcp:run&quot;) — running a routine on another node, with proof</a><a class="" href="/protocol/devices-catalogo.html">Device catalogue of the engine</a><a class="" href="/protocol/devices-nuevos-2026-12.html">New devices (December 2026)</a><a class="" href="/protocol/devices-plantilla.html">Template for documenting a device</a><a class="" href="/protocol/digest-recalculable.html">Recalculable digest — detecting that two replicas materialised differently</a><a class="" href="/protocol/flota-en-recepcion.html">Fleet verification at the hub reception</a><a class="" href="/protocol/flota-replicando.html">Fleet replicating — boats that write and converge on a hub</a><a class="" href="/protocol/hecho-de-conflicto.html">Conflict fact — from in-memory detection to persistent evidence</a><a class="" href="/protocol/merkle-prueba-inclusion.html">Inclusion proof (Merkle) — proving a fact without handing over the record</a><a class="" href="/protocol/nodo-real-flota-e2e.html">The real node verifies the fleet end to end</a><a class="" href="/protocol/particion-diagnostico.html">Partition and reconvergence: real state</a><a class="" href="/protocol/propuesta-transporte-entre-nodos.html">Proposal — transport between LUMEN nodes (not plain HTTP)</a><a class="" href="/protocol/reconvergencia-diseno.html">Split-brain reconvergence — design</a><a class="" href="/protocol/revision-cadena-decisiones.html">Review of the decision chain — Poli, Astrid, Smith and Zalo</a><a class="" href="/protocol/tipado-de-hechos.html">Typed facts — the piece that makes reconvergence real</a></details><details class="lg"><summary><b>ES</b> (32)</summary><a class="" href="/protocol/cableado-reconvergencia_es.html">Cableado — las cuatro piezas ahora se llaman</a><a class="" href="/protocol/cierre-reconvergencia_es.html">Cierre de la reconvergencia — y el bug que apareció al cerrarla</a><a class="" href="/protocol/consulta-zalo-lisa-transporte_es.html">Consulta a Zalo y Lisa — formato canónico y transporte entre nodos</a><a class="" href="/protocol/cota-de-epoch_es.html">Cota de epoch — lo que la custodia sola no puede parar</a><a class="" href="/protocol/ddp-barco-codigo-real_es.html">Replicación de hechos — perfil de barco en código real</a><a class="" href="/protocol/ddp-configurable-perfiles_es.html">DDP configurable — perfiles y banco de escenarios</a><a class="" href="/protocol/ddp-epoch-custodia_es.html">Cadena de custodia del epoch</a><a class="" href="/protocol/ddp-flota-e2e_es.html">DDP de punta a punta — verificación de flota</a><a class="" href="/protocol/ddp-indice_es.html">DDP de hechos — índice</a><a class="" href="/protocol/ddp-lumen-spec.html">DDP de LUMEN — especificación</a><a class="" href="/protocol/ddp-quic-e2e_es.html">DDP sobre QUIC real — verificado</a><a class="" href="/protocol/ddp-split-brain-diseno_es.html">Split-brain — diseño</a><a class="" href="/protocol/ddp_llm_access.html">DDP API — Routines + Data Access for LLMs</a><a class="" href="/protocol/device-mcp-run_es.html">$DEVICE(&quot;mcp:run&quot;) — ejecutar una rutina en otro nodo, con prueba</a><a class="" href="/protocol/devices-catalogo_es.html">Catálogo de devices del motor</a><a class="" href="/protocol/devices-nuevos-2026-12_es.html">Devices nuevos (diciembre 2026)</a><a class="" href="/protocol/devices-plantilla_es.html">Plantilla de documentación de un device</a><a class="" href="/protocol/digest-recalculable_es.html">Digest recalculable — detectar que dos réplicas materializaron distinto</a><a class="" href="/protocol/flota-en-recepcion_es.html">Verificación de flota en la recepción del hub</a><a class="" href="/protocol/flota-replicando_es.html">Flota replicando — barcos que escriben y convergen en un hub</a><a class="" href="/protocol/hecho-de-conflicto_es.html">Hecho de conflicto — de detección en memoria a evidencia persistente</a><a class="" href="/protocol/ledger.html">The LUMEN ledger — facts that can be proven</a><a class="" href="/protocol/lumen-universal-protocol-strategy.html">LUMEN Universal Protocol Strategy</a><a class="" href="/protocol/merkle-prueba-inclusion_es.html">Prueba de inclusión (Merkle) — demostrar un hecho sin entregar el registro</a><a class="" href="/protocol/nodo-real-flota-e2e_es.html">El nodo real verifica flota de punta a punta</a><a class="" href="/protocol/particion-diagnostico_es.html">Partición y reconvergencia: estado real</a><a class="" href="/protocol/propuesta-transporte-entre-nodos_es.html">Propuesta — transporte entre nodos LUMEN (no HTTP pelado)</a><a class="" href="/protocol/index.html">Protocol &amp; ledger</a><a class="" href="/protocol/readme_es.html">Protocolo y ledger</a><a class="" href="/protocol/reconvergencia-diseno_es.html">Reconvergencia del split-brain — diseño</a><a class="" href="/protocol/revision-cadena-decisiones_es.html">Revisión de la cadena de decisiones — Poli, Astrid, Smith y Zalo</a><a class="" href="/protocol/tipado-de-hechos_es.html">Tipado de hechos — la pieza que hace real la reconvergencia</a></details></details><details open><summary>Research <span style='color:#4b5563'>(30)</span></summary><details class="lg" open><summary><b>EN</b> (7)</summary><a class="" href="/research/ddp-prototipos-a-vs-b.html">Prototypes A vs B — result with hands in the dirt</a><a class="act" href="/research/democratizacion-lumen-home-radio.html">LUMEN for the democratisation of AI</a><a class="" href="/research/estado-real-por-afirmacion.html">Real status by claim — LUMEN</a><a class="" href="/research/ideas-librerias-protocolo-y-wasm.html">IDEAS — protocol libraries and LUMEN in the browser</a><a class="" href="/research/poll-sin-ambiguedad.html">poll() without ambiguity — Vacio | Cerrado</a><a class="" href="/research/simulacion-flota-20-nodos.html">Fleet simulation — 20 real nodes</a><a class="" href="/research/validacion-puente-saas-nodos.html">Validation with Zalo and Poli — LUMEN as a bridge SaaS ↔ nodes</a></details><details class="lg"><summary><b>ES</b> (23)</summary><a class="" href="/research/benchmarks.html">LUMEN — Performance Benchmarks</a><a class="" href="/research/brief-web-oss.html">Brief — Rediseño de lumen.cadences.app como sitio oficial OSS de lumen-protocol</a><a class="" href="/research/ddp-escenarios-estudio.html">Escenarios DDP — estudio</a><a class="" href="/research/ddp-escenarios-papers.html">DDP para los escenarios de los papers — qué hay, qué falta</a><a class="" href="/research/ddp-prototipos-a-vs-b_es.html">Prototipos A vs B — resultado con las manos</a><a class="" href="/research/democratizacion-lumen-home-radio_es.html">LUMEN para la democratización de la IA</a><a class="" href="/research/diseno-p0-2-telemetria.html">P0-2 — Telemetría por tool: diseño y plan</a><a class="" href="/research/enterprise-stress-test-2026-06-20-ref.html">Enterprise Stress Test Results — Token-Efficient Tools (June 20, 2026)</a><a class="" href="/research/enterprise-stress-testing-2026-06-20.html">Enterprise Stress Testing — LUMEN MCP Servers</a><a class="" href="/research/estado-real-por-afirmacion_es.html">Estado real por afirmación — LUMEN</a><a class="" href="/research/estudio-kanban-compartido-nodos.html">Estudio — Kanban compartido entre nodos LUMEN y Hermes (punto único de verdad)</a><a class="" href="/research/estudio-lumen-puente-saas-nodos.html">Estudio — LUMEN como puente entre SaaS organizacional y nodos autónomos</a><a class="" href="/research/idea-extensiones-c.html">Extensiones nativas C/C++ en el MVM — diseño (28-dic-2026)</a><a class="" href="/research/ideas-librerias-protocolo-y-wasm_es.html">IDEAS — bibliotecas del protocolo y LUMEN en el navegador</a><a class="" href="/research/p0-1-vs-estudio-juego.html">P0-1 visto desde el estudio del juego — y un hallazgo que lo amplía</a><a class="" href="/research/p0-2-resultado.html">P0-2 — Resultado: telemetría por tool</a><a class="" href="/research/poll-sin-ambiguedad_es.html">poll() sin ambigüedad — Vacio | Cerrado</a><a class="" href="/research/propuesta-p0-1-perfiles-catalogo.html">P0-1 — Perfiles de catálogo: propuesta basada en el código real</a><a class="" href="/research/index.html">Research &amp; benchmarks</a><a class="" href="/research/readme_es.html">Investigación y benchmarks</a><a class="" href="/research/simulacion-flota-20-nodos_es.html">Simulación de flota — 20 nodos reales</a><a class="" href="/research/token-efficient-tools-2026-06-20.html">Token-Efficient Tools — LUMEN Cognitive OS</a><a class="" href="/research/validacion-puente-saas-nodos_es.html">Validación con Zalo y Poli — LUMEN como puente SaaS ↔ nodos</a></details></details><details><summary>Papers <span style='color:#4b5563'>(3)</span></summary><details class="lg"><summary><b>ES</b> (3)</summary><a class="" href="/research/papers/paper-curacion-distribuida-llm-free.html">Curación distribuida de modelos LLM gratuitos: arquitectura y evaluación empírica de un tejido de inferencia d</a><a class="" href="/research/papers/index.html">Papers</a><a class="" href="/research/papers/readme_es.html">Papers</a></details></details><details><summary>Security <span style='color:#4b5563'>(7)</span></summary><details class="lg"><summary><b>EN</b> (1)</summary><a class="" href="/security/tls-ml-dsa.html">TLS with ML-DSA certificate — spike and status</a></details><details class="lg"><summary><b>ES</b> (6)</summary><a class="" href="/security/ed25519-en-arm-diagnostico.html">Por qué Ed25519 es 45× más lento en la NAS — y qué implica para Raspberry</a><a class="" href="/security/flota-con-defensas.html">La flota con las defensas conectadas — y probadas</a><a class="" href="/security/post-quantum.html">Post-quantum cryptography in LUMEN</a><a class="" href="/security/index.html">Security</a><a class="" href="/security/readme_es.html">Seguridad</a><a class="" href="/security/tls-ml-dsa_es.html">TLS con certificado ML-DSA — spike y estado</a></details></details></nav>
   <main>
     <div class="migas"><a href="/">Documentación</a> / research</div>
-    <div class="aviso"><span data-en="This document is written in Spanish (no English translation yet)." data-es="Este documento está en español (sin traducción al inglés todavía)."></span></div>
-    <h1 id="lumen-para-la-democratizacion-de-la-ia">LUMEN para la democratización de la IA</h1>
-<h2 id="comparativa-de-encaje-lumenhome-voluntariado-tipo-seti-p2p-por-radio">Comparativa de encaje · Lumen@Home (voluntariado tipo SETI) · P2P por radio</h2>
-<p><em>17-sep-2026 — Gonzalo Monzón + Hermes. Estado: análisis y arquitectura propuesta (sin implementar).</em></p>
+    <div class="aviso"><span data-en="This document is also available in Spanish." data-es="Este documento también está disponible en español."></span> <a class="idioma" href="/research/democratizacion-lumen-home-radio_es.html">EN</a></div>
+    <h1 id="lumen-for-the-democratisation-of-ai">LUMEN for the democratisation of AI</h1>
+<h2 id="fit-comparison-lumenhome-seti-style-volunteering-p2p-by-radio">Fit comparison · Lumen@Home (SETI-style volunteering) · P2P by radio</h2>
+<p><em>2026-09-17 — Gonzalo Monzón + Hermes. Status: analysis and proposed architecture (not implemented).</em></p>
+<p><a href="/research/democratizacion-lumen-home-radio_es.html">Español</a></p>
 <hr />
-<h2 id="1-la-comparativa-de-base-que-es-ya-real-en-un-nodo-tipo-neferu">1 · La comparativa de base: qué es YA REAL en un nodo tipo neferu</h2>
-<p>Antes de soñar, la foto honesta. Un nodo como <strong>neferu</strong> (NAS02, ARMv7, ~4 MB de binario)
-hoy hace, verificado en producción:</p>
+<h2 id="1-the-baseline-comparison-what-is-already-real-in-a-neferu-type-node">1 · The baseline comparison: what is ALREADY REAL in a neferu-type node</h2>
+<p>Before dreaming, the honest picture. A node like <strong>neferu</strong> (NAS02, ARMv7, ~4 MB binary)
+already does today, verified in production:</p>
 <div class="tabla"><table>
 <thead>
 <tr>
-<th>Capacidad</th>
-<th>Estado</th>
-<th>Por qué importa para democratizar</th>
+<th>Capability</th>
+<th>Status</th>
+<th>Why it matters for democratising</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Binario único ~4 MB (ARMv7 musl)</td>
-<td>✅ vivo</td>
-<td>Corre en NAS de desecho, Raspberry, routers. Sin Docker, sin GPU, sin K8s.</td>
+<td>Single ~4 MB binary (ARMv7 musl)</td>
+<td>✅ live</td>
+<td>Runs on cast-off NASes, Raspberry, routers. No Docker, no GPU, no K8s.</td>
 </tr>
 <tr>
-<td>PDB embebida + rutinas M (texto plano)</td>
+<td>Embedded PDB + M routines (plain text)</td>
 <td>✅</td>
-<td>Todo el estado y la lógica = ficheros legibles, versionables, auditables.</td>
+<td>All the state and logic = readable, versionable, auditable files.</td>
 </tr>
 <tr>
-<td>LLM gratis con cadena curada y auto-actualizada ($0)</td>
+<td>Free LLM with curated and self-updated chain ($0)</td>
 <td>✅</td>
-<td>La potencia de un asistente sin tarjeta ni suscripción: free-tier consorciado + curador diario.</td>
+<td>The power of an assistant without a card or a subscription: consorted free-tier + daily curator.</td>
 </tr>
 <tr>
-<td>Aislamiento por construcción (config ausente, fail-closed)</td>
+<td>Isolation by construction (config absent, fail-closed)</td>
 <td>✅</td>
-<td>Seguridad sin muros: lo que no está configurado, no existe.</td>
+<td>Security without walls: what is not configured does not exist.</td>
 </tr>
 <tr>
-<td>Bridges HTTP + túnel (sin abrir puertos)</td>
+<td>HTTP bridges + tunnel (without opening ports)</td>
 <td>✅</td>
-<td>Publicable desde una red doméstica con una URL.</td>
+<td>Publishable from a home network with one URL.</td>
 </tr>
 <tr>
-<td>Cron nativo + runners supervisados + work-reports firmados</td>
+<td>Native cron + supervised runners + signed work-reports</td>
 <td>✅</td>
-<td>Un nodo que trabaja solo, opina y se deja vigilar.</td>
+<td>A node that works alone, has an opinion and lets itself be watched.</td>
 </tr>
 <tr>
-<td>Devices nativos: SSH (fail-closed), HTTP, <code>llm:call</code>, RAG</td>
+<td>Native devices: SSH (fail-closed), HTTP, <code>llm:call</code>, RAG</td>
 <td>✅</td>
-<td>La IA es UN device más: sustituible, testeable, perfilable.</td>
+<td>The AI is ONE more device: replaceable, testable, profileable.</td>
 </tr>
 <tr>
-<td>5 fuentes de validación escalonadas (hoy)</td>
+<td>5 staggered validation sources (today)</td>
 <td>✅</td>
-<td>La calidad de la cadena free se mantiene en equipo, no en un datacenter.</td>
+<td>The quality of the free chain is maintained as a team, not in a datacentre.</td>
 </tr>
 <tr>
-<td>Macaroons (auth granular por capacidad)</td>
-<td>🟡 existe (31/31 tests)</td>
-<td>Permisos delegables sin cuentas centrales. Capa 2 pendiente de despliegue.</td>
+<td>Macaroons (granular auth per capability)</td>
+<td>🟡 exists (31/31 tests)</td>
+<td>Delegable permissions without central accounts. Layer 2 pending deployment.</td>
 </tr>
 <tr>
-<td>DDP (transporte nodo↔nodo)</td>
+<td>DDP (node↔node transport)</td>
 <td>🟡/✅</td>
-<td>En la privada; apagado por diseño en la pública.</td>
+<td>In the private one; off by design in the public one.</td>
 </tr>
 </tbody>
 </table></div>
-<p><strong>Tesis de la comparativa:</strong> la democratización de la IA no es "más GPUs para todos".
-Es <strong>nodos pequeños, baratos, autónomos y conectables</strong> — y esta arquitectura ya tiene
-construida la mitad (aislamiento, cadena libre, work-units, firmas). Lo que falta no es
-potencia: es <strong>red</strong>.</p>
+<p><strong>Thesis of the comparison:</strong> democratising AI is not "more GPUs for everyone".
+It is <strong>small, cheap, autonomous and connectable nodes</strong> — and this architecture already has
+half of it built (isolation, free chain, work-units, signatures). What is missing is not
+power: it is <strong>network</strong>.</p>
 <hr />
-<h2 id="2-mil-cosas-mapa-de-encaje-por-caso-de-uso">2 · "Mil cosas": mapa de encaje por caso de uso</h2>
+<h2 id="2-a-thousand-things-fit-map-by-use-case">2 · "A thousand things": fit map by use case</h2>
 <div class="tabla"><table>
 <thead>
 <tr>
-<th>Caso de uso</th>
-<th>Ya lo soporta</th>
-<th>Falta</th>
-<th>Dificultad</th>
+<th>Use case</th>
+<th>Already supported</th>
+<th>Missing</th>
+<th>Difficulty</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Biblioteca viva / ciudad de los libros (neferu)</td>
-<td>✅ 48 voces, 1.275 frases, consola</td>
+<td>Living library / city of books (neferu)</td>
+<td>✅ 48 voices, 1,275 phrases, console</td>
 <td>—</td>
-<td>hecho</td>
+<td>done</td>
 </tr>
 <tr>
-<td>Consola cultural pública (voz, citas, gratis)</td>
+<td>Public cultural console (voice, quotes, free)</td>
 <td>✅</td>
 <td>micro STT</td>
-<td>baja</td>
+<td>low</td>
 </tr>
 <tr>
-<td>Tutor con corpus local (RAG por libro)</td>
+<td>Tutor with local corpus (RAG per book)</td>
 <td>✅/🟡</td>
-<td>interfaces escolares</td>
-<td>baja</td>
+<td>school interfaces</td>
+<td>low</td>
 </tr>
 <tr>
-<td>Agente para municipio/ONG (informes, cron, correo)</td>
+<td>Agent for a municipality/NGO (reports, cron, mail)</td>
 <td>🟡</td>
-<td>plantillas + piloto</td>
-<td>media</td>
+<td>templates + pilot</td>
+<td>medium</td>
 </tr>
 <tr>
-<td>Nodo de ciencia ciudadana (validar modelos, curar corpus)</td>
-<td>✅ protocolo base</td>
-<td>generalizar work-units</td>
-<td>baja</td>
+<td>Citizen science node (validate models, curate corpus)</td>
+<td>✅ base protocol</td>
+<td>generalise work-units</td>
+<td>low</td>
 </tr>
 <tr>
-<td><strong>Lumen@Home</strong> (red voluntaria estilo SETI)</td>
-<td>🟡 primitivas listas</td>
+<td><strong>Lumen@Home</strong> (voluntary network, SETI style)</td>
+<td>🟡 primitives ready</td>
 <td>spec + onboarding</td>
-<td>media</td>
+<td>medium</td>
 </tr>
 <tr>
-<td>Radio comunitaria / off-grid messaging</td>
+<td>Community radio / off-grid messaging</td>
 <td>🟡</td>
-<td>puente radio + modelo local</td>
-<td>media</td>
+<td>radio bridge + local model</td>
+<td>medium</td>
 </tr>
 <tr>
-<td>Escuela rural: 1 NAS + WiFi local = aula IA</td>
+<td>Rural school: 1 NAS + local WiFi = AI classroom</td>
 <td>🟡</td>
-<td>imagen "todo-en-uno"</td>
-<td>media</td>
+<td>"all-in-one" image</td>
+<td>medium</td>
 </tr>
 <tr>
-<td>Sensórica / agro (avisos, clima, plagas)</td>
+<td>Sensors / agri (alerts, weather, pests)</td>
 <td>⚪</td>
-<td>devices serial/MQTT</td>
-<td>media</td>
+<td>serial/MQTT devices</td>
+<td>medium</td>
 </tr>
 <tr>
-<td>Servidor de voz TTS free para colectivos</td>
+<td>Free TTS voice server for collectives</td>
 <td>✅ edge</td>
-<td>despliegue</td>
-<td>baja</td>
+<td>deployment</td>
+<td>low</td>
 </tr>
 <tr>
-<td>Archivo cultural resiliente (libros, voces, PDB)</td>
+<td>Resilient cultural archive (books, voices, PDB)</td>
 <td>✅</td>
-<td>espejos externos</td>
-<td>baja</td>
+<td>external mirrors</td>
+<td>low</td>
 </tr>
 </tbody>
 </table></div>
-<p>Patrón: <strong>lo que aporta soberanía ya funciona; lo que falta es interconexión y empaquetado.</strong></p>
+<p>Pattern: <strong>what brings sovereignty already works; what is missing is interconnection and
+packaging.</strong></p>
 <hr />
-<h2 id="3-lumenhome-un-setihome-para-nuestra-red">3 · Lumen@Home — un SETI@home para nuestra red</h2>
-<h3 id="lo-que-aprendio-setihome-19992020-52-m-voluntarios-12000-m-detecciones">Lo que aprendió SETI@home (1999–2020, 5,2 M voluntarios, 12.000 M detecciones)</h3>
+<h2 id="3-lumenhome-a-setihome-for-our-network">3 · Lumen@Home — a SETI@home for our network</h2>
+<h3 id="what-setihome-learned-19992020-52-m-volunteers-12000-m-detections">What SETI@home learned (1999–2020, 5.2 M volunteers, 12,000 M detections)</h3>
 <ul>
-<li>Work units <strong>pequeñas</strong> + cliente <strong>invisible</strong> + <strong>créditos</strong> visibles = millones de PCs donando ciclos.</li>
-<li>BOINC sigue vivo (~30 proyectos): el modelo es sólido si el coste de participar ≈ 0.</li>
-<li>Lección clave: <strong>la comunidad vale más que el cómputo</strong>. Pertenencia &gt; hardware.</li>
+<li><strong>Small</strong> work units + <strong>invisible</strong> client + <strong>visible</strong> credits = millions of PCs
+  donating cycles.</li>
+<li>BOINC is still alive (~30 projects): the model is solid if the cost of participating ≈ 0.</li>
+<li>Key lesson: <strong>the community is worth more than the computation</strong>. Belonging &gt; hardware.</li>
 </ul>
-<h3 id="nuestra-version-nace-de-algo-que-ya-funciona">Nuestra versión nace de algo que YA funciona</h3>
-<p>Los <code>%ME</code> de neferu y A <strong>son work units reales</strong>: piden trabajo, ejecutan con límite de gas,
-firman el resultado y lo suben a un registro central. Hoy lo hacen 5 fuentes (curador, research,
-2 nodos, local, poli). Lumen@Home = <strong>abrir ese mismo circuito a voluntarios</strong>.</p>
-<h3 id="diseno-reutilizando-lo-construido">Diseño (reutilizando lo construido)</h3>
+<h3 id="our-version-is-born-from-something-that-already-works">Our version is born from something that ALREADY works</h3>
+<p>The <code>%ME</code> of neferu and A <strong>are real work units</strong>: they ask for work, run with a gas limit,
+sign the result and upload it to a central registry. Today 5 sources do it (curator,
+research, 2 nodes, local, poli). Lumen@Home = <strong>opening that same circuit to volunteers</strong>.</p>
+<h3 id="design-reusing-what-is-built">Design (reusing what is built)</h3>
 <ol>
-<li><strong>Unidad de trabajo</strong> <code>^WORK(id)</code>: <code>{tipo, fuente_M, gas, deadline, hash}</code> firmada por la red.
-   Tipos iniciales: validar modelos (ya), minar citas/VOCES de corpus, indexar RAG, tests de
-   regresión M, leer y verificar webs (<code>%WB</code>/<code>%WR</code>), traducir, resumir.</li>
-<li><strong>Cliente voluntario</strong>: <code>mvm-nas --volunteer &lt;url&gt;</code> — 1 binario, 1 línea, idle-priority.
-   Pide trabajo → ejecuta (gas-limit + aislamiento) → firma (HMAC/macaroon) → sube.</li>
-<li><strong>Validación</strong>: quórum (2-de-3) para trabajos verificables; reputación simple por nodo.
-   Los macaroons ya existen: permiso por <em>tipo de trabajo</em> sin cuentas centrales.</li>
-<li><strong>Créditos</strong>: contador por nodo (ledger simple, sin blockchain) — ver el propio aporte mueve.</li>
-<li><strong>Registro</strong>: <code>cadences.app</code> ya es ese rol (KV + API + feed). No hace falta inventarlo.</li>
+<li><strong>Work unit</strong> <code>^WORK(id)</code>: <code>{tipo, fuente_M, gas, deadline, hash}</code> signed by the network.
+   Initial types: validate models (already), mine quotes/VOCES of corpus, index RAG, M
+   regression tests, read and verify websites (<code>%WB</code>/<code>%WR</code>), translate, summarise.</li>
+<li><strong>Volunteer client</strong>: <code>mvm-nas --volunteer &lt;url&gt;</code> — 1 binary, 1 line, idle-priority.
+   Asks for work → runs it (gas-limit + isolation) → signs (HMAC/macaroon) → uploads.</li>
+<li><strong>Validation</strong>: quorum (2-of-3) for verifiable works; simple reputation per node.
+   Macaroons already exist: permission per <em>type of work</em> without central accounts.</li>
+<li><strong>Credits</strong>: counter per node (simple ledger, no blockchain) — seeing one's own
+   contribution moves.</li>
+<li><strong>Registry</strong>: <code>cadences.app</code> already has that role (KV + API + feed). No need to invent
+   it.</li>
 </ol>
-<h3 id="tareas-piloto-naturales-por-orden-de-facilidad">Tareas-piloto naturales (por orden de facilidad)</h3>
+<h3 id="natural-pilot-tasks-in-order-of-ease">Natural pilot tasks (in order of ease)</h3>
 <ul>
-<li>T1: validar la cadena free desde 100 nodos distintos = 100 franjas horarias/regiones (ya probado con 5).</li>
-<li>T2: minar voces/citas de los 12 libros con quórum (el minero ya existe: <code>build_voces_rag.py</code>).</li>
-<li>T3: espejos de PDB entre nodos (resiliencia del archivo).</li>
+<li>T1: validate the free chain from 100 different nodes = 100 time zones/regions (already
+  tested with 5).</li>
+<li>T2: mine voices/quotes from the 12 books with quorum (the miner already exists:
+  <code>build_voces_rag.py</code>).</li>
+<li>T3: PDB mirrors between nodes (archive resilience).</li>
 </ul>
 <hr />
-<h2 id="4-p2p-por-radio-es-posible-si-por-capas-y-lumen-encaja-de-forma-natural">4 · P2P por radio — ¿es posible? Sí, por capas (y LUMEN encaja de forma natural)</h2>
-<h3 id="realidad-fisica-sin-humo">Realidad física (sin humo)</h3>
+<h2 id="4-p2p-by-radio-is-it-possible-yes-in-layers-and-lumen-fits-naturally">4 · P2P by radio — is it possible? Yes, in layers (and LUMEN fits naturally)</h2>
+<h3 id="physical-reality-no-smoke">Physical reality (no smoke)</h3>
 <div class="tabla"><table>
 <thead>
 <tr>
-<th>Tecnología</th>
-<th>Ancho de banda</th>
-<th>Alcance</th>
-<th>Notas</th>
+<th>Technology</th>
+<th>Bandwidth</th>
+<th>Range</th>
+<th>Notes</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>LoRa / Meshtastic (ISM 868/915)</td>
-<td>~0,2–20 kbps según preset (LongFast ≈ 1 kbps útil)</td>
-<td>km por salto, malla</td>
-<td>duty-cycle (~1% en EU868), sin licencia</td>
+<td>~0.2–20 kbps depending on preset (LongFast ≈ 1 kbps useful)</td>
+<td>km per hop, mesh</td>
+<td>duty-cycle (~1% in EU868), unlicensed</td>
 </tr>
 <tr>
-<td>Reticulum (RNS) sobre LoRa/packet/HF/WiFi</td>
-<td>la del medio</td>
-<td>la del medio</td>
-<td><strong>stack cifrado e2e, "unstoppable networks"</strong>; <code>rnx</code>/<code>rncp</code> mueven ficheros sobre radio</td>
+<td>Reticulum (RNS) over LoRa/packet/HF/WiFi</td>
+<td>that of the medium</td>
+<td>that of the medium</td>
+<td><strong>e2e encrypted stack, "unstoppable networks"</strong>; <code>rnx</code>/<code>rncp</code> move files over radio</td>
 </tr>
 <tr>
 <td>Packet radio VHF / APRS</td>
-<td>1,2–9,6 kbps</td>
-<td>decenas de km</td>
-<td>clásico, requiere licencia ham para potencia</td>
+<td>1.2–9.6 kbps</td>
+<td>tens of km</td>
+<td>classic, requires ham license for power</td>
 </tr>
 <tr>
 <td>HF (Winlink, JS8Call)</td>
-<td>~pocos kbps</td>
-<td>cientos/miles km</td>
-<td>propagación ionosférica</td>
+<td>~a few kbps</td>
+<td>hundreds/thousands km</td>
+<td>ionospheric propagation</td>
 </tr>
 <tr>
 <td>WiFi AREDN (ham)</td>
 <td>Mbps</td>
 <td>km</td>
-<td>enlaces fijos</td>
+<td>fixed links</td>
 </tr>
 </tbody>
 </table></div>
-<h3 id="la-observacion-clave">La observación clave</h3>
-<p><strong>Los datos de LUMEN son el caso IDEAL para radio</strong>: las rutinas M son texto de bytes, las
-work units y resultados son JSON de KB, las firmas son bytes. <strong>La capa de coordinación
-entera — trabajo, resultados, reputación, cadena de modelos — CABE en un canal de 1 kbps.</strong></p>
-<p>Lo que NO viaja por radio: modelos y contenidos grandes. Se quedan locales, se sincronizan
-oportunistamente por WiFi cuando lo hay. Y aquí está la pieza que cierra el círculo:</p>
-<h3 id="el-nodo-100-autonomo-modelo-local-radio">El nodo 100% autónomo = modelo LOCAL + radio</h3>
-<p>Añadir un provider <code>local</code> al device <code>llm:call</code> (Ollama/llama.cpp en la propia NAS, ya soportado
-en el diseño del device) convierte cada nodo en autosuficiente: <strong>recibe trabajo por radio,
-computa con su modelo local (sin internet), devuelve el resultado por radio.</strong>
-Ahí la nube deja de ser necesaria — no por ideología: por física.</p>
-<h3 id="arquitectura-en-3-niveles">Arquitectura en 3 niveles</h3>
+<h3 id="the-key-observation">The key observation</h3>
+<p><strong>LUMEN's data is the IDEAL case for radio</strong>: M routines are bytes of text, the work units
+and results are JSON of KB, the signatures are bytes. <strong>The whole coordination layer —
+work, results, reputation, model chain — FITS in a 1 kbps channel.</strong></p>
+<p>What does NOT travel by radio: models and large contents. They stay local, synchronised
+opportunistically over WiFi when there is any. And here is the piece that closes the
+circle:</p>
+<h3 id="the-100-autonomous-node-local-model-radio">The 100% autonomous node = LOCAL model + radio</h3>
+<p>Adding a <code>local</code> provider to the <code>llm:call</code> device (Ollama/llama.cpp on the NAS itself,
+already supported in the device's design) turns each node self-sufficient: <strong>it receives
+work by radio, computes with its local model (no internet), returns the result by radio.</strong>
+There the cloud stops being necessary — not for ideology: for physics.</p>
+<h3 id="3-level-architecture">3-level architecture</h3>
 <pre><code>L0 · RADIO      Reticulum (recomendado) o Meshtastic como transporte
                  (serial↔nododel puente, o UDP si hay IP)
 L1 · PUENTE     device &quot;radio:&quot; en el nodo (serial / RNS socket)
                  ↔ PDB / HTTP interno   [mismo patrón que ssh/http/llm]
 L2 · LUMEN      work units, DDP, firmas, macaroons  (lo de hoy)
 </code></pre>
-<h3 id="hardware-por-nodo">Hardware por nodo</h3>
-<p>NAS/Pi existente + <strong>módulo LoRa €20–40</strong> (SX1262) o T-Beam/Heltec para nodos móviles.
-Sin licencia en bandas ISM (con duty-cycle); ham solo si se quiere HF/potencia.
-Repetidores solares para crestas — el patrón de las redes comunitarias reales.</p>
-<h3 id="hitos-propuestos">Hitos propuestos</h3>
+<h3 id="hardware-per-node">Hardware per node</h3>
+<p>Existing NAS/Pi + <strong>LoRa module €20–40</strong> (SX1262) or T-Beam/Heltec for mobile nodes.
+Unlicensed in ISM bands (with duty-cycle); ham only if HF/power is wanted.
+Solar repeaters for ridges — the pattern of real community networks.</p>
+<h3 id="proposed-milestones">Proposed milestones</h3>
 <ol>
-<li><code>device radio</code> en mvm-nas (serial → API local de Meshtastic): <strong>1–2 tardes</strong>.</li>
-<li>Puente Reticulum (<code>rncp</code> para payloads) y prueba neferu ↔ nodo vecino: <strong>2–3 tardes</strong>.</li>
-<li>Demo end-to-end: neferu emite una work unit por LoRa → nodo vecino la ejecuta (modelo local) → resultado firmado de vuelta: <strong>la primera <code>%ME</code> por radio de la historia</strong> 🎯.</li>
-<li>Lumen@Home sobre radio con relés (solar): la red que sobrevive a la nube.</li>
+<li><code>device radio</code> in mvm-nas (serial → Meshtastic local API): <strong>1–2 afternoons</strong>.</li>
+<li>Reticulum bridge (<code>rncp</code> for payloads) and neferu ↔ neighbour node test: <strong>2–3
+   afternoons</strong>.</li>
+<li>End-to-end demo: neferu emits a work unit by LoRa → neighbour node runs it (local model)
+   → signed result back: <strong>the first <code>%ME</code> by radio in history</strong> 🎯.</li>
+<li>Lumen@Home over radio with (solar) relays: the network that survives the cloud.</li>
 </ol>
-<h3 id="limites-honestos">Límites honestos</h3>
-<p>Ancho de banda (KB/s), latencia (store-and-forward), duty-cycle, energía (solar en repetidores),
-y que el contenido pesado seguirá necesitando un enchufe cómodo de vez en cuando.</p>
+<h3 id="honest-limits">Honest limits</h3>
+<p>Bandwidth (KB/s), latency (store-and-forward), duty-cycle, energy (solar in repeaters), and
+that heavy content will still need a comfortable socket from time to time.</p>
 <hr />
-<h2 id="5-cierre-por-que-todo-esto-encaja">5 · Cierre: por qué todo esto encaja</h2>
+<h2 id="5-closing-why-all-this-fits">5 · Closing: why all this fits</h2>
 <ul>
-<li>La IA centralizada necesita datacenters. <strong>Esta arquitectura necesita una NAS y una radio de €20.</strong></li>
-<li>Lo difícil ya está hecho y verificado: aislamiento, cadena libre auto-curada, work-units,
-  firmas, registro, cron resiliente, 5 fuentes de validación.</li>
-<li>Lo que falta es <strong>red y empaquetado</strong> — y ambas cosas se construyen por capas, sin apostar nada:
-  cada hito es útil por sí mismo (el provider local vale aunque no haya radio; la radio vale
-  aunque no haya voluntarios; los voluntarios valen aunque no haya radio).</li>
+<li>Centralised AI needs datacentres. <strong>This architecture needs a NAS and a €20 radio.</strong></li>
+<li>The hard part is already done and verified: isolation, self-healed free chain, work-units,
+  signatures, registry, resilient cron, 5 validation sources.</li>
+<li>What is missing is <strong>network and packaging</strong> — and both are built in layers, without
+  betting anything: every milestone is useful on its own (the local provider is worth it
+  even without radio; the radio is worth it even without volunteers; the volunteers are
+  worth it even without radio).</li>
 </ul>
 <blockquote>
-<p><strong>SETI@home buscaba señales de otros. Lumen@Home reparte la inteligencia entre nosotros.</strong>
-Y por radio, si hace falta. 📡</p>
+<p><strong>SETI@home looked for signals from others. Lumen@Home distributes intelligence among us.</strong>
+And by radio, if need be. 📡</p>
 </blockquote>
 <hr />
-<p><em>Referencias: Reticulum (markqvist/Reticulum, reticulum.network) · Meshtastic presets ·
-SETI@home/BOINC (Berkeley; 5,2 M voluntarios; hibernación 2020) · arquitectura propia:
-mvm-nas, nas_bridge, <code>%ME</code>/<code>%ML</code>, cadences.app (registro), ProjectOS AI Gateway.</em></p>
+<p><em>References: Reticulum (markqvist/Reticulum, reticulum.network) · Meshtastic presets ·
+SETI@home/BOINC (Berkeley; 5.2 M volunteers; hibernation 2020) · own architecture:
+mvm-nas, nas_bridge, <code>%ME</code>/<code>%ML</code>, cadences.app (registry), ProjectOS AI Gateway.</em></p>
     <div class="pie"><a href="https://github.com/GonzaloMonzonC/lumen-protocol" data-en="Repository" data-es="Repositorio">Repository</a> · <a href="https://lumen-mvm.cadences.app">lumen-mvm</a> · <a href="https://lumen-wasm.cadences.app">lumen-wasm</a> · <a href="https://github.com/GonzaloMonzonC/lumen-protocol/blob/main/research/DEMOCRATIZACION-LUMEN-HOME-RADIO.md" data-en="Edit this page" data-es="Editar esta página">Edit this page</a></div>
   </main>
 </div>

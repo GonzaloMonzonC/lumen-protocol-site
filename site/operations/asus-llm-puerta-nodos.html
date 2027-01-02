@@ -134,12 +134,12 @@ Worker asus-llm  ──┬─ cuota OK ──→ nodo elegido (round-robin) ─�
 <tr>
 <td><strong><code>asus-llm</code> tunnel</strong></td>
 <td><code>~/.cloudflared/asus-llm.yml</code></td>
-<td><code>asus-llm.cadences.app → http://192.168.1.20:8142</code></td>
+<td><code>asus-llm.cadences.app → http://127.0.0.1:8142</code> (L13 since 2027-01-02)</td>
 </tr>
 <tr>
-<td><strong>Asus node</strong></td>
-<td><code>192.168.1.20:8142</code> (LMDB)</td>
-<td>serves <code>lumen-ds-memory-plus</code> (deepseek-flash)</td>
+<td><strong>L13 node</strong></td>
+<td><code>127.0.0.1:8142</code> (LMDB, <code>C:\LUMEN\llmsrv\llm.lmdb</code>)</td>
+<td>serves <code>lumen-ds-memory-plus</code> (deepseek-flash); formerly the Asus node</td>
 </tr>
 <tr>
 <td><strong>Neferu node</strong></td>

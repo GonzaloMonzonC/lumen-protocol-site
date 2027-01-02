@@ -133,12 +133,12 @@ Worker asus-llm  ──┬─ cuota OK ──→ nodo elegido (round-robin) ─�
 <tr>
 <td><strong>túnel <code>asus-llm</code></strong></td>
 <td><code>~/.cloudflared/asus-llm.yml</code></td>
-<td><code>asus-llm.cadences.app → http://192.168.1.20:8142</code></td>
+<td><code>asus-llm.cadences.app → http://127.0.0.1:8142</code> (L13 desde el 2-ene-2027)</td>
 </tr>
 <tr>
-<td><strong>nodo Asus</strong></td>
-<td><code>192.168.1.20:8142</code> (LMDB)</td>
-<td>sirve <code>lumen-ds-memory-plus</code> (deepseek-flash)</td>
+<td><strong>nodo L13</strong></td>
+<td><code>127.0.0.1:8142</code> (LMDB, <code>C:\LUMEN\llmsrv\llm.lmdb</code>)</td>
+<td>sirve <code>lumen-ds-memory-plus</code> (deepseek-flash); antes era el nodo Asus</td>
 </tr>
 <tr>
 <td><strong>nodo Neferu</strong></td>
@@ -147,6 +147,61 @@ Worker asus-llm  ──┬─ cuota OK ──→ nodo elegido (round-robin) ─�
 </tr>
 </tbody>
 </table></div>
+<h2 id="migracion-a-l13-2-ene-2027">Migración a L13 (2-ene-2027)</h2>
+<p>El nodo estaba en el Asus (<code>192.168.1.20:8142</code>) y la máquina dejó de estar en la red.
+Se reconstruyó la PDB en L13 y el túnel se reapuntó sin tocar ninguna aplicación:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>pieza</th>
+<th>antes</th>
+<th>ahora</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>túnel <code>asus-llm.yml</code></td>
+<td><code>→ http://192.168.1.20:8142</code></td>
+<td><code>→ http://127.0.0.1:8142</code></td>
+</tr>
+<tr>
+<td>nodo</td>
+<td>Asus <code>C:\LUMEN\pdb.lmdb</code></td>
+<td>L13 <code>C:\LUMEN\llmsrv\llm.lmdb</code></td>
+</tr>
+<tr>
+<td>arranque</td>
+<td>—</td>
+<td>tarea <code>lumen-llmsrv</code> (al iniciar sesión) + <code>nodo-l13/arranque_llmsrv_l13.bat</code></td>
+</tr>
+<tr>
+<td>provider de Hermes</td>
+<td><code>basurl 192.168.1.20</code></td>
+<td><code>https://asus-llm.cadences.app/v1</code> + token nuevo</td>
+</tr>
+<tr>
+<td>nombre del provider</td>
+<td><code>asus</code></td>
+<td><strong><code>asus</code> (se queda)</strong> — por eso nada más cambia</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>La cadena <code>^LLMFREE</code> se rehízo</strong>: el <code>nvidia/nemotron-3-super-120b:free</code> que era el
+<code>DEFAULT_MODEL</code> del binario <strong>ya no existe en OpenRouter</strong>. Cadena viva (probada una a una
+el 2-ene-2027): <code>nemotron-3-ultra-550b-a55b:free</code> → <code>particle-ai/particle-1:free</code> →
+<code>gemma-4-31b-it:free</code> → <code>z-ai/glm-5.3:free</code> → <code>nemotron-3.5-lightning:free</code> (los tres
+últimos daban 429 en el momento de montarlo: entran como respaldo).</p>
+<p><strong>Config que lleva la PDB</strong> (todo en <code>^CONFIG</code>):</p>
+<pre><code class="language-m">S ^CONFIG(&quot;llm_key_openrouter&quot;)=&quot;&lt;key&gt;&quot;
+S ^CONFIG(&quot;llm_key_deepseek&quot;)=&quot;&lt;key&gt;&quot;
+S ^CONFIG(&quot;llm_tokens&quot;)=&quot;l13:&lt;token&gt;&quot;
+</code></pre>
+<p><strong>Verificado</strong>: <code>/health</code> → 200 (<code>nodo: L13</code>, <code>modo: free+ds</code>); sin token → 401;
+<code>lumen-free</code> → <code>via: free</code> (nemotron); <code>lumen-auto</code> → <code>via: deepseek</code>;
+<code>/v1/models</code> → 12 (5 de cadena + 7 alias); por el túnel → 200; y desde Hermes
+(<code>--provider custom:asus -m lumen-free</code>) → responde.</p>
+<p>⚠️ Si el Asus vuelve, <strong>no basta con reconectar su túnel</strong>: habría que crear otro
+hostname, porque <code>asus-llm.cadences.app</code> ya apunta a L13.</p>
 <h2 id="la-clave-del-nodo">La clave del nodo</h2>
 <p>Formato del motor: <strong><code>lm_&lt;id 16 hex&gt;_&lt;secreto 64 hex&gt;</code></strong>. En la PDB:
 <code>^LLMKEY(id,"hash")</code> guarda <code>HMAC-SHA256(pepper, secreto)</code>; el secreto no se guarda

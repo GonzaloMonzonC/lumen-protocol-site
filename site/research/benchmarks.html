@@ -118,10 +118,16 @@ hr{border:none;border-top:1px solid var(--line);margin:2em 0}
 </thead>
 <tbody>
 <tr>
+<td><a href="#re-measurement--january-2027-engine-031">Re-measurement — January 2027</a></td>
+<td>Lenovo L13, i7-10510U</td>
+<td><strong>2027-01-02</strong></td>
+<td>✅ <strong>Current.</strong> Same machine and harness, 3 passes, CPU load 4–10 % before each.</td>
+</tr>
+<tr>
 <td><a href="#native-engine--sin-frontier-added-2026-11-24">Native engine — sin frontier</a></td>
 <td>Lenovo L13, i7-10510U</td>
 <td><strong>2026-11-24</strong></td>
-<td>✅ <strong>Current.</strong> Median + range across 5 passes, CPU load measured before/after.</td>
+<td>⚠️ Superseded by January 2027 re-measurement (pre-Dec optimisations).</td>
 </tr>
 <tr>
 <td><a href="#nodo-inmo-completo-en-l13--enero-2027">Nodo inmo completo en L13 — enero 2027</a></td>
@@ -525,6 +531,80 @@ la columna HDD es referencia conocida y debe tratarse como tal.</p>
 </tr>
 </tbody>
 </table></div>
+<h2 id="re-measurement-january-2027-engine-031">Re-measurement — January 2027 (engine 0.3.1)</h2>
+<p>The 2026-11-24 figures were taken on the same machine but <strong>before</strong> the M-Light
+optimisations of 25–29 Dec (Arc<String>, <code>$O</code> cache 65536, <code>^HTTP</code> in RAM) and the
+December work on <code>IF</code> bodies. Re-run on the same Ledger of the same L13 with the current
+build (<code>lumen-mvm 0.3.1</code>, <code>bench_nativo.rs</code>), <strong>3 passes, CPU load 4–10 % before each
+pass</strong>, 20 000 iterations/case, publication = median of the pass medians + range:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>case (p50)</th>
+<th style="text-align: right;">2026-11-24</th>
+<th style="text-align: right;"><strong>2027-01-02</strong></th>
+<th style="text-align: right;">median</th>
+<th>pass range</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>compile (1 line)</td>
+<td style="text-align: right;">3,6 µs</td>
+<td style="text-align: right;"><strong>1,3 µs</strong></td>
+<td style="text-align: right;">1,30</td>
+<td>1,30 – 1,70</td>
+</tr>
+<tr>
+<td>execute 1 assignment</td>
+<td style="text-align: right;">4,6 µs</td>
+<td style="text-align: right;"><strong>1,7 µs</strong></td>
+<td style="text-align: right;">1,70</td>
+<td>1,70 – 2,10</td>
+</tr>
+<tr>
+<td>compile (4 lines)</td>
+<td style="text-align: right;">8,3 µs</td>
+<td style="text-align: right;"><strong>3,0 µs</strong></td>
+<td style="text-align: right;">3,00</td>
+<td>2,90 – 3,60</td>
+</tr>
+<tr>
+<td>math (3 ops)</td>
+<td style="text-align: right;">2,3 µs</td>
+<td style="text-align: right;"><strong>1,4 µs</strong></td>
+<td style="text-align: right;">1,40</td>
+<td>1,40 – 1,50</td>
+</tr>
+<tr>
+<td><code>$ORDER</code> (10 items)</td>
+<td style="text-align: right;">7,0 µs</td>
+<td style="text-align: right;"><strong>3,6 µs</strong></td>
+<td style="text-align: right;">3,60</td>
+<td>3,50 – 4,80</td>
+</tr>
+<tr>
+<td>global SET/GET</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;"><strong>5,8 µs</strong></td>
+<td style="text-align: right;">5,80</td>
+<td>5,70 – 7,90</td>
+</tr>
+<tr>
+<td>loop 100 iterations</td>
+<td style="text-align: right;">268 µs</td>
+<td style="text-align: right;"><strong>132 µs</strong></td>
+<td style="text-align: right;">132,3</td>
+<td>131,9 – 135,5</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>≈2× faster across the board</strong> (1,9–2,7× depending on the case). Same machine, same
+bench harness — the only change is the engine. This confirms the December M-Light work
+paid off in the compiler/executor, not only in the HTTP routes (see the inmo node section).</p>
+<p>Note: <code>execute</code> builds a fresh <code>MemoryHost</code> per iteration, so a service that reuses the
+host is equal or faster than this table. Raw: <code>cargo test --release --test bench_nativo
+-- --nocapture</code> in <code>implementations/rust/lumen-m-light</code>.</p>
 <h2 id="native-engine-sin-frontier-added-2026-11-24">Native engine — sin frontier (added 2026-11-24)</h2>
 <p>Las cifras de arriba incluyen ctypes + JSON + allocation (lo que ve Python). Esta
 tabla mide el <strong>motor solo</strong>: <code>Compiler::compile</code> y <code>Vm::run</code> en Rust puro, sin

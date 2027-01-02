@@ -124,6 +124,12 @@ hr{border:none;border-top:1px solid var(--line);margin:2em 0}
 <td>✅ <strong>Vigente.</strong> Misma máquina y banco, 3 pasadas, carga de CPU 4–10 % antes de cada una.</td>
 </tr>
 <tr>
+<td><a href="#ledger--re-medición-enero-2027-motor-031">Ledger — re-medición enero 2027</a></td>
+<td>Lenovo L13, i7-10510U</td>
+<td><strong>2027-01-02</strong></td>
+<td>✅ <strong>Vigente.</strong> <code>bench_lumen</code>, p50 sobre 2–10 k ops. <code>fsync</code> sigue siendo el techo (≈512 µs).</td>
+</tr>
+<tr>
 <td><a href="#motor-nativo--sin-frontera-añadido-2026-11-24">Motor nativo — sin frontera</a></td>
 <td>Lenovo L13, i7-10510U</td>
 <td><strong>2026-11-24</strong></td>
@@ -484,6 +490,85 @@ Raw: <code>docs/RENDIMIENTO-L13.md</code> en <code>lumen-inmo</code> y <code>too
 que ese ~1000× en latencia aleatoria es la explicación más probable de los <code>altas</code>/<code>estado</code>
 en milisegundos. <strong>El HDD no está medido aquí</strong> (solo había NVMe; el <code>Z:</code> es un NAS por SMB):
 la columna HDD es referencia conocida y debe tratarse como tal.</p>
+<h2 id="ledger-re-medicion-enero-2027-motor-031">Ledger — re-medición enero 2027 (motor 0.3.1)</h2>
+<p>Mismo L13, mismo banco (<code>bench_lumen</code>, <code>--features motor-lmdb</code>), 2 000–10 000 ops, p50.
+Además se arregló el build de <code>lumen-nodo</code> (declara <code>default-features = false</code>, así que
+<code>ext.rs</code> no compilaba sin la feature <code>dll</code> — dos llamadas a <code>abrir()</code> sin guardar).</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Operación (p50)</th>
+<th style="text-align: right;">2026-11-27</th>
+<th style="text-align: right;"><strong>2027-01-02</strong></th>
+<th style="text-align: right;">cambio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Leer LMDB</td>
+<td style="text-align: right;">2,6 µs</td>
+<td style="text-align: right;"><strong>2,2 µs</strong></td>
+<td style="text-align: right;">1,2×</td>
+</tr>
+<tr>
+<td>Leer LMDB, almacén durable</td>
+<td style="text-align: right;">3,2 µs</td>
+<td style="text-align: right;"><strong>2,5 µs</strong></td>
+<td style="text-align: right;">1,3×</td>
+</tr>
+<tr>
+<td>Hash de un hecho (SHA-256)</td>
+<td style="text-align: right;">12 µs</td>
+<td style="text-align: right;"><strong>4,1 µs</strong></td>
+<td style="text-align: right;">2,9×</td>
+</tr>
+<tr>
+<td>Escribir LMDB, <code>nosync</code></td>
+<td style="text-align: right;">27 µs</td>
+<td style="text-align: right;"><strong>19,6 µs</strong></td>
+<td style="text-align: right;">1,4×</td>
+</tr>
+<tr>
+<td>Firmar (Ed25519)</td>
+<td style="text-align: right;">36 µs</td>
+<td style="text-align: right;"><strong>29,9 µs</strong></td>
+<td style="text-align: right;">1,2×</td>
+</tr>
+<tr>
+<td>Verificar firma</td>
+<td style="text-align: right;">68 µs</td>
+<td style="text-align: right;"><strong>49,9 µs</strong></td>
+<td style="text-align: right;">1,4×</td>
+</tr>
+<tr>
+<td>Escribir LMDB, durable</td>
+<td style="text-align: right;">495 µs</td>
+<td style="text-align: right;"><strong>354 µs</strong></td>
+<td style="text-align: right;">1,4×</td>
+</tr>
+<tr>
+<td><strong>Firmar + escribir, durable (<code>fsync</code>)</strong></td>
+<td style="text-align: right;"><strong>553 µs</strong></td>
+<td style="text-align: right;"><strong>511,9 µs</strong></td>
+<td style="text-align: right;">1,08×</td>
+</tr>
+<tr>
+<td>Reconstruir 10 200 decisiones</td>
+<td style="text-align: right;">112 ms</td>
+<td style="text-align: right;"><strong>84,3 ms</strong></td>
+<td style="text-align: right;">1,3×</td>
+</tr>
+<tr>
+<td>Digest de 10 200 hechos</td>
+<td style="text-align: right;">57 ms</td>
+<td style="text-align: right;"><strong>45,6 ms</strong></td>
+<td style="text-align: right;">1,25×</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>El titular honesto no cambia: <code>fsync</code> es el techo (≈512 µs p50, p99 1,8 ms, p99.9 23 ms).</strong>
+Cada pieza no durable es 1,2–2,9× más rápida (el hash 2,9×), pero firmar + persistir un
+hecho está limitado por el volcado a disco. Esa es la cifra que se cita para una decisión.</p>
 <h2 id="micro-operaciones-microsegundos">Micro-operaciones (microsegundos)</h2>
 <div class="tabla"><table>
 <thead>

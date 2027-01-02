@@ -165,6 +165,48 @@ entornos. <strong>Corrige una medición anterior que estaba mal hecha.</strong><
 </tr>
 </tbody>
 </table></div>
+<h2 id="2b-correccion-2027-01-02-la-columna-del-pc-estaba-mal-10-es-falso">2b · CORRECCIÓN — 2027-01-02: la columna del PC estaba mal (1,0× es falso)</h2>
+<p>La columna del PC de arriba (<code>sync</code> = 105 ms, <code>nosync</code> = 105 ms, ratio <strong>1,0×</strong>) es
+<strong>falsa</strong>. Re-medido en el mismo L13 con <code>bench_sync</code> (mismo método: 3 pasadas, fichero
+nuevo por pasada, mediana, 10 escrituras de calentamiento fuera del reloj):</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Escrituras</th>
+<th style="text-align: right;">sync</th>
+<th style="text-align: right;">nosync</th>
+<th style="text-align: right;">ratio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>100</td>
+<td style="text-align: right;">22 ms</td>
+<td style="text-align: right;">1 ms</td>
+<td style="text-align: right;"><strong>22×</strong></td>
+</tr>
+<tr>
+<td>1.000</td>
+<td style="text-align: right;">361 ms</td>
+<td style="text-align: right;">20 ms</td>
+<td style="text-align: right;"><strong>18×</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>El <code>fsync</code> NO es gratis en un NVMe.</strong> Es 18–22× más barato que en la NAS (291×), pero no
+es cero. Por escritura: 361 µs durable frente a 20 µs sin, es decir <strong>~340 µs por <code>fsync</code></strong>
+— coherente con la cifra de <code>bench_lumen</code> (511,9 µs firmar+escribir durable vs 19,6 µs
+nosync).</p>
+<p><strong>Por qué el número viejo decía 1,0×:</strong> <code>LUMEN_LMDB_NOSYNC=1</code> en el entorno hace que AMBOS
+caminos sean nosync (<code>lmdb_store.rs:245</code>). Cualquier sesión con esa variable puesta mide
+nosync dos veces sin avisar. Además la primera pasada (76.771 ms) era la creación del
+entorno LMDB en frío — la mediana de 3 la esconde, y con la variable puesta la mediana sale
+igual en las dos columnas.</p>
+<p><strong>Qué cambia en el diseño:</strong> el perfil <code>ledger</code> sigue en <code>sync</code> (correcto para un ledger),
+pero se retira la afirmación «en SSD, sync es gratis» — cuesta ~340 µs por escritura. En un
+flujo a 1 Hz no es nada; en una importación masiva es 18× más lento que nosync. <code>lote</code> sigue
+siendo el punto medio correcto. Antes de medir durabilidad, comprobar que
+<code>LUMEN_LMDB_NOSYNC</code> <strong>no está</strong> en el entorno.</p>
 <p><strong>El dato que importa:</strong></p>
 <div class="tabla"><table>
 <thead>

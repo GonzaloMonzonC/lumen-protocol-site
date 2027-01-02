@@ -165,6 +165,47 @@ hr{border:none;border-top:1px solid var(--line);margin:2em 0}
 </tr>
 </tbody>
 </table></div>
+<h2 id="2b-correction-2027-01-02-the-pc-column-was-wrong-10x-is-false">2b · CORRECTION — 2027-01-02: the PC column was wrong (1.0x is false)</h2>
+<p>The PC column above (<code>sync</code> = 105 ms, <code>nosync</code> = 105 ms, ratio <strong>1.0x</strong>) is <strong>wrong</strong>.
+Re-measured on the same L13 with <code>bench_sync</code> (same method: 3 passes, new file per pass,
+median, 10 writes of warm-up outside the clock):</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Writes</th>
+<th style="text-align: right;">sync</th>
+<th style="text-align: right;">nosync</th>
+<th style="text-align: right;">ratio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>100</td>
+<td style="text-align: right;">22 ms</td>
+<td style="text-align: right;">1 ms</td>
+<td style="text-align: right;"><strong>22×</strong></td>
+</tr>
+<tr>
+<td>1,000</td>
+<td style="text-align: right;">361 ms</td>
+<td style="text-align: right;">20 ms</td>
+<td style="text-align: right;"><strong>18×</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong><code>fsync</code> is NOT free on an NVMe.</strong> It is 18–22× cheaper than the NAS (291×), but it is
+not zero. Per write: 361 µs durable vs 20 µs without, i.e. <strong>~340 µs per <code>fsync</code></strong> —
+consistent with the <code>bench_lumen</code> figure (511.9 µs sign+write durable vs 19.6 µs nosync).</p>
+<p><strong>Why the old number said 1.0x:</strong> <code>LUMEN_LMDB_NOSYNC=1</code> in the environment makes BOTH
+paths nosync (<code>lmdb_store.rs:245</code>). Any session where that variable is set silently
+measures nosync twice. Also the first pass (76,771 ms) was the cold LMDB environment
+creation — the median of 3 hides it, and with the env var set the median is now equal in
+both columns.</p>
+<p><strong>What this changes in the design:</strong> the <code>ledger</code> profile still uses <code>sync</code> (correct for
+a ledger), but the statement "in SSD, sync is free" is withdrawn — it costs ~340 µs per
+write. On a 1 Hz stream that is nothing; on a bulk import it is 18× slower than nosync.
+<code>lote</code> remains the right middle ground. Always check <code>LUMEN_LMDB_NOSYNC</code> is <strong>unset</strong>
+before measuring durability.</p>
 <p><strong>The datum that matters:</strong></p>
 <div class="tabla"><table>
 <thead>

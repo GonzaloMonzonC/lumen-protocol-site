@@ -131,8 +131,8 @@ Code: <code>src/escritura.rs</code>.</p>
 <tr>
 <td>Laptop</td>
 <td>NVMe</td>
-<td>microseconds</td>
-<td><code>sync</code> is the same</td>
+<td><strong>340 µs</strong> (18–22× nosync, measured 2027-01-02)</td>
+<td><code>sync</code> is cheap but NOT free: fine at 1 Hz, not in a bulk import</td>
 </tr>
 <tr>
 <td>Drone</td>
@@ -213,6 +213,63 @@ Code: <code>src/escritura.rs</code>.</p>
 </tr>
 </tbody>
 </table></div>
+<h2 id="3b-when-nosync-is-appropriate-and-when-not">3b · When <code>nosync</code> is appropriate (and when not)</h2>
+<p>Measured on L13 (NVMe, 2027-01-02): <code>fsync</code> costs <strong>~340 µs per write</strong> (18–22× <code>nosync</code>).
+On a power cut you lose <strong>what is in flight</strong>; nothing gets corrupted.</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Situation</th>
+<th><code>nosync</code>?</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 Hz telemetry (boat, sensors)</td>
+<td>✅ or <code>lote</code></td>
+<td>Losing 1 s is just the next sample; <code>lote</code> is the middle ground</td>
+</tr>
+<tr>
+<td>Drone / swarm</td>
+<td>✅</td>
+<td>The memory goes with the battery anyway</td>
+</tr>
+<tr>
+<td>Config / ephemeral state (agent temperature)</td>
+<td>✅</td>
+<td>It gets rewritten next cycle</td>
+</tr>
+<tr>
+<td>Caches, rebuildable indexes</td>
+<td>✅</td>
+<td>If lost, recompute from the original</td>
+</tr>
+<tr>
+<td>Bulk import / mass load (thousands of rows)</td>
+<td>✅ or <code>lote</code></td>
+<td>18× faster; and it is re-runnable</td>
+</tr>
+<tr>
+<td><strong>Ledger / signed decision</strong></td>
+<td>❌ <code>sync</code></td>
+<td>A ledger cannot lose writes</td>
+</tr>
+<tr>
+<td>Payment, invoice, audit</td>
+<td>❌ <code>sync</code></td>
+<td>A signature without the persisted fact proves nothing</td>
+</tr>
+<tr>
+<td>Only trace of an irreversible event</td>
+<td>❌ <code>sync</code></td>
+<td>If lost, there is no way to rebuild it</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Rule of thumb:</strong> if the data can be <strong>lost and rewritten</strong> (or losing it does not matter),
+<code>nosync</code>; if it is the <strong>proof</strong> of something that already happened, <code>sync</code>. On an NVMe the
+price of <code>sync</code> is 340 µs: invisible at 1 Hz, visible in a 10 000-row loop (361 ms vs 20 ms).</p>
 <h2 id="4-the-calculation-this-resolves">4 · The calculation this resolves</h2>
 <p>Replicating a boat's 21,600 samples (6 h at 1 Hz):</p>
 <div class="tabla"><table>

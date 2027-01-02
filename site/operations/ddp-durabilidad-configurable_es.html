@@ -131,8 +131,8 @@ Código: <code>src/escritura.rs</code>.</p>
 <tr>
 <td>Portátil</td>
 <td>NVMe</td>
-<td>microsegundos</td>
-<td><code>sync</code> da igual</td>
+<td><strong>340 µs</strong> (18–22× nosync, medido 2-ene-2027)</td>
+<td><code>sync</code> es barato pero NO gratis: en 1 Hz da igual, en importación masiva no</td>
 </tr>
 <tr>
 <td>Dron</td>
@@ -213,6 +213,63 @@ Código: <code>src/escritura.rs</code>.</p>
 </tr>
 </tbody>
 </table></div>
+<h2 id="3b-cuando-nosync-es-adecuado-y-cuando-no">3b · Cuándo <code>nosync</code> es adecuado (y cuándo no)</h2>
+<p>Medido en L13 (NVMe, 2-ene-2027): <code>fsync</code> cuesta <strong>~340 µs por escritura</strong> (18–22× el
+<code>nosync</code>). Ante un corte de luz se pierde <strong>lo último en vuelo</strong>; no se corrompe nada.</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Situación</th>
+<th>¿<code>nosync</code>?</th>
+<th>Por qué</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Telemetría a 1 Hz (barco, sensores)</td>
+<td>✅ o <code>lote</code></td>
+<td>Perder 1 s es el próximo dato; el lote es el punto medio</td>
+</tr>
+<tr>
+<td>Dron / enjambre</td>
+<td>✅</td>
+<td>La memoria se va con la batería igual</td>
+</tr>
+<tr>
+<td>Config / estado efímero (¿temperatura de agente)</td>
+<td>✅</td>
+<td>Se reescribe en el siguiente ciclo</td>
+</tr>
+<tr>
+<td>Cachés, índices reconstruibles</td>
+<td>✅</td>
+<td>Si se pierde se recalcula del original</td>
+</tr>
+<tr>
+<td>Importación / carga masiva (miles de filas)</td>
+<td>✅ o <code>lote</code></td>
+<td>18× más rápido; y es re-ejecutable</td>
+</tr>
+<tr>
+<td><strong>Ledger / decisión firmada</strong></td>
+<td>❌ <code>sync</code></td>
+<td>Un registro contable no puede perder escrituras</td>
+</tr>
+<tr>
+<td>Pago, factura, auditoría</td>
+<td>❌ <code>sync</code></td>
+<td>La firma sin el hecho persistido no prueba nada</td>
+</tr>
+<tr>
+<td>Único rastro de un evento irreversible</td>
+<td>❌ <code>sync</code></td>
+<td>Si se pierde, no hay cómo reconstruirlo</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Regla práctica:</strong> si el dato se puede <strong>perder y reescribir</strong> (o no importa perderlo),
+<code>nosync</code>; si es la <strong>prueba</strong> de algo que ya ocurrió, <code>sync</code>. Y en un NVMe el precio del
+<code>sync</code> es 340 µs: a 1 Hz no se nota, en un bucle de 10 000 filas sí (361 ms vs 20 ms).</p>
 <h2 id="4-el-calculo-que-esto-resuelve">4 · El cálculo que esto resuelve</h2>
 <p>Replicar las 21.600 muestras de un barco (6 h a 1 Hz):</p>
 <div class="tabla"><table>
